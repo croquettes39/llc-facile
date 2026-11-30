@@ -187,3 +187,7 @@ T["chat"] = {
 
 T["order"]["pay_itin"] = "Payer l'option ITIN"
 T["order"]["itin_pay_hint"] = "Vous avez choisi l'option ITIN : elle se règle avec un second paiement, juste après votre formule."
+
+# Page « Devenir apporteur d'affaires » (français uniquement)
+T["nav"]["partners"] = "Devenir apporteur"
+T["seo"]["partners"] = ("Devenir apporteur d'affaires – Travail depuis chez vous – LLC Facile", "LLC Facile recrute des apporteurs d'affaires indépendants : téléphonez depuis chez vous aux contacts que nous vous fournissons et touchez la moitié du bénéfice de chaque contrat.")

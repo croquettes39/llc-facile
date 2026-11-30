@@ -18,11 +18,14 @@ LANGS = {"fr": FR, "ar": AR, "en": EN}
 PREFIX = {"fr": "", "ar": "/ar", "en": "/en"}
 # clé de page -> chemin (sans préfixe de langue)
 SLUGS = {
-    "fr": {"home": "/", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact"},
+    "fr": {"home": "/", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "partners": "/apporteurs"},
     "ar": {"home": "/", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact"},
     "en": {"home": "/", "benefits": "/benefits", "how": "/how-it-works", "pricing": "/pricing", "faq": "/faq", "order": "/order", "contact": "/contact"},
 }
 NAV = ["benefits", "how", "pricing", "faq", "contact"]
+# pages qui n'existent qu'en français (pas de version darija / anglaise)
+FR_ONLY = {"partners"}
+PARTNER_PDF = "/documents/dossier-apporteur-affaires-llc-facile.pdf"
 WA_MA = "212663285119"
 WA_FR = "33780803130"
 CONTACT_URL = "https://gbdjiczesmhhsrqhvrgj.supabase.co/functions/v1/llcfacile-contact"
@@ -87,19 +90,22 @@ def layout(lang, key, title, desc, body, extra_head=""):
     t = LANGS[lang]
     d = "rtl" if lang == "ar" else "ltr"
     canon = SITE + href(lang, key)
-    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{href(l, key)}">\n' for l in LANGS)
-    alts += f'<link rel="alternate" hreflang="x-default" href="{SITE}{href("fr", key)}">'
+    if key in FR_ONLY:
+        alts = ""
+    else:
+        alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{href(l, key)}">\n' for l in LANGS)
+        alts += f'<link rel="alternate" hreflang="x-default" href="{SITE}{href("fr", key)}">'
     nav = "".join(
         f'<a href="{href(lang, k)}"{" aria-current=page" if k == key else ""}>{e(t["nav"][k])}</a>' for k in NAV)
     langs = "".join(
-        f'<a href="{href(l, key)}" hreflang="{l}" lang="{l}"{" aria-current=true" if l == lang else ""}>{n}</a>'
+        f'<a href="{href(l, key if (key not in FR_ONLY or l == "fr") else "home")}" hreflang="{l}" lang="{l}"{" aria-current=true" if l == lang else ""}>{n}</a>'
         for l, n in (("fr", "FR"), ("ar", "دارجة"), ("en", "EN")))
     fonts = "family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700"
     if lang == "ar":
         fonts += "&family=Noto+Kufi+Arabic:wght@400;600;700"
     og_locale = {"fr": "fr_FR", "ar": "ar_MA", "en": "en_US"}[lang]
     legal = "".join(f'<a href="/{p}">{e(n)}</a>' for p, n in t["legal_links"])
-    footnav = "".join(f'<a href="{href(lang, k)}">{e(t["nav"][k])}</a>' for k in ["home"] + NAV + ["order"])
+    footnav = "".join(f'<a href="{href(lang, k)}">{e(t["nav"][k])}</a>' for k in ["home"] + NAV + ["order"] + (["partners"] if lang == "fr" else []))
     return f'''<!doctype html>
 <html lang="{lang}" dir="{d}">
 <head>
@@ -514,7 +520,83 @@ def p_contact(lang):
     return body, ""
 
 
-PAGES = {"home": p_home, "benefits": p_benefits, "how": p_how, "pricing": p_pricing, "faq": p_faq, "order": p_order, "contact": p_contact}
+def p_partners(lang):
+    """Page « Devenir apporteur d'affaires » (français uniquement)."""
+    wa = wa_link(WA_MA, "Bonjour, je veux devenir apporteur d'affaires LLC Facile.")
+    pdf_btn = f'<a class="btn btn-gold" href="{PARTNER_PDF}" target="_blank" rel="noopener" download>Télécharger le dossier complet (PDF) {ARROW}</a>'
+    wa_btn = f'<a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">{CHAT}<span class="wa">Je veux postuler<small>WhatsApp +212 6 63 28 51 19</small></span></a>'
+    role = [
+        ("Appeler les contacts", "Vous téléphonez aux contacts de la liste que nous vous donnons : agences web, freelances, boutiques en ligne, petites entreprises."),
+        ("Présenter l'offre", "Avec le script fourni, vous expliquez simplement ce qu'apporte une LLC : Stripe, PayPal, compte bancaire américain."),
+        ("Transmettre les intéressés", "Vous envoyez les personnes intéressées vers notre WhatsApp ou le formulaire du site, avec votre code personnel."),
+        ("Suivre vos appels", "Vous notez le résultat de chaque appel : à rappeler, intéressé, client, pas intéressé."),
+    ]
+    role_html = "".join(f'<li class="card"><span class="num">0{n}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for n, (t, d) in enumerate(role, 1))
+    give = [
+        ("doc", "Les listes de contacts", "C'est nous qui trouvons les clients à appeler. Chaque apporteur reçoit sa propre liste, renouvelée régulièrement."),
+        ("star", "Des contacts chauds", "Les personnes qui laissent leur numéro après nos publicités et nos réseaux sociaux."),
+        ("shield", "Script et formation", "Un script d'appel, les réponses aux questions fréquentes et une formation offerte au démarrage."),
+        ("card", "Un code à votre nom", "Un code personnel et un lien WhatsApp à votre nom : chaque contrat apporté vous est attribué."),
+    ]
+    give_html = "".join(f'<article class="card">{icon(i)}<h3>{e(t)}</h3><p>{e(d)}</p></article>' for i, t, d in give)
+    com = [("Basic", "3 290 DH", "≈ 750 DH"), ("Ultimate", "5 390 DH", "≈ 1 700 DH"), ("Ultimate Launch", "7 590 DH", "≈ 2 600 DH")]
+    com_html = "".join(f'''<article class="plan{" hi" if n == "Ultimate" else ""}">
+<div class="top-l"><h3 style="font-size:22px">{e(n)}</h3></div>
+<p class="d">Prix payé par le client : {e(pr)}</p>
+<div class="amount"><span class="price">{e(c)}</span><span class="d">pour vous, par contrat</span></div>
+</article>''' for n, pr, c in com)
+    prof = ["Vous parlez bien français (la darija est un plus).",
+            "Vous êtes à l'aise au téléphone, patient(e) et sérieux(se).",
+            "Vous avez un téléphone, internet et un peu de temps chaque semaine.",
+            "Vous travaillez en indépendant, idéalement avec le statut d'auto-entrepreneur."]
+    prof_html = "".join(f"<li>{e(x)}</li>" for x in prof)
+    rules = ["Ne jamais promettre « 0 % d'impôt » ni donner de conseil fiscal ou juridique.",
+             "Ne jamais promettre un compte bancaire, Stripe ou un ITIN « garanti ».",
+             "Rester poli(e) et ne pas insister auprès de quelqu'un qui dit non.",
+             "Utiliser les listes de contacts uniquement pour LLC Facile (protection des données)."]
+    rules_html = "".join(f"<li>{e(x)}</li>" for x in rules)
+    body = f'''<section class="band dark" style="padding-bottom:56px"><div class="wrap"><div class="head" style="margin-bottom:0">
+<span class="kicker">Recrutement · Travail depuis chez vous</span>
+<h1>Devenez apporteur d'affaires LLC Facile</h1>
+<p class="lead">Nous recherchons des personnes motivées qui téléphonent à des prospects depuis chez elles, en indépendant. C'est nous qui vous donnons la liste des clients à appeler. Pour chaque contrat signé, vous recevez la moitié du bénéfice.</p>
+<div class="row" style="margin-top:12px">{pdf_btn}{wa_btn}</div>
+<p style="color:#B8C2D1;font-size:14px;margin-top:6px">Inscription gratuite · Formation offerte · Sans engagement de durée</p>
+</div></div></section>
+<section class="band"><div class="wrap">
+<div class="head"><span class="kicker">Votre rôle</span><h2>Téléphoner, présenter, transmettre</h2>
+<p class="lead">Vous n'avez pas à chercher les clients : votre mission est de les appeler et de nous envoyer les personnes intéressées. Tout le reste, c'est nous.</p></div>
+<ol class="grid" style="list-style:none;margin:0;padding:0">{role_html}</ol>
+</div></section>
+<section class="band white"><div class="wrap">
+<div class="head"><span class="kicker">Ce que nous fournissons</span><h2>On vous donne tout pour réussir</h2>
+<p class="lead">Les contacts, le script, la formation et le suivi des clients après la vente : vous vous concentrez uniquement sur vos appels.</p></div>
+<div class="grid">{give_html}</div>
+</div></section>
+<section class="band"><div class="wrap">
+<div class="head"><span class="kicker">Combien vous gagnez</span><h2>La moitié du bénéfice de chaque contrat</h2>
+<p class="lead">Votre commission est la moitié de ce qui reste du prix payé par le client, après les frais directs du dossier (État du Wyoming, agent enregistré, numéro américain, frais de paiement). Exemple : 5 contrats dans le mois, c'est environ 7 500 DH pour vous.</p></div>
+<div class="grid" style="align-items:stretch">{com_html}</div>
+<p class="note">Montants estimés et arrondis (1 € = 11 DH), fixés précisément dans votre contrat d'apporteur. Les gains dépendent du nombre de contrats signés ; ils ne sont pas garantis. La commission est validée après le délai de rétractation de 14 jours du client, puis payée chaque mois par virement, sur votre facture d'auto-entrepreneur.</p>
+</div></section>
+<section class="band white"><div class="wrap">
+<div class="grid grid-2">
+<article class="card soft"><h2 style="font-size:24px">Le profil recherché</h2><ul>{prof_html}</ul></article>
+<article class="card soft"><h2 style="font-size:24px">Les règles à respecter</h2><ul>{rules_html}</ul></article>
+</div>
+</div></section>
+<section class="band"><div class="wrap">
+<div class="ctaband">
+<div style="flex:1 1 420px"><h2>Toutes les informations dans le dossier</h2><p>Rôle, commissions, statut, paiement, démarrage : tout est expliqué dans notre dossier PDF. Aucun frais d'inscription, aucun achat obligatoire.</p></div>
+<div class="row">
+<a class="btn btn-navy" href="{PARTNER_PDF}" target="_blank" rel="noopener" download>Télécharger le dossier (PDF) {ARROW}</a>
+{wa_btn}
+</div>
+</div>
+</div></section>'''
+    return body, ""
+
+
+PAGES = {"home": p_home, "benefits": p_benefits, "how": p_how, "pricing": p_pricing, "faq": p_faq, "order": p_order, "contact": p_contact, "partners": p_partners}
 
 
 def out_path(lang, key):
@@ -530,6 +612,8 @@ def main():
     urls = []
     for lang in LANGS:
         for key, fn in PAGES.items():
+            if key in FR_ONLY and lang != "fr":
+                continue
             body, head = fn(lang)
             title, desc = LANGS[lang]["seo"][key]
             path = out_path(lang, key)
@@ -541,6 +625,10 @@ def main():
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for lang in LANGS:
         for key in PAGES:
+            if key in FR_ONLY:
+                if lang == "fr":
+                    sm.append(f'  <url><loc>{SITE}{href(lang, key)}</loc></url>')
+                continue
             alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{href(l, key)}"/>' for l in LANGS)
             sm.append(f'  <url><loc>{SITE}{href(lang, key)}</loc>{alts}</url>')
     for p in ("cgv", "mentions-legales", "confidentialite"):
