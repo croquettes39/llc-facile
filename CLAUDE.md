@@ -34,7 +34,7 @@ Déployé par Vercel à chaque push sur `main`. Pour toute modification, suivre 
 
 ## Contact et assistante
 - Page Contact (3 langues) + boutons flottants WhatsApp et « Léa » sur toutes les pages (`chat_widget` dans `tools/build.py`, logique dans `assets/site.js`).
-- Léa répond **sans IA externe** (choix d'Angélica) : base de réponses fr / darija / en dans `assets/lea.js` (sujets + mots-clés). **À mettre à jour avec les prix, délais ou formules.** Question hors base -> renvoi vers WhatsApp Maroc.
+- Léa répond **sans IA externe** (choix d'Angélica) : base de réponses fr / darija / en dans `assets/lea.js` (sujets + mots-clés). **À mettre à jour avec les prix, délais ou formules.** Question hors base -> renvoi vers WhatsApp Maroc. Sujets `rapatrier` (retour de l'argent, sous-traitance) et `tunisie` (règles de change, comptable partenaire en Tunisie).
 - Fonction Supabase `llcfacile-contact` : `type: "message"` -> table `llcfacile.messages` ; `type: "chat_log"` -> journal des questions/réponses de Léa dans `llcfacile.chat` (visible dans l'admin). L'ancien `type: "chat"` (Claude, secret `ANTHROPIC_API_KEY`) existe encore mais n'est plus appelé par le site.
 - Voix : synthèse vocale du navigateur, voix féminine choisie automatiquement ; dictée par micro si le navigateur le permet.
 
@@ -50,7 +50,7 @@ Déployé par Vercel à chaque push sur `main`. Pour toute modification, suivre 
 - Formulaire public : champ facultatif `code_apporteur` (pré-rempli par `?code=` et mémorisé) ; code inconnu -> note interne.
 - Admin `#apporteurs` / `#ap/<id>` : créer un apporteur (code + mot de passe générés, affichés une seule fois avec un message à copier), barème, nouveau mot de passe, désactiver, commissions (montant, échéance, payée/annulée), documents déposés dans `llcfacile-documents/apporteurs/<id>/` (visibles dans son espace). Dans un dossier client : choisir / changer l'apporteur.
 - Barème par défaut : Basic 750 DH, Ultimate 1 700 DH, Ultimate Launch 2 600 DH, ITIN 0 (à fixer par Angélica quand elle connaît son coût réel ITIN).
-- **Documents PDF** : `python3 tools/apporteurs/generer.py <contrat|kit|releve|note|avenant|fin|attestation|tout> fiche.json` (modèle : `tools/apporteurs/exemple-apporteur.json`) -> `sortie/apporteurs/…` (ignoré par git). Génériques : `generer.py type` (contrat type de l'admin) et `generer.py dossier` (PDF de la page /apporteurs). Les prix viennent de `tools/build.py`.
+- **Documents PDF** : `python3 tools/apporteurs/generer.py <contrat|kit|releve|note|avenant|fin|attestation|tout> fiche.json` (modèle : `tools/apporteurs/exemple-apporteur.json`) -> `sortie/apporteurs/…` (ignoré par git). Génériques : `generer.py type` (contrat type de l'admin), `generer.py dossier` (PDF de la page /apporteurs) et `generer.py tunisie` (script d'appel Tunisie -> `admin/documents/Script-appel-Tunisie.pdf`). Les prix viennent de `tools/build.py`.
 
 ## Prospection (listes de contacts pour les apporteurs : France, Maroc, Tunisie)
 - Registre des contacts déjà donnés : table `llcfacile.prospects` (`telephone_norm` et `place_id` uniques, `lot`, `categorie`, `email`, `statut`). **Toujours l'interroger avant de fournir une nouvelle liste** et y insérer chaque lot livré, pour ne jamais redonner les mêmes contacts.

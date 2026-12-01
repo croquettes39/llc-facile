@@ -15,6 +15,7 @@ Documents personnalisés (fiche.json = la fiche de l'apporteur, voir exemple-app
   tout      contrat + kit
 Documents génériques (sans fiche) :
   type      Contrat type sans nom -> admin/documents/Contrat-type-apporteur-affaires.pdf
+  tunisie   Script d'appel Tunisie -> admin/documents/Script-appel-Tunisie.pdf
   dossier   Dossier de présentation -> documents/dossier-apporteur-affaires-llc-facile.pdf
 
 Les PDF personnalisés sont écrits dans sortie/apporteurs/<REF>-<Prénom>-<Nom>/ (ignoré par git).
@@ -23,7 +24,7 @@ import asyncio, datetime as dt, html, json, os, re, sys, unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-from build import PRICES, ITIN  # noqa: E402  (prix du site : une seule source)
+from build import PRICES, ITIN, RENEW  # noqa: E402  (prix du site : une seule source)
 
 e = html.escape
 SOC = {
@@ -112,7 +113,7 @@ table.t tfoot td{font-weight:700;background:#FAF6EC!important;border-top:2px sol
 ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
 ol.steps li{counter-increment:s;position:relative;padding:0 0 3mm 11mm;break-inside:avoid}
 ol.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:7mm;height:7mm;border-radius:50%;background:#C9A245;color:#0B0F14;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:9pt}
-.say{background:#F4F2EE;border-radius:3mm;padding:3mm 5mm;margin:1.5mm 0 3mm;font-style:italic}
+.say{background:#F4F2EE;border-radius:3mm;padding:3mm 5mm;margin:1.5mm 0 3mm;font-style:italic;break-inside:avoid}
 .qa{margin-bottom:3mm;break-inside:avoid}.qa b{display:block;color:#0B0F14}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
 .no{border-left:3px solid #B3261E;background:#FCF1F0;padding:3mm 5mm;border-radius:0 3mm 3mm 0}
@@ -447,6 +448,56 @@ def dossier_html():
     return page(body, "Dossier apporteur d'affaires LLC Facile")
 
 
+# ---------------------------------------------------------------- script d'appel Tunisie (générique)
+def tunisie_html():
+    p = {k: PRICES[k][0] for k in PRICES}
+    body = head("Script d'appel<br>Tunisie", "Pour les apporteurs d'affaires · <b>Tunis, Grand Tunis et toute la Tunisie</b>", kick="LLC Facile · Document interne apporteurs") + f'''
+<div class="pre"><b>Le message à faire passer :</b> avec une LLC américaine, le prospect encaisse ses clients du monde entier avec Stripe et PayPal au nom de sa société, sur un compte bancaire américain. Ensuite, l'argent revient en Tunisie de façon <b>propre et déclarée</b>, avec l'aide d'un <b>comptable partenaire en Tunisie</b> que LLC Facile lui présente.</div>
+
+<h2 style="font-size:15pt;margin:2mm 0 2mm">Qui appeler en priorité</h2>
+<ul class="g"><li><b>Agences web, marketing, design, vidéo, développeurs, freelances</b> qui travaillent ou veulent travailler pour des clients en France, en Europe, dans le Golfe ou aux États-Unis.</li>
+<li><b>Boutiques en ligne et marques</b> qui veulent vendre à l'étranger.</li>
+<li><b>Tunisiens qui vivent à l'étranger</b> (France, Canada, Golfe…) : pour eux, les règles de change tunisiennes ne s'appliquent pas, c'est le cas le plus simple.</li></ul>
+
+<h2 style="font-size:15pt;margin:5mm 0 2mm">Le script</h2>
+<p><b>1. Se présenter (10 secondes)</b></p><div class="say">Bonjour, je suis [prénom], je vous appelle de la part de LLC Facile. Vous avez deux minutes ?</div>
+<p><b>2. Trouver le besoin</b></p><div class="say">Vous travaillez avec des clients à l'étranger, ou vous aimeriez le faire ? Aujourd'hui, comment vous vous faites payer par un client en France ou aux États-Unis ? Vous avez déjà essayé Stripe ou PayPal ?</div>
+<p class="note">Laissez parler. En Tunisie, la réponse est souvent : « c'est compliqué », « PayPal ne marche pas », « je passe par quelqu'un à l'étranger ». C'est exactement le problème qu'on règle.</p>
+<p><b>3. Présenter la solution</b></p><div class="say">LLC Facile vous crée une société américaine, une LLC au Wyoming, 100 % en ligne et en français, sans vous déplacer. Au nom de cette société, vous pouvez ouvrir un compte bancaire américain et demander Stripe et PayPal. Vos clients du monde entier vous paient comme ils paieraient une entreprise américaine : par carte, en dollars ou en euros.</div>
+<p><b>4. Rassurer sur le retour de l'argent en Tunisie</b></p><div class="say">Et pour ramener l'argent en Tunisie, ça se fait proprement : par exemple, si vous avez déjà une société en Tunisie, votre LLC lui sous-traite le travail et lui paie ses factures par virement. Pour la Tunisie, c'est de l'export de services. On vous met en relation avec notre comptable partenaire en Tunisie, qui organise tout et s'occupe de vos déclarations pour que tout soit en règle.</div>
+<p><b>5. Donner le prix</b></p><div class="say">La formule la plus choisie, Ultimate, est à {p["ultimate"]} € : la création de la société, le numéro fiscal américain EIN, et l'accompagnement pour le compte bancaire, Stripe et PayPal. Il existe aussi une formule Basic à {p["basic"]} €, et une formule à {p["ultimate_launch"]} € avec une boutique Shopify prête à vendre.</div>
+<p><b>6. Conclure</b></p><div class="say">Si ça vous convient, je vous ouvre le dossier maintenant, ça prend deux minutes. Vous recevez ensuite un lien sur WhatsApp et par e-mail pour vérifier vos informations, ajouter votre passeport et payer en ligne.</div>
+<p><b>7. Si la personne hésite</b></p><div class="say">Je comprends. Je vous envoie le lien du site sur WhatsApp, et si vous voulez, notre comptable en Tunisie peut d'abord répondre à vos questions. Je vous rappelle quel jour ?</div>
+
+<h2 style="font-size:15pt;margin:5mm 0 3mm">Les avantages à mettre en avant</h2>
+<div class="two">
+<div class="card"><h3>Encaisser le monde entier</h3><ul class="g"><li>Stripe et PayPal au nom de la société américaine</li><li>Paiement par carte de clients en France, en Europe, au Golfe, aux États-Unis</li><li>Compte bancaire américain (Mercury, Wise…) en dollars, et en euros selon la banque</li></ul></div>
+<div class="card"><h3>Crédibilité et simplicité</h3><ul class="g"><li>Une vraie société américaine pour facturer des clients étrangers</li><li>Vendre sur Shopify, Amazon, Etsy, ou proposer ses services en ligne</li><li>100 % en ligne et en français, interlocuteur sur WhatsApp</li></ul></div></div>
+
+<h2 style="font-size:15pt;margin:3mm 0 2mm">Comment l'argent revient en Tunisie</h2>
+<ol class="steps">
+<li><b>Le client étranger paie la LLC</b> par Stripe ou PayPal (carte bancaire).</li>
+<li><b>L'argent arrive sur le compte bancaire américain</b> de la LLC.</li>
+<li><b>La LLC envoie l'argent en Tunisie par virement</b>, avec une justification : le plus courant est le paiement des factures de la société tunisienne du client, qui fait le travail en sous-traitance (export de services). Le comptable choisit la bonne solution selon chaque cas.</li>
+<li><b>Le comptable partenaire en Tunisie</b> s'occupe de la comptabilité et des déclarations (impôts, Banque centrale) pour que tout soit en règle.</li></ol>
+<p class="note">Depuis la Loi de Finances 2026, un Tunisien résidant en Tunisie peut ouvrir un compte en devises sans autorisation préalable de la Banque centrale. Un nouveau Code des changes est en préparation. Ne citez pas de règle précise au téléphone : renvoyez vers le comptable.</p>
+
+<h2 style="font-size:15pt;margin:4mm 0 2mm">Questions fréquentes en Tunisie</h2>
+<div class="qa"><b>« C'est légal pour un Tunisien ? »</b>Oui, créer une LLC aux États-Unis est ouvert à tous. Pour un Tunisien qui vit en Tunisie, posséder une société à l'étranger doit être déclaré : c'est le rôle de notre comptable partenaire en Tunisie, qui l'accompagne pour être en règle. Pour un Tunisien qui vit à l'étranger, la question ne se pose pas.</div>
+<div class="qa"><b>« PayPal ne marche pas en Tunisie, non ? »</b>Pour un compte personnel tunisien, c'est limité. Ici, le compte Stripe ou PayPal est au nom de la société américaine, avec son adresse et son compte bancaire américains. L'ouverture reste décidée par Stripe et PayPal : on accompagne la demande, mais rien n'est garanti.</div>
+<div class="qa"><b>« Comment je récupère mon argent ? »</b>Par virement depuis le compte américain de la LLC vers la Tunisie, avec une justification (par exemple les factures de sa société tunisienne). Le comptable en Tunisie organise tout.</div>
+<div class="qa"><b>« Et les impôts ? »</b>Pas d'impôt d'État sur les sociétés au Wyoming, mais les impôts dépendent du pays où la personne vit. Ne promettez jamais « 0 impôt » : « notre comptable en Tunisie vous expliquera votre situation ».</div>
+<div class="qa"><b>« Comment je paie LLC Facile ? »</b>En ligne, par carte bancaire, en euros, avec le lien sécurisé. Il faut une carte qui permet les paiements à l'étranger. Si ce n'est pas possible, notez-le dans « Note pour l'équipe » : LLC Facile voit avec lui.</div>
+<div class="qa"><b>« Je dois aller aux États-Unis ? »</b>Non, tout se fait en ligne avec un passeport valide.</div>
+<div class="qa"><b>« Il y a des frais chaque année ? »</b>Oui, dès la 2e année : {RENEW[0]} € par an (agent enregistré, rapport annuel, déclarations fédérales). La comptabilité tunisienne est faite par le comptable partenaire, sur devis.</div>
+
+<div class="two" style="margin-top:4mm">
+<div class="ok"><b>À dire</b><ul class="g" style="margin-top:2mm"><li>« C'est possible, et notre comptable en Tunisie vous aide à tout déclarer »</li><li>« On accompagne la demande Stripe et PayPal »</li><li>« L'argent revient en Tunisie par virement, avec des factures »</li></ul></div>
+<div class="no"><b>À ne jamais dire</b><ul class="g" style="margin-top:2mm"><li>« 0 impôt », « personne ne le saura », « pas besoin de déclarer »</li><li>« Stripe, PayPal ou la banque sont garantis »</li><li>« Gardez l'argent aux États-Unis, ça ne regarde pas la Tunisie »</li></ul></div></div>
+<p class="note" style="margin-top:3mm">LLC Facile est un service d'accompagnement administratif, pas un cabinet comptable ni juridique : les conseils fiscaux et de change sont donnés par le comptable partenaire. Contact : WhatsApp {SOC["wa"]} · {SOC["mail"]}</p>'''
+    return page(body, "Script d'appel Tunisie LLC Facile")
+
+
 # ---------------------------------------------------------------- main
 def main():
     args = sys.argv[1:]
@@ -458,6 +509,8 @@ def main():
         sortie = args[args.index("--sortie") + 1]
     if doc == "type":
         asyncio.run(rendre([(contrat_html(None), os.path.join(ROOT, "admin/documents/Contrat-type-apporteur-affaires.pdf"), True)])); return
+    if doc == "tunisie":
+        asyncio.run(rendre([(tunisie_html(), os.path.join(ROOT, "admin/documents/Script-appel-Tunisie.pdf"), False)])); return
     if doc == "dossier":
         asyncio.run(rendre([(dossier_html(), os.path.join(ROOT, "documents/dossier-apporteur-affaires-llc-facile.pdf"), False)])); return
     if len(args) < 2:
