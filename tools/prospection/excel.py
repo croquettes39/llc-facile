@@ -87,7 +87,7 @@ def main(src, out, titre):
              "• « Ne plus appeler » : la personne a demandé à ne plus être contactée. Ne jamais la relancer.",
              "• Pas de messages WhatsApp en masse : WhatsApp bloque les numéros qui envoient trop de messages non sollicités.",
              "• Toujours demander au début si l'entreprise a déjà une société aux États-Unis.",
-             "• Argument France : vendre aux États-Unis, compte en dollars, Stripe US, Amazon US, crédibilité auprès de clients américains. Jamais « moins d'impôts » : un résident français reste imposé en France.",
+             "• Argument : encaisser des clients du monde entier (Stripe, PayPal, compte bancaire américain), vendre aux États-Unis, crédibilité auprès de clients étrangers. Jamais « 0 impôt » : les impôts dépendent du pays de résidence (et, au Maroc, des règles de l'Office des Changes).",
              "",
              "Sources : téléphones et adresses issus de Google Maps ; e-mails et sites relevés sur les sites officiels des entreprises. Coordonnées professionnelles uniquement.",
              "Données réservées à la prospection LLC Facile (RGPD / loi 09-08) : ne pas partager hors de l'équipe."]
