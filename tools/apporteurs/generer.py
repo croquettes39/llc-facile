@@ -69,6 +69,11 @@ def echeances(debut, n=24):
 
 # ---------------------------------------------------------------- mise en page commune
 CSS = """
+.sig-mention{font-family:"TeX Gyre Chorus",cursive;font-size:15pt;color:#1B2A6B;margin:2mm 0 0}
+.sig-zone{min-height:22mm;position:relative}
+.sig-main{font-family:"TeX Gyre Chorus",cursive;font-size:30pt;color:#1B2A6B;transform:rotate(-6deg);transform-origin:left;display:inline-block;margin:2mm 0 0 6mm;border-bottom:1.2px solid #1B2A6B;padding:0 8mm 0 2mm;line-height:1.1}
+.sig-tampon{position:absolute;transform:rotate(-12deg);mix-blend-mode:multiply}
+
 @page{size:A4;margin:16mm 16mm 20mm}
 *{box-sizing:border-box}
 body{margin:0;font-family:Poppins,sans-serif;font-size:9.2pt;line-height:1.5;color:#1E2733}
@@ -230,7 +235,7 @@ def contrat_html(f=None):
 
     fait = f"Fait à {SOC['ville']}, le {fdate(f['date_signature']) if f.get('date_signature') else '……………………………'}" if perso else "Fait à ………………………………, le ………………………………"
     sign = f'''<p style="margin-top:5mm">{fait} · en deux exemplaires originaux, un pour chaque Partie.</p>
-<div class="sign"><div class="box w"><h4>POUR LA SOCIÉTÉ</h4><p><b>{SOC["nom"]}</b></p><p class="muted">Représentée par : ……………………………</p><p class="muted">Mention « Lu et approuvé », signature et cachet</p></div>
+<div class="sign"><div class="box w" style="position:relative">{signature_societe(f) if perso and f.get("signe_societe") else '<h4>POUR LA SOCIÉTÉ</h4><p><b>' + SOC["nom"] + '</b></p><p class="muted">Représentée par : ……………………………</p><p class="muted">Mention « Lu et approuvé », signature et cachet</p>'}</div>
 <div class="box w"><h4>L'APPORTEUR D'AFFAIRES</h4><p><b>{nom or "Nom et prénom : ……………………………"}</b></p><p class="muted">Mention « Lu et approuvé »</p><p class="muted">Signature</p></div></div>'''
 
     if perso and f.get("date_debut"):
@@ -248,7 +253,7 @@ def contrat_html(f=None):
 <p>Règle : une commission est versée à la première date du calendrier qui tombe au moins 14 jours après le paiement du client. <i>Exemple : contrat débuté le 1er du mois, client payé le 3 → délai de rétractation jusqu'au 17 → versement le 31.</i></p>
 <h3 style="font-size:12pt;margin:5mm 0 1mm">3. Coordonnées de paiement</h3>
 <p>Mode : {v(f, "mode_paiement", "virement bancaire / Cash Plus : ……………………")} · RIB ou n° : {v(f, "rib")}</p>
-<div class="sign" style="margin-top:8mm"><div class="box w" style="min-height:26mm"><h4>POUR LA SOCIÉTÉ</h4></div><div class="box w" style="min-height:26mm"><h4>L'APPORTEUR D'AFFAIRES</h4></div></div>'''
+<div class="sign" style="margin-top:8mm"><div class="box w" style="min-height:26mm;position:relative"><h4>POUR LA SOCIÉTÉ</h4>{signature_societe(f, court=True) if perso and f.get("signe_societe") else ""}</div><div class="box w" style="min-height:26mm"><h4>L'APPORTEUR D'AFFAIRES</h4></div></div>'''
 
     pre = ('<div class="pre"><b>Préambule.</b> La Société propose notamment, sous sa marque <b>LLC Facile</b>, un service d\'accompagnement administratif à la création de sociétés aux États-Unis (LLC), ainsi que des services immobiliers et d\'accompagnement à l\'installation au Maroc. Elle souhaite s\'appuyer sur des apporteurs d\'affaires indépendants pour présenter ses services. L\'Apporteur d\'affaires déclare disposer des compétences et de la disponibilité nécessaires. Les Parties ont donc convenu de ce qui suit.</div>')
     soc = f'''<div class="box"><h3>La Société</h3><p><b>{SOC["nom"]}</b></p><p>{SOC["forme"]}</p><p>RC {SOC["ville"]} n° {SOC["rc"]} · ICE {SOC["ice"]}</p><p class="muted">Ci-après « la Société »</p></div>'''
@@ -256,6 +261,34 @@ def contrat_html(f=None):
     body = head("Contrat d'apporteur<br>d'affaires indépendant", sub) + f'<div class="parties">{soc}<div class="box w">{ap}</div></div>' + pre + "".join(A) + sign + annexe
     return page(body, f"Contrat d'apporteur d'affaires {ref}")
 
+
+
+# ---------------------------------------------------------------- signature + cachet de la Société
+REPRESENTANT = "Sandra Chiha, responsable"
+
+
+def tampon_svg(taille=38):
+    """Cachet rond de la Société (encre bleue, légèrement penché, posé par-dessus la signature)."""
+    return f'''<svg class="tampon" width="{taille}mm" height="{taille}mm" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<defs><path id="tp-c" d="M 100 100 m -73 0 a 73 73 0 1 1 146 0 a 73 73 0 1 1 -146 0"/></defs>
+<g fill="none" stroke="#1F3F9A" stroke-opacity=".88"><circle cx="100" cy="100" r="96" stroke-width="4.5"/><circle cx="100" cy="100" r="89" stroke-width="1.4"/><circle cx="100" cy="100" r="58" stroke-width="1.6"/></g>
+<g fill="#1F3F9A" fill-opacity=".88" font-family="Montserrat, Inter, sans-serif" font-weight="700">
+<text font-size="15.5" letter-spacing=".6"><textPath href="#tp-c" startOffset="0">SOVEREIGNLIFE IMMO SARL · CASABLANCA ·</textPath></text>
+<text x="100" y="78" font-size="11" text-anchor="middle">LLC FACILE</text>
+<line x1="62" y1="86" x2="138" y2="86" stroke="#1F3F9A" stroke-width="1.2"/>
+<text x="100" y="103" font-size="12.5" text-anchor="middle">ICE</text>
+<text x="100" y="119" font-size="11.5" text-anchor="middle">{SOC["ice"]}</text>
+<text x="100" y="136" font-size="10.5" text-anchor="middle">RC {SOC["rc"]}</text></g></svg>'''
+
+
+def signature_societe(f, court=False):
+    date = fdate(f.get("date_signature") or f.get("date_debut"))
+    sig = '<div class="sig-main">S. Chiha</div>'
+    tampon = f'<div class="sig-tampon" style="{"right:6mm;top:1mm" if court else "right:3mm;top:25mm"}">{tampon_svg(30 if court else 38)}</div>'
+    if court:
+        return f'<div class="sig-zone" style="min-height:20mm">{sig}</div>{tampon}'
+    return f'''<h4>POUR LA SOCIÉTÉ</h4><p><b>{SOC["nom"]}</b></p><p>Représentée par : <b>{REPRESENTANT}</b></p>
+<p class="sig-mention">Lu et approuvé, le {date}</p><div class="sig-zone">{sig}</div>{tampon}'''
 
 # ---------------------------------------------------------------- kit de démarrage
 def kit_html(f):
