@@ -422,6 +422,63 @@
     try { const d = await api('stats', { jours: stJours }); renderLive(d.en_ligne); } catch (e) { /* prochain essai */ }
   }
 
+
+  // ---------------- Apporteurs d'affaires ----------------
+  const SIGN = '\n\nBien à vous,\nSandra Chiha\nSovereignlife Immo – LLC Facile\nWhatsApp : +212 663 285 119';
+  const AP_MSGS = [
+    { t: 'Réponse à un candidat (commission, contrat, légalité)', m: `Bonjour [Prénom],
+
+Merci pour votre message et votre intérêt 😊
+
+1. La commission
+Vous touchez 50 % du bénéfice de chaque contrat signé grâce à vous. Les commissions sont versées tous les 15 jours à compter de votre date de démarrage (deux fois par mois), après le paiement du client, avec un récapitulatif détaillé. Le paiement peut se faire par Cash Plus ou par virement.
+Vous n'avez pas à chercher de clients : nous vous fournissons une liste de contacts à appeler. Vous travaillez depuis chez vous, à votre rythme, en tant qu'indépendant(e).
+
+2. Le contrat
+Oui, nous signons un contrat d'apporteur d'affaires indépendant. Je vous envoie le contrat type pour que vous puissiez le lire. Si vous êtes intéressé(e), j'établis ensuite votre contrat personnalisé, avec votre date de démarrage et vos dates de paiement.
+
+3. La légalité
+Oui, le service est légal. Créer une société aux États-Unis (LLC) est une démarche officielle et reconnue, que beaucoup d'entrepreneurs marocains font pour accéder à des outils comme Stripe. Nous accompagnons nos clients à chaque étape.
+
+Vous pouvez découvrir notre service ici : https://llcfacile.com
+
+Pour établir votre contrat, merci de m'envoyer :
+- une copie de votre carte d'identité (CIN) ;
+- vos nom et prénom ;
+- votre date de naissance ;
+- votre adresse.
+
+N'hésitez pas si vous avez d'autres questions.` + SIGN },
+    { t: 'Statut auto-entrepreneur', m: `Le statut d'auto-entrepreneur n'est pas obligatoire pour commencer : vous pouvez démarrer tout de suite. En revanche, vous êtes responsable de déclarer vos revenus (article 2 du contrat). Le statut d'auto-entrepreneur est simple à obtenir et c'est la solution la plus pratique si l'activité se développe.` },
+    { t: 'Exemple de calcul de la commission', m: `Exemple de calcul (chiffres donnés à titre d'exemple) :
+- Le client paie sa LLC : 5 000 DH
+- Frais liés au dossier (enregistrement aux États-Unis, agent enregistré, frais bancaires et de paiement) : 2 000 DH
+- Bénéfice net : 5 000 − 2 000 = 3 000 DH
+- Votre commission (50 %) : 1 500 DH
+
+Pour chaque contrat, vous recevez ce détail dans votre récapitulatif.` },
+    { t: 'Envoi du contrat type', m: `Bonjour [Prénom],
+
+Je vous joins le contrat type d'apporteur d'affaires de Sovereignlife Immo, pour notre offre LLC Facile.
+
+Vous n'avez pas à chercher de clients : nous vous fournissons une liste de contacts à appeler. Votre rôle est de les contacter par téléphone ou WhatsApp, de présenter le service et de nous transmettre les personnes intéressées. Nous nous occupons de tout le reste.
+
+Si tout vous convient, envoyez-moi une copie de votre CIN, vos nom et prénom, votre date de naissance et votre adresse : je vous prépare votre contrat personnalisé à signer, puis votre première liste de contacts.` + SIGN },
+  ];
+  function renderApporteurs() {
+    const box = $('#ap-msgs'); if (box.dataset.ok) return; box.dataset.ok = '1';
+    AP_MSGS.forEach((x) => {
+      const it = document.createElement('div'); it.className = 'item';
+      const top = document.createElement('div'); top.className = 'top-line';
+      const b = document.createElement('b'); b.textContent = x.t;
+      const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn btn-gold'; btn.textContent = 'Copier';
+      btn.addEventListener('click', async () => { try { await navigator.clipboard.writeText(x.m); toast('Message copié'); } catch (e) { toast('Copie impossible : sélectionnez le texte'); } });
+      top.append(b, btn);
+      const body = document.createElement('div'); body.className = 'msg-body'; body.textContent = x.m;
+      it.append(top, body); box.append(it);
+    });
+  }
+
   // ---------------- Navigation ----------------
   async function route() {
     const h = location.hash.slice(1) || 'dossiers';
@@ -429,6 +486,7 @@
       if (h.startsWith('d/')) { show('v-dossier'); setNav(''); await loadDossier(h.slice(2)); }
       else if (h === 'messages') { show('v-messages'); setNav('messages'); await loadMessages(); }
       else if (h === 'chat') { show('v-chat'); setNav('chat'); await loadChat(); }
+      else if (h === 'apporteurs') { show('v-apporteurs'); setNav('apporteurs'); renderApporteurs(); }
       else if (h === 'stats') { show('v-stats'); setNav('stats'); await loadStats(); clearInterval(stTimer); stTimer = setInterval(refreshLive, 15000); }
       else { show('v-dossiers'); setNav('dossiers'); await loadList(); }
       window.scrollTo(0, 0);

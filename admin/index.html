@@ -23,6 +23,7 @@
       <a href="#stats" data-view="stats">Statistiques</a>
       <a href="#messages" data-view="messages">Messages <span class="count" id="msg-count" hidden></span></a>
       <a href="#chat" data-view="chat">Questions à Léa</a>
+      <a href="#apporteurs" data-view="apporteurs">Apporteurs</a>
       <a href="/" target="_blank" rel="noopener">Voir le site</a>
       <button type="button" class="btn-link" id="logout">Se déconnecter</button>
     </nav>
@@ -115,12 +116,31 @@
     <div id="chat-list" class="stack-list"></div>
   </section>
 
+  <!-- Apporteurs d'affaires -->
+  <section id="v-apporteurs" hidden>
+    <h1>Apporteurs d'affaires</h1>
+    <p class="hint">Documents à télécharger et messages prêts à envoyer aux candidats.</p>
+    <div class="panel">
+      <h2>Documents</h2>
+      <div class="stack-list">
+        <div class="item"><div class="top-line"><b>Contrat type d'apporteur d'affaires</b><span>PDF · 3 pages</span></div><p class="msg-body">Contrat générique Sovereignlife Immo (sans nom ni dates), à envoyer aux candidats pour lecture.</p><a class="btn btn-gold" href="/admin/documents/Contrat-type-apporteur-affaires.pdf" download>Télécharger le contrat</a></div>
+        <div class="item"><div class="top-line"><b>Fichier de suivi des contacts</b><span>Excel</span></div><p class="msg-body">Onglets Contacts, Apporteurs (dates de paiement tous les 15 jours) et Commissions (calcul automatique des 50 %).</p><a class="btn btn-gold" href="/admin/documents/Suivi-contacts-apporteurs.xlsx" download>Télécharger le fichier Excel</a></div>
+        <div class="item"><div class="top-line"><b>Dossier de présentation apporteur</b><span>PDF</span></div><p class="msg-body">Le dossier de la page « Devenir apporteur d'affaires ».</p><a class="btn btn-navy" href="/documents/dossier-apporteur-affaires-llc-facile.pdf" download>Télécharger le dossier</a></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Messages aux candidats</h2>
+      <p class="hint">Remplacez [Prénom] avant d'envoyer.</p>
+      <div class="stack-list" id="ap-msgs"></div>
+    </div>
+  </section>
+
   <p class="loading" id="loading" hidden>Chargement…</p>
 </main>
 
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
-<script src="/admin/admin.js?v=5" defer></script>
+<script src="/admin/admin.js?v=6" defer></script>
 </body>
 </html>
