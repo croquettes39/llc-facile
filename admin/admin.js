@@ -614,6 +614,21 @@ Si tout vous convient, envoyez-moi une copie de votre CIN, vos nom et prénom, v
     });
   }
 
+  // ---------------- Documents (tout au même endroit) ----------------
+  async function loadDocs() {
+    const box = $('#docs-ap');
+    const d = await api('ap_liste');
+    if (!d.apporteurs.length) { box.innerHTML = '<p class="empty">Aucun apporteur pour l’instant.</p>'; return; }
+    const fiches = await Promise.all(d.apporteurs.map(a => api('ap_detail', { id: a.id }).then(x => ({ a, docs: x.documents || [] })).catch(() => ({ a, docs: [] }))));
+    box.innerHTML = fiches.map(({ a, docs }) => `<div class="item"><div class="top-line"><b>${esc(a.prenom)} ${esc(a.nom)}</b><span>${esc(a.code)}${a.actif ? '' : ' · désactivé'}</span></div>
+      <ul class="files">${docs.map(f => `<li><span>${esc(f.nom)}<br><span class="k">${fdate(f.date, true)}</span></span><button type="button" class="btn-link" data-apdoc="${esc(f.path)}">Ouvrir</button></li>`).join('') || '<li>Aucun document déposé.</li>'}</ul>
+      <p style="margin-top:8px"><a class="btn-link" href="#ap/${a.id}">Ouvrir la fiche / ajouter un document</a></p></div>`).join('');
+    $$('#docs-ap [data-apdoc]').forEach(b => b.addEventListener('click', async () => {
+      const w = window.open('', '_blank');
+      try { const r = await api('ap_doc_lien', { path: b.dataset.apdoc }); if (w) w.location = r.url; else location.href = r.url; } catch (e) { if (w) w.close(); toast('Erreur : ' + e.message); }
+    }));
+  }
+
   // ---------------- Navigation ----------------
   async function route() {
     const h = location.hash.slice(1) || 'dossiers';
@@ -621,6 +636,7 @@ Si tout vous convient, envoyez-moi une copie de votre CIN, vos nom et prénom, v
       if (h.startsWith('d/')) { show('v-dossier'); setNav(''); await loadDossier(h.slice(2)); }
       else if (h === 'messages') { show('v-messages'); setNav('messages'); await loadMessages(); }
       else if (h === 'chat') { show('v-chat'); setNav('chat'); await loadChat(); }
+      else if (h === 'documents') { show('v-documents'); setNav('documents'); await loadDocs(); }
       else if (h === 'apporteurs') { show('v-apporteurs'); setNav('apporteurs'); renderApporteurs(); await loadApList(); }
       else if (h.startsWith('ap/')) { show('v-ap'); setNav('apporteurs'); $('#ap-fiche').innerHTML = '<p class="loading">Chargement…</p>'; await loadAp(h.slice(3)); }
       else if (h === 'stats') { show('v-stats'); setNav('stats'); await loadStats(); clearInterval(stTimer); stTimer = setInterval(refreshLive, 15000); }

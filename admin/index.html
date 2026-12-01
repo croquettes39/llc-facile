@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=5">
-<link rel="stylesheet" href="/admin/admin.css?v=5">
+<link rel="stylesheet" href="/admin/admin.css?v=6">
 </head>
 <body>
 <header class="top">
@@ -24,6 +24,7 @@
       <a href="#messages" data-view="messages">Messages <span class="count" id="msg-count" hidden></span></a>
       <a href="#chat" data-view="chat">Questions à Léa</a>
       <a href="#apporteurs" data-view="apporteurs">Apporteurs</a>
+      <a href="#documents" data-view="documents">Documents</a>
       <a href="/" target="_blank" rel="noopener">Voir le site</a>
       <button type="button" class="btn-link" id="logout">Se déconnecter</button>
     </nav>
@@ -139,6 +140,34 @@
     </div>
   </section>
 
+  <!-- Documents : tout au même endroit -->
+  <section id="v-documents" hidden>
+    <h1>Documents</h1>
+    <p class="hint">Tous vos documents au même endroit. « Ouvrir » pour le voir, « Télécharger » pour l'envoyer sur WhatsApp ou par e-mail.</p>
+    <div class="panel">
+      <h2>Pour les clients</h2>
+      <div class="stack-list">
+        <div class="item"><div class="top-line"><b>Brochure LLC Facile – Maroc</b><span>PDF · 2 pages · dirhams</span></div><p class="msg-body">Avantages, Wyoming, formules et options en MAD, WhatsApp marocain. À envoyer aux prospects au Maroc.</p><div class="doc-btns"><a class="btn btn-gold" href="/admin/documents/Brochure-LLC-Facile-Maroc-MAD.pdf" target="_blank" rel="noopener">Ouvrir</a><a class="btn btn-line" href="/admin/documents/Brochure-LLC-Facile-Maroc-MAD.pdf" download>Télécharger</a></div></div>
+        <div class="item"><div class="top-line"><b>Brochure LLC Facile – France / Europe</b><span>PDF · 2 pages · euros</span></div><p class="msg-body">Même brochure avec les prix en euros et les deux numéros WhatsApp (Maroc et France).</p><div class="doc-btns"><a class="btn btn-gold" href="/admin/documents/Brochure-LLC-Facile-Europe-EUR.pdf" target="_blank" rel="noopener">Ouvrir</a><a class="btn btn-line" href="/admin/documents/Brochure-LLC-Facile-Europe-EUR.pdf" download>Télécharger</a></div></div>
+        <div class="item"><div class="top-line"><b>Guide client</b><span>PDF</span></div><p class="msg-body">Le guide envoyé automatiquement au client après son paiement.</p><div class="doc-btns"><a class="btn btn-navy" href="/documents/guide-client-llc-facile.pdf" target="_blank" rel="noopener">Ouvrir</a><a class="btn btn-line" href="/documents/guide-client-llc-facile.pdf" download>Télécharger</a></div></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Apporteurs d'affaires – modèles</h2>
+      <div class="stack-list">
+        <div class="item"><div class="top-line"><b>Contrat type d'apporteur d'affaires</b><span>PDF · 3 pages</span></div><p class="msg-body">Contrat générique Sovereignlife Immo (sans nom ni dates), à envoyer aux candidats pour lecture.</p><div class="doc-btns"><a class="btn btn-gold" href="/admin/documents/Contrat-type-apporteur-affaires.pdf" target="_blank" rel="noopener">Ouvrir</a><a class="btn btn-line" href="/admin/documents/Contrat-type-apporteur-affaires.pdf" download>Télécharger</a></div></div>
+        <div class="item"><div class="top-line"><b>Dossier de présentation apporteur</b><span>PDF</span></div><p class="msg-body">Le dossier de la page « Devenir apporteur d'affaires ».</p><div class="doc-btns"><a class="btn btn-navy" href="/documents/dossier-apporteur-affaires-llc-facile.pdf" target="_blank" rel="noopener">Ouvrir</a><a class="btn btn-line" href="/documents/dossier-apporteur-affaires-llc-facile.pdf" download>Télécharger</a></div></div>
+        <div class="item"><div class="top-line"><b>Script d'appel – Tunisie</b><span>PDF</span></div><p class="msg-body">Le script pour les appels vers la Tunisie.</p><div class="doc-btns"><a class="btn btn-navy" href="/admin/documents/Script-appel-Tunisie.pdf" target="_blank" rel="noopener">Ouvrir</a><a class="btn btn-line" href="/admin/documents/Script-appel-Tunisie.pdf" download>Télécharger</a></div></div>
+        <div class="item"><div class="top-line"><b>Fichier de suivi des contacts</b><span>Excel</span></div><p class="msg-body">Onglets Contacts, Apporteurs (paiements tous les 15 jours) et Commissions (calcul automatique des 50 %).</p><div class="doc-btns"><a class="btn btn-navy" href="/admin/documents/Suivi-contacts-apporteurs.xlsx" target="_blank" rel="noopener">Ouvrir</a><a class="btn btn-line" href="/admin/documents/Suivi-contacts-apporteurs.xlsx" download>Télécharger</a></div></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Contrats et documents de chaque apporteur</h2>
+      <p class="hint">Contrats personnalisés, kits, relevés… déposés dans la fiche de chaque apporteur. Pour en ajouter un, ouvrez la fiche de l'apporteur.</p>
+      <div id="docs-ap" class="stack-list"><p class="loading">Chargement…</p></div>
+    </div>
+  </section>
+
   <!-- Fiche apporteur -->
   <section id="v-ap" hidden>
     <a class="back-link" href="#apporteurs">← Tous les apporteurs</a>
@@ -151,6 +180,7 @@
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
-<script src="/admin/admin.js?v=7" defer></script>
+<script src="/admin/admin.js?v=8" defer></script>
+
 </body>
 </html>
