@@ -39,7 +39,8 @@ def main(src, out, titre):
         fr = d.startswith("33")
         nat = "0" + d[2:] if fr else "+" + d
         tel = " ".join(nat[i:i + 2] for i in range(0, len(nat), 2)) if fr else nat
-        mob = d[:3] in ("336", "337") or d[:4] in ("2126", "2127")
+        if d.startswith("216") and len(d) == 11: tel = f"+216 {d[3:5]} {d[5:8]} {d[8:]}"
+        mob = d[:3] in ("336", "337") or d[:4] in ("2126", "2127") or (d.startswith("216") and len(d) == 11 and d[3] in "2459")
         ws.append([k, r["cat"], r["nom"], lieu(r.get("adresse"), r.get("ville")), (r.get("adresse") or "").replace(", France", ""), tel,
                    "Mobile (WhatsApp possible)" if mob else "Fixe (appeler)", "Ouvrir WhatsApp" if mob else "", r.get("email") or "",
                    r.get("site") or "", "" if r.get("email") else "Rechercher", "", "À appeler", "", ""])
@@ -87,7 +88,7 @@ def main(src, out, titre):
              "• « Ne plus appeler » : la personne a demandé à ne plus être contactée. Ne jamais la relancer.",
              "• Pas de messages WhatsApp en masse : WhatsApp bloque les numéros qui envoient trop de messages non sollicités.",
              "• Toujours demander au début si l'entreprise a déjà une société aux États-Unis.",
-             "• Argument : encaisser des clients du monde entier (Stripe, PayPal, compte bancaire américain), vendre aux États-Unis, crédibilité auprès de clients étrangers. Jamais « 0 impôt » : les impôts dépendent du pays de résidence (et, au Maroc, des règles de l'Office des Changes).",
+             "• Argument : encaisser des clients du monde entier (Stripe, PayPal, compte bancaire américain), vendre aux États-Unis, crédibilité auprès de clients étrangers. Jamais « 0 impôt » : les impôts dépendent du pays de résidence (au Maroc : règles de l'Office des Changes ; en Tunisie : réglementation des changes de la BCT — conseiller de voir un comptable).",
              "",
              "Sources : téléphones et adresses issus de Google Maps ; e-mails et sites relevés sur les sites officiels des entreprises. Coordonnées professionnelles uniquement.",
              "Données réservées à la prospection LLC Facile (RGPD / loi 09-08) : ne pas partager hors de l'équipe."]

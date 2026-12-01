@@ -52,7 +52,7 @@ Déployé par Vercel à chaque push sur `main`. Pour toute modification, suivre 
 - Barème par défaut : Basic 750 DH, Ultimate 1 700 DH, Ultimate Launch 2 600 DH, ITIN 0 (à fixer par Angélica quand elle connaît son coût réel ITIN).
 - **Documents PDF** : `python3 tools/apporteurs/generer.py <contrat|kit|releve|note|avenant|fin|attestation|tout> fiche.json` (modèle : `tools/apporteurs/exemple-apporteur.json`) -> `sortie/apporteurs/…` (ignoré par git). Génériques : `generer.py type` (contrat type de l'admin) et `generer.py dossier` (PDF de la page /apporteurs). Les prix viennent de `tools/build.py`.
 
-## Prospection (listes de contacts pour les apporteurs)
+## Prospection (listes de contacts pour les apporteurs : France, Maroc, Tunisie)
 - Registre des contacts déjà donnés : table `llcfacile.prospects` (`telephone_norm` et `place_id` uniques, `lot`, `categorie`, `email`, `statut`). **Toujours l'interroger avant de fournir une nouvelle liste** et y insérer chaque lot livré, pour ne jamais redonner les mêmes contacts.
 - `tools/prospection/trouver_emails.mjs` : retrouve site officiel + e-mail (à lancer dans un sandbox Vercel, Supabase et le web étant injoignables depuis le terminal).
 - `tools/prospection/excel.py lot.json sortie.xlsx "Ville"` : fichier Excel au format standard (téléphone, type de numéro, lien WhatsApp, e-mail, suivi d'appel, résumé, mode d'emploi).
