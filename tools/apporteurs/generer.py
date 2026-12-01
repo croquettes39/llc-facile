@@ -279,7 +279,7 @@ def kit_html(f):
 <h2 style="font-size:15pt;margin:6mm 0 3mm">Inscrire un client pendant l'appel</h2>
 <ol class="steps">
 <li><b>Ouvrez votre espace</b> sur votre téléphone : {ESPACE}, onglet « + Inscrire un client ».</li>
-<li><b>Choisissez la formule</b> avec le client (Basic, Ultimate ou Ultimate Launch) et l'option ITIN s'il la veut.</li>
+<li><b>Choisissez la formule</b> avec le client : Basic, Ultimate ou Ultimate Launch.</li>
 <li><b>Remplissez ses informations</b> : prénom, nom (comme sur le passeport), WhatsApp avec l'indicatif, e-mail, pays, ville, nom souhaité pour la société, activité. Choisissez sa langue (français, darija, anglais).</li>
 <li><b>Demandez son accord</b> et cochez la case, puis touchez « Ouvrir le dossier et envoyer le lien ».</li>
 <li><b>Envoyez-lui le lien sur WhatsApp</b> avec le bouton vert, pendant que vous l'avez encore au téléphone. Il le reçoit aussi par e-mail.</li>
@@ -291,7 +291,8 @@ def kit_html(f):
 <div class="pb"></div>
 <h2 style="font-size:15pt;margin:0 0 3mm">Les formules à présenter</h2>
 <table class="t"><thead><tr><th>Formule</th><th>Ce qui est inclus</th><th class="n">Prix</th></tr></thead><tbody>{prix}
-<tr><td><b>Option ITIN</b></td><td>Aide à la demande d'ITIN auprès de l'IRS (formulaire W-7). Sans garantie d'obtention, délai IRS d'environ 7 à 11 semaines.</td><td class="n">+ {ITIN[0]} €<br><span class="muted">≈ {dh(ITIN[1])}</span></td></tr></tbody></table>
+</tbody></table>
+<p class="note"><b>ITIN :</b> pas besoin pour Stripe, PayPal ou le compte bancaire (l'EIN de la société suffit). Il ne sert que dans de rares cas, comme Shopify Payments. Vous ne le vendez pas : si un client en a besoin, notez-le dans « Note pour l'équipe », LLC Facile s'en occupe avec lui.</p>
 <p class="note">Le paiement se fait en euros par carte ; les montants en dirhams sont indicatifs. Dès la 2e année : maintenance annuelle de 290 € (agent enregistré, rapport annuel, déclarations fédérales).</p>
 
 <h2 style="font-size:15pt;margin:6mm 0 2mm">Script d'appel</h2>
@@ -308,7 +309,7 @@ def kit_html(f):
 <div class="qa"><b>« Je dois aller aux États-Unis ? »</b>Non, tout se fait en ligne. Il faut seulement un passeport valide.</div>
 <div class="qa"><b>« Combien de temps ça prend ? »</b>La société est généralement enregistrée en quelques jours ouvrés. L'EIN (numéro fiscal) peut prendre de quelques jours à plusieurs semaines selon l'IRS.</div>
 <div class="qa"><b>« J'aurai Stripe et un compte bancaire à coup sûr ? »</b>On prépare et accompagne les demandes, mais la décision finale appartient à la banque, à Stripe ou à PayPal : rien n'est garanti.</div>
-<div class="qa"><b>« Et Shopify Payments ? »</b>Shopify Payments demande un numéro SSN ou ITIN : la boutique se configure avec Stripe et PayPal.</div>
+<div class="qa"><b>« Il me faut un ITIN ? »</b>Non, pas pour Stripe, PayPal ou la banque : l'EIN de la société suffit. Shopify Payments demande un ITIN, mais la boutique se configure très bien avec Stripe et PayPal. Si le client y tient vraiment, LLC Facile s'en occupe directement avec lui.</div>
 <div class="qa"><b>« Il y a des frais chaque année ? »</b>Oui, dès la 2e année : 290 € par an pour l'agent enregistré, le rapport annuel et les déclarations fédérales obligatoires.</div>
 <div class="qa"><b>« Je peux me rétracter ? »</b>Oui, le client dispose de 14 jours, sauf s'il demande à démarrer tout de suite (les frais déjà engagés ne sont alors pas remboursés).</div>
 <div class="qa"><b>Une question à laquelle vous ne savez pas répondre ?</b>Ne devinez pas : « Je transmets votre question à l'équipe, on vous répond sur WhatsApp. » WhatsApp LLC Facile : {SOC["wa"]}.</div>

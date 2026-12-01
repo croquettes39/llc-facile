@@ -176,7 +176,7 @@ ${data.commissions.map(c => `<tr><td>${esc(c.prenom)} ${esc(c.nom)}<br><small>${
     $$('[aria-invalid]', form).forEach(x => x.removeAttribute('aria-invalid'));
     const fd = new FormData(form);
     const c = Object.fromEntries([...fd.entries()].map(([k, v]) => [k, String(v).trim()]));
-    c.option_itin = !!form.option_itin.checked; c.accord = !!form.accord.checked;
+    c.option_itin = false; c.accord = !!form.accord.checked;
     const miss = ['prenom', 'nom', 'telephone', 'email', 'pays_residence', 'ville', 'nom_societe_1', 'activite'].filter(k => !c[k]);
     if (miss.length) { miss.forEach(k => form[k].setAttribute('aria-invalid', 'true')); form[miss[0]].focus(); err.textContent = 'Remplissez les champs obligatoires signalés.'; err.hidden = false; return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email)) { form.email.setAttribute('aria-invalid', 'true'); err.textContent = 'L’adresse e-mail ne semble pas valide.'; err.hidden = false; return; }

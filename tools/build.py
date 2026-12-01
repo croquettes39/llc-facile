@@ -609,7 +609,6 @@ def p_partner_space(lang):
         eur, mad, _ = PRICES[k]
         mads = f"{mad:,}".replace(",", " ")
         plans += f'<label class="choice"><input type="radio" name="formule" value="{k}"{" checked" if k == "ultimate" else ""} required><span><b>{nm}</b><em>{eur} € · {mads} DH</em></span></label>'
-    itin = f"{ITIN[0]} € · " + f"{ITIN[1]:,}".replace(",", " ") + " DH"
     lost = wa_link(WA_MA, "Bonjour, je suis apporteur LLC Facile et j'ai perdu mon mot de passe.")
     body = f'''<section class="band dark" style="padding:40px 0 36px"><div class="wrap">
 <span class="kicker">Espace privé</span>
@@ -643,7 +642,7 @@ def p_partner_space(lang):
 <p class="hint" style="margin:0">À remplir pendant l'appel. Le client reçoit ensuite un lien personnel (par e-mail, et par WhatsApp si vous l'envoyez) pour vérifier son dossier, ajouter son passeport, accepter les conditions et payer.</p>
 <fieldset><legend>1. Formule</legend>
 <div class="choices">{plans}</div>
-<label class="check"><input type="checkbox" name="option_itin"><span>Option ITIN + {itin} <span class="hint">(aide à la demande, sans garantie d'obtention)</span></span></label>
+<p class="hint" style="margin:0">Un client qui a besoin d'un ITIN (rare : seulement pour Shopify Payments) ? Notez-le dans « Note pour l'équipe » : LLC Facile s'en occupe directement avec lui.</p>
 </fieldset>
 <fieldset><legend>2. Le client</legend>
 <div class="f"><span class="lbl">Langue du client (e-mail et page de paiement)</span>
@@ -679,7 +678,7 @@ def p_partner_space(lang):
 <div class="ap-panel" data-panel="lien" hidden><div id="ap-lien"></div></div>
 </div>
 </div></section>'''
-    return body, '<meta name="robots" content="noindex, nofollow">\n<script src="/assets/apporteur.js?v=1" defer></script>'
+    return body, '<meta name="robots" content="noindex, nofollow">\n<script src="/assets/apporteur.js?v=2" defer></script>'
 
 
 # ---------------------------------------------------------------- page client « finaliser » (3 langues, privée)
