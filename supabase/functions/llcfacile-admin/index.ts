@@ -22,6 +22,37 @@ function cors(origin: string | null) {
 }
 const s = (v: unknown, max = 500) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const refOk = (r: string) => /^LLC-\d{6}-[A-Z0-9]{6}$/.test(r);
+// --- Apporteurs : code, mot de passe ---
+const b64url = (u: Uint8Array) => btoa(String.fromCharCode(...u)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+async function hashMdp(mdp: string, sel: string) {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(mdp), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: new TextEncoder().encode(sel), iterations: 100000 }, key, 256);
+  return b64url(new Uint8Array(bits));
+}
+const SANS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // sans 0/O, 1/I/L
+const tirage = (n: number, alpha = SANS) => [...crypto.getRandomValues(new Uint8Array(n))].map((x) => alpha[x % alpha.length]).join("");
+const nouveauMdp = () => tirage(4, "abcdefghjkmnpqrstuvwxyz") + "-" + tirage(4, "23456789");
+async function poserMdp(id: string) {
+  const mdp = nouveauMdp();
+  const sel = b64url(crypto.getRandomValues(new Uint8Array(16)));
+  await sql`update llcfacile.apporteurs set mdp_hash = ${await hashMdp(mdp, sel)}, mdp_sel = ${sel}, echecs = 0, bloque_jusqua = null where id = ${id}`;
+  await sql`delete from llcfacile.apporteur_sessions where apporteur_id = ${id}`;
+  return mdp;
+}
+const AP_CHAMPS = ["civilite", "prenom", "nom", "telephone", "email", "cin", "lieu_naissance", "adresse", "ville", "statut_juridique", "if_ice", "mode_paiement", "rib", "notes"];
+function champsAp(b: Record<string, any>) {
+  const o: Record<string, unknown> = {};
+  for (const k of AP_CHAMPS) if (b[k] !== undefined) o[k] = s(b[k], k === "notes" ? 4000 : 250) || null;
+  for (const k of ["date_naissance", "date_debut"]) if (b[k] !== undefined) o[k] = /^\d{4}-\d{2}-\d{2}$/.test(s(b[k], 10)) ? s(b[k], 10) : null;
+  if (b.actif !== undefined) o.actif = !!b.actif;
+  if (b.commissions && typeof b.commissions === "object") {
+    const c: Record<string, number> = {};
+    for (const k of ["basic", "ultimate", "ultimate_launch", "itin"]) c[k] = Math.max(0, Math.round(Number(b.commissions[k]) || 0));
+    o.commissions = sql.json(c);
+  }
+  return o;
+}
+
 const store = (path: string, init: RequestInit = {}) =>
   fetch(`${URL_}/storage/v1/${path}`, { ...init, headers: { Authorization: `Bearer ${SRV}`, apikey: SRV, "content-type": "application/json", ...(init.headers ?? {}) } });
 
@@ -51,6 +82,7 @@ Deno.serve(async (req) => {
       const rows = await sql`
         select c.reference, c.created_at, c.statut, c.formule, c.option_itin, c.prenom, c.nom, c.pays_residence, c.email, c.telephone,
                c.nom_societe_1, c.nom_retenu, c.paye_le, c.itin_paye_le, c.montant_total, c.devise, c.langue, c.demarrage_immediat,
+               c.source, c.finalise_le, (select a.code from llcfacile.apporteurs a where a.id = c.apporteur_id) as apporteur_code,
                (select count(*) from llcfacile.etapes e where e.reference = c.reference and e.fait) as etapes_faites,
                (select max(e.maj_le) from llcfacile.etapes e where e.reference = c.reference) as derniere_action
         from llcfacile.commandes c order by c.created_at desc limit 500`;
@@ -72,7 +104,10 @@ Deno.serve(async (req) => {
         ...top.filter((f: any) => f.id).map((f: any) => ({ path: `${ref}/${f.name}`, nom: f.name, taille: f.metadata?.size ?? null, type: "client" })),
         ...liv.filter((f: any) => f.id).map((f: any) => ({ path: `${ref}/livrables/${f.name}`, nom: f.name, taille: f.metadata?.size ?? null, type: "livrable" })),
       ];
-      return json({ ok: true, commande: c, etapes, paiements, fichiers });
+      const [apporteur] = c.apporteur_id ? await sql`select id, code, prenom, nom, telephone from llcfacile.apporteurs where id = ${c.apporteur_id}` : [null];
+      const apporteurs = await sql`select id, code, prenom, nom from llcfacile.apporteurs order by prenom`;
+      const commissions = await sql`select id, type, montant_dh, statut, echeance, payee_le from llcfacile.commissions where reference = ${ref}`;
+      return json({ ok: true, commande: c, etapes, paiements, fichiers, apporteur, apporteurs, commissions });
     }
 
     case "etape": {
@@ -105,6 +140,7 @@ Deno.serve(async (req) => {
       if (b.date_creation_llc !== undefined) champs.date_creation_llc = /^\d{4}-\d{2}-\d{2}$/.test(s(b.date_creation_llc, 10)) ? s(b.date_creation_llc, 10) : null;
       if (!Object.keys(champs).length) return json({ error: "rien" }, 400);
       await sql`update llcfacile.commandes set ${sql(champs)} where reference = ${ref}`;
+      if (champs.statut === "annulee") await sql`update llcfacile.commissions set statut = 'annulee', note = coalesce(note || ' · ', '') || 'Commande annulée' where reference = ${ref} and statut = 'due'`;
       return json({ ok: true });
     }
 
@@ -142,6 +178,131 @@ Deno.serve(async (req) => {
     case "chat": {
       const rows = await sql`select created_at, session, langue, question, reponse from llcfacile.chat order by created_at desc limit 200`;
       return json({ ok: true, chat: rows });
+    }
+
+    // ---------------- Apporteurs d'affaires ----------------
+    case "ap_liste": {
+      const rows = await sql`
+        select a.id, a.code, a.actif, a.prenom, a.nom, a.telephone, a.email, a.date_debut, a.ref_contrat, a.commissions, a.derniere_connexion,
+               (a.mdp_hash is not null) as a_mdp,
+               (select count(*)::int from llcfacile.commandes c where c.apporteur_id = a.id) as clients,
+               (select count(*)::int from llcfacile.commandes c where c.apporteur_id = a.id and c.paye_le is not null) as payes,
+               (select coalesce(sum(montant_dh), 0)::int from llcfacile.commissions co where co.apporteur_id = a.id and co.statut = 'due') as du_dh,
+               (select coalesce(sum(montant_dh), 0)::int from llcfacile.commissions co where co.apporteur_id = a.id and co.statut = 'due' and co.echeance <= (now() at time zone 'Africa/Casablanca')::date) as a_verser_dh,
+               (select coalesce(sum(montant_dh), 0)::int from llcfacile.commissions co where co.apporteur_id = a.id and co.statut = 'payee') as paye_dh
+        from llcfacile.apporteurs a order by a.actif desc, a.created_at desc`;
+      return json({ ok: true, apporteurs: rows });
+    }
+
+    case "ap_creer": {
+      const o = champsAp(b);
+      if (!o.prenom || !o.nom) return json({ error: "nom" }, 400);
+      const base = String(o.prenom).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z]/g, "").toUpperCase().slice(0, 8) || "AP";
+      const annee = new Date().getFullYear();
+      const [{ n }] = await sql`select count(*)::int + 1 as n from llcfacile.apporteurs where ref_contrat like ${"AA-" + annee + "-%"}`;
+      let row: any = null;
+      for (let i = 0; i < 5 && !row; i++) {
+        try {
+          [row] = await sql`insert into llcfacile.apporteurs ${sql({ ...o, code: `${base}-${tirage(4)}`, ref_contrat: `AA-${annee}-${String(n + i).padStart(3, "0")}` })} returning *`;
+        } catch (e) { if (i === 4) { console.error(e); return json({ error: "base" }, 500); } }
+      }
+      const mdp = await poserMdp(row.id);
+      return json({ ok: true, id: row.id, code: row.code, ref_contrat: row.ref_contrat, mdp });
+    }
+
+    case "ap_detail": {
+      const id = s(b.id, 40);
+      const [a] = await sql`select * from llcfacile.apporteurs where id = ${id}`;
+      if (!a) return json({ error: "introuvable" }, 404);
+      delete a.mdp_hash; delete a.mdp_sel;
+      const clients = await sql`select reference, created_at, prenom, nom, formule, option_itin, statut, source, finalise_le, paye_le, itin_paye_le
+        from llcfacile.commandes where apporteur_id = ${id} order by created_at desc`;
+      const commissions = await sql`select co.*, c.prenom, c.nom, c.formule from llcfacile.commissions co
+        join llcfacile.commandes c on c.reference = co.reference where co.apporteur_id = ${id} order by co.echeance nulls last, co.created_at`;
+      const l = await store(`object/list/${BUCKET}`, { method: "POST", body: JSON.stringify({ prefix: `apporteurs/${id}/`, limit: 100 }) });
+      const docs = (l.ok ? await l.json() : []).filter((f: any) => f.id).map((f: any) => ({ path: `apporteurs/${id}/${f.name}`, nom: f.name, date: f.created_at }));
+      const dates = await sql`select (${a.date_debut}::date + 15 * n)::date as d from generate_series(1, 400) n
+        where ${a.date_debut}::date + 15 * n >= (now() at time zone 'Africa/Casablanca')::date - 45 limit 6`;
+      return json({ ok: true, apporteur: a, clients, commissions, documents: docs, dates: dates.map((x: any) => x.d) });
+    }
+
+    case "ap_maj": {
+      const id = s(b.id, 40);
+      const o = champsAp(b);
+      if (!Object.keys(o).length) return json({ error: "rien" }, 400);
+      await sql`update llcfacile.apporteurs set ${sql(o)} where id = ${id}`;
+      if (o.actif === false) await sql`delete from llcfacile.apporteur_sessions where apporteur_id = ${id}`;
+      return json({ ok: true });
+    }
+
+    case "ap_mdp": {
+      const id = s(b.id, 40);
+      const [a] = await sql`select id from llcfacile.apporteurs where id = ${id}`;
+      if (!a) return json({ error: "introuvable" }, 404);
+      return json({ ok: true, mdp: await poserMdp(id) });
+    }
+
+    case "ap_doc_depot": {
+      const id = s(b.id, 40);
+      const nom = s(b.nom, 120).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9._-]+/g, "-");
+      if (!/^[0-9a-f-]{36}$/.test(id) || !nom || !/\.(pdf|jpg|jpeg|png|docx?|xlsx)$/i.test(nom)) return json({ error: "nom" }, 400);
+      const path = `apporteurs/${id}/${nom}`;
+      const r = await store(`object/upload/sign/${BUCKET}/${path}`, { method: "POST", headers: { "x-upsert": "true" }, body: "{}" });
+      const d = await r.json();
+      if (!r.ok) return json({ error: "depot" }, 500);
+      return json({ ok: true, url: `${URL_}/storage/v1${d.url}`, path });
+    }
+
+    case "ap_doc_lien": {
+      const path = s(b.path, 300);
+      if (!/^apporteurs\/[0-9a-f-]{36}\/[A-Za-z0-9._-]+$/.test(path)) return json({ error: "chemin" }, 400);
+      const r = await store(`object/sign/${BUCKET}/${path}`, { method: "POST", body: JSON.stringify({ expiresIn: 300 }) });
+      const d = await r.json();
+      if (!r.ok) return json({ error: "lien" }, 500);
+      return json({ ok: true, url: `${URL_}/storage/v1${d.signedURL}` });
+    }
+
+    case "ap_doc_suppr": {
+      const path = s(b.path, 300);
+      if (!/^apporteurs\/[0-9a-f-]{36}\/[A-Za-z0-9._-]+$/.test(path)) return json({ error: "chemin" }, 400);
+      await store(`object/${BUCKET}`, { method: "DELETE", body: JSON.stringify({ prefixes: [path] }) });
+      return json({ ok: true });
+    }
+
+    case "com_maj": {
+      const id = Number(b.id);
+      const o: Record<string, unknown> = {};
+      if (b.statut !== undefined) {
+        if (!["due", "payee", "annulee"].includes(b.statut)) return json({ error: "statut" }, 400);
+        o.statut = b.statut; o.payee_le = b.statut === "payee" ? new Date() : null;
+      }
+      if (b.montant_dh !== undefined) o.montant_dh = Math.max(0, Math.round(Number(b.montant_dh) || 0));
+      if (b.mode !== undefined) o.mode = s(b.mode, 60) || null;
+      if (b.note !== undefined) o.note = s(b.note, 500) || null;
+      if (b.echeance !== undefined && /^\d{4}-\d{2}-\d{2}$/.test(s(b.echeance, 10))) o.echeance = s(b.echeance, 10);
+      if (!Object.keys(o).length) return json({ error: "rien" }, 400);
+      await sql`update llcfacile.commissions set ${sql(o)} where id = ${id}`;
+      return json({ ok: true });
+    }
+
+    case "attribuer": {
+      if (!refOk(ref)) return json({ error: "reference" }, 400);
+      const apId = s(b.apporteur_id, 40) || null;
+      await sql`update llcfacile.commandes set apporteur_id = ${apId} where reference = ${ref}`;
+      if (apId) {
+        // si le client a déjà payé : créer la commission manquante
+        const [c] = await sql`select formule, paye_le, itin_paye_le from llcfacile.commandes where reference = ${ref}`;
+        const [a] = await sql`select * from llcfacile.apporteurs where id = ${apId}`;
+        for (const [type, quand] of [["formule", c.paye_le], ["itin", c.itin_paye_le]] as const) {
+          if (!quand) continue;
+          await sql`insert into llcfacile.commissions (apporteur_id, reference, type, montant_dh, client_paye_le, echeance)
+            values (${apId}, ${ref}, ${type}, ${Number(a.commissions?.[type === "itin" ? "itin" : c.formule] ?? 0)}, ${quand}, llcfacile.prochaine_echeance(${a.date_debut}::date, ${quand}))
+            on conflict (reference, type) do update set apporteur_id = excluded.apporteur_id, montant_dh = excluded.montant_dh, echeance = excluded.echeance`;
+        }
+      } else {
+        await sql`update llcfacile.commissions set statut = 'annulee', note = 'Apporteur retiré' where reference = ${ref} and statut = 'due'`;
+      }
+      return json({ ok: true });
     }
 
     case "stats": {

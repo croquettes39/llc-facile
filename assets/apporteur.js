@@ -1,0 +1,209 @@
+/* LLC Facile — espace apporteur d'affaires (llcfacile.com/espace-apporteur) */
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = $('#ap');
+  const API = root.dataset.endpoint;
+  const KEY = 'llcf-apporteur';
+  const NOMS = { basic: 'Basic', ultimate: 'Ultimate', ultimate_launch: 'Ultimate Launch' };
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const dh = (n) => Number(n || 0).toLocaleString('fr-FR') + ' DH';
+  const fdate = (d, long) => d ? new Date(d).toLocaleDateString('fr-FR', long ? { day: 'numeric', month: 'long', year: 'numeric' } : { day: '2-digit', month: 'short' }) : '';
+  let jeton = null;
+  try { jeton = localStorage.getItem(KEY); } catch (e) { /* stockage indisponible */ }
+  let data = null;
+
+  async function api(action, body = {}) {
+    const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json', ...(jeton ? { 'x-jeton': jeton } : {}) }, body: JSON.stringify({ action, ...body }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw Object.assign(new Error(d.error || 'erreur'), { code: r.status, data: d });
+    return d;
+  }
+  async function copy(text, btn) {
+    try { await navigator.clipboard.writeText(text); const o = btn.textContent; btn.textContent = 'Copié ✓'; setTimeout(() => (btn.textContent = o), 1600); }
+    catch (e) { prompt('Copiez :', text); }
+  }
+  const waUrl = (tel, msg) => `https://wa.me/${tel}?text=${encodeURIComponent(msg)}`;
+
+  // ---------------- Connexion
+  function showLogin() {
+    $('#ap-login').hidden = false; $('#ap-app').hidden = true;
+    $('#ap-hello').textContent = "Espace apporteur d'affaires";
+    $('#ap-sub').textContent = 'Inscrivez vos clients, suivez leurs dossiers et vos commissions.';
+  }
+  $('#ap-login').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const err = $('#l-err'); err.hidden = true;
+    const code = $('#l-code').value.trim(), mdp = $('#l-mdp').value;
+    if (!code || !mdp) { err.textContent = 'Indiquez votre code et votre mot de passe.'; err.hidden = false; return; }
+    const btn = $('#ap-login button[type=submit]'); btn.disabled = true;
+    try {
+      const d = await api('connexion', { code, mdp });
+      jeton = d.jeton; try { localStorage.setItem(KEY, jeton); } catch (e) { /* rien */ }
+      $('#l-mdp').value = '';
+      await load();
+    } catch (e) {
+      err.textContent = e.message === 'bloque' ? 'Trop d’essais : réessayez dans 15 minutes.'
+        : e.message === 'inactif' ? 'Votre accès est désactivé. Contactez LLC Facile sur WhatsApp.'
+        : e.code === 401 ? 'Code ou mot de passe incorrect.' : 'Connexion impossible. Vérifiez votre réseau.';
+      err.hidden = false;
+    } finally { btn.disabled = false; }
+  });
+  $('#ap-logout').addEventListener('click', async () => {
+    try { await api('deconnexion'); } catch (e) { /* rien */ }
+    jeton = null; try { localStorage.removeItem(KEY); } catch (e) { /* rien */ }
+    showLogin();
+  });
+
+  // ---------------- Onglets
+  function tab(name) {
+    $$('.ap-tabs [role=tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === name ? 'true' : 'false'));
+    $$('.ap-panel').forEach(p => (p.hidden = p.dataset.panel !== name));
+  }
+  $$('.ap-tabs [role=tab]').forEach(b => b.addEventListener('click', () => tab(b.dataset.tab)));
+
+  // ---------------- Chargement du tableau de bord
+  async function load() {
+    try { data = await api('tableau'); }
+    catch (e) { if (e.code === 401 || e.code === 403) { jeton = null; try { localStorage.removeItem(KEY); } catch (x) { /* rien */ } showLogin(); return; } throw e; }
+    $('#ap-login').hidden = true; $('#ap-app').hidden = false;
+    const a = data.apporteur;
+    $('#ap-hello').textContent = `Bonjour ${a.prenom} 👋`;
+    $('#ap-sub').textContent = `Code apporteur : ${a.code}${a.ref_contrat ? ' · Contrat ' + a.ref_contrat : ''}`;
+    renderTiles(); renderClients(); renderCom(); renderDocs(); renderLien();
+  }
+
+  function etat(c) {
+    if (c.statut === 'annulee') return ['Annulé', 't-off'];
+    if (c.statut === 'terminee') return ['Terminé ✅', 't-ok'];
+    if (c.statut === 'en_cours') return ['Dossier en cours', 't-ok'];
+    if (c.paye_le) return ['Payé ✅', 't-ok'];
+    if (c.finalise_le) return ['Dossier complété · paiement en attente', 't-wait'];
+    return ['Lien envoyé · en attente du client', 't-wait'];
+  }
+
+  function renderTiles() {
+    const today = new Date().toISOString().slice(0, 10);
+    const due = data.commissions.filter(c => c.statut === 'due');
+    const aVenir = due.reduce((s, c) => s + c.montant_dh, 0);
+    const paye = data.commissions.filter(c => c.statut === 'payee').reduce((s, c) => s + c.montant_dh, 0);
+    const payes = data.clients.filter(c => c.paye_le && c.statut !== 'annulee').length;
+    const prochaine = data.prochaines_dates[0];
+    const auProchain = due.filter(c => c.echeance && c.echeance.slice(0, 10) <= (prochaine || today)).reduce((s, c) => s + c.montant_dh, 0);
+    $('#ap-tiles').innerHTML = [
+      ['Clients inscrits', data.clients.length],
+      ['Clients payés', payes],
+      ['Commissions à venir', dh(aVenir)],
+      ['Déjà payées', dh(paye)],
+      ['Prochain versement', prochaine ? `${fdate(prochaine, true)}<small>${auProchain ? dh(auProchain) : 'rien de prévu pour l’instant'}</small>` : '—'],
+    ].map(([k, v]) => `<div class="ap-tile"><span>${k}</span><b>${v}</b></div>`).join('');
+  }
+
+  function renderClients() {
+    const box = $('#ap-clients');
+    if (!data.clients.length) { box.innerHTML = '<p class="hint">Aucun client pour l’instant. Commencez par l’onglet « Inscrire un client ».</p>'; return; }
+    box.innerHTML = data.clients.map((c, i) => {
+      const [t, cls] = etat(c);
+      const relance = !c.paye_le && c.statut !== 'annulee';
+      return `<article class="ap-item">
+<div class="ap-item-top"><b>${esc(c.prenom)} ${esc(c.nom)}</b><span class="ap-tag ${cls}">${t}</span></div>
+<p class="hint">${esc(c.reference)} · ${NOMS[c.formule]}${c.option_itin ? ' + ITIN' : ''} · inscrit le ${fdate(c.created_at, true)}${c.source === 'site_code' ? ' · venu avec votre code' : ''}</p>
+<p class="hint">${esc(c.nom_retenu || c.nom_societe_1)} · <span dir="ltr">${esc(c.telephone)}</span></p>
+${relance ? `<div class="row"><button type="button" class="btn btn-line" data-relance="${i}">Renvoyer le lien</button><button type="button" class="btn btn-line" data-copy="${i}">Copier le lien</button></div>` : ''}
+</article>`;
+    }).join('');
+    $$('[data-copy]', box).forEach(b => b.addEventListener('click', () => copy(data.clients[b.dataset.copy].lien, b)));
+    $$('[data-relance]', box).forEach(b => b.addEventListener('click', async () => {
+      b.disabled = true;
+      try {
+        const d = await api('renvoyer', { reference: data.clients[b.dataset.relance].reference });
+        window.open(waUrl(d.tel_wa, d.message_wa), '_blank', 'noopener');
+        b.textContent = d.email_envoye ? 'E-mail renvoyé ✓ · WhatsApp ouvert' : 'WhatsApp ouvert';
+      } catch (e) { b.textContent = 'Erreur, réessayez'; b.disabled = false; }
+    }));
+  }
+
+  function renderCom() {
+    const box = $('#ap-com');
+    const bar = data.apporteur.commissions || {};
+    const bareme = `<div class="card soft" style="margin-bottom:20px"><h3 style="margin:0 0 8px">Votre barème (par contrat payé)</h3>
+<p class="hint" style="margin:0">Basic : <b>${dh(bar.basic)}</b> · Ultimate : <b>${dh(bar.ultimate)}</b> · Ultimate Launch : <b>${dh(bar.ultimate_launch)}</b>${bar.itin ? ` · Option ITIN : <b>${dh(bar.itin)}</b>` : ''}</p>
+<p class="hint" style="margin:8px 0 0">Versement tous les 15 jours à partir du début de votre contrat, une fois passé le délai de rétractation de 14 jours du client. Prochaines dates : ${data.prochaines_dates.map(d => fdate(d, true)).join(' · ')}.</p></div>`;
+    if (!data.commissions.length) { box.innerHTML = bareme + '<p class="hint">Vos commissions apparaîtront ici dès qu’un de vos clients aura payé.</p>'; return; }
+    const st = (c) => c.statut === 'payee' ? `<span class="ap-tag t-ok">Payée le ${fdate(c.payee_le, true)}</span>`
+      : c.statut === 'annulee' ? `<span class="ap-tag t-off">Annulée</span>` : `<span class="ap-tag t-wait">Versée le ${fdate(c.echeance, true)}</span>`;
+    box.innerHTML = bareme + `<div class="table-wrap"><table class="ap-table"><thead><tr><th>Client</th><th>Contrat</th><th>Payé par le client</th><th>Commission</th><th>Statut</th></tr></thead><tbody>
+${data.commissions.map(c => `<tr><td>${esc(c.prenom)} ${esc(c.nom)}<br><small>${esc(c.reference)}</small></td><td>${c.type === 'itin' ? 'Option ITIN' : NOMS[c.formule]}</td><td>${fdate(c.client_paye_le, true)}</td><td><b>${dh(c.montant_dh)}</b></td><td>${st(c)}${c.note ? `<br><small>${esc(c.note)}</small>` : ''}</td></tr>`).join('')}
+</tbody></table></div>`;
+  }
+
+  function renderDocs() {
+    const box = $('#ap-docs');
+    const base = [
+      ['Dossier de présentation du programme', '/documents/dossier-apporteur-affaires-llc-facile.pdf'],
+      ['Guide client (pour répondre aux questions)', '/documents/guide-client-llc-facile.pdf'],
+    ];
+    const perso = data.documents.filter(d => d.url);
+    box.innerHTML = (perso.length ? perso.map(d => `<article class="ap-item"><div class="ap-item-top"><b>${esc(d.nom.replace(/[-_]/g, ' ').replace(/\.\w+$/, ''))}</b><a class="btn btn-gold" href="${esc(d.url)}" target="_blank" rel="noopener">Ouvrir</a></div><p class="hint">Document personnel · ajouté le ${fdate(d.date, true)}</p></article>`).join('')
+      : '<p class="hint">Vos documents personnels (contrat signé, kit de démarrage, relevés de commissions) apparaîtront ici.</p>')
+      + base.map(([t, u]) => `<article class="ap-item"><div class="ap-item-top"><b>${t}</b><a class="btn btn-line" href="${u}" target="_blank" rel="noopener">Ouvrir</a></div></article>`).join('');
+  }
+
+  function renderLien() {
+    const code = data.apporteur.code;
+    const lien = `https://llcfacile.com/commander?code=${encodeURIComponent(code)}`;
+    const msg = `Bonjour, voici le lien pour créer votre LLC américaine avec LLC Facile. Mon code conseiller est déjà rempli : ${lien}`;
+    $('#ap-lien').innerHTML = `<div class="card soft">
+<h3 style="margin:0 0 8px">Votre code : <span dir="ltr">${esc(code)}</span></h3>
+<p class="hint">Si un client préfère tout remplir lui-même, envoyez-lui ce lien : votre code est déjà inscrit dans le formulaire, le client vous est attribué automatiquement.</p>
+<p class="ap-link" dir="ltr">${esc(lien)}</p>
+<div class="row"><button type="button" class="btn btn-gold" id="cp-lien">Copier le lien</button><button type="button" class="btn btn-line" id="cp-msg">Copier un message prêt à envoyer</button></div>
+</div>
+<div class="card soft" style="margin-top:20px"><h3 style="margin:0 0 8px">Rappel des règles</h3><ul>
+<li>Ne jamais promettre « 0 % d'impôt » ni donner de conseil fiscal ou juridique : ces questions sont renvoyées vers LLC Facile.</li>
+<li>Ne jamais promettre un compte bancaire, Stripe, PayPal ou un ITIN « garanti ».</li>
+<li>Ne jamais encaisser d'argent vous-même : le client paie uniquement par son lien sécurisé.</li>
+<li>Inscrire un client seulement s'il est d'accord, et ne plus appeler quelqu'un qui dit non.</li></ul></div>`;
+    $('#cp-lien').addEventListener('click', (e) => copy(lien, e.target));
+    $('#cp-msg').addEventListener('click', (e) => copy(msg, e.target));
+  }
+
+  // ---------------- Inscription d'un client
+  const form = $('#ap-form');
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const err = $('#a-err'); err.hidden = true;
+    $$('[aria-invalid]', form).forEach(x => x.removeAttribute('aria-invalid'));
+    const fd = new FormData(form);
+    const c = Object.fromEntries([...fd.entries()].map(([k, v]) => [k, String(v).trim()]));
+    c.option_itin = !!form.option_itin.checked; c.accord = !!form.accord.checked;
+    const miss = ['prenom', 'nom', 'telephone', 'email', 'pays_residence', 'ville', 'nom_societe_1', 'activite'].filter(k => !c[k]);
+    if (miss.length) { miss.forEach(k => form[k].setAttribute('aria-invalid', 'true')); form[miss[0]].focus(); err.textContent = 'Remplissez les champs obligatoires signalés.'; err.hidden = false; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email)) { form.email.setAttribute('aria-invalid', 'true'); err.textContent = 'L’adresse e-mail ne semble pas valide.'; err.hidden = false; return; }
+    if (!c.accord) { err.textContent = 'Cochez la case : le client doit être d’accord pour être inscrit.'; err.hidden = false; return; }
+    const btn = $('#a-submit'); btn.disabled = true; const old = btn.innerHTML; btn.textContent = 'Envoi en cours…';
+    try {
+      const d = await api('inscrire', { client: c });
+      const done = $('#a-done');
+      done.innerHTML = `<h2 style="font-size:26px;margin:0">Dossier ouvert ✅</h2>
+<p>Dossier <b dir="ltr">${esc(d.reference)}</b> pour ${esc(c.prenom)} ${esc(c.nom)}. ${d.email_envoye ? 'Le client a reçu son lien par e-mail.' : '<b>L’e-mail n’a pas pu partir</b> : envoyez le lien par WhatsApp.'}</p>
+<p>Envoyez-lui maintenant le lien sur WhatsApp pendant que vous l’avez au téléphone :</p>
+<div class="row"><a class="btn btn-wa" href="${esc(waUrl(d.tel_wa, d.message_wa))}" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
+<button type="button" class="btn btn-line" id="d-cp-msg">Copier le message</button><button type="button" class="btn btn-line" id="d-cp-lien">Copier le lien</button></div>
+<p class="ap-link" dir="ltr">${esc(d.lien)}</p>
+<p class="hint">Le client vérifie son dossier, ajoute son passeport, accepte les conditions et paie. Vous êtes prévenu(e) par e-mail dès qu’il a payé.</p>
+<button type="button" class="btn btn-gold" id="d-new" style="align-self:flex-start">Inscrire un autre client</button>`;
+      form.hidden = true; done.hidden = false; done.focus();
+      $('#d-cp-msg').addEventListener('click', (e) => copy(d.message_wa, e.target));
+      $('#d-cp-lien').addEventListener('click', (e) => copy(d.lien, e.target));
+      $('#d-new').addEventListener('click', () => { form.reset(); done.hidden = true; form.hidden = false; window.scrollTo(0, root.offsetTop - 80); });
+      load();
+    } catch (e) {
+      err.textContent = e.code === 401 ? 'Votre session a expiré : reconnectez-vous.' : e.message === 'email' ? 'L’adresse e-mail ne semble pas valide.' : 'L’envoi n’a pas abouti. Vérifiez votre connexion et réessayez.';
+      err.hidden = false;
+      if (e.code === 401) showLogin();
+    } finally { btn.disabled = false; btn.innerHTML = old; }
+  });
+
+  if (jeton) load().catch(() => showLogin()); else showLogin();
+}

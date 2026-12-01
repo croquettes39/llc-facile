@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espace apporteur d&#x27;affaires – LLC Facile</title>
+<meta name="description" content="Espace privé des apporteurs d&#x27;affaires LLC Facile : inscrire un client, suivre ses dossiers et ses commissions.">
+<link rel="canonical" href="https://llcfacile.com/espace-apporteur">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LLC Facile">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Espace apporteur d&#x27;affaires – LLC Facile">
+<meta property="og:description" content="Espace privé des apporteurs d&#x27;affaires LLC Facile : inscrire un client, suivre ses dossiers et ses commissions.">
+<meta property="og:url" content="https://llcfacile.com/espace-apporteur">
+<meta property="og:image" content="https://llcfacile.com/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B1A33">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=7">
+<meta name="robots" content="noindex, nofollow">
+<script src="/assets/apporteur.js?v=1" defer></script>
+</head>
+<body>
+<a class="sr" href="#main">Aller au contenu</a>
+<header class="top">
+<div class="wrap">
+<a class="logo" href="/" aria-label="LLC Facile">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#D4A63A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M7.5 12.5l3 3 6-7"></path></svg>
+<span><span class="l">LLC</span><span class="w">Facile</span><span class="c">.com</span></span>
+</a>
+<button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav class="menu" id="menu" aria-label="Menu">
+<a href="/avantages">Avantages</a><a href="/comment-ca-marche">Comment ça marche</a><a href="/tarifs">Tarifs</a><a href="/faq">FAQ</a><a href="/contact">Contact</a>
+<a class="cta" href="/commander">Créer ma LLC</a>
+<div class="langs" aria-label="Langue / Language"><a href="/espace-apporteur" hreflang="fr" lang="fr" aria-current=true>FR</a><a href="/ar/" hreflang="ar" lang="ar">دارجة</a><a href="/en/" hreflang="en" lang="en">EN</a></div>
+</nav>
+</div>
+</header>
+<main id="main">
+<section class="band dark" style="padding:40px 0 36px"><div class="wrap">
+<span class="kicker">Espace privé</span>
+<h1 style="margin:6px 0 0" id="ap-hello">Espace apporteur d'affaires</h1>
+<p class="lead" id="ap-sub" style="margin-top:8px">Inscrivez vos clients, suivez leurs dossiers et vos commissions.</p>
+</div></section>
+<section class="band light" style="padding-top:32px"><div class="wrap ap-wrap" id="ap" data-endpoint="https://gbdjiczesmhhsrqhvrgj.supabase.co/functions/v1/llcfacile-apporteur">
+
+<form class="form ap-login" id="ap-login" novalidate>
+<h2 style="font-size:24px;margin:0">Connexion</h2>
+<div class="f"><label for="l-code">Votre code apporteur</label><input id="l-code" name="code" type="text" autocomplete="username" dir="ltr" style="text-transform:uppercase" placeholder="EX. NADIA-7K3P" required></div>
+<div class="f"><label for="l-mdp">Mot de passe</label><input id="l-mdp" name="mdp" type="password" autocomplete="current-password" dir="ltr" required></div>
+<div class="alert err" id="l-err" role="alert" hidden></div>
+<button class="btn btn-gold" type="submit">Se connecter <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+<p class="hint">Code ou mot de passe perdu ? <a href="https://wa.me/212663285119?text=Bonjour%2C%20je%20suis%20apporteur%20LLC%20Facile%20et%20j%27ai%20perdu%20mon%20mot%20de%20passe." target="_blank" rel="noopener">Écrivez-nous sur WhatsApp</a>. Pas encore apporteur ? <a href="/apporteurs">Découvrir le programme</a>.</p>
+</form>
+
+<div id="ap-app" hidden>
+<div class="ap-tiles" id="ap-tiles"></div>
+<div class="ap-tabs" role="tablist" aria-label="Espace apporteur">
+<button type="button" role="tab" data-tab="inscrire" aria-selected="true">+ Inscrire un client</button>
+<button type="button" role="tab" data-tab="clients" aria-selected="false">Mes clients</button>
+<button type="button" role="tab" data-tab="commissions" aria-selected="false">Mes commissions</button>
+<button type="button" role="tab" data-tab="documents" aria-selected="false">Mes documents</button>
+<button type="button" role="tab" data-tab="lien" aria-selected="false">Mon lien</button>
+<button type="button" class="ap-out" id="ap-logout">Se déconnecter</button>
+</div>
+
+<div class="ap-panel" data-panel="inscrire">
+<form class="form" id="ap-form" novalidate>
+<p class="hint" style="margin:0">À remplir pendant l'appel. Le client reçoit ensuite un lien personnel (par e-mail, et par WhatsApp si vous l'envoyez) pour vérifier son dossier, ajouter son passeport, accepter les conditions et payer.</p>
+<fieldset><legend>1. Formule</legend>
+<div class="choices"><label class="choice"><input type="radio" name="formule" value="basic" required><span><b>Basic</b><em>299 € · 3 290 DH</em></span></label><label class="choice"><input type="radio" name="formule" value="ultimate" checked required><span><b>Ultimate</b><em>499 € · 5 390 DH</em></span></label><label class="choice"><input type="radio" name="formule" value="ultimate_launch" required><span><b>Ultimate Launch</b><em>699 € · 7 590 DH</em></span></label></div>
+<label class="check"><input type="checkbox" name="option_itin"><span>Option ITIN + 249 € · 2 690 DH <span class="hint">(aide à la demande, sans garantie d'obtention)</span></span></label>
+</fieldset>
+<fieldset><legend>2. Le client</legend>
+<div class="f"><span class="lbl">Langue du client (e-mail et page de paiement)</span>
+<div class="seg"><label><input type="radio" name="langue" value="fr" checked><span>Français</span></label><label><input type="radio" name="langue" value="ar"><span>Darija</span></label><label><input type="radio" name="langue" value="en"><span>English</span></label></div></div>
+<div class="fields">
+<div class="f"><label for="a-civ">Civilité</label><select id="a-civ" name="civilite"><option value="">—</option><option>Mme</option><option>M.</option></select></div>
+<div class="f"><label for="a-prenom">Prénom <span class="req">*</span></label><input id="a-prenom" name="prenom" type="text" required></div>
+<div class="f"><label for="a-nom">Nom <span class="req">*</span></label><input id="a-nom" name="nom" type="text" required><span class="hint">Comme sur le passeport.</span></div>
+<div class="f"><label for="a-tel">Téléphone WhatsApp <span class="req">*</span></label><input id="a-tel" name="telephone" type="tel" dir="ltr" placeholder="+212 6…" required><span class="hint">Avec l'indicatif du pays.</span></div>
+<div class="f"><label for="a-email">E-mail <span class="req">*</span></label><input id="a-email" name="email" type="email" dir="ltr" required></div>
+<div class="f"><label for="a-pays">Pays de résidence <span class="req">*</span></label><input id="a-pays" name="pays_residence" type="text" value="Maroc" required></div>
+<div class="f"><label for="a-ville">Ville <span class="req">*</span></label><input id="a-ville" name="ville" type="text" required></div>
+<div class="f" style="grid-column:1/-1"><label for="a-adr">Adresse (facultatif)</label><input id="a-adr" name="adresse" type="text"><span class="hint">Le client pourra la compléter lui-même.</span></div>
+</div></fieldset>
+<fieldset><legend>3. La société</legend>
+<div class="fields">
+<div class="f"><label for="a-s1">Nom souhaité <span class="req">*</span></label><input id="a-s1" name="nom_societe_1" type="text" dir="ltr" required></div>
+<div class="f"><label for="a-s2">2e choix</label><input id="a-s2" name="nom_societe_2" type="text" dir="ltr"></div>
+<div class="f"><label for="a-act">Activité <span class="req">*</span></label><select id="a-act" name="activite" required><option value="">Choisir…</option><option value="ecommerce">E-commerce / dropshipping</option><option value="digital">Produits numériques / formations</option><option value="services">Services / freelance / coaching</option><option value="saas">Logiciel / SaaS / applications</option><option value="agence">Marketing / agence</option><option value="import-export">Import-export / négoce</option><option value="autre">Autre</option></select></div>
+<div class="f" style="grid-column:1/-1"><label for="a-desc">Ce que fait le client (facultatif)</label><textarea id="a-desc" name="description_activite"></textarea></div>
+<div class="f" style="grid-column:1/-1"><label for="a-note">Note pour l'équipe (facultatif)</label><textarea id="a-note" name="note" placeholder="Ex. : rappeler après 18 h, veut démarrer vite…"></textarea></div>
+</div></fieldset>
+<label class="check"><input type="checkbox" name="accord" required><span>Le client est d'accord pour être inscrit et pour recevoir son lien de paiement par e-mail et WhatsApp. Je ne lui ai fait aucune promesse d'impôt, de compte bancaire, de Stripe ou d'ITIN garanti.</span></label>
+<div class="alert err" id="a-err" role="alert" hidden></div>
+<button class="btn btn-gold" type="submit" id="a-submit">Ouvrir le dossier et envoyer le lien <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</form>
+<div class="done" id="a-done" hidden tabindex="-1"></div>
+</div>
+
+<div class="ap-panel" data-panel="clients" hidden><div id="ap-clients" class="ap-list"></div></div>
+<div class="ap-panel" data-panel="commissions" hidden><div id="ap-com"></div></div>
+<div class="ap-panel" data-panel="documents" hidden><div id="ap-docs" class="ap-list"></div></div>
+<div class="ap-panel" data-panel="lien" hidden><div id="ap-lien"></div></div>
+</div>
+</div></section>
+</main>
+<footer class="foot">
+<div class="wrap">
+<div class="cols">
+<strong style="font-family:'Space Grotesk',sans-serif;font-size:16px;color:#0E1B2C">LLC Facile</strong>
+<nav aria-label="Plan du site"><a href="/">Accueil</a><a href="/avantages">Avantages</a><a href="/comment-ca-marche">Comment ça marche</a><a href="/tarifs">Tarifs</a><a href="/faq">FAQ</a><a href="/contact">Contact</a><a href="/commander">Créer ma LLC</a><a href="/apporteurs">Devenir apporteur</a></nav>
+<nav aria-label="Informations légales"><a href="/mentions-legales">Mentions légales</a><a href="/cgv">CGV</a><a href="/confidentialite">Confidentialité</a></nav>
+</div>
+<p>Contact : <a href="mailto:contact@llcfacile.com">contact@llcfacile.com</a> · WhatsApp <span class="price">+212 6 63 28 51 19</span> · <span class="price">+33 7 80 80 31 30</span></p>
+<p class="legal">LLC Facile est une marque de Sovereignlife immo SARL (Casablanca). Service d&#x27;accompagnement administratif : nous ne sommes pas un cabinet d&#x27;avocats ni d&#x27;expertise comptable et ne fournissons pas de conseil juridique ou fiscal. Vos obligations fiscales et de change dépendent de votre pays de résidence : renseignez-vous auprès d&#x27;un professionnel.</p>
+</div>
+</footer>
+<div class="fab">
+<div class="wa-menu" id="wa-menu" hidden>
+<a href="https://wa.me/212663285119?text=Bonjour%2C%20je%20souhaite%20cr%C3%A9er%20ma%20LLC%20avec%20LLC%20Facile" target="_blank" rel="noopener">WhatsApp Maroc<small>+212 6 63 28 51 19</small></a>
+<a href="https://wa.me/33780803130?text=Bonjour%2C%20je%20souhaite%20cr%C3%A9er%20ma%20LLC%20avec%20LLC%20Facile" target="_blank" rel="noopener">WhatsApp France / Europe<small>+33 7 80 80 31 30</small></a>
+</div>
+<button type="button" class="fab-btn fab-wa" aria-controls="wa-menu" aria-expanded="false" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></button>
+<button type="button" class="fab-btn fab-bot" aria-controls="chat" aria-expanded="false" aria-label="Discuter avec Léa"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></button>
+</div>
+<section class="chat" id="chat" hidden role="dialog" aria-label="Léa – Assistante LLC Facile">
+<header class="chat-h"><span class="avatar" aria-hidden="true">L</span><div><strong>Léa</strong><small>Assistante LLC Facile</small></div>
+<button type="button" class="chat-ic" id="chat-voice" aria-pressed="true" aria-label="Couper la voix"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button>
+<button type="button" class="chat-ic" id="chat-close" aria-label="Fermer">×</button></header>
+<div class="chat-log" id="chat-log" aria-live="polite"></div>
+<div class="chat-chips" id="chat-chips"><button type="button" class="chip-q">Quelles formules proposez-vous ?</button><button type="button" class="chip-q">Puis-je utiliser Stripe depuis le Maroc ?</button><button type="button" class="chip-q">Quels documents faut-il ?</button></div>
+<form class="chat-form" id="chat-form">
+<button type="button" class="chat-ic mic" id="chat-mic" aria-label="Parler" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+<input type="text" id="chat-input" autocomplete="off" maxlength="600" aria-label="Écrivez votre question…" placeholder="Écrivez votre question…">
+<button type="submit" class="chat-send" aria-label="Envoyer"><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</form>
+<p class="chat-note">Assistante automatique : réponses indicatives, sans conseil fiscal ni juridique. Pour tout le reste : WhatsApp.</p>
+</section>
+<script type="application/json" id="chat-i18n">{"hello": "Bonjour, je suis Léa, l'assistante de LLC Facile. Posez-moi vos questions sur la création de votre LLC aux États-Unis.", "placeholder": "Écrivez votre question…", "listening": "Je vous écoute…", "thinking": "Léa écrit…", "fallback": "Je n'ai pas la réponse exacte. Écrivez-nous sur WhatsApp au +212 6 63 28 51 19, on vous répond rapidement.", "voice_on": "Activer la voix", "voice_off": "Couper la voix", "speech": "fr-FR", "wa_ma": "212663285119", "wa_fr": "33780803130", "endpoint": "https://gbdjiczesmhhsrqhvrgj.supabase.co/functions/v1/llcfacile-contact", "lang": "fr"}</script>
+<script src="/assets/lea.js?v=3" defer></script>
+<script src="/assets/site.js?v=11" defer></script>
+</body>
+</html>

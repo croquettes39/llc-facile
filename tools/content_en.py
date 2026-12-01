@@ -187,3 +187,8 @@ T["chat"] = {
 
 T["order"]["pay_itin"] = 'Pay the ITIN option'
 T["order"]["itin_pay_hint"] = 'You chose the ITIN option: it is paid separately, right after your package.'
+
+# Client page "finalize" — not indexed
+T["seo"]["finalize"] = ("Complete my file and pay – LLC Facile", "Check your LLC Facile file, add your passport and pay securely online.")
+T["order"]["code_ap"] = "Advisor code (optional)"
+T["order"]["code_ap_hint"] = "If an LLC Facile advisor gave you a code, enter it here."

@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=6">
+<link rel="stylesheet" href="/assets/site.css?v=7">
 <meta name="robots" content="index, follow">
 </head>
 <body>
@@ -104,6 +104,7 @@
 <input id="piece_identite" name="piece_identite" type="file" accept="image/jpeg,image/png,image/webp,image/heic,application/pdf" required aria-describedby="h-piece">
 <span class="hint" id="h-piece">Page avec la photo, bien lisible. JPG, PNG ou PDF, 10 Mo maximum.</span></div>
 <div class="f"><label for="message">Une question ou une précision ?</label><textarea id="message" name="message" ></textarea></div>
+<div class="f"><label for="code_apporteur">Code conseiller (facultatif)</label><input id="code_apporteur" name="code_apporteur" type="text" aria-describedby="h-code_apporteur" autocomplete="off" dir="ltr" maxlength="40" style="text-transform:uppercase"><span class="hint" id="h-code_apporteur">Si un conseiller LLC Facile vous a donné un code, indiquez-le ici.</span></div>
 </fieldset>
 
 <fieldset><legend>5. Validation</legend>
@@ -164,6 +165,6 @@
 </section>
 <script type="application/json" id="chat-i18n">{"hello": "Bonjour, je suis Léa, l'assistante de LLC Facile. Posez-moi vos questions sur la création de votre LLC aux États-Unis.", "placeholder": "Écrivez votre question…", "listening": "Je vous écoute…", "thinking": "Léa écrit…", "fallback": "Je n'ai pas la réponse exacte. Écrivez-nous sur WhatsApp au +212 6 63 28 51 19, on vous répond rapidement.", "voice_on": "Activer la voix", "voice_off": "Couper la voix", "speech": "fr-FR", "wa_ma": "212663285119", "wa_fr": "33780803130", "endpoint": "https://gbdjiczesmhhsrqhvrgj.supabase.co/functions/v1/llcfacile-contact", "lang": "fr"}</script>
 <script src="/assets/lea.js?v=3" defer></script>
-<script src="/assets/site.js?v=10" defer></script>
+<script src="/assets/site.js?v=11" defer></script>
 </body>
 </html>

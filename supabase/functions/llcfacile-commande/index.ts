@@ -90,6 +90,15 @@ Deno.serve(async (req) => {
     return json({ error: "champs", champs: ["piece_identite"] }, 400);
   }
 
+  // Code apporteur d'affaires (facultatif) : attribue le client à l'apporteur
+  const codeAp = txt(f.get("code_apporteur"), 40).toUpperCase();
+  let apporteurId: string | null = null;
+  let noteAp: string | null = null;
+  if (codeAp) {
+    const [ap] = await sql`select id from llcfacile.apporteurs where upper(code) = ${codeAp} and actif`;
+    if (ap) apporteurId = ap.id; else noteAp = `Code apporteur saisi inconnu : ${codeAp}`;
+  }
+
   const dn = txt(f.get("date_naissance"), 10);
   try {
     await sql`insert into llcfacile.commandes ${sql({
@@ -104,6 +113,7 @@ Deno.serve(async (req) => {
       site_web: txt(f.get("site_web"), 200) || null, associes: sql.json(associes),
       piece_identite_path: piecePath, accepte_cgv: true, demarrage_immediat: txt(f.get("demarrage_immediat")) === "1",
       message: txt(f.get("message"), 2000) || null,
+      apporteur_id: apporteurId, source: apporteurId ? "site_code" : "site", notes_internes: noteAp, finalise_le: new Date(),
       ip: req.headers.get("x-forwarded-for")?.split(",")[0] ?? null, user_agent: req.headers.get("user-agent")?.slice(0, 300) ?? null,
     })}`;
   } catch (e) {

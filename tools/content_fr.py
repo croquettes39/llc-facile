@@ -191,3 +191,9 @@ T["order"]["itin_pay_hint"] = "Vous avez choisi l'option ITIN : elle se règle a
 # Page « Devenir apporteur d'affaires » (français uniquement)
 T["nav"]["partners"] = "Devenir apporteur"
 T["seo"]["partners"] = ("Devenir apporteur d'affaires – Travail depuis chez vous – LLC Facile", "LLC Facile recrute des apporteurs d'affaires indépendants : téléphonez depuis chez vous aux contacts que nous vous fournissons et touchez la moitié du bénéfice de chaque contrat.")
+
+# Espace apporteur (français uniquement) et page client « finaliser » (3 langues) — pages non indexées
+T["seo"]["partner_space"] = ("Espace apporteur d'affaires – LLC Facile", "Espace privé des apporteurs d'affaires LLC Facile : inscrire un client, suivre ses dossiers et ses commissions.")
+T["seo"]["finalize"] = ("Finaliser mon dossier et payer – LLC Facile", "Vérifiez votre dossier LLC Facile, ajoutez votre passeport et payez en ligne de façon sécurisée.")
+T["order"]["code_ap"] = "Code conseiller (facultatif)"
+T["order"]["code_ap_hint"] = "Si un conseiller LLC Facile vous a donné un code, indiquez-le ici."

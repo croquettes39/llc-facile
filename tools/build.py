@@ -18,13 +18,16 @@ LANGS = {"fr": FR, "ar": AR, "en": EN}
 PREFIX = {"fr": "", "ar": "/ar", "en": "/en"}
 # clé de page -> chemin (sans préfixe de langue)
 SLUGS = {
-    "fr": {"home": "/", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "partners": "/apporteurs"},
-    "ar": {"home": "/", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact"},
-    "en": {"home": "/", "benefits": "/benefits", "how": "/how-it-works", "pricing": "/pricing", "faq": "/faq", "order": "/order", "contact": "/contact"},
+    "fr": {"home": "/", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "partners": "/apporteurs", "partner_space": "/espace-apporteur", "finalize": "/finaliser"},
+    "ar": {"home": "/", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "finalize": "/finaliser"},
+    "en": {"home": "/", "benefits": "/benefits", "how": "/how-it-works", "pricing": "/pricing", "faq": "/faq", "order": "/order", "contact": "/contact", "finalize": "/finalize"},
 }
 NAV = ["benefits", "how", "pricing", "faq", "contact"]
 # pages qui n'existent qu'en français (pas de version darija / anglaise)
-FR_ONLY = {"partners"}
+FR_ONLY = {"partners", "partner_space"}
+# pages privées : pas dans le sitemap, balise noindex
+NOINDEX = {"partner_space", "finalize"}
+APPORTEUR_URL = "https://gbdjiczesmhhsrqhvrgj.supabase.co/functions/v1/llcfacile-apporteur"
 PARTNER_PDF = "/documents/dossier-apporteur-affaires-llc-facile.pdf"
 WA_MA = "212663285119"
 WA_FR = "33780803130"
@@ -128,7 +131,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=6">
+<link rel="stylesheet" href="/assets/site.css?v=7">
 {extra_head}
 </head>
 <body>
@@ -163,7 +166,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 </footer>
 {chat_widget(lang)}
 <script src="/assets/lea.js?v=3" defer></script>
-<script src="/assets/site.js?v=10" defer></script>
+<script src="/assets/site.js?v=11" defer></script>
 </body>
 </html>
 '''
@@ -425,6 +428,7 @@ def p_order(lang):
 <input id="piece_identite" name="piece_identite" type="file" accept="image/jpeg,image/png,image/webp,image/heic,application/pdf" required aria-describedby="h-piece">
 <span class="hint" id="h-piece">{e(o["passport_hint"])}</span></div>
 {fld("message", o["message"], "textarea")}
+{fld("code_apporteur", o["code_ap"], hint=o["code_ap_hint"], attrs='autocomplete="off" dir="ltr" maxlength="40" style="text-transform:uppercase"')}
 </fieldset>
 
 <fieldset><legend>{e(o["s_ok"])}</legend>
@@ -560,7 +564,7 @@ def p_partners(lang):
 <h1>Devenez apporteur d'affaires LLC Facile</h1>
 <p class="lead">Nous recherchons des personnes motivées qui téléphonent à des prospects depuis chez elles, en indépendant. C'est nous qui vous donnons la liste des clients à appeler. Pour chaque contrat signé, vous recevez la moitié du bénéfice.</p>
 <div class="row" style="margin-top:12px">{pdf_btn}{wa_btn}</div>
-<p style="color:#B8C2D1;font-size:14px;margin-top:6px">Inscription gratuite · Formation offerte · Sans engagement de durée</p>
+<p style="color:#B8C2D1;font-size:14px;margin-top:6px">Inscription gratuite · Formation offerte · Sans engagement de durée · Déjà apporteur ? <a href="/espace-apporteur" style="color:#E8A33D">Mon espace apporteur</a></p>
 </div></div></section>
 <section class="band"><div class="wrap">
 <div class="head"><span class="kicker">Votre rôle</span><h2>Téléphoner, présenter, transmettre</h2>
@@ -596,7 +600,173 @@ def p_partners(lang):
     return body, ""
 
 
-PAGES = {"home": p_home, "benefits": p_benefits, "how": p_how, "pricing": p_pricing, "faq": p_faq, "order": p_order, "contact": p_contact, "partners": p_partners}
+# ---------------------------------------------------------------- espace apporteur (FR, privé)
+def p_partner_space(lang):
+    o = LANGS["fr"]["order"]
+    acts = "".join(f'<option value="{e(v)}">{e(l)}</option>' for v, l in o["activities"])
+    plans = ""
+    for k, nm in (("basic", "Basic"), ("ultimate", "Ultimate"), ("ultimate_launch", "Ultimate Launch")):
+        eur, mad, _ = PRICES[k]
+        mads = f"{mad:,}".replace(",", " ")
+        plans += f'<label class="choice"><input type="radio" name="formule" value="{k}"{" checked" if k == "ultimate" else ""} required><span><b>{nm}</b><em>{eur} € · {mads} DH</em></span></label>'
+    itin = f"{ITIN[0]} € · " + f"{ITIN[1]:,}".replace(",", " ") + " DH"
+    lost = wa_link(WA_MA, "Bonjour, je suis apporteur LLC Facile et j'ai perdu mon mot de passe.")
+    body = f'''<section class="band dark" style="padding:40px 0 36px"><div class="wrap">
+<span class="kicker">Espace privé</span>
+<h1 style="margin:6px 0 0" id="ap-hello">Espace apporteur d'affaires</h1>
+<p class="lead" id="ap-sub" style="margin-top:8px">Inscrivez vos clients, suivez leurs dossiers et vos commissions.</p>
+</div></section>
+<section class="band light" style="padding-top:32px"><div class="wrap ap-wrap" id="ap" data-endpoint="{APPORTEUR_URL}">
+
+<form class="form ap-login" id="ap-login" novalidate>
+<h2 style="font-size:24px;margin:0">Connexion</h2>
+<div class="f"><label for="l-code">Votre code apporteur</label><input id="l-code" name="code" type="text" autocomplete="username" dir="ltr" style="text-transform:uppercase" placeholder="EX. NADIA-7K3P" required></div>
+<div class="f"><label for="l-mdp">Mot de passe</label><input id="l-mdp" name="mdp" type="password" autocomplete="current-password" dir="ltr" required></div>
+<div class="alert err" id="l-err" role="alert" hidden></div>
+<button class="btn btn-gold" type="submit">Se connecter {ARROW}</button>
+<p class="hint">Code ou mot de passe perdu ? <a href="{lost}" target="_blank" rel="noopener">Écrivez-nous sur WhatsApp</a>. Pas encore apporteur ? <a href="/apporteurs">Découvrir le programme</a>.</p>
+</form>
+
+<div id="ap-app" hidden>
+<div class="ap-tiles" id="ap-tiles"></div>
+<div class="ap-tabs" role="tablist" aria-label="Espace apporteur">
+<button type="button" role="tab" data-tab="inscrire" aria-selected="true">+ Inscrire un client</button>
+<button type="button" role="tab" data-tab="clients" aria-selected="false">Mes clients</button>
+<button type="button" role="tab" data-tab="commissions" aria-selected="false">Mes commissions</button>
+<button type="button" role="tab" data-tab="documents" aria-selected="false">Mes documents</button>
+<button type="button" role="tab" data-tab="lien" aria-selected="false">Mon lien</button>
+<button type="button" class="ap-out" id="ap-logout">Se déconnecter</button>
+</div>
+
+<div class="ap-panel" data-panel="inscrire">
+<form class="form" id="ap-form" novalidate>
+<p class="hint" style="margin:0">À remplir pendant l'appel. Le client reçoit ensuite un lien personnel (par e-mail, et par WhatsApp si vous l'envoyez) pour vérifier son dossier, ajouter son passeport, accepter les conditions et payer.</p>
+<fieldset><legend>1. Formule</legend>
+<div class="choices">{plans}</div>
+<label class="check"><input type="checkbox" name="option_itin"><span>Option ITIN + {itin} <span class="hint">(aide à la demande, sans garantie d'obtention)</span></span></label>
+</fieldset>
+<fieldset><legend>2. Le client</legend>
+<div class="f"><span class="lbl">Langue du client (e-mail et page de paiement)</span>
+<div class="seg"><label><input type="radio" name="langue" value="fr" checked><span>Français</span></label><label><input type="radio" name="langue" value="ar"><span>Darija</span></label><label><input type="radio" name="langue" value="en"><span>English</span></label></div></div>
+<div class="fields">
+<div class="f"><label for="a-civ">Civilité</label><select id="a-civ" name="civilite"><option value="">—</option><option>Mme</option><option>M.</option></select></div>
+<div class="f"><label for="a-prenom">Prénom <span class="req">*</span></label><input id="a-prenom" name="prenom" type="text" required></div>
+<div class="f"><label for="a-nom">Nom <span class="req">*</span></label><input id="a-nom" name="nom" type="text" required><span class="hint">Comme sur le passeport.</span></div>
+<div class="f"><label for="a-tel">Téléphone WhatsApp <span class="req">*</span></label><input id="a-tel" name="telephone" type="tel" dir="ltr" placeholder="+212 6…" required><span class="hint">Avec l'indicatif du pays.</span></div>
+<div class="f"><label for="a-email">E-mail <span class="req">*</span></label><input id="a-email" name="email" type="email" dir="ltr" required></div>
+<div class="f"><label for="a-pays">Pays de résidence <span class="req">*</span></label><input id="a-pays" name="pays_residence" type="text" value="Maroc" required></div>
+<div class="f"><label for="a-ville">Ville <span class="req">*</span></label><input id="a-ville" name="ville" type="text" required></div>
+<div class="f" style="grid-column:1/-1"><label for="a-adr">Adresse (facultatif)</label><input id="a-adr" name="adresse" type="text"><span class="hint">Le client pourra la compléter lui-même.</span></div>
+</div></fieldset>
+<fieldset><legend>3. La société</legend>
+<div class="fields">
+<div class="f"><label for="a-s1">Nom souhaité <span class="req">*</span></label><input id="a-s1" name="nom_societe_1" type="text" dir="ltr" required></div>
+<div class="f"><label for="a-s2">2e choix</label><input id="a-s2" name="nom_societe_2" type="text" dir="ltr"></div>
+<div class="f"><label for="a-act">Activité <span class="req">*</span></label><select id="a-act" name="activite" required><option value="">Choisir…</option>{acts}</select></div>
+<div class="f" style="grid-column:1/-1"><label for="a-desc">Ce que fait le client (facultatif)</label><textarea id="a-desc" name="description_activite"></textarea></div>
+<div class="f" style="grid-column:1/-1"><label for="a-note">Note pour l'équipe (facultatif)</label><textarea id="a-note" name="note" placeholder="Ex. : rappeler après 18 h, veut démarrer vite…"></textarea></div>
+</div></fieldset>
+<label class="check"><input type="checkbox" name="accord" required><span>Le client est d'accord pour être inscrit et pour recevoir son lien de paiement par e-mail et WhatsApp. Je ne lui ai fait aucune promesse d'impôt, de compte bancaire, de Stripe ou d'ITIN garanti.</span></label>
+<div class="alert err" id="a-err" role="alert" hidden></div>
+<button class="btn btn-gold" type="submit" id="a-submit">Ouvrir le dossier et envoyer le lien {ARROW}</button>
+</form>
+<div class="done" id="a-done" hidden tabindex="-1"></div>
+</div>
+
+<div class="ap-panel" data-panel="clients" hidden><div id="ap-clients" class="ap-list"></div></div>
+<div class="ap-panel" data-panel="commissions" hidden><div id="ap-com"></div></div>
+<div class="ap-panel" data-panel="documents" hidden><div id="ap-docs" class="ap-list"></div></div>
+<div class="ap-panel" data-panel="lien" hidden><div id="ap-lien"></div></div>
+</div>
+</div></section>'''
+    return body, '<meta name="robots" content="noindex, nofollow">\n<script src="/assets/apporteur.js?v=1" defer></script>'
+
+
+# ---------------------------------------------------------------- page client « finaliser » (3 langues, privée)
+FIN = {
+    "fr": {"k": "Votre dossier", "title": "Finalisez votre dossier", "lead": "Vérifiez vos informations, complétez votre adresse, ajoutez votre passeport puis payez en ligne de façon sécurisée.",
+           "loading": "Chargement de votre dossier…", "bad": "Ce lien n'est pas valide ou a expiré. Écrivez-nous sur WhatsApp, nous vous renvoyons votre lien.",
+           "recap": "Récapitulatif", "ref": "Dossier", "plan": "Formule", "amount": "Montant", "company": "Société souhaitée", "advisor": "Votre conseiller", "client": "Client",
+           "s_addr": "1. Votre adresse", "s_doc": "2. Votre passeport", "s_ok": "3. Validation",
+           "doc_ok": "Votre passeport est déjà dans le dossier. Vous pouvez en envoyer un nouveau si besoin.",
+           "doc_later": "Pas sous la main ? Vous pourrez l'envoyer plus tard sur WhatsApp : nous démarrons le dépôt dès qu'il est reçu.",
+           "submit": "Confirmer et passer au paiement", "pay_t": "Dernière étape : le paiement", "pay_d": "Paiement par carte, sécurisé par Stripe. Le montant est débité en euros.",
+           "paid": "Merci, votre paiement est bien reçu ✅ Vous avez reçu la confirmation par e-mail. Nous vous tenons informé sur WhatsApp à chaque étape.",
+           "cancel": "Ce dossier a été annulé. Écrivez-nous sur WhatsApp si c'est une erreur.",
+           "err_req": "Merci de remplir les champs obligatoires.", "err_cgv": "Merci d'accepter les conditions générales de vente.",
+           "err_file": "Fichier refusé : JPG, PNG ou PDF, 10 Mo maximum.", "err_net": "L'envoi n'a pas abouti. Réessayez ou écrivez-nous sur WhatsApp.", "sending": "Envoi en cours…"},
+    "ar": {"k": "الملف ديالك", "title": "كمّل الملف ديالك", "lead": "راجع المعلومات ديالك، كمّل العنوان، زيد الباسبور ومن بعد خلص أونلاين بأمان.",
+           "loading": "كنحمّلو الملف ديالك…", "bad": "هاد الرابط ما صالحش ولا سالا. كتب لينا فالواتساب ونصيفطو ليك رابط جديد.",
+           "recap": "ملخص", "ref": "الملف", "plan": "العرض", "amount": "المبلغ", "company": "سمية الشركة", "advisor": "المستشار ديالك", "client": "الزبون",
+           "s_addr": "1. العنوان ديالك", "s_doc": "2. الباسبور", "s_ok": "3. التأكيد",
+           "doc_ok": "الباسبور ديالك ديجا كاين فالملف. تقدر تصيفط واحد جديد إلا بغيتي.",
+           "doc_later": "ماشي معاك دابا؟ تقدر تصيفطو من بعد فالواتساب: كنبداو التسجيل غير يوصل.",
+           "submit": "نأكد ونمشي للخلاص", "pay_t": "آخر مرحلة: الخلاص", "pay_d": "الخلاص بالكارط، مأمّن بـ Stripe. المبلغ كيتخصم بالأورو.",
+           "paid": "شكرا، توصلنا بالخلاص ديالك ✅ وصلك التأكيد فالإيميل. غادي نعلموك فالواتساب فكل مرحلة.",
+           "cancel": "هاد الملف تلغى. كتب لينا فالواتساب إلا كان شي غلط.",
+           "err_req": "عافاك عمّر الخانات الضرورية.", "err_cgv": "عافاك قبل الشروط العامة للبيع.",
+           "err_file": "الملف ما تقبلش: JPG، PNG ولا PDF، حتى 10 ميغا.", "err_net": "ما تصيفطش. عاود ولا كتب لينا فالواتساب.", "sending": "كيتصيفط…"},
+    "en": {"k": "Your file", "title": "Complete your file", "lead": "Check your details, complete your address, add your passport, then pay securely online.",
+           "loading": "Loading your file…", "bad": "This link is not valid or has expired. Write to us on WhatsApp and we will send you a new link.",
+           "recap": "Summary", "ref": "File", "plan": "Package", "amount": "Amount", "company": "Company name requested", "advisor": "Your advisor", "client": "Client",
+           "s_addr": "1. Your address", "s_doc": "2. Your passport", "s_ok": "3. Confirmation",
+           "doc_ok": "Your passport is already in your file. You can upload a new one if needed.",
+           "doc_later": "Not at hand? You can send it later on WhatsApp: we start the filing as soon as we receive it.",
+           "submit": "Confirm and go to payment", "pay_t": "Last step: payment", "pay_d": "Card payment secured by Stripe. The amount is charged in euros.",
+           "paid": "Thank you, your payment has been received ✅ You received the confirmation by e-mail. We will keep you updated on WhatsApp at each step.",
+           "cancel": "This file has been cancelled. Write to us on WhatsApp if this is a mistake.",
+           "err_req": "Please fill in the required fields.", "err_cgv": "Please accept the terms of sale.",
+           "err_file": "File refused: JPG, PNG or PDF, 10 MB max.", "err_net": "Sending failed. Try again or write to us on WhatsApp.", "sending": "Sending…"},
+}
+
+
+def p_finalize(lang):
+    o = LANGS[lang]["order"]
+    f = FIN[lang]
+    wa = wa_link(WA_MA, {"fr": "Bonjour, j'ai une question sur mon dossier LLC Facile.", "ar": "السلام، عندي سؤال على الملف ديالي فـ LLC Facile.", "en": "Hello, I have a question about my LLC Facile file."}[lang])
+    i18n = json.dumps({**f, "plans": {"basic": "Basic", "ultimate": "Ultimate", "ultimate_launch": "Ultimate Launch"}}, ensure_ascii=False)
+    body = page_head(f["k"], f["title"], f["lead"]) + f'''<section class="band light"><div class="wrap" style="max-width:860px" id="fin" data-endpoint="{APPORTEUR_URL}">
+<p id="fin-loading">{e(f["loading"])}</p>
+<div class="alert err" id="fin-bad" hidden>{e(f["bad"])} <a href="{e(wa)}" target="_blank" rel="noopener">WhatsApp</a></div>
+<div id="fin-main" hidden>
+<div class="card" style="margin-bottom:24px"><h2 style="font-size:22px;margin:0 0 12px">{e(f["recap"])}</h2><dl class="recap" id="fin-recap"></dl></div>
+<div class="done" id="fin-state" hidden></div>
+<form class="form" id="fin-form" novalidate>
+<fieldset><legend>{e(f["s_addr"])}</legend><div class="fields">
+<div class="f" style="grid-column:1/-1"><label for="adresse">{e(o["adresse"])} <span class="req">*</span></label><input id="adresse" name="adresse" type="text" autocomplete="street-address" required></div>
+<div class="f"><label for="code_postal">{e(o["cp"])}</label><input id="code_postal" name="code_postal" type="text" autocomplete="postal-code"></div>
+<div class="f"><label for="ville">{e(o["ville"])} <span class="req">*</span></label><input id="ville" name="ville" type="text" autocomplete="address-level2" required></div>
+<div class="f"><label for="date_naissance">{e(o["naissance"])}</label><input id="date_naissance" name="date_naissance" type="date"></div>
+<div class="f"><label for="nationalite">{e(o["nationalite"])}</label><input id="nationalite" name="nationalite" type="text"></div>
+</div></fieldset>
+<fieldset><legend>{e(f["s_doc"])}</legend>
+<p class="hint" id="fin-doc-ok" hidden>{e(f["doc_ok"])}</p>
+<div class="f"><label for="piece_identite">{e(o["passport"])}</label>
+<input id="piece_identite" name="piece_identite" type="file" accept="image/jpeg,image/png,image/webp,image/heic,application/pdf" aria-describedby="h-piece">
+<span class="hint" id="h-piece">{e(o["passport_hint"])} {e(f["doc_later"])}</span></div>
+</fieldset>
+<fieldset><legend>{e(f["s_ok"])}</legend>
+<label class="check"><input type="checkbox" name="accepte_cgv" value="1" required><span>{o["cgv_html"]}</span></label>
+<label class="check"><input type="checkbox" name="demarrage_immediat" value="1"><span>{e(o["start_now"])}</span></label>
+<p class="hint">{e(o["privacy"])}</p>
+</fieldset>
+<div class="alert err" id="fin-err" role="alert" hidden></div>
+<button class="btn btn-gold" type="submit" id="fin-submit">{e(f["submit"])} {ARROW}</button>
+</form>
+<div class="done" id="fin-pay" hidden tabindex="-1">
+<h2 style="font-size:26px">{e(f["pay_t"])}</h2><p>{e(f["pay_d"])}</p>
+<p class="hint" id="fin-itin-hint" hidden>{e(o["itin_pay_hint"])}</p>
+<div class="row"><a class="btn btn-gold" id="fin-pay-btn" href="#" hidden>{e(o["pay_btn"])} {ARROW}</a>
+<a class="btn btn-line" id="fin-pay-itin" href="#" hidden>{e(o["pay_itin"])} {ARROW}</a>
+<a class="btn btn-navy" href="{e(wa)}" target="_blank" rel="noopener">{CHAT} {e(o["done_wa"])}</a></div>
+</div>
+</div>
+<script type="application/json" id="fin-i18n">{i18n}</script>
+</div></section>'''
+    return body, '<meta name="robots" content="noindex, nofollow">\n<script src="/assets/finaliser.js?v=1" defer></script>'
+
+
+PAGES = {"home": p_home, "benefits": p_benefits, "how": p_how, "pricing": p_pricing, "faq": p_faq, "order": p_order, "contact": p_contact, "partners": p_partners, "partner_space": p_partner_space, "finalize": p_finalize}
 
 
 def out_path(lang, key):
@@ -612,7 +782,7 @@ def main():
     urls = []
     for lang in LANGS:
         for key, fn in PAGES.items():
-            if key in FR_ONLY and lang != "fr":
+            if (key in FR_ONLY and lang != "fr") or key not in SLUGS[lang]:
                 continue
             body, head = fn(lang)
             title, desc = LANGS[lang]["seo"][key]
@@ -625,6 +795,8 @@ def main():
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for lang in LANGS:
         for key in PAGES:
+            if key in NOINDEX:
+                continue
             if key in FR_ONLY:
                 if lang == "fr":
                     sm.append(f'  <url><loc>{SITE}{href(lang, key)}</loc></url>')

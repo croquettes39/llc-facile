@@ -187,3 +187,8 @@ T["chat"] = {
 
 T["order"]["pay_itin"] = 'خلص اختيار ITIN'
 T["order"]["itin_pay_hint"] = 'ختاريتي ITIN: كيتخلص بوحدو، مباشرة من بعد العرض ديالك.'
+
+# Page client « finaliser » — page non indexée
+T["seo"]["finalize"] = ("كمّل الملف ديالك وخلص – LLC Facile", "راجع الملف ديالك فـ LLC Facile، زيد الباسبور وخلص أونلاين بأمان.")
+T["order"]["code_ap"] = "كود المستشار (اختياري)"
+T["order"]["code_ap_hint"] = "إلا عطاك شي مستشار ديال LLC Facile كود، كتبو هنا."

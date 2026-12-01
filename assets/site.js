@@ -28,6 +28,13 @@
 
   // Formulaire de commande
   const form = $('#order');
+  // Code conseiller transmis dans le lien (?code=…) par un apporteur d'affaires
+  try {
+    const code = new URLSearchParams(location.search).get('code');
+    const inp = form && $('[name=code_apporteur]', form);
+    if (code && inp) { inp.value = code.toUpperCase().slice(0, 40); localStorage.setItem('llcf-code-ap', inp.value); }
+    else if (inp) { const sv = localStorage.getItem('llcf-code-ap'); if (sv) inp.value = sv; }
+  } catch (e) { /* rien */ }
   const i18n = (() => { try { return JSON.parse($('#i18n').textContent); } catch (e) { return {}; } })();
   function updateTotal() {
     if (!form) return;

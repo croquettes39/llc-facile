@@ -136,7 +136,7 @@
     $('#dossiers-table tbody').innerHTML = rows.map(c => {
       const total = stepsFor(c).length, done = Math.min(Number(c.etapes_faites) || 0, total);
       return `<tr data-ref="${esc(c.reference)}">
-        <td><a href="#d/${esc(c.reference)}">${esc(c.prenom)} ${esc(c.nom)}</a><span class="sub">${esc(c.reference)} · ${esc(c.pays_residence)}</span></td>
+        <td><a href="#d/${esc(c.reference)}">${esc(c.prenom)} ${esc(c.nom)}</a><span class="sub">${esc(c.reference)} · ${esc(c.pays_residence)}${c.apporteur_code ? ' · 🤝 ' + esc(c.apporteur_code) : ''}</span></td>
         <td>${esc(NOMS[c.formule])}${c.option_itin ? '<span class="sub">+ option ITIN</span>' : ''}</td>
         <td>${c.paye_le ? `<span class="pay-ok">Payé</span><span class="sub">${fdate(c.paye_le)}</span>` : '<span class="pay-no">En attente</span>'}${c.option_itin ? `<span class="sub">ITIN : ${c.itin_paye_le ? 'payé' : 'en attente'}</span>` : ''}</td>
         <td><span class="bar-out"><span class="bar-in" style="width:${total ? Math.round(done / total * 100) : 0}%"></span></span>${done}/${total}</td>
@@ -201,7 +201,7 @@
             <dt>WhatsApp</dt><dd><a href="https://wa.me/${telLink}" target="_blank" rel="noopener" dir="ltr">${esc(c.telephone)}</a></dd>
             <dt>Né(e) le</dt><dd>${esc(c.date_naissance ? String(c.date_naissance).slice(0, 10) : '—')}</dd>
             <dt>Nationalité</dt><dd>${esc(c.nationalite || '—')}</dd>
-            <dt>Adresse</dt><dd>${esc(c.adresse)}, ${esc(c.code_postal || '')} ${esc(c.ville)}, ${esc(c.pays_residence)}</dd>
+            <dt>Adresse</dt><dd>${c.adresse ? esc(c.adresse) + ', ' : '<b>adresse à compléter</b>, '}${esc(c.code_postal || '')} ${esc(c.ville)}, ${esc(c.pays_residence)}</dd>
             <dt>Langue</dt><dd>${{ fr: 'Français', ar: 'Darija', en: 'Anglais' }[c.langue] || c.langue}</dd>
             <dt>Démarrage immédiat</dt><dd>${c.demarrage_immediat ? 'Oui, demandé' : 'Non (délai de 14 jours)'}</dd>
           </dl></div>
@@ -217,6 +217,12 @@
           <div class="panel"><h2>Documents</h2><ul class="files">${files}</ul>
             <div class="f" style="margin-top:12px"><label for="x-up">Ajouter un livrable (PDF, image, Word)</label><input id="x-up" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx"></div></div>
           <div class="panel"><h2>Paiements</h2><ul style="margin:0;padding-inline-start:18px;font-size:14px">${pays}</ul></div>
+          <div class="panel"><h2>Apporteur d'affaires</h2>
+            <p class="hint" style="margin:0 0 10px">${c.source === 'apporteur' ? 'Dossier ouvert par l’apporteur pendant l’appel.' : c.source === 'site_code' ? 'Le client a commandé sur le site avec le code de l’apporteur.' : 'Commande passée directement sur le site.'}${c.source === 'apporteur' ? (c.finalise_le ? ` Complété par le client le ${fdate(c.finalise_le, true)}.` : ' <b>Pas encore complété par le client</b> (adresse, passeport, CGV).') : ''}</p>
+            <div class="f"><label for="x-ap">Apporteur</label><select id="x-ap"><option value="">— Aucun —</option>${(d.apporteurs || []).map(a => `<option value="${a.id}" ${d.apporteur && d.apporteur.id === a.id ? 'selected' : ''}>${esc(a.prenom)} ${esc(a.nom)} (${esc(a.code)})</option>`).join('')}</select></div>
+            ${(d.commissions || []).length ? `<ul style="margin:10px 0 0;padding-inline-start:18px;font-size:14px">${d.commissions.map(k => `<li>${k.type === 'itin' ? 'ITIN' : 'Formule'} : ${Number(k.montant_dh).toLocaleString('fr-FR')} DH · ${k.statut === 'payee' ? 'payée le ' + fdate(k.payee_le) : k.statut === 'annulee' ? 'annulée' : 'à verser le ' + fdate(k.echeance)}</li>`).join('')}</ul>` : ''}
+            ${d.apporteur ? `<p style="margin:10px 0 0"><a href="#ap/${d.apporteur.id}">Voir la fiche de ${esc(d.apporteur.prenom)} →</a></p>` : ''}
+          </div>
         </div>
       </div>
       <dialog id="ss4-dlg"></dialog>`;
@@ -251,6 +257,10 @@
         if (!r.ok) throw new Error('envoi');
         toast('Document ajouté'); loadDossier(c.reference);
       } catch (e) { toast('Erreur : ' + e.message); }
+    });
+    $('#x-ap').addEventListener('change', async (ev) => {
+      try { await api('attribuer', { reference: c.reference, apporteur_id: ev.target.value }); toast('Apporteur mis à jour'); loadDossier(c.reference); }
+      catch (e) { toast('Erreur : ' + e.message); }
     });
     const ss4Btn = $('[data-ss4]'); if (ss4Btn) ss4Btn.addEventListener('click', () => openSS4(c));
   }
@@ -479,6 +489,131 @@ Si tout vous convient, envoyez-moi une copie de votre CIN, vos nom et prénom, v
     });
   }
 
+  // ---------------- Gestion des apporteurs (liste, fiche, commissions, documents) ----------------
+  const dhf = (n) => Number(n || 0).toLocaleString('fr-FR') + ' DH';
+  async function loadApList() {
+    const d = await api('ap_liste');
+    const tb = $('#ap-rows');
+    tb.innerHTML = d.apporteurs.length ? d.apporteurs.map(a => `<tr>
+      <td><a href="#ap/${a.id}">${esc(a.prenom)} ${esc(a.nom)}</a><span class="sub">${esc(a.code)}${a.actif ? '' : ' · désactivé'} · depuis le ${fdate(a.date_debut)}${a.derniere_connexion ? ' · vu ' + fdate(a.derniere_connexion, true) : ' · jamais connecté'}</span></td>
+      <td>${a.clients}<span class="sub">${a.payes} payé(s)</span></td>
+      <td><b>${dhf(a.a_verser_dh)}</b></td><td>${dhf(a.du_dh)}</td><td>${dhf(a.paye_dh)}</td></tr>`).join('')
+      : '<tr><td colspan="5" class="empty">Aucun apporteur. Cliquez sur « + Nouvel apporteur ».</td></tr>';
+  }
+  const AP_F = [
+    ['civilite', 'Civilité', 'select:|Mme|M.'], ['prenom', 'Prénom *'], ['nom', 'Nom *'], ['telephone', 'Téléphone WhatsApp'], ['email', 'E-mail (reçoit les alertes de paiement)'],
+    ['cin', 'N° CIN / passeport'], ['date_naissance', 'Date de naissance', 'date'], ['lieu_naissance', 'Lieu de naissance'], ['adresse', 'Adresse'], ['ville', 'Ville'],
+    ['statut_juridique', 'Statut (ex. auto-entrepreneur)'], ['if_ice', 'IF / ICE'], ['mode_paiement', 'Paiement', 'select:|Virement bancaire|Cash Plus|Autre'], ['rib', 'RIB ou n° Cash Plus'],
+    ['date_debut', 'Date de début du contrat *', 'date'],
+  ];
+  function apForm(a = {}) {
+    const c = a.commissions || { basic: 750, ultimate: 1700, ultimate_launch: 2600, itin: 0 };
+    const field = ([k, l, ty]) => {
+      const v = a[k] == null ? (k === 'date_debut' ? new Date().toISOString().slice(0, 10) : '') : String(a[k]).slice(0, ty === 'date' ? 10 : 400);
+      if (ty && ty.startsWith('select:')) return `<div class="f"><label for="ap-${k}">${l}</label><select id="ap-${k}" data-k="${k}">${ty.slice(7).split('|').map(o => `<option value="${esc(o)}" ${o === v ? 'selected' : ''}>${esc(o || '—')}</option>`).join('')}</select></div>`;
+      return `<div class="f"><label for="ap-${k}">${l}</label><input id="ap-${k}" data-k="${k}" type="${ty || 'text'}" value="${esc(v)}"></div>`;
+    };
+    return `<div class="d-fields ap-grid">${AP_F.map(field).join('')}</div>
+      <h3 style="margin:18px 0 8px;font-size:16px">Barème de commission (DH par contrat payé)</h3>
+      <div class="d-fields ap-grid">${[['basic', 'Basic'], ['ultimate', 'Ultimate'], ['ultimate_launch', 'Ultimate Launch'], ['itin', 'Option ITIN']].map(([k, l]) => `<div class="f"><label for="apc-${k}">${l}</label><input id="apc-${k}" data-c="${k}" type="number" min="0" step="50" value="${Number(c[k] || 0)}"></div>`).join('')}</div>
+      <div class="f" style="margin-top:12px"><label for="ap-notes">Notes internes</label><textarea id="ap-notes" data-k="notes">${esc(a.notes || '')}</textarea></div>`;
+  }
+  const apValues = () => {
+    const o = {}; $$('#ap-fiche [data-k]').forEach(i => { o[i.dataset.k] = i.value; });
+    o.commissions = {}; $$('#ap-fiche [data-c]').forEach(i => { o.commissions[i.dataset.c] = Number(i.value) || 0; });
+    return o;
+  };
+  function showAcces(code, mdp, prenom) {
+    const msg = `Bonjour ${prenom},\n\nVoici vos accès à votre espace apporteur LLC Facile :\n👉 https://llcfacile.com/espace-apporteur\nCode : ${code}\nMot de passe : ${mdp}\n\nDans votre espace, vous pouvez inscrire un client pendant l'appel (il reçoit son lien de paiement par e-mail et WhatsApp), suivre vos clients et vos commissions, et retrouver vos documents.\n\nGardez votre mot de passe pour vous. Votre code, lui, peut être donné aux clients : ils le saisissent dans le formulaire du site.` + SIGN;
+    const box = document.createElement('div'); box.className = 'panel'; box.style.borderColor = '#E8A33D';
+    box.innerHTML = `<h2>Accès de l'apporteur</h2><p>Code : <b dir="ltr">${esc(code)}</b> · Mot de passe : <b dir="ltr">${esc(mdp)}</b></p><p class="hint">Le mot de passe ne sera plus affiché : envoyez-le maintenant.</p><div class="msg-body">${esc(msg)}</div><button type="button" class="btn btn-gold" style="margin-top:10px">Copier le message</button>`;
+    box.querySelector('button').addEventListener('click', async () => { try { await navigator.clipboard.writeText(msg); toast('Message copié'); } catch (e) { toast('Copie impossible'); } });
+    $('#ap-fiche').prepend(box);
+  }
+  async function loadAp(id) {
+    const box = $('#ap-fiche');
+    if (id === 'nouveau') {
+      box.innerHTML = `<h1>Nouvel apporteur</h1><p class="hint">Remplissez avec les infos de sa CIN. Le code et le mot de passe sont créés automatiquement.</p><div class="panel">${apForm()}<button type="button" class="btn btn-gold" id="ap-create" style="margin-top:14px">Créer l'apporteur</button></div>`;
+      $('#ap-create').addEventListener('click', async () => {
+        const v = apValues(); if (!v.prenom || !v.nom) return toast('Prénom et nom obligatoires');
+        try { const d = await api('ap_creer', v); location.hash = 'ap/' + d.id; setTimeout(() => showAcces(d.code, d.mdp, v.prenom), 600); toast('Apporteur créé : ' + d.code); }
+        catch (e) { toast('Erreur : ' + e.message); }
+      });
+      return;
+    }
+    const d = await api('ap_detail', { id });
+    const a = d.apporteur;
+    const today = new Date().toISOString().slice(0, 10);
+    const due = d.commissions.filter(k => k.statut === 'due');
+    const aVerser = due.filter(k => k.echeance && k.echeance.slice(0, 10) <= today);
+    const etat = (c) => c.statut === 'annulee' ? 'Annulé' : c.paye_le ? 'Payé' + (c.itin_paye_le ? ' + ITIN' : '') : c.finalise_le ? 'Complété, non payé' : 'Lien envoyé';
+    box.innerHTML = `
+      <div class="d-head"><div><h1>${esc(a.prenom)} ${esc(a.nom)}</h1><p class="meta">Code <b dir="ltr">${esc(a.code)}</b> · contrat ${esc(a.ref_contrat || '—')} · début le ${fdate(a.date_debut)} · ${a.derniere_connexion ? 'dernière connexion ' + fdate(a.derniere_connexion, true) : 'jamais connecté'}</p></div>
+      <span class="tag ${a.actif ? 't-payee' : 't-annulee'}">${a.actif ? 'Actif' : 'Désactivé'}</span></div>
+      <div class="d-grid">
+        <div>
+          <div class="panel"><h2>Commissions</h2>
+            <p class="hint">Versements tous les 15 jours à partir du ${fdate(a.date_debut)} : ${d.dates.map(x => fdate(x)).join(' · ')}. <b>À verser maintenant : ${dhf(aVerser.reduce((s, k) => s + k.montant_dh, 0))}</b></p>
+            ${d.commissions.length ? `<div class="table-wrap"><table class="admin-table"><thead><tr><th>Client</th><th>Montant (DH)</th><th>Échéance</th><th>Statut</th></tr></thead><tbody>
+            ${d.commissions.map(k => `<tr><td><a href="#d/${esc(k.reference)}">${esc(k.prenom)} ${esc(k.nom)}</a><span class="sub">${k.type === 'itin' ? 'Option ITIN' : esc(NOMS[k.formule])} · client payé le ${fdate(k.client_paye_le)}</span></td>
+              <td><input type="number" min="0" step="10" value="${k.montant_dh}" data-cm="${k.id}" style="width:100px" aria-label="Montant"></td>
+              <td><input type="date" value="${esc(k.echeance ? k.echeance.slice(0, 10) : '')}" data-ce="${k.id}" aria-label="Échéance"></td>
+              <td><select data-cs="${k.id}" aria-label="Statut"><option value="due" ${k.statut === 'due' ? 'selected' : ''}>À verser</option><option value="payee" ${k.statut === 'payee' ? 'selected' : ''}>Payée</option><option value="annulee" ${k.statut === 'annulee' ? 'selected' : ''}>Annulée</option></select>
+              <span class="sub">${k.statut === 'payee' ? 'le ' + fdate(k.payee_le) + (k.mode ? ' · ' + esc(k.mode) : '') : ''}${k.note ? ' · ' + esc(k.note) : ''}</span></td></tr>`).join('')}
+            </tbody></table></div>` : '<p class="hint">Aucune commission pour l’instant : elles se créent toutes seules quand un client de cet apporteur paie.</p>'}
+          </div>
+          <div class="panel"><h2>Clients (${d.clients.length})</h2>
+            ${d.clients.length ? `<ul class="files">${d.clients.map(c => `<li><span><a href="#d/${esc(c.reference)}">${esc(c.prenom)} ${esc(c.nom)}</a><br><span class="k">${esc(c.reference)} · ${esc(NOMS[c.formule])}${c.option_itin ? ' + ITIN' : ''} · ${fdate(c.created_at)} · ${c.source === 'site_code' ? 'via son code' : 'inscrit par lui'}</span></span><span>${etat(c)}</span></li>`).join('')}</ul>` : '<p class="hint">Aucun client.</p>'}
+          </div>
+          <div class="panel"><h2>Documents de l'apporteur</h2>
+            <p class="hint">Contrat signé, kit de démarrage, relevés… Ils apparaissent dans son espace, rubrique « Mes documents ».</p>
+            <ul class="files">${d.documents.map(f => `<li><span>${esc(f.nom)}<br><span class="k">${fdate(f.date, true)}</span></span><span><button type="button" class="btn-link" data-apdoc="${esc(f.path)}">Ouvrir</button> · <button type="button" class="btn-link" data-apdel="${esc(f.path)}">Retirer</button></span></li>`).join('') || '<li>Aucun document.</li>'}</ul>
+            <div class="f" style="margin-top:12px"><label for="ap-up">Ajouter un document (PDF, image, Word, Excel)</label><input id="ap-up" type="file" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xlsx"></div>
+          </div>
+        </div>
+        <div>
+          <div class="panel"><h2>Accès</h2>
+            <p class="hint">Espace : llcfacile.com/espace-apporteur · lien client : llcfacile.com/commander?code=${esc(a.code)}</p>
+            <div class="row" style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="btn btn-navy" id="ap-reset">Nouveau mot de passe</button>
+            <button type="button" class="btn btn-line" id="ap-toggle">${a.actif ? 'Désactiver l’accès' : 'Réactiver l’accès'}</button></div>
+          </div>
+          <div class="panel"><h2>Fiche</h2>${apForm(a)}<button type="button" class="btn btn-gold" id="ap-save" style="margin-top:14px">Enregistrer</button></div>
+        </div>
+      </div>`;
+    $('#ap-save').addEventListener('click', async () => { try { await api('ap_maj', { id, ...apValues() }); toast('Fiche enregistrée'); loadAp(id); } catch (e) { toast('Erreur : ' + e.message); } });
+    $('#ap-toggle').addEventListener('click', async () => { try { await api('ap_maj', { id, actif: !a.actif }); toast(a.actif ? 'Accès désactivé' : 'Accès réactivé'); loadAp(id); } catch (e) { toast('Erreur : ' + e.message); } });
+    $('#ap-reset').addEventListener('click', async () => {
+      if (!confirm('Créer un nouveau mot de passe ? L’ancien ne marchera plus.')) return;
+      try { const r = await api('ap_mdp', { id }); showAcces(a.code, r.mdp, a.prenom); window.scrollTo(0, 0); } catch (e) { toast('Erreur : ' + e.message); }
+    });
+    const comMaj = async (id2, data) => { try { await api('com_maj', { id: id2, ...data }); toast('Commission mise à jour'); loadAp(id); } catch (e) { toast('Erreur : ' + e.message); } };
+    $$('[data-cm]').forEach(i => i.addEventListener('change', () => comMaj(i.dataset.cm, { montant_dh: i.value })));
+    $$('[data-ce]').forEach(i => i.addEventListener('change', () => comMaj(i.dataset.ce, { echeance: i.value })));
+    $$('[data-cs]').forEach(i => i.addEventListener('change', () => {
+      const extra = {};
+      if (i.value === 'payee') { const m = prompt('Payée comment ? (ex. virement, Cash Plus)', a.mode_paiement || 'Virement'); if (m === null) { i.value = 'due'; return; } extra.mode = m; }
+      comMaj(i.dataset.cs, { statut: i.value, ...extra });
+    }));
+    $$('[data-apdoc]').forEach(b => b.addEventListener('click', async () => {
+      const w = window.open('', '_blank');
+      try { const r = await api('ap_doc_lien', { path: b.dataset.apdoc }); if (w) w.location = r.url; else location.href = r.url; } catch (e) { if (w) w.close(); toast('Erreur : ' + e.message); }
+    }));
+    $$('[data-apdel]').forEach(b => b.addEventListener('click', async () => {
+      if (!confirm('Retirer ce document de l’espace de l’apporteur ?')) return;
+      try { await api('ap_doc_suppr', { path: b.dataset.apdel }); toast('Document retiré'); loadAp(id); } catch (e) { toast('Erreur : ' + e.message); }
+    }));
+    $('#ap-up').addEventListener('change', async (ev) => {
+      const f = ev.target.files[0]; if (!f) return;
+      if (f.size > 10 * 1024 * 1024) return toast('Fichier trop lourd (10 Mo max)');
+      try {
+        const r = await api('ap_doc_depot', { id, nom: f.name });
+        const up = await fetch(r.url, { method: 'PUT', headers: { 'content-type': f.type || 'application/octet-stream', 'x-upsert': 'true' }, body: f });
+        if (!up.ok) throw new Error('envoi');
+        toast('Document ajouté'); loadAp(id);
+      } catch (e) { toast('Erreur : ' + e.message); }
+    });
+  }
+
   // ---------------- Navigation ----------------
   async function route() {
     const h = location.hash.slice(1) || 'dossiers';
@@ -486,7 +621,8 @@ Si tout vous convient, envoyez-moi une copie de votre CIN, vos nom et prénom, v
       if (h.startsWith('d/')) { show('v-dossier'); setNav(''); await loadDossier(h.slice(2)); }
       else if (h === 'messages') { show('v-messages'); setNav('messages'); await loadMessages(); }
       else if (h === 'chat') { show('v-chat'); setNav('chat'); await loadChat(); }
-      else if (h === 'apporteurs') { show('v-apporteurs'); setNav('apporteurs'); renderApporteurs(); }
+      else if (h === 'apporteurs') { show('v-apporteurs'); setNav('apporteurs'); renderApporteurs(); await loadApList(); }
+      else if (h.startsWith('ap/')) { show('v-ap'); setNav('apporteurs'); $('#ap-fiche').innerHTML = '<p class="loading">Chargement…</p>'; await loadAp(h.slice(3)); }
       else if (h === 'stats') { show('v-stats'); setNav('stats'); await loadStats(); clearInterval(stTimer); stTimer = setInterval(refreshLive, 15000); }
       else { show('v-dossiers'); setNav('dossiers'); await loadList(); }
       window.scrollTo(0, 0);
