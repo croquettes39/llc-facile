@@ -2,7 +2,7 @@
   "cleanUrls": true,
   "headers": [
     {
-      "source": "/admin/:path*",
+      "source": "/admin(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -15,7 +15,7 @@
       ]
     },
     {
-      "source": "/admin",
+      "source": "/espace-apporteur(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -24,16 +24,7 @@
       ]
     },
     {
-      "source": "/espace-apporteur",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/(ar/finaliser|en/finalize|finaliser)",
+      "source": "/(finaliser|ar/finaliser|en/finalize)(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
