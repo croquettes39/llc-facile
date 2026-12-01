@@ -114,3 +114,4 @@ dialog::backdrop{background:rgba(11,26,51,.5)}
 #v-ap .admin-table input,#v-ap .admin-table select{min-height:40px;padding:6px 8px;border:1px solid #D5D0C6;border-radius:8px;font:inherit}
 
 .doc-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.ct-badge{font-size:12px;font-weight:700;border-radius:20px;padding:3px 10px}.ct-badge.ok{background:#E3F4E8;color:#1E6B3A}.ct-badge.wait{background:#FBF0D6;color:#8A6514}

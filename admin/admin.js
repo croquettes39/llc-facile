@@ -614,6 +614,33 @@ Si tout vous convient, envoyez-moi une copie de votre CIN, vos nom et prénom, v
     });
   }
 
+  // ---------------- Contrats (une page rien que pour eux) ----------------
+  async function loadContrats() {
+    const box = $('#ct-list');
+    const d = await api('ap_liste');
+    if (!d.apporteurs.length) { box.innerHTML = '<p class="empty">Aucun apporteur pour l’instant.</p>'; return; }
+    const fiches = await Promise.all(d.apporteurs.map(a => api('ap_detail', { id: a.id }).then(x => ({ a, docs: (x.documents || []).filter(f => /contrat|avenant|fin-de/i.test(f.nom)) })).catch(() => ({ a, docs: [] }))));
+    box.innerHTML = fiches.map(({ a, docs }) => `<div class="item"><div class="top-line"><b>${esc(a.prenom)} ${esc(a.nom)}</b><span class="ct-badge ${docs.length ? 'ok' : 'wait'}">${docs.length ? 'Contrat déposé' : 'Contrat à déposer'}</span></div>
+      <p class="msg-body">Code ${esc(a.code)} · début le ${fdate(a.date_debut)}${a.actif ? '' : ' · désactivé'}</p>
+      <ul class="files">${docs.map(f => `<li><span>${esc(f.nom)}<br><span class="k">${fdate(f.date, true)}</span></span><button type="button" class="btn-link" data-apdoc="${esc(f.path)}">Ouvrir</button></li>`).join('') || '<li>Aucun contrat déposé.</li>'}</ul>
+      <div class="doc-btns"><label class="btn btn-gold">Déposer le contrat signé<input type="file" accept="application/pdf,image/*" data-ctup="${a.id}" hidden></label><a class="btn btn-line" href="#ap/${a.id}">Fiche de l’apporteur</a></div></div>`).join('');
+    $$('#ct-list [data-apdoc]').forEach(b => b.addEventListener('click', async () => {
+      const w = window.open('', '_blank');
+      try { const r = await api('ap_doc_lien', { path: b.dataset.apdoc }); if (w) w.location = r.url; else location.href = r.url; } catch (e) { if (w) w.close(); toast('Erreur : ' + e.message); }
+    }));
+    $$('#ct-list [data-ctup]').forEach(i => i.addEventListener('change', async (ev) => {
+      const f = ev.target.files[0]; if (!f) return;
+      if (f.size > 10 * 1024 * 1024) return toast('Fichier trop lourd (10 Mo max)');
+      const nom = /contrat/i.test(f.name) ? f.name : 'Contrat-signe-' + f.name;
+      try {
+        const r = await api('ap_doc_depot', { id: i.dataset.ctup, nom });
+        const up = await fetch(r.url, { method: 'PUT', headers: { 'content-type': f.type || 'application/octet-stream', 'x-upsert': 'true' }, body: f });
+        if (!up.ok) throw new Error('envoi');
+        toast('Contrat déposé'); loadContrats();
+      } catch (e) { toast('Erreur : ' + e.message); }
+    }));
+  }
+
   // ---------------- Documents (tout au même endroit) ----------------
   async function loadDocs() {
     const box = $('#docs-ap');
@@ -636,6 +663,7 @@ Si tout vous convient, envoyez-moi une copie de votre CIN, vos nom et prénom, v
       if (h.startsWith('d/')) { show('v-dossier'); setNav(''); await loadDossier(h.slice(2)); }
       else if (h === 'messages') { show('v-messages'); setNav('messages'); await loadMessages(); }
       else if (h === 'chat') { show('v-chat'); setNav('chat'); await loadChat(); }
+      else if (h === 'contrats') { show('v-contrats'); setNav('contrats'); await loadContrats(); }
       else if (h === 'documents') { show('v-documents'); setNav('documents'); await loadDocs(); }
       else if (h === 'apporteurs') { show('v-apporteurs'); setNav('apporteurs'); renderApporteurs(); await loadApList(); }
       else if (h.startsWith('ap/')) { show('v-ap'); setNav('apporteurs'); $('#ap-fiche').innerHTML = '<p class="loading">Chargement…</p>'; await loadAp(h.slice(3)); }

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=5">
-<link rel="stylesheet" href="/admin/admin.css?v=6">
+<link rel="stylesheet" href="/admin/admin.css?v=7">
 </head>
 <body>
 <header class="top">
@@ -24,6 +24,7 @@
       <a href="#messages" data-view="messages">Messages <span class="count" id="msg-count" hidden></span></a>
       <a href="#chat" data-view="chat">Questions à Léa</a>
       <a href="#apporteurs" data-view="apporteurs">Apporteurs</a>
+      <a href="#contrats" data-view="contrats">Contrats</a>
       <a href="#documents" data-view="documents">Documents</a>
       <a href="/" target="_blank" rel="noopener">Voir le site</a>
       <button type="button" class="btn-link" id="logout">Se déconnecter</button>
@@ -140,6 +141,22 @@
     </div>
   </section>
 
+  <!-- Contrats -->
+  <section id="v-contrats" hidden>
+    <h1>Contrats</h1>
+    <p class="hint">Les contrats de vos apporteurs d'affaires. Déposez ici le contrat signé de chacun : il est rangé dans sa fiche et visible dans son espace.</p>
+    <div class="panel">
+      <h2>Contrats des apporteurs</h2>
+      <div id="ct-list" class="stack-list"><p class="loading">Chargement…</p></div>
+    </div>
+    <div class="panel">
+      <h2>Modèle</h2>
+      <div class="stack-list">
+        <div class="item"><div class="top-line"><b>Contrat type d'apporteur d'affaires</b><span>PDF · sans nom ni dates</span></div><p class="msg-body">À envoyer aux candidats pour lecture, avant le contrat personnalisé.</p><div class="doc-btns"><a class="btn btn-gold" href="/admin/documents/Contrat-type-apporteur-affaires.pdf" target="_blank" rel="noopener">Ouvrir</a><a class="btn btn-line" href="/admin/documents/Contrat-type-apporteur-affaires.pdf" download>Télécharger</a></div></div>
+      </div>
+    </div>
+  </section>
+
   <!-- Documents : tout au même endroit -->
   <section id="v-documents" hidden>
     <h1>Documents</h1>
@@ -180,7 +197,7 @@
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
-<script src="/admin/admin.js?v=8" defer></script>
+<script src="/admin/admin.js?v=9" defer></script>
 
 </body>
 </html>

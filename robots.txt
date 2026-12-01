@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /
-Disallow: /admin/
+Disallow: /admin
+Disallow: /espace-apporteur
+Disallow: /finaliser
+Disallow: /ar/finaliser
+Disallow: /en/finalize
 
 Sitemap: https://llcfacile.com/sitemap.xml
