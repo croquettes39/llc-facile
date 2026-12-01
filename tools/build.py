@@ -532,7 +532,7 @@ def p_partners(lang):
     role = [
         ("Appeler les contacts", "Vous téléphonez aux contacts de la liste que nous vous donnons : agences web, freelances, boutiques en ligne, petites entreprises."),
         ("Présenter l'offre", "Avec le script fourni, vous expliquez simplement ce qu'apporte une LLC : Stripe, PayPal, compte bancaire américain."),
-        ("Transmettre les intéressés", "Vous envoyez les personnes intéressées vers notre WhatsApp ou le formulaire du site, avec votre code personnel."),
+        ("Inscrire le client pendant l'appel", "Depuis votre espace apporteur, vous ouvrez son dossier en deux minutes : il reçoit aussitôt son lien de paiement sur WhatsApp et par e-mail."),
         ("Suivre vos appels", "Vous notez le résultat de chaque appel : à rappeler, intéressé, client, pas intéressé."),
     ]
     role_html = "".join(f'<li class="card"><span class="num">0{n}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for n, (t, d) in enumerate(role, 1))
@@ -540,7 +540,7 @@ def p_partners(lang):
         ("doc", "Les listes de contacts", "C'est nous qui trouvons les clients à appeler. Chaque apporteur reçoit sa propre liste, renouvelée régulièrement."),
         ("star", "Des contacts chauds", "Les personnes qui laissent leur numéro après nos publicités et nos réseaux sociaux."),
         ("shield", "Script et formation", "Un script d'appel, les réponses aux questions fréquentes et une formation offerte au démarrage."),
-        ("card", "Un code à votre nom", "Un code personnel et un lien WhatsApp à votre nom : chaque contrat apporté vous est attribué."),
+        ("card", "Votre espace apporteur", "Un code et un espace personnel : vous y inscrivez vos clients et suivez leurs dossiers et vos commissions en direct."),
     ]
     give_html = "".join(f'<article class="card">{icon(i)}<h3>{e(t)}</h3><p>{e(d)}</p></article>' for i, t, d in give)
     com = [("Basic", "3 290 DH", "≈ 750 DH"), ("Ultimate", "5 390 DH", "≈ 1 700 DH"), ("Ultimate Launch", "7 590 DH", "≈ 2 600 DH")]
@@ -580,7 +580,7 @@ def p_partners(lang):
 <div class="head"><span class="kicker">Combien vous gagnez</span><h2>La moitié du bénéfice de chaque contrat</h2>
 <p class="lead">Votre commission est la moitié de ce qui reste du prix payé par le client, après les frais directs du dossier (État du Wyoming, agent enregistré, numéro américain, frais de paiement). Exemple : 5 contrats dans le mois, c'est environ 7 500 DH pour vous.</p></div>
 <div class="grid" style="align-items:stretch">{com_html}</div>
-<p class="note">Montants estimés et arrondis (1 € = 11 DH), fixés précisément dans votre contrat d'apporteur. Les gains dépendent du nombre de contrats signés ; ils ne sont pas garantis. La commission est validée après le délai de rétractation de 14 jours du client, puis payée chaque mois par virement, sur votre facture d'auto-entrepreneur.</p>
+<p class="note">Montants estimés et arrondis (1 € = 11 DH), fixés précisément dans votre contrat d'apporteur. Les gains dépendent du nombre de contrats signés ; ils ne sont pas garantis. La commission est validée après le délai de rétractation de 14 jours du client, puis versée tous les 15 jours (virement ou Cash Plus), avec un relevé détaillé.</p>
 </div></section>
 <section class="band white"><div class="wrap">
 <div class="grid grid-2">

@@ -1,0 +1,34 @@
+{
+  "civilite": "Mme",
+  "prenom": "Nadia",
+  "nom": "Benali",
+  "code": "NADIA-7K3P",
+  "ref_contrat": "AA-2026-001",
+  "date_debut": "2026-12-01",
+  "date_signature": "2026-12-01",
+  "date_naissance": "1994-05-12",
+  "lieu_naissance": "Casablanca",
+  "cin": "BE123456",
+  "adresse": "12 rue Exemple",
+  "ville": "Casablanca",
+  "telephone": "+212 6 00 00 00 00",
+  "email": "nadia@example.com",
+  "statut_juridique": "Auto-entrepreneur",
+  "if_ice": "",
+  "mode_paiement": "Virement bancaire",
+  "rib": "000 000 0000000000000000 00",
+  "commissions": {"basic": 750, "ultimate": 1700, "ultimate_launch": 2600, "itin": 0},
+
+  "releve": {
+    "date_versement": "2026-12-31",
+    "paye_jusquau": "2026-12-17",
+    "mode": "Virement bancaire",
+    "lignes": [
+      {"reference": "LLC-261203-A1B2C3", "client": "Youssef Alaoui", "formule": "ultimate", "type": "formule", "client_paye_le": "2026-12-03", "montant_dh": 1700},
+      {"reference": "LLC-261205-D4E5F6", "client": "Salma Idrissi", "formule": "basic", "type": "formule", "client_paye_le": "2026-12-05", "montant_dh": 750}
+    ]
+  },
+  "avenant": {"numero": 1, "date_effet": "2027-02-01", "commissions": {"basic": 750, "ultimate": 1700, "ultimate_launch": 2600, "itin": 500}, "autres": []},
+  "fin": {"type": "preavis_apporteur", "date_fin": "2027-06-15", "date_lettre": "2027-05-31", "commissions_restantes_dh": 2450},
+  "attestation": {"du": "2026-12-01", "au": "2027-05-31", "total_dh": 18950}
+}
