@@ -18,7 +18,7 @@
     wyobiz: ['Registre du Wyoming', 'https://wyobiz.wyo.gov/Business/FilingSearch.aspx'],
     northwest: ['Northwest', 'https://www.northwestregisteredagent.com'],
     wyagent: ['Agent enregistré 25 $', 'https://www.wyomingagents.com/registered-agent'],
-    ss4pdf: ['Formulaire SS-4 (IRS)', 'https://www.irs.gov/forms-pubs/about-form-ss-4'],
+    ss4pdf: ['Formulaire SS-4 (PDF)', '/admin/documents/Formulaire-SS-4-IRS.pdf'],
     mercury: ['Mercury', 'https://mercury.com'],
     wise: ['Wise Business', 'https://wise.com/business/'],
     stripe: ['Stripe', 'https://dashboard.stripe.com/register'],
@@ -297,7 +297,7 @@
     dlg.innerHTML = `<div class="dlg"><h2>SS-4 pré-rempli · ${esc(c.reference)}</h2>
       <p class="hint">Aide à la saisie : à vérifier avec les instructions officielles du formulaire SS-4 avant l’envoi au fax international de l’IRS (+1 304-707-9471).</p>
       <table class="ss4">${rows.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}<button type="button" class="copy" data-copy="${esc(v)}">Copier</button></td></tr>`).join('')}</table>
-      <div class="dlg-foot"><a class="btn btn-line" href="https://www.irs.gov/forms-pubs/about-form-ss-4" target="_blank" rel="noopener">Ouvrir le SS-4 ↗</a><button type="button" class="btn btn-navy" id="ss4-close">Fermer</button></div></div>`;
+      <div class="dlg-foot"><a class="btn btn-line" href="/admin/documents/Formulaire-SS-4-IRS.pdf" target="_blank" rel="noopener">Ouvrir le SS-4 (PDF)</a><a class="btn btn-line" href="/admin/documents/Formulaire-SS-4-IRS.pdf" download>Télécharger</a><button type="button" class="btn btn-navy" id="ss4-close">Fermer</button></div></div>`;
     dlg.showModal();
     $('#ss4-close').addEventListener('click', () => dlg.close());
     $$('[data-copy]', dlg).forEach(b => b.addEventListener('click', async () => {

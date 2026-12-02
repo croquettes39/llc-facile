@@ -32,5 +32,11 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/admin/documents/Formulaire-SS-4-IRS.pdf",
+      "destination": "https://www.irs.gov/pub/irs-pdf/fss4.pdf"
+    }
   ]
 }
