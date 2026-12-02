@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Procédure de A à Z – Création d'une LLC au Wyoming – LLC Facile</title>
+<style>
+@page{size:A4;margin:14mm 14mm 16mm}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;color:#0E1B2C;font-size:9.6pt;line-height:1.45}
+.cover{background:#0B1A33;color:#fff;border-radius:12px;padding:9mm 9mm 8mm;margin-bottom:6mm}
+.logo{display:flex;align-items:center;gap:7px;font-weight:700;font-size:12pt}.logo .w{color:#D4A63A}
+.cover h1{font-size:21pt;line-height:1.15;margin-top:5mm}.cover h1 span{color:#D4A63A}
+.cover p{color:#C9D2E3;margin-top:2.5mm;font-size:9.6pt}
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:1.5mm 8mm;margin-top:4mm;font-size:8.8pt;color:#E6EBF4}
+.toc b{color:#D4A63A}
+h2{font-size:13.5pt;margin:6mm 0 2.5mm;padding-bottom:1.5mm;border-bottom:2px solid #D4A63A;break-after:avoid}
+h3{font-size:10.8pt;margin:4mm 0 1.5mm;display:flex;gap:2.5mm;align-items:center;break-after:avoid}
+h3 .n{background:#D4A63A;color:#0B1A33;border-radius:50%;min-width:6.5mm;height:6.5mm;display:inline-flex;align-items:center;justify-content:center;font-size:9pt}
+.step{border:1px solid #E6DFC9;border-radius:9px;padding:3mm 4mm;margin-bottom:3mm;break-inside:avoid;background:#fff}
+.step.hl{background:#FBF8EF}
+.meta{display:flex;flex-wrap:wrap;gap:1.5mm 5mm;margin:1.5mm 0 1.5mm;font-size:8.6pt}
+.meta span{background:#F4F6FA;border-radius:5px;padding:.6mm 2mm}
+.meta .c{background:#FBF0D6;color:#6E500E;font-weight:600}
+ul{margin:1mm 0 1mm 5mm}li{margin:.7mm 0}
+a{color:#1F3F9A;text-decoration:none;font-weight:600}
+.warn{background:#FDF1EC;border-left:3px solid #C4512B;padding:2mm 3mm;border-radius:4px;margin:2mm 0;font-size:9pt}
+.tip{background:#EEF6F0;border-left:3px solid #2E7D4F;padding:2mm 3mm;border-radius:4px;margin:2mm 0;font-size:9pt}
+table{width:100%;border-collapse:collapse;font-size:8.7pt;margin:2mm 0;break-inside:avoid}
+th{background:#0B1A33;color:#fff;text-align:left;padding:1.8mm 2mm;font-weight:600}
+td{border-bottom:1px solid #E6DFC9;padding:1.6mm 2mm;vertical-align:top}
+tr:nth-child(even) td{background:#FBF8EF}
+.mono{font-family:"DejaVu Sans Mono",monospace;font-size:8.6pt}
+.small{font-size:8.2pt;color:#5A667A}
+.pb{break-before:page}
+</style></head><body>
+
+<div class="cover">
+  <div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D4A63A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 12.5l3 3 6-7"/></svg><span>LLC<span class="w">Facile</span> · document interne</span></div>
+  <h1>Procédure de A à Z<br><span>Créer une LLC au Wyoming pour un client non-résident</span></h1>
+  <p>Toutes les démarches dans l'ordre, avec pour chacune : où aller, quel formulaire, combien ça coûte, combien de temps ça prend. Mis à jour le 2 décembre 2026 : vérifier les frais sur les sites officiels avant chaque dépôt.</p>
+  <div class="toc">
+    <span><b>A.</b> Avant de commencer (le client)</span><span><b>F.</b> Encaisser : Stripe, PayPal</span>
+    <span><b>B.</b> Vérifier le nom</span><span><b>G.</b> Boutique Shopify (Launch)</span>
+    <span><b>C.</b> Créer la LLC + agent enregistré</span><span><b>H.</b> Option ITIN</span>
+    <span><b>D.</b> Documents de la société + EIN</span><span><b>I.</b> Chaque année (obligations)</span>
+    <span><b>E.</b> Numéro US et compte bancaire</span><span><b>J.</b> Contacts, liens, coûts réels</span>
+  </div>
+</div>
+
+<h2>A. Avant de commencer : ce qu'il faut du client</h2>
+<div class="step hl">
+  <ul>
+    <li><b>La fiche de renseignements remplie</b> (admin → Documents) ou la commande en ligne sur llcfacile.com/commander : identité, adresse complète, 3 noms de société, terminaison (LLC / L.L.C.), activité, associés.</li>
+    <li><b>Le passeport</b> : page photo, valide, lisible, même nom que sur la fiche. Un passeport par associé.</li>
+    <li><b>Le paiement</b> encaissé (Stripe) avant tout dépôt.</li>
+    <li><b>Une activité licite</b> et décrite clairement : la banque et Stripe la demanderont.</li>
+  </ul>
+  <div class="tip">Une seule personne = LLC à associé unique (le cas le plus simple). Plusieurs associés = obligations fiscales différentes (Form 1065), à facturer sur devis.</div>
+</div>
+
+<h2>B. Vérifier que le nom est libre</h2>
+<div class="step">
+  <h3><span class="n">1</span>Recherche sur le registre du Wyoming</h3>
+  <div class="meta"><span class="c">Gratuit</span><span>2 minutes</span><span>En ligne</span></div>
+  <ul>
+    <li>Aller sur <a href="https://wyobiz.wyo.gov">wyobiz.wyo.gov</a> → <b>Business Entity Search</b> (aucun compte nécessaire).</li>
+    <li>Taper seulement le cœur du nom, <b>sans « LLC »</b>, et cocher <b>« Contains »</b> pour voir aussi les noms proches. Tester aussi le singulier / pluriel.</li>
+    <li>Garder le premier des 3 noms qui est libre, le noter dans « Nom retenu » du dossier.</li>
+  </ul>
+  <div class="warn">Un nom libre aujourd'hui peut être pris demain : déposer la LLC dans la foulée. La réservation de nom (60 $, 120 jours, par courrier) est inutile si on dépose tout de suite.</div>
+</div>
+
+<h2>C. Créer la LLC et nommer l'agent enregistré</h2>
+<div class="step hl">
+  <h3><span class="n">2</span>Commander la création chez Northwest Registered Agent (méthode LLC Facile)</h3>
+  <div class="meta"><span class="c">39 $ + 100 $ de frais d'État</span><span>1 à 3 jours ouvrés en ligne</span><span>Agent enregistré offert la 1<sup>re</sup> année</span></div>
+  <ul>
+    <li>Site : <a href="https://www.northwestregisteredagent.com">northwestregisteredagent.com</a> → Wyoming LLC.</li>
+    <li>Northwest dépose les <b>Articles of Organization</b> auprès de l'État et devient <b>l'agent enregistré</b> (adresse physique obligatoire au Wyoming, qui reçoit le courrier officiel).</li>
+    <li>À saisir : nom retenu + terminaison, adresse du client, nom du ou des associés, e-mail.</li>
+    <li>Ensuite : agent enregistré à <b>125 $ / an</b> à partir de la 2<sup>e</sup> année (prix Northwest).</li>
+  </ul>
+  <div class="tip">Le Wyoming n'exige pas les noms des membres sur les Articles : avec l'agent enregistré, le client reste discret dans le registre public.</div>
+</div>
+<div class="step">
+  <h3><span class="n">2bis</span>Autre possibilité : déposer soi-même sur WyoBiz</h3>
+  <div class="meta"><span class="c">100 $ + 2,4 % de frais de carte (min. 1 $)</span><span>En ligne ou par courrier</span></div>
+  <ul>
+    <li>Formulaire : <b>Articles of Organization</b> sur <a href="https://wyobiz.wyo.gov">wyobiz.wyo.gov</a> (Online Services) ou sur papier.</li>
+    <li>Il faut <b>quand même un agent enregistré</b> au Wyoming (Northwest ou autre). Les noms commençant par « A » doivent être déposés sur papier.</li>
+  </ul>
+</div>
+
+<h2>D. Les documents de la société et l'EIN</h2>
+<div class="step">
+  <h3><span class="n">3</span>Recevoir les statuts (Articles of Organization)</h3>
+  <ul>
+    <li>Northwest envoie le PDF des Articles validés par l'État. <b>Noter la date de création</b> : elle fixe la date du rapport annuel.</li>
+    <li>Déposer le PDF dans « Documents » du dossier client (admin).</li>
+  </ul>
+</div>
+<div class="step">
+  <h3><span class="n">4</span>Faire signer l'Operating Agreement</h3>
+  <div class="meta"><span class="c">Gratuit (modèle Northwest)</span><span>Document interne, non déposé à l'État</span></div>
+  <ul><li>C'est le règlement intérieur de la LLC (qui possède quoi, qui gère). La banque le demandera. Le faire signer et le ranger dans le dossier.</li></ul>
+</div>
+<div class="step hl">
+  <h3><span class="n">5</span>Obtenir l'EIN (numéro fiscal de la société) auprès de l'IRS</h3>
+  <div class="meta"><span class="c">Gratuit</span><span>Formulaire SS-4</span><span>Pas en ligne pour un non-résident</span></div>
+  <ul>
+    <li>Formulaire et notice : <a href="https://www.irs.gov/forms-pubs/about-form-ss-4">irs.gov/forms-pubs/about-form-ss-4</a> (l'aide « SS-4 pré-rempli » est dans le dossier client de l'admin).</li>
+    <li>Sur la ligne du numéro SSN/ITIN du responsable : écrire <b>« Foreign »</b> si le client n'en a pas.</li>
+    <li>L'IRS ne délivre qu'<b>un EIN par jour</b> et par responsable. Une seule méthode par client.</li>
+  </ul>
+  <table>
+    <tr><th>Méthode</th><th>Où</th><th>Délai</th></tr>
+    <tr><td><b>Fax</b> (méthode LLC Facile)</td><td class="mono">+1 304-707-9471</td><td>≈ 4 jours ouvrés si on indique un n° de fax de retour</td></tr>
+    <tr><td><b>Téléphone</b> (réservé aux étrangers)</td><td class="mono">+1 267-941-1099</td><td>EIN donné pendant l'appel · lun–ven, 6 h–23 h heure de New York (non gratuit)</td></tr>
+    <tr><td><b>Courrier</b></td><td>Internal Revenue Service, Attn: EIN International Operation, Cincinnati, OH 45999</td><td>≈ 4 semaines</td></tr>
+  </table>
+  <div class="warn">Méfiance : l'EIN est gratuit à l'IRS. Ne jamais payer un site tiers pour l'EIN.</div>
+</div>
+
+<h2>E. Numéro américain et compte bancaire (Ultimate et Launch)</h2>
+<div class="step">
+  <h3><span class="n">6</span>Activer le numéro de téléphone US</h3>
+  <ul><li>Activer le numéro US inclus dans la formule et envoyer les accès au client. Il servira pour la banque, Stripe et PayPal.</li></ul>
+</div>
+<div class="step hl">
+  <h3><span class="n">7</span>Ouvrir le compte professionnel US</h3>
+  <div class="meta"><span>Mercury · Wise Business</span><span>100 % en ligne</span><span class="c">Ouverture jamais garantie</span></div>
+  <ul>
+    <li><a href="https://mercury.com">mercury.com</a> : la société doit être formée aux États-Unis ; pas besoin d'être citoyen ni résident américain.</li>
+    <li><a href="https://wise.com/business/">wise.com/business</a> : solution de secours ou complément (comptes en USD et EUR).</li>
+    <li>Pièces à préparer : Articles of Organization, lettre EIN de l'IRS, Operating Agreement, passeport, description claire de l'activité (et site / réseaux du client).</li>
+    <li>Le client valide son identité dans l'application (selfie + passeport) : lui dire de le faire tout de suite.</li>
+  </ul>
+  <div class="warn">Les banques en ligne ont durci leurs règles pour les non-résidents ; certaines demandent une vraie adresse aux USA et refusent l'adresse de l'agent enregistré. Vérifier leurs conditions au moment de la demande et ne jamais promettre l'ouverture au client.</div>
+</div>
+
+<h2>F. Encaisser : Stripe et PayPal</h2>
+<div class="step">
+  <h3><span class="n">8</span>Activer Stripe (compte US)</h3>
+  <ul>
+    <li><a href="https://dashboard.stripe.com/register">dashboard.stripe.com/register</a> : compte au nom de la LLC, relié au compte bancaire US.</li>
+    <li>Stripe vérifie le nom légal, le type de société (LLC), l'EIN, l'adresse, et peut demander un SSN ou un <b>ITIN</b> pour le dirigeant, ainsi que des documents officiels.</li>
+    <li>Renseigner le site ou les réseaux du client et une description précise de ce qu'il vend.</li>
+  </ul>
+</div>
+<div class="step">
+  <h3><span class="n">9</span>Ouvrir PayPal Business</h3>
+  <ul><li><a href="https://www.paypal.com/business">paypal.com/business</a> : compte professionnel au nom de la LLC, relié au compte US.</li></ul>
+</div>
+
+<h2>G. Boutique Shopify (formule Ultimate Launch)</h2>
+<div class="step">
+  <h3><span class="n">10</span>Créer et lancer la boutique</h3>
+  <ul>
+    <li><a href="https://www.shopify.com">shopify.com</a> : thème, pages, mentions légales, premiers produits du client.</li>
+    <li>Brancher Stripe et PayPal, faire une commande test puis la rembourser, et mettre en ligne.</li>
+    <li>Shopify Payments n'est pas inclus et n'est jamais promis : il peut exiger un ITIN.</li>
+  </ul>
+</div>
+
+<h2>H. Option ITIN (numéro fiscal personnel du client)</h2>
+<div class="step hl">
+  <h3><span class="n">11</span>Demande d'ITIN – formulaire W-7</h3>
+  <div class="meta"><span>Formulaire W-7</span><span>≈ 11 semaines de traitement IRS</span><span class="c">Acceptation non garantie</span></div>
+  <ul>
+    <li>Formulaire : <a href="https://www.irs.gov/forms-pubs/about-form-w-7">irs.gov/forms-pubs/about-form-w-7</a>.</li>
+    <li>Le passeport doit être envoyé <b>en original</b> ou en <b>copie certifiée par l'autorité qui l'a délivré</b>. Une copie simplement légalisée chez un notaire est refusée.</li>
+    <li>Plus simple : passer par un <b>Certifying Acceptance Agent (CAA)</b> agréé par l'IRS, qui certifie le passeport : le client n'envoie pas son original. Liste officielle sur <a href="https://www.irs.gov/individuals/international-taxpayers/acceptance-agent-program">irs.gov (Acceptance Agent Program)</a>.</li>
+    <li>Noter la date d'envoi dans le dossier et prévenir le client du délai.</li>
+  </ul>
+</div>
+
+<h2>I. Chaque année : les obligations à ne pas rater</h2>
+<table>
+  <tr><th style="width:24%">Quoi</th><th style="width:20%">Quand</th><th style="width:20%">Combien</th><th>Où / comment</th></tr>
+  <tr><td><b>Rapport annuel du Wyoming</b> (Annual Report + License Tax)</td><td>Le 1<sup>er</sup> jour du mois anniversaire de la création</td><td>60 $ minimum (+ ≈ 2,25 $ de frais en ligne)</td><td><a href="https://wyobiz.wyo.gov">wyobiz.wyo.gov</a> → Annual Report, avec le Filing ID de la LLC. L'État envoie des rappels 60, 30 et 10 jours avant.</td></tr>
+  <tr><td><b>Agent enregistré</b></td><td>À la date anniversaire</td><td>125 $ / an (Northwest)</td><td>Renouvellement chez Northwest. Sans agent, la LLC n'est plus en règle.</td></tr>
+  <tr><td><b>Form 5472 + Form 1120 « pro forma »</b> (LLC à associé unique détenue par un étranger)</td><td>15 avril (prolongation de 6 mois possible avec le Form 7004)</td><td>Pas d'impôt à payer : déclaration d'information</td><td>Écrire « Foreign-owned U.S. DE » en haut du 1120. <b>Pas de dépôt en ligne</b> : fax <span class="mono">+1 855-887-7737</span> ou courrier : Internal Revenue Service, 1973 Rulon White Blvd, M/S 6112, Attn: PIN Unit, Ogden, UT 84201.</td></tr>
+  <tr><td><b>LLC à plusieurs associés</b></td><td>15 mars (calendrier civil)</td><td>Sur devis (comptable partenaire)</td><td>Form 1065 à la place du 5472 / 1120. Toujours passer par le comptable partenaire.</td></tr>
+</table>
+<div class="warn"><b>Form 5472 : obligatoire même si la LLC n'a eu aucune activité.</b> L'oubli peut coûter <b>25 000 $ de pénalité</b> par formulaire et par an. C'est le service « maintenance annuelle » (290 €) : programmer le rappel 11 mois après la création.</div>
+<div class="warn"><b>Rapport annuel en retard :</b> la LLC est en défaut dès le lendemain du mois d'échéance et <b>dissoute par l'État 60 jours après</b>. Réactivation possible pendant 2 ans contre 100 $ + les taxes manquantes.</div>
+<div class="tip"><b>BOI / FinCEN :</b> depuis la règle finale du 11 août 2026 (en vigueur le 14 août 2026), les sociétés américaines, y compris une LLC du Wyoming détenue par un étranger, n'ont plus de déclaration BOI à faire. Méfiance face aux courriers qui demandent un paiement « FinCEN ».</div>
+
+<h2>J. Contacts, liens et coûts réels</h2>
+<table>
+  <tr><th style="width:30%">Organisme</th><th>Contact / lien</th></tr>
+  <tr><td>Secrétariat d'État du Wyoming – Business Division</td><td><a href="https://sos.wyo.gov">sos.wyo.gov</a> · <a href="https://wyobiz.wyo.gov">wyobiz.wyo.gov</a> · tél. <span class="mono">+1 307-777-7311</span> · business@wyo.gov · 122 W 25th Street, Cheyenne, WY 82002</td></tr>
+  <tr><td>IRS – EIN pour les étrangers</td><td>tél. <span class="mono">+1 267-941-1099</span> · fax SS-4 <span class="mono">+1 304-707-9471</span> · <a href="https://www.irs.gov/businesses/employer-identification-number">irs.gov/…/employer-identification-number</a></td></tr>
+  <tr><td>IRS – Form 5472 / 1120 (LLC étrangère)</td><td>fax <span class="mono">+1 855-887-7737</span> · Ogden, UT 84201 (adresse ci-dessus) · notice : <a href="https://www.irs.gov/forms-pubs/about-form-5472">irs.gov/forms-pubs/about-form-5472</a></td></tr>
+  <tr><td>IRS – ITIN</td><td><a href="https://www.irs.gov/forms-pubs/about-form-w-7">Form W-7</a> · <a href="https://www.irs.gov/individuals/international-taxpayers/acceptance-agent-program">liste des Acceptance Agents</a></td></tr>
+  <tr><td>Agent enregistré / création</td><td><a href="https://www.northwestregisteredagent.com">northwestregisteredagent.com</a></td></tr>
+  <tr><td>Banque · paiements · boutique</td><td><a href="https://mercury.com">mercury.com</a> · <a href="https://wise.com/business/">wise.com/business</a> · <a href="https://stripe.com">stripe.com</a> · <a href="https://www.paypal.com/business">paypal.com/business</a> · <a href="https://www.shopify.com">shopify.com</a></td></tr>
+</table>
+
+<h3>Ce que coûte réellement une LLC (hors temps passé)</h3>
+<table>
+  <tr><th>Poste</th><th>1<sup>re</sup> année</th><th>Années suivantes</th></tr>
+  <tr><td>Création Northwest</td><td>39 $</td><td>–</td></tr>
+  <tr><td>Frais d'État (Articles of Organization)</td><td>100 $ (+ frais de carte éventuels)</td><td>–</td></tr>
+  <tr><td>Agent enregistré</td><td>offert</td><td>125 $ / an</td></tr>
+  <tr><td>Rapport annuel du Wyoming</td><td>–</td><td>60 $ / an (+ frais en ligne)</td></tr>
+  <tr><td>EIN · Form 5472 / 1120</td><td>gratuit (hors temps / fax)</td><td>gratuit (hors temps / fax)</td></tr>
+  <tr><td>Numéro US, abonnements éventuels (Shopify…)</td><td colspan="2">selon les services choisis</td></tr>
+</table>
+
+<h3>Calendrier type d'un dossier</h3>
+<table>
+  <tr><th>Jour</th><th>Étape</th></tr>
+  <tr><td>J0</td><td>Fiche + passeport + paiement reçus → vérification du nom → commande Northwest</td></tr>
+  <tr><td>J+1 à J+3</td><td>LLC créée, Articles reçus → Operating Agreement signé → SS-4 faxé à l'IRS</td></tr>
+  <tr><td>≈ J+7</td><td>EIN reçu → demande de compte bancaire US</td></tr>
+  <tr><td>J+10 à J+30</td><td>Banque validée → Stripe, PayPal, puis boutique (Launch)</td></tr>
+  <tr><td>Option ITIN</td><td>≈ 11 semaines après l'envoi du W-7</td></tr>
+  <tr><td>Chaque année</td><td>Rapport du Wyoming (mois anniversaire) · Form 5472 / 1120 (15 avril) · agent enregistré</td></tr>
+</table>
+<p class="small" style="margin-top:3mm">Document interne LLC Facile (Sovereignlife Immo SARL). LLC Facile est un service d'accompagnement administratif : pas de conseil juridique ou fiscal, pas de promesse d'absence d'impôt, d'ouverture de compte ou d'ITIN. Frais et numéros relevés le 2 décembre 2026 sur les sites officiels et sources spécialisées : les vérifier avant chaque dépôt.</p>
+</body></html>
