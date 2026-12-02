@@ -192,8 +192,8 @@ T["order"]["itin_pay_hint"] = 'ختاريتي ITIN: كيتخلص بوحدو، م
 
 # Page client « finaliser » — page non indexée
 T["seo"]["finalize"] = ("كمّل الملف ديالك وخلص – LLC Facile", "راجع الملف ديالك فـ LLC Facile، زيد الباسبور وخلص أونلاين بأمان.")
-T["order"]["code_ap"] = "كود المستشار (اختياري)"
-T["order"]["code_ap_hint"] = "إلا عطاك شي مستشار ديال LLC Facile كود، كتبو هنا."
+T["order"]["code_ap"] = "الكود ديال الشخص اللي عيط ليك ولا المستشار (اختياري)"
+T["order"]["code_ap_hint"] = "شي واحد من فريق LLC Facile عيط ليك ولا عطاك كود (مثلا: MEHDI-VF6G)؟ كتبو هنا."
 
 # Page « paiements » (services hors formulaire) — non indexée
 T["seo"]["services"] = ("خلص شي خدمة – الصيانة السنوية، ITIN، المحاسبة – LLC Facile", "كليان LLC Facile: خلصو أونلاين الصيانة السنوية، ITIN ولا خدمة المحاسبة.")

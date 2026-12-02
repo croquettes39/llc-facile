@@ -399,6 +399,8 @@ def p_order(lang):
 <input type="hidden" name="associes" value="[]">
 <div class="hp" aria-hidden="true"><label>Site <input type="text" name="site_url" tabindex="-1" autocomplete="off"></label></div>
 
+<div style="margin:0 0 6px;padding:16px 18px;border:2px solid #E8A33D;border-radius:14px;background:#FFF8EA">{fld("code_apporteur", o["code_ap"], hint=o["code_ap_hint"], attrs='autocomplete="off" dir="ltr" maxlength="40" style="text-transform:uppercase"')}</div>
+
 <fieldset><legend>{e(o["s_plan"])}</legend>
 <div class="toolbar" style="margin:0;align-items:center"><span class="hint">{e(o["cur_hint"])}</span>{cur_toggle(lang, light=True)}</div>
 <div class="choices">{choices}</div>
@@ -450,7 +452,6 @@ def p_order(lang):
 <input id="piece_identite" name="piece_identite" type="file" accept="image/jpeg,image/png,image/webp,image/heic,application/pdf" required aria-describedby="h-piece">
 <span class="hint" id="h-piece">{e(o["passport_hint"])}</span></div>
 {fld("message", o["message"], "textarea")}
-{fld("code_apporteur", o["code_ap"], hint=o["code_ap_hint"], attrs='autocomplete="off" dir="ltr" maxlength="40" style="text-transform:uppercase"')}
 </fieldset>
 
 <fieldset><legend>{e(o["s_ok"])}</legend>

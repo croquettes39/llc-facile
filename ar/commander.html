@@ -51,6 +51,8 @@
 <input type="hidden" name="associes" value="[]">
 <div class="hp" aria-hidden="true"><label>Site <input type="text" name="site_url" tabindex="-1" autocomplete="off"></label></div>
 
+<div style="margin:0 0 6px;padding:16px 18px;border:2px solid #E8A33D;border-radius:14px;background:#FFF8EA"><div class="f"><label for="code_apporteur">الكود ديال الشخص اللي عيط ليك ولا المستشار (اختياري)</label><input id="code_apporteur" name="code_apporteur" type="text" aria-describedby="h-code_apporteur" autocomplete="off" dir="ltr" maxlength="40" style="text-transform:uppercase"><span class="hint" id="h-code_apporteur">شي واحد من فريق LLC Facile عيط ليك ولا عطاك كود (مثلا: MEHDI-VF6G)؟ كتبو هنا.</span></div></div>
+
 <fieldset><legend>1. العرض ديالك</legend>
 <div class="toolbar" style="margin:0;align-items:center"><span class="hint">خلص ب:</span><div class="cur" role="group" aria-label="العملة"><button type="button" data-cur="EUR" aria-pressed="false">EUR €</button><button type="button" data-cur="MAD" aria-pressed="true">MAD</button><button type="button" data-cur="CHF" aria-pressed="false">CHF</button></div></div>
 <div class="choices"><label class="choice"><input type="radio" name="formule" value="basic" data-eur="299" data-mad="3290" data-chf="289" data-itin='{"EUR":249,"MAD":2690,"CHF":239}' required>
@@ -105,7 +107,6 @@
 <input id="piece_identite" name="piece_identite" type="file" accept="image/jpeg,image/png,image/webp,image/heic,application/pdf" required aria-describedby="h-piece">
 <span class="hint" id="h-piece">الصفحة اللي فيها التصويرة، واضحة. JPG، PNG ولا PDF، حتى 10 ميغا.</span></div>
 <div class="f"><label for="message">عندك شي سؤال ولا توضيح؟</label><textarea id="message" name="message" ></textarea></div>
-<div class="f"><label for="code_apporteur">كود المستشار (اختياري)</label><input id="code_apporteur" name="code_apporteur" type="text" aria-describedby="h-code_apporteur" autocomplete="off" dir="ltr" maxlength="40" style="text-transform:uppercase"><span class="hint" id="h-code_apporteur">إلا عطاك شي مستشار ديال LLC Facile كود، كتبو هنا.</span></div>
 </fieldset>
 
 <fieldset><legend>5. التأكيد</legend>

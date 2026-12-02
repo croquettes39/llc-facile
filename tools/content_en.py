@@ -192,8 +192,8 @@ T["order"]["itin_pay_hint"] = 'You chose the ITIN option: it is paid separately,
 
 # Client page "finalize" — not indexed
 T["seo"]["finalize"] = ("Complete my file and pay – LLC Facile", "Check your LLC Facile file, add your passport and pay securely online.")
-T["order"]["code_ap"] = "Advisor code (optional)"
-T["order"]["code_ap_hint"] = "If an LLC Facile advisor gave you a code, enter it here."
+T["order"]["code_ap"] = "Your business introducer or advisor code (optional)"
+T["order"]["code_ap_hint"] = "Did someone from the LLC Facile team call you or give you a code (e.g. MEHDI-VF6G)? Enter it here."
 
 # Page « paiements » (services hors formulaire) — non indexée
 T["seo"]["services"] = ("Pay for a service – annual maintenance, ITIN, accounting – LLC Facile", "LLC Facile clients: pay your annual maintenance, ITIN option or accounting service online.")
