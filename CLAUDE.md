@@ -15,6 +15,8 @@ Déployé par Vercel à chaque push sur `main`. Pour toute modification, suivre 
 ## Formulaire de commande
 - Envoie vers la fonction Supabase `llcfacile-commande` (projet `gbdjiczesmhhsrqhvrgj`, schéma `llcfacile`, table `commandes`, bucket privé `llcfacile-documents`). Ne jamais toucher au schéma `public` ni à `sovereignlife`.
 - Paiement : la fonction renvoie un lien Stripe Payment Link lu dans ses secrets `STRIPE_LINK_BASIC`, `STRIPE_LINK_ULTIMATE`, `STRIPE_LINK_ULTIMATE_LAUNCH` ; l'option ITIN a son propre lien `STRIPE_LINK_ITIN` (second bouton de paiement). Les liens sont aussi écrits dans la constante `LINKS` de la fonction. Sans lien, le client est invité à attendre le lien sur WhatsApp.
+- Après l'envoi du formulaire (commander et finaliser), le client est redirigé directement vers Stripe, sauf s'il a l'option ITIN (deux paiements : il reste sur la page avec les deux boutons).
+- Page **paiements** (`/paiements`, `/ar/paiements`, `/en/payments` ; `p_services` + `SV` dans `tools/build.py`, non indexée, hors menu) : maintenance annuelle des années suivantes (`LINK_RENEW`), ITIN seul (`LINK_ITIN`), options comptables via WhatsApp. Pas de `client_reference_id` sur ces liens (le webhook marquerait la formule payée) : le client envoie son numéro de dossier sur WhatsApp.
 - Maintenance annuelle (290 €, paiement ponctuel, pas d'abonnement) : https://buy.stripe.com/4gMeVf3sh2Ys4HWePM5J60t — envoyé chaque année par Angélica, hors formulaire ; aussi cité par Léa.
 
 ## Confirmation de paiement
