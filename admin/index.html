@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=5">
-<link rel="stylesheet" href="/admin/admin.css?v=7">
+<link rel="stylesheet" href="/admin/admin.css?v=8">
 </head>
 <body>
 <header class="top">
@@ -24,6 +24,7 @@
       <a href="#messages" data-view="messages">Messages <span class="count" id="msg-count" hidden></span></a>
       <a href="#chat" data-view="chat">Questions à Léa</a>
       <a href="#apporteurs" data-view="apporteurs">Apporteurs</a>
+      <a href="#demarches" data-view="demarches">Démarches LLC</a>
       <a href="#contrats" data-view="contrats">Contrats</a>
       <a href="#documents" data-view="documents">Documents</a>
       <a href="/" target="_blank" rel="noopener">Voir le site</a>
@@ -141,6 +142,56 @@
     </div>
   </section>
 
+  <!-- Démarches de création d'une LLC -->
+  <section id="v-demarches" hidden>
+    <h1>Démarches LLC – Wyoming</h1>
+    <p class="hint">Toutes les étapes dans l'ordre, avec le lien à cliquer et le prix. Méthode la moins chère : agent enregistré à 25 $ + dépôt soi-même sur WyoBiz. Prix relevés le 2 décembre 2026 : à revérifier au moment du paiement.</p>
+
+    <div class="dm-cost">
+      <div><span>Coût de création (le moins cher)</span><b>≈ 127 $</b><small>100 $ État + ≈ 2,40 $ carte + 25 $ agent · ≈ 1 200 DH</small></div>
+      <div><span>Ensuite, chaque année</span><b>≈ 87 $</b><small>60 $ rapport + ≈ 2,25 $ + 25 $ agent</small></div>
+      <div><span>Option Northwest</span><b>≈ 140 $</b><small>39 $ + État, agent offert 1 an, puis ≈ 187 $ / an</small></div>
+    </div>
+
+    <div class="panel">
+      <h2>Création, étape par étape</h2>
+      <div class="dm-step"><div class="dm-n">1</div><div class="dm-c"><div class="dm-h"><b>Vérifier les pièces du client</b><span class="dm-price">Gratuit</span><span class="dm-delay">5 min</span></div><p>Fiche de renseignements ou commande en ligne, passeport valide et lisible (même nom), paiement reçu, activité claire. Associés : un passeport chacun.</p><div class="doc-btns"><a class="btn btn-navy" href="#dossiers" target="_blank" rel="noopener">Voir les dossiers</a><a class="btn btn-line" href="/admin/documents/Fiche-renseignements-LLC-Facile.pdf" target="_blank" rel="noopener">Fiche à faire remplir</a></div></div></div>
+      <div class="dm-step"><div class="dm-n">2</div><div class="dm-c"><div class="dm-h"><b>Vérifier que le nom est libre</b><span class="dm-price">Gratuit</span><span class="dm-delay">2 min</span></div><p><b>Business Entity Search</b> : taper le nom <b>sans « LLC »</b>, cocher <b>« Contains »</b>, tester singulier et pluriel. Garder le 1<sup>er</sup> nom libre et déposer dans la foulée (inutile de réserver le nom : 60 $).</p><div class="doc-btns"><a class="btn btn-gold" href="https://wyobiz.wyo.gov/Business/FilingSearch.aspx" target="_blank" rel="noopener">Ouvrir WyoBiz (recherche)</a></div></div></div>
+      <div class="dm-step"><div class="dm-n">3</div><div class="dm-c"><div class="dm-h"><b>Prendre l'agent enregistré (obligatoire)</b><span class="dm-price">25 $ / an</span><span class="dm-delay">5 min</span></div><p><b>Wyoming Registered Agent Services LLC</b> (wyomingagents.com) : le moins cher, service de base. Noter <b>le nom et l'adresse de l'agent</b> : il faut les écrire dans les statuts à l'étape 4. C'est son adresse qui apparaît publiquement à la place de celle du client (LLC anonyme).</p><div class="doc-btns"><a class="btn btn-gold" href="https://www.wyomingagents.com/registered-agent" target="_blank" rel="noopener">Commander l'agent à 25 $</a></div></div></div>
+      <div class="dm-step"><div class="dm-n">4</div><div class="dm-c"><div class="dm-h"><b>Déposer les statuts (Articles of Organization)</b><span class="dm-price">100 $ + 2,4 % ≈ 102,40 $</span><span class="dm-delay">1 à 3 jours ouvrés</span></div><p>Sur WyoBiz → <b>Online Services</b> → LLC → Articles of Organization. Indiquer : nom retenu + terminaison (LLC / L.L.C.), <b>agent enregistré de l'étape 3</b>, adresse postale, e-mail. Les noms des membres <b>ne sont pas obligatoires</b> (LLC anonyme). Paiement par carte. Les noms qui commencent par « A » se déposent sur papier.</p><div class="doc-btns"><a class="btn btn-gold" href="https://wyobiz.wyo.gov" target="_blank" rel="noopener">Déposer sur WyoBiz</a><a class="btn btn-line" href="https://sos.wyo.gov" target="_blank" rel="noopener">Secrétariat d'État (formulaires)</a></div></div></div>
+      <div class="dm-step"><div class="dm-n">5</div><div class="dm-c"><div class="dm-h"><b>Statuts reçus + Operating Agreement</b><span class="dm-price">Gratuit</span><span class="dm-delay">Le jour même</span></div><p>Télécharger les Articles validés, <b>noter la date de création</b> (elle fixe la date du rapport annuel), les déposer dans le dossier client. Préparer l'Operating Agreement (règlement intérieur, non déposé à l'État), le faire signer, le ranger dans le dossier.</p><div class="doc-btns"><a class="btn btn-navy" href="#dossiers" target="_blank" rel="noopener">Ranger dans le dossier</a></div></div></div>
+      <div class="dm-step"><div class="dm-n">6</div><div class="dm-c"><div class="dm-h"><b>Demander l'EIN (formulaire SS-4)</b><span class="dm-price">Gratuit</span><span class="dm-delay">Fax ≈ 4 jours ouvrés</span></div><p>Remplir le SS-4 (aide « SS-4 pré-rempli » dans le dossier client), écrire <b>« Foreign »</b> sur la ligne SSN/ITIN, faire signer. Envoyer par <b>fax au +1 304-707-9471</b>, ou appeler le <b>+1 267-941-1099</b> (lun–ven, 6 h–23 h heure de New York : EIN donné pendant l'appel). Un seul EIN par jour, une seule méthode par client. Ne jamais payer un site pour l'EIN.</p><div class="doc-btns"><a class="btn btn-gold" href="https://www.irs.gov/forms-pubs/about-form-ss-4" target="_blank" rel="noopener">Formulaire SS-4 (IRS)</a><a class="btn btn-line" href="https://www.irs.gov/businesses/employer-identification-number" target="_blank" rel="noopener">Page EIN de l'IRS</a></div></div></div>
+      <div class="dm-step"><div class="dm-n">7</div><div class="dm-c"><div class="dm-h"><b>Numéro de téléphone américain</b><span class="dm-price">Selon le service</span><span class="dm-delay">10 min</span></div><p>Activer le numéro US de la formule et envoyer les accès au client (utile pour la banque, Stripe et PayPal).</p><div class="doc-btns"></div></div></div>
+      <div class="dm-step"><div class="dm-n">8</div><div class="dm-c"><div class="dm-h"><b>Compte bancaire US (Ultimate / Launch)</b><span class="dm-price">Gratuit (offre de base)</span><span class="dm-delay">Quelques jours</span></div><p>Pièces : Articles, lettre EIN, Operating Agreement, passeport, description de l'activité. Le client valide son identité dans l'appli (selfie + passeport). <b>Jamais garanti</b> : certaines banques demandent une adresse aux USA et refusent l'adresse de l'agent.</p><div class="doc-btns"><a class="btn btn-gold" href="https://mercury.com" target="_blank" rel="noopener">Mercury</a><a class="btn btn-line" href="https://wise.com/business/" target="_blank" rel="noopener">Wise Business</a></div></div></div>
+      <div class="dm-step"><div class="dm-n">9</div><div class="dm-c"><div class="dm-h"><b>Stripe et PayPal</b><span class="dm-price">Gratuit à l'ouverture (frais sur chaque paiement)</span><span class="dm-delay">Quelques jours</span></div><p>Compte au nom de la LLC, relié au compte US. Stripe vérifie nom légal, type de société, EIN, adresse, et peut demander un ITIN. Renseigner le site ou les réseaux du client.</p><div class="doc-btns"><a class="btn btn-gold" href="https://dashboard.stripe.com/register" target="_blank" rel="noopener">Ouvrir Stripe</a><a class="btn btn-line" href="https://www.paypal.com/business" target="_blank" rel="noopener">PayPal Business</a></div></div></div>
+      <div class="dm-step"><div class="dm-n">10</div><div class="dm-c"><div class="dm-h"><b>Boutique Shopify (Ultimate Launch)</b><span class="dm-price">Abonnement Shopify du client</span><span class="dm-delay">Quelques jours</span></div><p>Thème, pages, mentions, produits. Brancher Stripe et PayPal, commande test remboursée, mise en ligne. Shopify Payments n'est jamais promis (peut exiger un ITIN).</p><div class="doc-btns"><a class="btn btn-gold" href="https://www.shopify.com" target="_blank" rel="noopener">Shopify</a></div></div></div>
+      <div class="dm-step"><div class="dm-n">11</div><div class="dm-c"><div class="dm-h"><b>Option ITIN (formulaire W-7)</b><span class="dm-price">Gratuit à l'IRS (CAA payant)</span><span class="dm-delay">≈ 11 semaines</span></div><p>Passeport en original ou copie certifiée par l'autorité qui l'a délivré (copie de notaire refusée). Plus simple : un <b>Certifying Acceptance Agent</b> certifie le passeport, le client n'envoie pas l'original.</p><div class="doc-btns"><a class="btn btn-gold" href="https://www.irs.gov/forms-pubs/about-form-w-7" target="_blank" rel="noopener">Formulaire W-7</a><a class="btn btn-line" href="https://www.irs.gov/individuals/international-taxpayers/acceptance-agent-program" target="_blank" rel="noopener">Liste des Acceptance Agents</a></div></div></div>
+    </div>
+
+    <div class="panel">
+      <h2>Chaque année : à ne pas rater</h2>
+      <div class="table-wrap"><table class="admin-table dm-table"><thead><tr><th>Quoi</th><th>Quand</th><th>Prix</th><th>Où</th></tr></thead><tbody>
+        <tr><td><b>Rapport annuel du Wyoming</b></td><td>1<sup>er</sup> jour du mois anniversaire de la création</td><td>60 $ + ≈ 2,25 $</td><td><a href="https://wyobiz.wyo.gov" target="_blank" rel="noopener">WyoBiz → Annual Report</a> (avec le Filing ID). Dissolution 60 jours après l'échéance si oubli.</td></tr>
+        <tr><td><b>Agent enregistré</b></td><td>Date anniversaire</td><td>25 $ (wyomingagents) · 125 $ (Northwest)</td><td><a href="https://www.wyomingagents.com/registered-agent" target="_blank" rel="noopener">wyomingagents.com</a></td></tr>
+        <tr><td><b>Form 5472 + Form 1120 pro forma</b> (associé unique étranger)</td><td>15 avril (prolongation : Form 7004)</td><td>Gratuit (fax)</td><td>« Foreign-owned U.S. DE » en haut du 1120 · fax <b>+1 855-887-7737</b> · <a href="https://www.irs.gov/forms-pubs/about-form-5472" target="_blank" rel="noopener">Form 5472</a>. Obligatoire même sans activité : <b>25 000 $</b> de pénalité si oubli.</td></tr>
+        <tr><td><b>LLC à plusieurs associés</b></td><td>15 mars</td><td>Sur devis</td><td>Form 1065 par le comptable partenaire.</td></tr>
+      </tbody></table></div>
+      <p class="hint" style="margin-top:10px">Pas de déclaration BOI au FinCEN pour une LLC américaine depuis août 2026 : se méfier des courriers qui demandent un paiement.</p>
+    </div>
+
+    <div class="panel">
+      <h2>Contacts utiles</h2>
+      <div class="table-wrap"><table class="admin-table dm-table"><tbody>
+        <tr><td><b>Secrétariat d'État du Wyoming</b></td><td>Tél. <a href="tel:+13077777311">+1 307-777-7311</a> · <a href="mailto:business@wyo.gov">business@wyo.gov</a> · 122 W 25th Street, Cheyenne, WY 82002</td></tr>
+        <tr><td><b>IRS – EIN (étrangers)</b></td><td>Tél. <a href="tel:+12679411099">+1 267-941-1099</a> · fax SS-4 +1 304-707-9471 · courrier : IRS, Attn: EIN International Operation, Cincinnati, OH 45999</td></tr>
+        <tr><td><b>IRS – Form 5472 / 1120</b></td><td>Fax +1 855-887-7737 · courrier : Internal Revenue Service, 1973 Rulon White Blvd, M/S 6112, Attn: PIN Unit, Ogden, UT 84201</td></tr>
+        <tr><td><b>Agent enregistré à 25 $</b></td><td><a href="https://www.wyomingagents.com/registered-agent" target="_blank" rel="noopener">wyomingagents.com</a> (Wyoming Registered Agent Services LLC)</td></tr>
+        <tr><td><b>Northwest (alternative)</b></td><td><a href="https://www.northwestregisteredagent.com" target="_blank" rel="noopener">northwestregisteredagent.com</a> · 39 $ + État, agent offert 1 an puis 125 $ / an</td></tr>
+      </tbody></table></div>
+      <div class="doc-btns" style="margin-top:14px"><a class="btn btn-line" href="/admin/documents/Procedure-creation-LLC-A-a-Z.pdf" target="_blank" rel="noopener">Procédure complète en PDF</a></div>
+    </div>
+  </section>
+
   <!-- Contrats -->
   <section id="v-contrats" hidden>
     <h1>Contrats</h1>
@@ -206,7 +257,7 @@
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
-<script src="/admin/admin.js?v=9" defer></script>
+<script src="/admin/admin.js?v=10" defer></script>
 
 </body>
 </html>

@@ -17,6 +17,7 @@
   const L = {
     wyobiz: ['Registre du Wyoming', 'https://wyobiz.wyo.gov/Business/FilingSearch.aspx'],
     northwest: ['Northwest', 'https://www.northwestregisteredagent.com'],
+    wyagent: ['Agent enregistré 25 $', 'https://www.wyomingagents.com/registered-agent'],
     ss4pdf: ['Formulaire SS-4 (IRS)', 'https://www.irs.gov/forms-pubs/about-form-ss-4'],
     mercury: ['Mercury', 'https://mercury.com'],
     wise: ['Wise Business', 'https://wise.com/business/'],
@@ -28,7 +29,7 @@
   const STEPS = [
     { phase: 'Démarrage', cle: 'verif', f: 'bul', t: 'Vérifier paiement, passeport et activité', d: 'Paiement visible dans Stripe, passeport lisible et valide, même nom que le formulaire, activité licite.', wa: 'recu' },
     { phase: 'Démarrage', cle: 'nom', f: 'bul', t: 'Valider le nom de la société', d: 'Chercher les 3 noms sur le registre du Wyoming, garder le premier libre, le noter dans « Nom retenu ».', links: ['wyobiz'], wa: 'nom' },
-    { phase: 'Création', cle: 'depot', f: 'bul', t: 'Déposer la LLC (Northwest)', d: 'Commander la création au Wyoming avec agent enregistré. Indiquer le nom retenu, l’adresse du client, 1 membre ou les associés.', links: ['northwest'] },
+    { phase: 'Création', cle: 'depot', f: 'bul', t: 'Déposer la LLC (agent 25 $ + WyoBiz, ou Northwest)', d: 'Prendre l’agent enregistré (25 $/an), puis déposer les Articles of Organization sur WyoBiz (100 $ + 2,4 %) avec le nom retenu et l’agent. Sans le nom des membres (LLC anonyme). Détail : onglet « Démarches LLC ».', links: ['wyagent', 'wyobiz', 'northwest'] },
     { phase: 'Création', cle: 'statuts', f: 'bul', t: 'Articles of Organization reçus', d: 'Déposer le PDF des statuts dans « Documents » et noter la date de création.', wa: 'creee' },
     { phase: 'Création', cle: 'oa', f: 'bul', t: 'Operating agreement signé', d: 'Préparer l’operating agreement (modèle Northwest), le faire signer, le déposer dans « Documents ».' },
     { phase: 'Création', cle: 'ein_envoi', f: 'bul', t: 'SS-4 envoyé à l’IRS par fax', d: 'Remplir le SS-4 avec l’aide « SS-4 pré-rempli », le faire signer, l’envoyer au fax international de l’IRS : +1 304-707-9471. Une seule méthode par client.', links: ['ss4pdf'], ss4: true, wa: 'ein_envoye' },
@@ -663,6 +664,7 @@ Si tout vous convient, envoyez-moi une copie de votre CIN, vos nom et prénom, v
       if (h.startsWith('d/')) { show('v-dossier'); setNav(''); await loadDossier(h.slice(2)); }
       else if (h === 'messages') { show('v-messages'); setNav('messages'); await loadMessages(); }
       else if (h === 'chat') { show('v-chat'); setNav('chat'); await loadChat(); }
+      else if (h === 'demarches') { show('v-demarches'); setNav('demarches'); }
       else if (h === 'contrats') { show('v-contrats'); setNav('contrats'); await loadContrats(); }
       else if (h === 'documents') { show('v-documents'); setNav('documents'); await loadDocs(); }
       else if (h === 'apporteurs') { show('v-apporteurs'); setNav('apporteurs'); renderApporteurs(); await loadApList(); }

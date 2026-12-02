@@ -115,3 +115,22 @@ dialog::backdrop{background:rgba(11,26,51,.5)}
 
 .doc-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .ct-badge{font-size:12px;font-weight:700;border-radius:20px;padding:3px 10px}.ct-badge.ok{background:#E3F4E8;color:#1E6B3A}.ct-badge.wait{background:#FBF0D6;color:#8A6514}
+
+/* Démarches LLC */
+.dm-cost{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 20px}
+.dm-cost>div{background:#0B1A33;color:#fff;border-radius:16px;padding:16px 18px;border-bottom:4px solid var(--gold)}
+.dm-cost span{display:block;font-size:13px;color:#B8C2D1;text-transform:uppercase;letter-spacing:.05em}
+.dm-cost b{display:block;font-size:34px;color:var(--gold);margin:4px 0}
+.dm-cost small{font-size:13px;color:#DCE3EE}
+.dm-step{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid #EEEAE3}
+.dm-step:last-child{border-bottom:0}
+.dm-n{flex:0 0 38px;height:38px;border-radius:50%;background:var(--gold);color:#0B1A33;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:17px}
+.dm-c{flex:1;min-width:0}
+.dm-h{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.dm-h b{font-size:17px;margin-right:4px}
+.dm-price{background:#FBF0D6;color:#6E500E;font-weight:700;font-size:13px;border-radius:20px;padding:3px 10px}
+.dm-delay{background:#EEF2F8;color:#33415A;font-size:13px;border-radius:20px;padding:3px 10px}
+.dm-c p{font-size:15px;line-height:1.5;margin:0}
+.dm-table td{cursor:default;vertical-align:top}.dm-table tbody tr{cursor:default}.dm-table tbody tr:hover td{background:transparent}
+.dm-table a{color:#1F3F9A}
+@media (max-width:760px){.dm-cost{grid-template-columns:1fr}.dm-cost b{font-size:28px}}
