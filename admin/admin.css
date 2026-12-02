@@ -134,3 +134,9 @@ dialog::backdrop{background:rgba(11,26,51,.5)}
 .dm-table td{cursor:default;vertical-align:top}.dm-table tbody tr{cursor:default}.dm-table tbody tr:hover td{background:transparent}
 .dm-table a{color:#1F3F9A}
 @media (max-width:760px){.dm-cost{grid-template-columns:1fr}.dm-cost b{font-size:28px}}
+
+/* Candidatures */
+.recap{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:6px 14px;margin:0}
+.recap dt{color:#4A5565;font-size:14px}
+.recap dd{margin:0;font-weight:600;word-break:break-word}
+@media (max-width:600px){.recap{grid-template-columns:1fr}.recap dd{margin-bottom:8px}}

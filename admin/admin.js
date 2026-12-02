@@ -657,6 +657,50 @@ Si tout vous convient, envoyez-moi une copie de votre CIN, vos nom et prénom, v
     }));
   }
 
+
+  // ---------------- Candidatures d'apporteurs ----------------
+  const CAND_ST = { nouvelle: 'Nouvelle', acceptee: 'Acceptée', refusee: 'Refusée' };
+  async function loadCands() {
+    const box = $('#cand-box');
+    const d = await api('cand_liste');
+    const n = d.candidatures.filter(c => c.statut === 'nouvelle').length;
+    const cc = $('#cand-count'); if (cc) { cc.textContent = n; cc.hidden = !n; }
+    box.innerHTML = `<div class="panel"><div class="table-wrap"><table class="admin-table"><thead><tr><th>Date</th><th>Candidat</th><th>Ville</th><th>Disponibilité</th><th>Statut</th></tr></thead><tbody>
+      ${d.candidatures.map(c => `<tr data-cand="${esc(c.id)}" style="cursor:pointer"><td>${fdate(c.created_at, true)}</td><td><b>${esc(c.prenom)} ${esc(c.nom)}</b><span class="sub" dir="ltr">${esc(c.telephone)} · ${esc(c.email)}</span></td><td>${esc(c.ville || '')}${c.pays ? ', ' + esc(c.pays) : ''}</td><td>${esc(c.disponibilite || '—')}</td><td><span class="tag ${c.statut === 'acceptee' ? 't-payee' : c.statut === 'refusee' ? 't-annulee' : 't-nouvelle'}">${CAND_ST[c.statut] || esc(c.statut)}</span></td></tr>`).join('') || '<tr><td colspan="5" class="empty">Aucune candidature pour l’instant.</td></tr>'}
+      </tbody></table></div></div>`;
+    $$('#cand-box [data-cand]').forEach(tr => tr.addEventListener('click', () => { location.hash = 'cand/' + tr.dataset.cand; }));
+  }
+  async function loadCand(id) {
+    const box = $('#cand-box');
+    const d = await api('cand_detail', { id });
+    const c = d.candidature;
+    const L = [['Civilité', c.civilite], ['Prénom', c.prenom], ['Nom', c.nom], ['Date de naissance', fdate(c.date_naissance)], ['Lieu de naissance', c.lieu_naissance], ['Nationalité', c.nationalite],
+      ['Pièce', c.type_piece], ['N° de pièce', c.numero_piece], ['Adresse', [c.adresse, c.code_postal, c.ville, c.pays].filter(Boolean).join(', ')], ['Téléphone', c.telephone], ['E-mail', c.email],
+      ['Statut', c.statut_juridique], ['IF / ICE / SIRET', c.if_ice], ['Paiement', c.mode_paiement], ['RIB / Cash Plus', c.rib], ['Disponibilité', c.disponibilite], ['Expérience', c.experience], ['Message', c.message]];
+    const tel = String(c.telephone || '').replace(/[^0-9]/g, '');
+    const piece = (k, t) => d.liens[k] ? `<a class="btn btn-line" href="${esc(d.liens[k])}" target="_blank" rel="noopener">${t}</a>` : '';
+    box.innerHTML = `<p><a href="#candidatures">← Toutes les candidatures</a></p>
+      <div class="d-head"><div><h1>${esc(c.prenom)} ${esc(c.nom)}</h1><p class="meta">Candidature du ${fdate(c.created_at, true)}</p></div><span class="tag ${c.statut === 'acceptee' ? 't-payee' : c.statut === 'refusee' ? 't-annulee' : 't-nouvelle'}">${CAND_ST[c.statut]}</span></div>
+      <div class="panel"><h2>Informations pour le contrat</h2><dl class="recap">${L.filter(([, v]) => v).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+        <div class="doc-btns" style="margin-top:12px">${piece('piece_recto_path', 'Pièce d’identité (recto)')}${piece('piece_verso_path', 'Pièce d’identité (verso)')}${tel ? `<a class="btn btn-navy" href="https://wa.me/${tel}" target="_blank" rel="noopener">WhatsApp</a>` : ''}</div></div>
+      <div class="panel"><h2>Décision</h2>
+        ${c.apporteur_id ? `<p>Apporteur créé. <a href="#ap/${esc(c.apporteur_id)}">Ouvrir sa fiche</a></p>` : `
+        <div class="f" style="max-width:260px"><label for="cand-debut">Date de début du contrat</label><input id="cand-debut" type="date" value="${new Date().toISOString().slice(0, 10)}"></div>
+        <div class="doc-btns" style="margin-top:12px"><button type="button" class="btn btn-gold" id="cand-ok">Accepter et créer l’apporteur</button><button type="button" class="btn btn-line" id="cand-no">${c.statut === 'refusee' ? 'Remettre en attente' : 'Refuser'}</button></div>`}
+        <div class="f" style="margin-top:14px"><label for="cand-notes">Notes internes</label><textarea id="cand-notes">${esc(c.notes || '')}</textarea></div></div>`;
+    $('#cand-notes').addEventListener('change', async (ev) => { try { await api('cand_maj', { id, notes: ev.target.value }); toast('Note enregistrée'); } catch (e) { toast('Erreur : ' + e.message); } });
+    const no = $('#cand-no');
+    if (no) no.addEventListener('click', async () => { try { await api('cand_maj', { id, statut: c.statut === 'refusee' ? 'nouvelle' : 'refusee' }); loadCand(id); } catch (e) { toast('Erreur : ' + e.message); } });
+    const ok = $('#cand-ok');
+    if (ok) ok.addEventListener('click', async () => {
+      if (!confirm(`Créer l'apporteur ${c.prenom} ${c.nom} ? Son code et son mot de passe seront générés.`)) return;
+      try {
+        const r = await api('cand_accepter', { id, date_debut: $('#cand-debut').value });
+        location.hash = 'ap/' + r.id; setTimeout(() => showAcces(r.code, r.mdp, c.prenom), 700); toast('Apporteur créé : ' + r.code);
+      } catch (e) { toast('Erreur : ' + e.message); }
+    });
+  }
+
   // ---------------- Navigation ----------------
   async function route() {
     const h = location.hash.slice(1) || 'dossiers';
@@ -665,6 +709,8 @@ Si tout vous convient, envoyez-moi une copie de votre CIN, vos nom et prénom, v
       else if (h === 'messages') { show('v-messages'); setNav('messages'); await loadMessages(); }
       else if (h === 'chat') { show('v-chat'); setNav('chat'); await loadChat(); }
       else if (h === 'demarches') { show('v-demarches'); setNav('demarches'); }
+      else if (h === 'candidatures') { show('v-candidatures'); setNav('candidatures'); await loadCands(); }
+      else if (h.startsWith('cand/')) { show('v-candidatures'); setNav('candidatures'); $('#cand-box').innerHTML = '<p class="loading">Chargement…</p>'; await loadCand(h.slice(5)); }
       else if (h === 'contrats') { show('v-contrats'); setNav('contrats'); await loadContrats(); }
       else if (h === 'documents') { show('v-documents'); setNav('documents'); await loadDocs(); }
       else if (h === 'apporteurs') { show('v-apporteurs'); setNav('apporteurs'); renderApporteurs(); await loadApList(); }
@@ -680,6 +726,7 @@ Si tout vous convient, envoyez-moi une copie de votre CIN, vos nom et prénom, v
     try { await api('moi'); } catch (e) { if (e.code === 403) { $('#admin-nav').hidden = true; return show('v-denied'); } return show('v-login'); }
     $('#admin-nav').hidden = false;
     route();
+    api('cand_liste').then(d => { const n = d.candidatures.filter(c => c.statut === 'nouvelle').length; const cc = $('#cand-count'); if (cc) { cc.textContent = n; cc.hidden = !n; } }).catch(() => {});
   }
   async function boot() {
     const { data: { session } } = await sb.auth.getSession();

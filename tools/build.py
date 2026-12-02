@@ -18,13 +18,13 @@ LANGS = {"fr": FR, "ar": AR, "en": EN}
 PREFIX = {"fr": "", "ar": "/ar", "en": "/en"}
 # clé de page -> chemin (sans préfixe de langue)
 SLUGS = {
-    "fr": {"home": "/", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "partners": "/apporteurs", "partner_space": "/espace-apporteur", "finalize": "/finaliser", "services": "/paiements"},
+    "fr": {"home": "/", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "partners": "/apporteurs", "partner_space": "/espace-apporteur", "finalize": "/finaliser", "services": "/paiements", "apply": "/devenir-apporteur"},
     "ar": {"home": "/", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "finalize": "/finaliser", "services": "/paiements"},
     "en": {"home": "/", "benefits": "/benefits", "how": "/how-it-works", "pricing": "/pricing", "faq": "/faq", "order": "/order", "contact": "/contact", "finalize": "/finalize", "services": "/payments"},
 }
 NAV = ["benefits", "how", "pricing", "faq", "contact"]
 # pages qui n'existent qu'en français (pas de version darija / anglaise)
-FR_ONLY = {"partners", "partner_space"}
+FR_ONLY = {"partners", "partner_space", "apply"}
 # pages privées : pas dans le sitemap, balise noindex
 NOINDEX = {"partner_space", "finalize", "services"}
 APPORTEUR_URL = "https://gbdjiczesmhhsrqhvrgj.supabase.co/functions/v1/llcfacile-apporteur"
@@ -102,7 +102,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
         alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{href(l, key)}">\n' for l in LANGS)
         alts += f'<link rel="alternate" hreflang="x-default" href="{SITE}{href("fr", key)}">'
     nav = "".join(
-        f'<a href="{href(lang, k)}"{" aria-current=page" if k == key else ""}>{e(t["nav"][k])}</a>' for k in NAV)
+        f'<a href="{href(lang, k)}"{" aria-current=page" if k == key or (k == "partners" and key == "apply") else ""}>{e(t["nav"][k])}</a>' for k in NAV + (["partners"] if lang == "fr" else []))
     langs = "".join(
         f'<a href="{href(l, key if (key not in FR_ONLY or l == "fr") else "home")}" hreflang="{l}" lang="{l}"{" aria-current=true" if l == lang else ""}>{n}</a>'
         for l, n in (("fr", "FR"), ("ar", "دارجة"), ("en", "EN")))
@@ -549,7 +549,8 @@ def p_contact(lang):
 def p_partners(lang):
     """Page « Devenir apporteur d'affaires » (français uniquement)."""
     wa = wa_link(WA_MA, "Bonjour, je veux devenir apporteur d'affaires LLC Facile.")
-    pdf_btn = f'<a class="btn btn-gold" href="{PARTNER_PDF}" target="_blank" rel="noopener" download>Télécharger le dossier complet (PDF) {ARROW}</a>'
+    pdf_btn = f'<a class="btn btn-line" href="{PARTNER_PDF}" target="_blank" rel="noopener" download>Télécharger le dossier complet (PDF) {ARROW}</a>'
+    join_btn = f'<a class="btn btn-gold" href="/devenir-apporteur">Je veux devenir apporteur d\'affaires {ARROW}</a>'
     wa_btn = f'<a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">{CHAT}<span class="wa">Je veux postuler<small>WhatsApp +212 6 63 28 51 19</small></span></a>'
     role = [
         ("Appeler les contacts", "Vous téléphonez aux contacts de la liste que nous vous donnons : agences web, freelances, boutiques en ligne, petites entreprises."),
@@ -582,10 +583,10 @@ def p_partners(lang):
              "Utiliser les listes de contacts uniquement pour LLC Facile (protection des données)."]
     rules_html = "".join(f"<li>{e(x)}</li>" for x in rules)
     body = f'''<section class="band dark" style="padding-bottom:56px"><div class="wrap"><div class="head" style="margin-bottom:0">
-<span class="kicker">Recrutement · Travail depuis chez vous</span>
+<span class="kicker">Partenariat · Travail depuis chez vous</span>
 <h1>Devenez apporteur d'affaires LLC Facile</h1>
 <p class="lead">Nous recherchons des personnes motivées qui téléphonent à des prospects depuis chez elles, en indépendant. C'est nous qui vous donnons la liste des clients à appeler. Pour chaque contrat signé, vous recevez la moitié du bénéfice.</p>
-<div class="row" style="margin-top:12px">{pdf_btn}{wa_btn}</div>
+<div class="row" style="margin-top:12px">{join_btn}{pdf_btn}</div>
 <p style="color:#B8C2D1;font-size:14px;margin-top:6px">Inscription gratuite · Formation offerte · Sans engagement de durée · Déjà apporteur ? <a href="/espace-apporteur" style="color:#E8A33D">Mon espace apporteur</a></p>
 </div></div></section>
 <section class="band"><div class="wrap">
@@ -612,8 +613,9 @@ def p_partners(lang):
 </div></section>
 <section class="band"><div class="wrap">
 <div class="ctaband">
-<div style="flex:1 1 420px"><h2>Toutes les informations dans le dossier</h2><p>Rôle, commissions, statut, paiement, démarrage : tout est expliqué dans notre dossier PDF. Aucun frais d'inscription, aucun achat obligatoire.</p></div>
+<div style="flex:1 1 420px"><h2>Prêt à nous rejoindre ?</h2><p>Remplissez le formulaire : nous préparons votre contrat et, dès la signature, vous recevez votre accès privé à l'espace apporteur. Aucun frais d'inscription, aucun achat obligatoire.</p></div>
 <div class="row">
+{join_btn}
 <a class="btn btn-navy" href="{PARTNER_PDF}" target="_blank" rel="noopener" download>Télécharger le dossier (PDF) {ARROW}</a>
 {wa_btn}
 </div>
@@ -841,7 +843,92 @@ def p_services(lang):
     return body, '<meta name="robots" content="noindex, nofollow">'
 
 
-PAGES = {"home": p_home, "benefits": p_benefits, "how": p_how, "pricing": p_pricing, "faq": p_faq, "order": p_order, "contact": p_contact, "partners": p_partners, "partner_space": p_partner_space, "finalize": p_finalize, "services": p_services}
+# ---------------------------------------------------------------- candidature apporteur (FR)
+CANDIDATURE_URL = "https://gbdjiczesmhhsrqhvrgj.supabase.co/functions/v1/llcfacile-candidature"
+
+
+def p_apply(lang):
+    """Formulaire « Devenir apporteur d'affaires » : toutes les infos pour établir le contrat (français uniquement)."""
+    def fld(name, label, req=False, typ="text", ac="", hint="", full=False):
+        r = ' <span class="req">*</span>' if req else ""
+        st = ' style="grid-column:1/-1"' if full else ""
+        hh = f'<span class="hint">{e(hint)}</span>' if hint else ""
+        a = f' autocomplete="{ac}"' if ac else ""
+        return f'<div class="f"{st}><label for="c-{name}">{e(label)}{r}</label><input id="c-{name}" name="{name}" type="{typ}"{a}{" required" if req else ""}>{hh}</div>'
+
+    def sel(name, label, options, req=False):
+        r = ' <span class="req">*</span>' if req else ""
+        ops = '<option value="">Choisir…</option>' + "".join(f'<option>{e(o)}</option>' for o in options)
+        return f'<div class="f"><label for="c-{name}">{e(label)}{r}</label><select id="c-{name}" name="{name}"{" required" if req else ""}>{ops}</select></div>'
+
+    steps = [("Vous remplissez ce formulaire", "Vos informations et une photo de votre pièce d'identité : c'est tout ce qu'il faut pour votre contrat."),
+             ("Nous préparons votre contrat", "Votre contrat d'apporteur d'affaires indépendant, à votre nom, avec votre date de démarrage."),
+             ("Vous signez", "Vous le relisez tranquillement et vous nous le renvoyez signé."),
+             ("Vous recevez votre accès privé", "Votre code et votre mot de passe pour votre espace apporteur : vos contacts, vos clients et vos commissions.")]
+    steps_html = "".join(f'<li class="card"><span class="num">0{n}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for n, (t, d) in enumerate(steps, 1))
+    wa = wa_link(WA_MA, "Bonjour, j'ai une question sur la candidature d'apporteur d'affaires LLC Facile.")
+    body = f'''<section class="band dark" style="padding-bottom:48px"><div class="wrap"><div class="head" style="margin-bottom:0">
+<span class="kicker">Rejoindre l'équipe · Partenaire indépendant</span>
+<h1>Je deviens apporteur d'affaires</h1>
+<p class="lead">Remplissez ce formulaire : nous préparons votre contrat, et dès la signature vous recevez votre accès privé à l'espace apporteur. Gratuit et sans engagement de durée.</p>
+</div></div></section>
+<section class="band"><div class="wrap">
+<ol class="grid" style="list-style:none;margin:0 0 32px;padding:0">{steps_html}</ol>
+<div style="max-width:860px;margin:0 auto">
+<form class="form" id="cand" novalidate data-endpoint="{CANDIDATURE_URL}">
+<div class="hp" aria-hidden="true"><label>Site <input type="text" name="site_url" tabindex="-1" autocomplete="off"></label></div>
+<fieldset><legend>Votre identité</legend><div class="fields">
+{sel("civilite", "Civilité", ["Mme", "M."])}
+{fld("prenom", "Prénom", True, ac="given-name")}
+{fld("nom", "Nom", True, ac="family-name")}
+{fld("date_naissance", "Date de naissance", True, "date", "bday")}
+{fld("lieu_naissance", "Lieu de naissance (ville, pays)")}
+{fld("nationalite", "Nationalité")}
+</div></fieldset>
+<fieldset><legend>Votre pièce d'identité</legend><div class="fields">
+{sel("type_piece", "Type de pièce", ["CIN (carte nationale marocaine)", "Passeport", "Carte de séjour", "Carte d'identité (Europe)"], True)}
+{fld("numero_piece", "Numéro de la pièce", True)}
+<div class="f"><label for="c-piece_recto">Photo de la pièce, recto (ou page photo du passeport) <span class="req">*</span></label><input id="c-piece_recto" name="piece_recto" type="file" accept="image/jpeg,image/png,image/webp,image/heic,application/pdf" required><span class="hint">JPG, PNG ou PDF, 10 Mo maximum. Photo nette, les quatre coins visibles.</span></div>
+<div class="f"><label for="c-piece_verso">Photo de la pièce, verso</label><input id="c-piece_verso" name="piece_verso" type="file" accept="image/jpeg,image/png,image/webp,image/heic,application/pdf"><span class="hint">Pour une CIN ou une carte de séjour.</span></div>
+</div></fieldset>
+<fieldset><legend>Vos coordonnées</legend><div class="fields">
+{fld("adresse", "Adresse", True, ac="street-address", full=True)}
+{fld("code_postal", "Code postal", ac="postal-code")}
+{fld("ville", "Ville", True, ac="address-level2")}
+{sel("pays", "Pays de résidence", ["Maroc", "France", "Belgique", "Suisse", "Tunisie", "Autre"], True)}
+{fld("telephone", "Téléphone WhatsApp", True, "tel", "tel", "Avec l'indicatif, par exemple +212 6…")}
+{fld("email", "E-mail", True, "email", "email", "Vous y recevrez les alertes quand vos clients paient.")}
+</div></fieldset>
+<fieldset><legend>Statut et paiement de vos commissions</legend><div class="fields">
+{sel("statut_juridique", "Votre statut", ["Particulier (pas encore de statut)", "Auto-entrepreneur (Maroc)", "Micro-entrepreneur (France)", "Société", "Autre"])}
+{fld("if_ice", "IF / ICE / SIRET (si vous en avez)")}
+{sel("mode_paiement", "Recevoir mes commissions par", ["Cash Plus", "Virement bancaire"])}
+{fld("rib", "RIB ou numéro Cash Plus (facultatif)", hint="Vous pourrez le donner plus tard.")}
+</div></fieldset>
+<fieldset><legend>Votre profil</legend><div class="fields">
+{sel("disponibilite", "Votre disponibilité", ["Quelques heures par semaine", "Mi-temps", "Temps plein"])}
+<div class="f" style="grid-column:1/-1"><label for="c-experience">Votre expérience (vente, centre d'appel, téléphone…)</label><textarea id="c-experience" name="experience" rows="3"></textarea></div>
+<div class="f" style="grid-column:1/-1"><label for="c-message">Un message pour nous (facultatif)</label><textarea id="c-message" name="message" rows="3"></textarea></div>
+</div></fieldset>
+<fieldset><legend>Validation</legend>
+<label class="check"><input type="checkbox" name="accepte_conditions" value="1" required><span>J'ai lu la page <a href="/apporteurs" target="_blank">Devenir apporteur d'affaires</a> et j'accepte que ces informations servent à établir mon contrat d'apporteur d'affaires indépendant. Elles restent confidentielles (loi 09-08 et RGPD) et ma pièce d'identité n'est visible que par l'équipe LLC Facile. <span class="req">*</span></span></label>
+<p class="hint">Apporteur d'affaires = partenaire indépendant, pas un emploi salarié. Aucun frais d'inscription.</p>
+</fieldset>
+<div class="alert err" id="cand-err" role="alert" hidden></div>
+<button class="btn btn-gold" type="submit" id="cand-submit">Envoyer ma candidature {ARROW}</button>
+</form>
+<div class="done" id="cand-done" hidden tabindex="-1">
+<h2 style="font-size:28px">Merci, votre candidature est bien envoyée !</h2>
+<p>Nous la vérifions et revenons vers vous très vite sur WhatsApp avec votre contrat personnalisé. Dès la signature, vous recevez votre code et votre mot de passe pour votre espace privé apporteur.</p>
+<p class="hint">Un e-mail de confirmation vient de vous être envoyé (pensez à regarder dans les spams).</p>
+<div class="row"><a class="btn btn-wa" href="{e(wa)}" target="_blank" rel="noopener">{CHAT} Nous écrire sur WhatsApp</a><a class="btn btn-line" href="/apporteurs">Revoir la présentation</a></div>
+</div>
+</div>
+</div></section>'''
+    return body, '<script src="/assets/candidature.js?v=1" defer></script>'
+
+
+PAGES = {"home": p_home, "benefits": p_benefits, "how": p_how, "pricing": p_pricing, "faq": p_faq, "order": p_order, "contact": p_contact, "partners": p_partners, "partner_space": p_partner_space, "finalize": p_finalize, "services": p_services, "apply": p_apply}
 
 
 def out_path(lang, key):

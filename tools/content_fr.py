@@ -202,3 +202,6 @@ T["order"]["code_ap_hint"] = "Si un conseiller LLC Facile vous a donné un code,
 
 # Page « paiements » (services hors formulaire) — non indexée
 T["seo"]["services"] = ("Régler un service – maintenance annuelle, ITIN, comptabilité – LLC Facile", "Clients LLC Facile : réglez en ligne votre maintenance annuelle, l'option ITIN ou un service de comptabilité.")
+
+# Formulaire « Je deviens apporteur d'affaires »
+T["seo"]["apply"] = ("Je deviens apporteur d'affaires – Candidature – LLC Facile", "Rejoignez l'équipe LLC Facile en tant qu'apporteur d'affaires indépendant : remplissez le formulaire, recevez votre contrat et votre accès privé.")

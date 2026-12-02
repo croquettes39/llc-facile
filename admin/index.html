@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=5">
-<link rel="stylesheet" href="/admin/admin.css?v=8">
+<link rel="stylesheet" href="/admin/admin.css?v=9">
 </head>
 <body>
 <header class="top">
@@ -24,6 +24,7 @@
       <a href="#messages" data-view="messages">Messages <span class="count" id="msg-count" hidden></span></a>
       <a href="#chat" data-view="chat">Questions à Léa</a>
       <a href="#apporteurs" data-view="apporteurs">Apporteurs</a>
+      <a href="#candidatures" data-view="candidatures">Candidatures <span class="count" id="cand-count" hidden></span></a>
       <a href="#demarches" data-view="demarches">Démarches LLC</a>
       <a href="#contrats" data-view="contrats">Contrats</a>
       <a href="#documents" data-view="documents">Documents</a>
@@ -193,6 +194,13 @@
   </section>
 
   <!-- Contrats -->
+  <!-- Candidatures d'apporteurs (formulaire /devenir-apporteur) -->
+  <section id="v-candidatures" hidden>
+    <h1>Candidatures d'apporteurs</h1>
+    <p class="hint">Les personnes qui ont rempli le formulaire <a href="/devenir-apporteur" target="_blank">llcfacile.com/devenir-apporteur</a>. Vérifiez la pièce d'identité, faites le contrat, puis cliquez sur « Accepter et créer l'apporteur » : son code et son mot de passe sont créés et sa pièce d'identité est rangée dans sa fiche.</p>
+    <div id="cand-box"><p class="loading">Chargement…</p></div>
+  </section>
+
   <section id="v-contrats" hidden>
     <h1>Contrats</h1>
     <p class="hint">Les contrats de vos apporteurs d'affaires. Déposez ici le contrat signé de chacun : il est rangé dans sa fiche et visible dans son espace.</p>
@@ -257,7 +265,7 @@
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
-<script src="/admin/admin.js?v=10" defer></script>
+<script src="/admin/admin.js?v=11" defer></script>
 
 </body>
 </html>

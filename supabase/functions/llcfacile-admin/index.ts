@@ -39,7 +39,7 @@ async function poserMdp(id: string) {
   await sql`delete from llcfacile.apporteur_sessions where apporteur_id = ${id}`;
   return mdp;
 }
-const AP_CHAMPS = ["civilite", "prenom", "nom", "telephone", "email", "cin", "lieu_naissance", "adresse", "ville", "statut_juridique", "if_ice", "mode_paiement", "rib", "notes"];
+const AP_CHAMPS = ["civilite", "prenom", "nom", "telephone", "email", "cin", "lieu_naissance", "nationalite", "adresse", "code_postal", "ville", "pays", "statut_juridique", "if_ice", "mode_paiement", "rib", "notes"];
 function champsAp(b: Record<string, any>) {
   const o: Record<string, unknown> = {};
   for (const k of AP_CHAMPS) if (b[k] !== undefined) o[k] = s(b[k], k === "notes" ? 4000 : 250) || null;
@@ -155,7 +155,7 @@ Deno.serve(async (req) => {
 
     case "depot_fichier": {
       if (!refOk(ref)) return json({ error: "reference" }, 400);
-      const nom = s(b.nom, 120).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9._-]+/g, "-");
+      const nom = s(b.nom, 120).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9._-]+/g, "-");
       if (!nom || !/\.(pdf|jpg|jpeg|png|webp|docx?)$/i.test(nom)) return json({ error: "nom" }, 400);
       const path = `${ref}/livrables/${nom}`;
       const r = await store(`object/upload/sign/${BUCKET}/${path}`, { method: "POST", headers: { "x-upsert": "true" }, body: "{}" });
@@ -267,6 +267,74 @@ Deno.serve(async (req) => {
       if (!/^apporteurs\/[0-9a-f-]{36}\/[A-Za-z0-9._-]+$/.test(path)) return json({ error: "chemin" }, 400);
       await store(`object/${BUCKET}`, { method: "DELETE", body: JSON.stringify({ prefixes: [path] }) });
       return json({ ok: true });
+    }
+
+    // ---------------- Candidatures (formulaire « Devenir apporteur ») ----------------
+    case "cand_liste": {
+      const rows = await sql`select id, created_at, statut, prenom, nom, telephone, email, ville, pays, disponibilite, apporteur_id
+        from llcfacile.candidatures order by (statut = 'nouvelle') desc, created_at desc limit 300`;
+      return json({ ok: true, candidatures: rows });
+    }
+
+    case "cand_detail": {
+      const id = s(b.id, 40);
+      if (!/^[0-9a-f-]{36}$/.test(id)) return json({ error: "id" }, 400);
+      const [c] = await sql`select * from llcfacile.candidatures where id = ${id}`;
+      if (!c) return json({ error: "introuvable" }, 404);
+      const liens: Record<string, string> = {};
+      for (const k of ["piece_recto_path", "piece_verso_path"]) {
+        if (!c[k]) continue;
+        const r = await store(`object/sign/${BUCKET}/${c[k]}`, { method: "POST", body: JSON.stringify({ expiresIn: 600 }) });
+        if (r.ok) liens[k] = `${URL_}/storage/v1${(await r.json()).signedURL}`;
+      }
+      return json({ ok: true, candidature: c, liens });
+    }
+
+    case "cand_maj": {
+      const id = s(b.id, 40);
+      const o: Record<string, unknown> = {};
+      if (b.statut !== undefined) {
+        if (!["nouvelle", "acceptee", "refusee"].includes(b.statut)) return json({ error: "statut" }, 400);
+        o.statut = b.statut;
+      }
+      if (b.notes !== undefined) o.notes = s(b.notes, 4000) || null;
+      if (!Object.keys(o).length) return json({ error: "rien" }, 400);
+      await sql`update llcfacile.candidatures set ${sql(o)} where id = ${id}`;
+      return json({ ok: true });
+    }
+
+    case "cand_accepter": {
+      // Crée l'apporteur à partir de la candidature, copie la pièce d'identité dans sa fiche, renvoie code + mot de passe
+      const id = s(b.id, 40);
+      const [c] = await sql`select * from llcfacile.candidatures where id = ${id}`;
+      if (!c) return json({ error: "introuvable" }, 404);
+      if (c.apporteur_id) return json({ error: "deja", apporteur_id: c.apporteur_id }, 409);
+      const debut = /^\d{4}-\d{2}-\d{2}$/.test(s(b.date_debut, 10)) ? s(b.date_debut, 10) : new Date().toISOString().slice(0, 10);
+      const o: Record<string, unknown> = {
+        civilite: c.civilite, prenom: c.prenom, nom: c.nom, telephone: c.telephone, email: c.email,
+        cin: [c.type_piece, c.numero_piece].filter(Boolean).join(" n° ") || null, date_naissance: c.date_naissance, lieu_naissance: c.lieu_naissance,
+        nationalite: c.nationalite, adresse: c.adresse, code_postal: c.code_postal, ville: c.ville, pays: c.pays,
+        statut_juridique: c.statut_juridique, if_ice: c.if_ice, mode_paiement: c.mode_paiement, rib: c.rib, date_debut: debut,
+        notes: `Candidature du ${new Date(c.created_at).toLocaleDateString("fr-FR")}.` + (c.experience ? ` Expérience : ${c.experience}` : "") + (c.disponibilite ? ` Disponibilité : ${c.disponibilite}` : ""),
+        commissions: sql.json({ basic: 750, ultimate: 1700, ultimate_launch: 2600, itin: 0 }),
+      };
+      const base = String(c.prenom).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z]/g, "").toUpperCase().slice(0, 8) || "AP";
+      const annee = new Date().getFullYear();
+      const [{ n }] = await sql`select count(*)::int + 1 as n from llcfacile.apporteurs where ref_contrat like ${"AA-" + annee + "-%"}`;
+      let row: any = null;
+      for (let i = 0; i < 5 && !row; i++) {
+        try {
+          [row] = await sql`insert into llcfacile.apporteurs ${sql({ ...o, code: `${base}-${tirage(4)}`, ref_contrat: `AA-${annee}-${String(n + i).padStart(3, "0")}` })} returning *`;
+        } catch (e) { if (i === 4) { console.error(e); return json({ error: "base" }, 500); } }
+      }
+      for (const k of ["piece_recto_path", "piece_verso_path"]) {
+        if (!c[k]) continue;
+        const nom = String(c[k]).split("/").pop();
+        await store(`object/copy`, { method: "POST", body: JSON.stringify({ bucketId: BUCKET, sourceKey: c[k], destinationKey: `apporteurs/${row.id}/${nom}` }) });
+      }
+      await sql`update llcfacile.candidatures set statut = 'acceptee', apporteur_id = ${row.id} where id = ${id}`;
+      const mdp = await poserMdp(row.id);
+      return json({ ok: true, id: row.id, code: row.code, ref_contrat: row.ref_contrat, mdp });
     }
 
     case "com_maj": {
