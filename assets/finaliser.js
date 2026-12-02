@@ -65,7 +65,7 @@
           err.textContent = out.error === 'fichier_type' || out.error === 'fichier_taille' ? T.err_file : out.error === 'cgv' ? T.err_cgv : out.error === 'champs' ? T.err_req : T.err_net;
           err.hidden = false; return;
         }
-        if (out.paiement && !out.paiement_itin) { btn.textContent = T.redirect || T.sending; location.href = out.paiement; return; }
+        if (out.paiement && !out.paiement_itin) { try { sessionStorage.setItem('llcf_ref', out.reference || r); } catch (_) {} btn.textContent = T.redirect || T.sending; location.href = out.paiement; return; }
         showPay(out);
       } catch (e) { err.textContent = T.err_net; err.hidden = false; }
       finally { btn.disabled = false; btn.innerHTML = old; }

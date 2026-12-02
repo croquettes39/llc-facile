@@ -205,3 +205,6 @@ T["seo"]["services"] = ("Régler un service – maintenance annuelle, ITIN, comp
 
 # Formulaire « Je deviens apporteur d'affaires »
 T["seo"]["apply"] = ("Je deviens apporteur d'affaires – Candidature – LLC Facile", "Rejoignez l'équipe LLC Facile en tant qu'apporteur d'affaires indépendant : remplissez le formulaire, recevez votre contrat et votre accès privé.")
+
+# Page « paiement confirmé » (retour Stripe) — non indexée
+T["seo"]["paid"] = ("Paiement confirmé – LLC Facile", "Merci, votre paiement est bien reçu.")

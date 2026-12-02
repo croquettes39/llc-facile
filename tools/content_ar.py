@@ -197,3 +197,6 @@ T["order"]["code_ap_hint"] = "إلا عطاك شي مستشار ديال LLC Fac
 
 # Page « paiements » (services hors formulaire) — non indexée
 T["seo"]["services"] = ("خلص شي خدمة – الصيانة السنوية، ITIN، المحاسبة – LLC Facile", "كليان LLC Facile: خلصو أونلاين الصيانة السنوية، ITIN ولا خدمة المحاسبة.")
+
+# Page « paiement confirmé » (retour Stripe) — non indexée
+T["seo"]["paid"] = ("تأكيد الخلاص – LLC Facile", "شكرا، توصلنا بالخلاص ديالك.")

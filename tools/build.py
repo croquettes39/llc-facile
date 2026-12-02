@@ -18,15 +18,15 @@ LANGS = {"fr": FR, "ar": AR, "en": EN}
 PREFIX = {"fr": "", "ar": "/ar", "en": "/en"}
 # clé de page -> chemin (sans préfixe de langue)
 SLUGS = {
-    "fr": {"home": "/", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "partners": "/apporteurs", "partner_space": "/espace-apporteur", "finalize": "/finaliser", "services": "/paiements", "apply": "/devenir-apporteur"},
-    "ar": {"home": "/", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "finalize": "/finaliser", "services": "/paiements"},
-    "en": {"home": "/", "benefits": "/benefits", "how": "/how-it-works", "pricing": "/pricing", "faq": "/faq", "order": "/order", "contact": "/contact", "finalize": "/finalize", "services": "/payments"},
+    "fr": {"home": "/", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "partners": "/apporteurs", "partner_space": "/espace-apporteur", "finalize": "/finaliser", "services": "/paiements", "apply": "/devenir-apporteur", "paid": "/paiement-confirme"},
+    "ar": {"home": "/", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "finalize": "/finaliser", "services": "/paiements", "paid": "/paiement-confirme"},
+    "en": {"home": "/", "benefits": "/benefits", "how": "/how-it-works", "pricing": "/pricing", "faq": "/faq", "order": "/order", "contact": "/contact", "finalize": "/finalize", "services": "/payments", "paid": "/payment-confirmed"},
 }
 NAV = ["benefits", "how", "pricing", "faq", "contact"]
 # pages qui n'existent qu'en français (pas de version darija / anglaise)
 FR_ONLY = {"partners", "partner_space", "apply"}
 # pages privées : pas dans le sitemap, balise noindex
-NOINDEX = {"partner_space", "finalize", "services"}
+NOINDEX = {"partner_space", "finalize", "services", "paid"}
 APPORTEUR_URL = "https://gbdjiczesmhhsrqhvrgj.supabase.co/functions/v1/llcfacile-apporteur"
 PARTNER_PDF = "/documents/dossier-apporteur-affaires-llc-facile.pdf"
 WA_MA = "212663285119"
@@ -786,7 +786,7 @@ def p_finalize(lang):
 </div>
 <script type="application/json" id="fin-i18n">{i18n}</script>
 </div></section>'''
-    return body, '<meta name="robots" content="noindex, nofollow">\n<script src="/assets/finaliser.js?v=2" defer></script>'
+    return body, '<meta name="robots" content="noindex, nofollow">\n<script src="/assets/finaliser.js?v=3" defer></script>'
 
 
 # Page « paiements » : services à régler hors formulaire (maintenance des années suivantes, ITIN, comptabilité).
@@ -928,7 +928,55 @@ def p_apply(lang):
     return body, '<script src="/assets/candidature.js?v=1" defer></script>'
 
 
-PAGES = {"home": p_home, "benefits": p_benefits, "how": p_how, "pricing": p_pricing, "faq": p_faq, "order": p_order, "contact": p_contact, "partners": p_partners, "partner_space": p_partner_space, "finalize": p_finalize, "services": p_services, "apply": p_apply}
+# Page « paiement confirmé » : page de retour après un paiement Stripe (à régler dans chaque Payment Link :
+# « Après le paiement » -> « Rediriger vers votre site » -> https://llcfacile.com/paiement-confirme).
+# Le numéro de dossier vient de sessionStorage (llcf_ref, posé avant la redirection vers Stripe) ou de ?ref=.
+PAID = {
+    "fr": {"k": "Paiement confirmé", "title": "Merci, votre paiement est bien reçu !", "ref": "Votre numéro de dossier :",
+           "lead": "Votre dossier est ouvert et nous commençons la création de votre LLC aux États-Unis. Vous allez recevoir un e-mail de confirmation avec votre guide client (pensez à regarder dans les spams).",
+           "next_t": "La suite", "next": ["Sous 24 à 48 h ouvrées : nous vérifions votre dossier et le nom de votre société.",
+                                          "Ensuite : dépôt au Wyoming, operating agreement et demande d'EIN.",
+                                          "Nous vous tenons informé sur WhatsApp à chaque étape."],
+           "wa": "Bonjour, je viens de payer ma LLC. Mon numéro de dossier :", "home": "Retour à l'accueil", "wa_btn": "Nous écrire sur WhatsApp"},
+    "ar": {"k": "تأكيد الخلاص", "title": "شكرا، توصلنا بالخلاص ديالك!", "ref": "رقم الملف ديالك:",
+           "lead": "الملف ديالك تحل وبدينا الخدمة على LLC ديالك فأمريكا. غادي يوصلك إيمايل ديال التأكيد مع دليل الزبون (شوف حتى فالسبام).",
+           "next_t": "شنو اللي جاي", "next": ["من 24 حتى 48 ساعة ديال الخدمة: كنراجعو الملف وسمية الشركة.",
+                                               "من بعد: التسجيل فوايومينغ، operating agreement وطلب EIN.",
+                                               "غادي نعلموك فالواتساب فكل مرحلة."],
+           "wa": "السلام، يالاه خلصت LLC ديالي. رقم الملف ديالي:", "home": "الرجوع للصفحة الرئيسية", "wa_btn": "كتب لينا فالواتساب"},
+    "en": {"k": "Payment confirmed", "title": "Thank you, your payment has been received!", "ref": "Your file number:",
+           "lead": "Your file is open and we are starting work on your US LLC. You will receive a confirmation e-mail with your client guide (check your spam folder too).",
+           "next_t": "What happens next", "next": ["Within 24 to 48 business hours: we check your file and your company name.",
+                                                    "Then: filing in Wyoming, operating agreement and EIN application.",
+                                                    "We keep you updated on WhatsApp at each step."],
+           "wa": "Hello, I have just paid for my LLC. My file number:", "home": "Back to home", "wa_btn": "Message us on WhatsApp"},
+}
+
+
+def p_paid(lang):
+    v = PAID[lang]
+    wa_num = WA_MA if lang == "ar" else WA_FR
+    nxt = "".join(f"<li>{e(x)}</li>" for x in v["next"])
+    body = f'''<section class="band dark"><div class="wrap" style="max-width:820px;text-align:center">
+<div style="width:84px;height:84px;margin:0 auto 18px;border-radius:50%;background:#E8A33D;color:#0B1A33;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:800" aria-hidden="true">✓</div>
+<span class="kicker">{e(v["k"])}</span>
+<h1>{e(v["title"])}</h1>
+<p class="lead" id="paid-ref" hidden>{e(v["ref"])} <strong dir="ltr" style="color:#E8A33D"></strong></p>
+<p class="lead">{e(v["lead"])}</p>
+</div></section>
+<section class="band"><div class="wrap" style="max-width:820px">
+<article class="card soft"><h2 style="font-size:24px">{e(v["next_t"])}</h2><ul>{nxt}</ul></article>
+<div class="row" style="margin-top:22px;justify-content:center">
+<a class="btn btn-wa" id="paid-wa" href="{e(wa_link(wa_num, v["wa"]))}" data-base="{e(v["wa"])}" data-num="{e(wa_num)}" target="_blank" rel="noopener">{CHAT} {e(v["wa_btn"])}</a>
+<a class="btn btn-line" href="{href(lang, "home")}">{e(v["home"])}</a></div>
+</div></section>
+<script>(function(){{var r=new URLSearchParams(location.search).get('ref');try{{r=r||sessionStorage.getItem('llcf_ref')}}catch(_){{}}
+if(!r||!/^LLC-\\d{{6}}-[A-Z0-9]{{6}}$/.test(r))return;var p=document.getElementById('paid-ref');p.querySelector('strong').textContent=r;p.hidden=false;
+var w=document.getElementById('paid-wa');w.href='https://wa.me/'+w.dataset.num.replace(/[^0-9]/g,'')+'?text='+encodeURIComponent(w.dataset.base+' '+r);}})();</script>'''
+    return body, '<meta name="robots" content="noindex, nofollow">'
+
+
+PAGES = {"home": p_home, "benefits": p_benefits, "how": p_how, "pricing": p_pricing, "faq": p_faq, "order": p_order, "contact": p_contact, "partners": p_partners, "partner_space": p_partner_space, "finalize": p_finalize, "services": p_services, "apply": p_apply, "paid": p_paid}
 
 
 def out_path(lang, key):
