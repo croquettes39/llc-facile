@@ -24,7 +24,7 @@ import asyncio, datetime as dt, html, json, os, re, sys, unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-from build import PRICES, ITIN, RENEW  # noqa: E402  (prix du site : une seule source)
+from build import PRICES, ITIN, RENEW, COMPTA  # noqa: E402  (prix du site : une seule source)
 
 e = html.escape
 SOC = {
@@ -536,6 +536,89 @@ def tunisie_html():
     return page(body, "Script d'appel Tunisie LLC Facile")
 
 
+def maroc_html():
+    p = {k: PRICES[k] for k in PRICES}
+    body = head("Script d'appel<br>Maroc", "Pour les apporteurs d'affaires · <b>Casablanca, Rabat, Marrakech, Tanger, Agadir et tout le Maroc</b>", kick="LLC Facile · Document interne apporteurs") + f'''
+<div class="pre"><b>Le message à faire passer :</b> Stripe n'accepte pas les sociétés marocaines. Avec une LLC américaine au Wyoming, le prospect encaisse ses clients du monde entier par carte, avec Stripe et PayPal au nom de sa société, sur un compte bancaire américain. Et sa société est <b>anonyme</b> : son nom n'apparaît pas dans le registre public.</div>
+
+<h2 style="font-size:15pt;margin:2mm 0 2mm">Qui appeler en priorité</h2>
+<ul class="g"><li><b>Formateurs, coachs, créateurs de contenu</b> qui vendent des formations, ebooks ou accompagnements en ligne.</li>
+<li><b>E-commerce, dropshipping, boutiques Shopify</b> qui veulent vendre en Europe et ailleurs.</li>
+<li><b>Agences web et marketing, développeurs, freelances</b> qui travaillent pour des clients en France, en Europe ou dans le Golfe.</li>
+<li><b>Marocains du monde (MRE)</b> qui veulent une structure simple pour vendre en ligne.</li></ul>
+
+<h2 style="font-size:15pt;margin:5mm 0 2mm">Le script</h2>
+<p><b>1. Se présenter (10 secondes)</b></p><div class="say">Bonjour, je suis [prénom], je vous appelle de la part de LLC Facile. Vous avez deux minutes ?</div>
+<p><b>2. Trouver le besoin</b></p><div class="say">Vous vendez en ligne ou vous travaillez avec des clients à l'étranger ? Aujourd'hui, comment vos clients en France ou en Europe vous paient ? Vous avez déjà essayé d'ouvrir Stripe ?</div>
+<p class="note">Laissez parler. Au Maroc, la réponse est souvent : « Stripe n'accepte pas le Maroc », « je passe par un ami en France », « mes clients ne peuvent pas payer par carte ». C'est exactement le problème qu'on règle.</p>
+<p><b>3. Présenter la solution</b></p><div class="say">LLC Facile vous crée une société américaine, une LLC au Wyoming, 100 % en ligne et en français, sans vous déplacer. Au nom de cette société, vous pouvez ouvrir un compte bancaire américain et demander Stripe et PayPal. Vos clients du monde entier vous paient par carte, en dollars ou en euros, comme ils paieraient une entreprise américaine.</div>
+<div class="anon-say"><b>🔒 ARGUMENT FORT : LA LLC ANONYME</b><i>« Et en plus, au Wyoming, votre société est anonyme : votre nom n'apparaît pas dans le registre public. C'est l'adresse de votre agent enregistré qui figure à la place de la vôtre. Vos concurrents, vos clients ou les curieux ne voient pas qui est derrière la société. »</i><span>Si on vous pose la question : anonyme vis-à-vis du public. L'IRS (le fisc américain), la banque et Stripe connaissent l'identité du client, comme la loi l'exige.</span></div>
+<p><b>4. Donner le prix</b></p><div class="say">La formule la plus choisie, Ultimate, est à {dh(p["ultimate"][1])} (environ {p["ultimate"][0]} €) : la création de la société, le numéro fiscal américain EIN, et l'accompagnement pour le compte bancaire, Stripe et PayPal. Il existe aussi la formule Basic à {dh(p["basic"][1])}, et une formule à {dh(p["ultimate_launch"][1])} avec une boutique Shopify prête à vendre.</div>
+<p><b>5. Conclure</b></p><div class="say">Si ça vous convient, je vous ouvre le dossier maintenant, ça prend deux minutes. Vous recevez ensuite un lien sur WhatsApp et par e-mail pour vérifier vos informations, ajouter votre passeport et payer en ligne.</div>
+<p><b>6. Si la personne hésite</b></p><div class="say">Pas de souci. Je vous envoie la brochure et le lien du site sur WhatsApp, et je vous rappelle quand vous voulez : quel jour vous arrange ?</div>
+
+<h2 style="font-size:15pt;margin:5mm 0 3mm">Les avantages à mettre en avant</h2>
+<div class="two">
+<div class="card"><h3>Encaisser le monde entier</h3><ul class="g"><li>Stripe et PayPal au nom de la société américaine</li><li>Paiement par carte de clients en France, en Europe, au Golfe, aux États-Unis</li><li>Compte bancaire américain (Mercury, Wise…) en dollars</li></ul></div>
+<div class="card"><h3>Anonyme, simple, crédible</h3><ul class="g"><li><b>LLC anonyme</b> : le nom du propriétaire n'est pas dans le registre public</li><li>Pas d'impôt d'État au Wyoming, frais annuels faibles</li><li>100 % en ligne et en français, interlocuteur sur WhatsApp</li></ul></div></div>
+
+<h2 style="font-size:15pt;margin:4mm 0 2mm">Questions fréquentes au Maroc</h2>
+<div class="qa"><b>« Mon nom sera-t-il public ? »</b>Non : au Wyoming, la LLC est anonyme vis-à-vis du public. Le nom du propriétaire n'apparaît pas dans le registre, c'est l'agent enregistré qui figure. Depuis août 2026, il n'y a pas non plus de déclaration des bénéficiaires (BOI) à faire. En revanche, le fisc américain, la banque et Stripe connaissent son identité.</div>
+<div class="qa"><b>« C'est légal pour un Marocain ? »</b>Oui, créer une LLC aux États-Unis est ouvert à tous. Pour un Marocain qui vit au Maroc, les règles de l'Office des Changes s'appliquent (déclaration, rapatriement des revenus) : LLC Facile propose un rendez-vous avec un comptable habilité au Maroc ({dh(COMPTA["rdv"][1])} l'heure). Pour un MRE, la question se pose selon son pays de résidence.</div>
+<div class="qa"><b>« Stripe va vraiment marcher ? »</b>Le compte Stripe est au nom de la société américaine, avec son EIN et son compte bancaire américain. On accompagne toute la demande, mais l'ouverture reste décidée par Stripe : ne jamais dire « garanti ».</div>
+<div class="qa"><b>« Comment je récupère mon argent au Maroc ? »</b>Par virement depuis le compte américain de la LLC, avec une justification. Les règles exactes dépendent de l'Office des Changes : « notre comptable au Maroc vous explique la bonne façon de faire ».</div>
+<div class="qa"><b>« Et les impôts ? »</b>Pas d'impôt d'État sur les sociétés au Wyoming, mais les impôts dépendent du pays où la personne vit. Ne promettez jamais « 0 impôt » : « un comptable habilité vous expliquera votre situation ».</div>
+<div class="qa"><b>« Comment je paie LLC Facile ? »</b>En ligne, par carte bancaire, avec le lien sécurisé. La carte doit permettre les paiements à l'étranger (carte internationale ou dotation e-commerce). Sinon, notez-le dans « Note pour l'équipe » : LLC Facile voit avec lui.</div>
+<div class="qa"><b>« Je dois aller aux États-Unis ? »</b>Non, tout se fait en ligne avec un passeport valide.</div>
+<div class="qa"><b>« Il y a des frais chaque année ? »</b>Oui, dès la 2e année : {dh(RENEW[1])} par an (agent enregistré, rapport annuel, déclarations fédérales américaines).</div>
+
+<div class="two" style="margin-top:4mm">
+<div class="ok"><b>À dire</b><ul class="g" style="margin-top:2mm"><li>« Votre LLC est anonyme : votre nom n'est pas dans le registre public »</li><li>« On accompagne la demande Stripe et PayPal »</li><li>« Un comptable habilité au Maroc peut vous conseiller »</li></ul></div>
+<div class="no"><b>À ne jamais dire</b><ul class="g" style="margin-top:2mm"><li>« 0 impôt », « pas besoin de déclarer », « le fisc ne saura rien »</li><li>« Stripe, PayPal ou la banque sont garantis »</li><li>« Vous n'avez rien à déclarer au Maroc »</li></ul></div></div>
+<p class="note" style="margin-top:3mm">LLC Facile est un service d'accompagnement administratif, pas un cabinet comptable ni juridique. Contact : WhatsApp {SOC["wa"]} · {SOC["mail"]}</p>'''
+    return page(body, "Script d'appel Maroc LLC Facile")
+
+
+def europe_html():
+    p = {k: PRICES[k] for k in PRICES}
+    body = head("Script d'appel<br>France et Europe", "Pour les apporteurs d'affaires · <b>France, Belgique, Suisse et francophones d'Europe</b>", kick="LLC Facile · Document interne apporteurs") + f'''
+<div class="pre"><b>Le message à faire passer :</b> une LLC au Wyoming, c'est une société américaine simple et peu coûteuse, créée 100 % en ligne et en français, pour vendre aux États-Unis et dans le monde avec Stripe US, PayPal et un compte bancaire américain. Et elle est <b>anonyme</b> : le nom du propriétaire n'apparaît pas dans le registre public.</div>
+
+<h2 style="font-size:15pt;margin:2mm 0 2mm">Qui appeler en priorité</h2>
+<ul class="g"><li><b>Entrepreneurs du web</b> : SaaS, applications, formations en ligne, créateurs de contenu.</li>
+<li><b>E-commerce et vendeurs Amazon</b> qui visent le marché américain.</li>
+<li><b>Freelances et agences</b> qui travaillent avec des clients américains ou internationaux.</li></ul>
+
+<h2 style="font-size:15pt;margin:5mm 0 2mm">Le script</h2>
+<p><b>1. Se présenter (10 secondes)</b></p><div class="say">Bonjour, je suis [prénom], je vous appelle de la part de LLC Facile. Vous avez deux minutes ?</div>
+<p><b>2. Trouver le besoin</b></p><div class="say">Vous vendez en ligne ou vous avez des clients aux États-Unis ou à l'international ? Vous avez déjà pensé à avoir une structure américaine pour vendre là-bas ?</div>
+<p class="note">Laissez parler. En France, on entend souvent : « je veux vendre aux États-Unis », « je veux un compte en dollars », « je veux une structure simple pour tester un projet ».</p>
+<p><b>3. Présenter la solution</b></p><div class="say">LLC Facile vous crée une société américaine, une LLC au Wyoming, 100 % en ligne et en français, sans vous déplacer. Vous avez un compte bancaire américain, Stripe US et PayPal au nom de votre société, et vous accédez à tout l'écosystème américain. Les frais annuels sont faibles et la gestion est simple.</div>
+<div class="anon-say"><b>🔒 ARGUMENT FORT : LA LLC ANONYME</b><i>« Et en plus, au Wyoming, votre société est anonyme : votre nom n'apparaît pas dans le registre public. C'est l'adresse de votre agent enregistré qui figure à la place de la vôtre. Vos concurrents, vos clients ou les curieux ne voient pas qui est derrière la société. »</i><span>Si on vous pose la question : anonyme vis-à-vis du public. L'IRS (le fisc américain), la banque et Stripe connaissent l'identité du client, comme la loi l'exige.</span></div>
+<p><b>4. Donner le prix</b></p><div class="say">La formule la plus choisie, Ultimate, est à {p["ultimate"][0]} € : la création de la société, le numéro fiscal américain EIN, et l'accompagnement pour le compte bancaire, Stripe et PayPal. Il existe aussi une formule Basic à {p["basic"][0]} €, et une formule à {p["ultimate_launch"][0]} € avec une boutique Shopify prête à vendre. En Suisse : {p["ultimate"][2]} CHF pour l'Ultimate.</div>
+<p><b>5. Conclure</b></p><div class="say">Si ça vous convient, je vous ouvre le dossier maintenant, ça prend deux minutes. Vous recevez ensuite un lien par e-mail et sur WhatsApp pour vérifier vos informations, ajouter votre passeport et payer en ligne.</div>
+<p><b>6. Si la personne hésite</b></p><div class="say">Je comprends. Je vous envoie la brochure et le lien du site, et je vous rappelle quand vous voulez : quel jour vous arrange ?</div>
+
+<h2 style="font-size:15pt;margin:5mm 0 3mm">Les avantages à mettre en avant</h2>
+<div class="two">
+<div class="card"><h3>Accès au marché américain</h3><ul class="g"><li>Stripe US, PayPal et compte bancaire en dollars</li><li>Vendre sur Amazon US et les marketplaces</li><li>Une société américaine qui rassure clients et partenaires</li></ul></div>
+<div class="card"><h3>Anonyme, simple, peu coûteuse</h3><ul class="g"><li><b>LLC anonyme</b> : le nom du propriétaire n'est pas dans le registre public</li><li>Pas d'impôt d'État au Wyoming, rapport annuel léger</li><li>100 % en ligne et en français, interlocuteur sur WhatsApp</li></ul></div></div>
+
+<h2 style="font-size:15pt;margin:4mm 0 2mm">Questions fréquentes en France et en Europe</h2>
+<div class="qa"><b>« Mon nom sera-t-il public ? »</b>Non : au Wyoming, la LLC est anonyme vis-à-vis du public. Le nom du propriétaire n'apparaît pas dans le registre, c'est l'agent enregistré qui figure. Depuis août 2026, il n'y a pas non plus de déclaration des bénéficiaires (BOI) à faire. En revanche, le fisc américain, la banque et Stripe connaissent son identité.</div>
+<div class="qa"><b>« C'est légal pour un Français, un Belge, un Suisse ? »</b>Oui, créer une LLC aux États-Unis est ouvert à tous. En revanche, la personne reste soumise aux règles fiscales de son pays de résidence (déclaration de la société, des revenus et du compte à l'étranger). LLC Facile propose un rendez-vous avec un comptable habilité ({COMPTA["rdv"][0]} € l'heure).</div>
+<div class="qa"><b>« Et les impôts ? »</b>Pas d'impôt d'État sur les sociétés au Wyoming. Mais un résident français, belge ou suisse est en principe imposé dans son pays : ne promettez jamais « 0 impôt », dites « un comptable habilité vous expliquera votre situation ».</div>
+<div class="qa"><b>« Pourquoi pas Delaware ? »</b>Le Wyoming est plus simple et moins cher à maintenir pour une petite société, et la LLC y est anonyme vis-à-vis du public.</div>
+<div class="qa"><b>« Je dois aller aux États-Unis ? »</b>Non, tout se fait en ligne avec un passeport valide.</div>
+<div class="qa"><b>« Il y a des frais chaque année ? »</b>Oui, dès la 2e année : {RENEW[0]} € par an (agent enregistré, rapport annuel, déclarations fédérales américaines). Comptabilité en option : {COMPTA["compta"][0]} € par an.</div>
+
+<div class="two" style="margin-top:4mm">
+<div class="ok"><b>À dire</b><ul class="g" style="margin-top:2mm"><li>« Votre LLC est anonyme : votre nom n'est pas dans le registre public »</li><li>« On accompagne la demande de banque, Stripe et PayPal »</li><li>« Un comptable habilité peut vous expliquer vos impôts »</li></ul></div>
+<div class="no"><b>À ne jamais dire</b><ul class="g" style="margin-top:2mm"><li>« 0 impôt », « le fisc ne saura rien », « pas besoin de déclarer en France »</li><li>« Stripe, PayPal ou la banque sont garantis »</li><li>« C'est une optimisation fiscale »</li></ul></div></div>
+<p class="note" style="margin-top:3mm">LLC Facile est un service d'accompagnement administratif, pas un cabinet comptable ni juridique. Contact : WhatsApp France / Europe +33 7 80 80 31 30 · {SOC["mail"]}</p>'''
+    return page(body, "Script d'appel France et Europe LLC Facile")
+
+
 # ---------------------------------------------------------------- main
 def main():
     args = sys.argv[1:]
@@ -547,6 +630,10 @@ def main():
         sortie = args[args.index("--sortie") + 1]
     if doc == "type":
         asyncio.run(rendre([(contrat_html(None), os.path.join(ROOT, "admin/documents/Contrat-type-apporteur-affaires.pdf"), True)])); return
+    if doc == "maroc":
+        asyncio.run(rendre([(maroc_html(), os.path.join(ROOT, "admin/documents/Script-appel-Maroc.pdf"), False)])); return
+    if doc == "europe":
+        asyncio.run(rendre([(europe_html(), os.path.join(ROOT, "admin/documents/Script-appel-France-Europe.pdf"), False)])); return
     if doc == "tunisie":
         asyncio.run(rendre([(tunisie_html(), os.path.join(ROOT, "admin/documents/Script-appel-Tunisie.pdf"), False)])); return
     if doc == "dossier":
