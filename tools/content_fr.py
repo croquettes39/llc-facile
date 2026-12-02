@@ -199,3 +199,6 @@ T["seo"]["partner_space"] = ("Espace apporteur d'affaires – LLC Facile", "Espa
 T["seo"]["finalize"] = ("Finaliser mon dossier et payer – LLC Facile", "Vérifiez votre dossier LLC Facile, ajoutez votre passeport et payez en ligne de façon sécurisée.")
 T["order"]["code_ap"] = "Code conseiller (facultatif)"
 T["order"]["code_ap_hint"] = "Si un conseiller LLC Facile vous a donné un code, indiquez-le ici."
+
+# Page « paiements » (services hors formulaire) — non indexée
+T["seo"]["services"] = ("Régler un service – maintenance annuelle, ITIN, comptabilité – LLC Facile", "Clients LLC Facile : réglez en ligne votre maintenance annuelle, l'option ITIN ou un service de comptabilité.")

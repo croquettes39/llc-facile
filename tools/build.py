@@ -18,15 +18,15 @@ LANGS = {"fr": FR, "ar": AR, "en": EN}
 PREFIX = {"fr": "", "ar": "/ar", "en": "/en"}
 # clé de page -> chemin (sans préfixe de langue)
 SLUGS = {
-    "fr": {"home": "/", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "partners": "/apporteurs", "partner_space": "/espace-apporteur", "finalize": "/finaliser"},
-    "ar": {"home": "/", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "finalize": "/finaliser"},
-    "en": {"home": "/", "benefits": "/benefits", "how": "/how-it-works", "pricing": "/pricing", "faq": "/faq", "order": "/order", "contact": "/contact", "finalize": "/finalize"},
+    "fr": {"home": "/", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "partners": "/apporteurs", "partner_space": "/espace-apporteur", "finalize": "/finaliser", "services": "/paiements"},
+    "ar": {"home": "/", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "finalize": "/finaliser", "services": "/paiements"},
+    "en": {"home": "/", "benefits": "/benefits", "how": "/how-it-works", "pricing": "/pricing", "faq": "/faq", "order": "/order", "contact": "/contact", "finalize": "/finalize", "services": "/payments"},
 }
 NAV = ["benefits", "how", "pricing", "faq", "contact"]
 # pages qui n'existent qu'en français (pas de version darija / anglaise)
 FR_ONLY = {"partners", "partner_space"}
 # pages privées : pas dans le sitemap, balise noindex
-NOINDEX = {"partner_space", "finalize"}
+NOINDEX = {"partner_space", "finalize", "services"}
 APPORTEUR_URL = "https://gbdjiczesmhhsrqhvrgj.supabase.co/functions/v1/llcfacile-apporteur"
 PARTNER_PDF = "/documents/dossier-apporteur-affaires-llc-facile.pdf"
 WA_MA = "212663285119"
@@ -37,6 +37,9 @@ FUNCTION_URL = "https://gbdjiczesmhhsrqhvrgj.supabase.co/functions/v1/llcfacile-
 PRICES = {"basic": (299, 3290, 289), "ultimate": (499, 5390, 479), "ultimate_launch": (699, 7590, 669)}
 ITIN = (249, 2690, 239)
 RENEW = (290, 3150, 279)
+# Liens Stripe de la page « paiements » (services hors formulaire : années suivantes, options)
+LINK_RENEW = "https://buy.stripe.com/4gMeVf3sh2Ys4HWePM5J60t"
+LINK_ITIN = "https://buy.stripe.com/00w00l1k96aEb6kazw5J60s"
 # Options comptables (comptable partenaire, sur demande)
 COMPTA = {"compta": (690, 7490, 659), "assoc": (990, 10750, 949), "rdv": (120, 1300, 115)}
 
@@ -784,7 +787,61 @@ def p_finalize(lang):
     return body, '<meta name="robots" content="noindex, nofollow">\n<script src="/assets/finaliser.js?v=2" defer></script>'
 
 
-PAGES = {"home": p_home, "benefits": p_benefits, "how": p_how, "pricing": p_pricing, "faq": p_faq, "order": p_order, "contact": p_contact, "partners": p_partners, "partner_space": p_partner_space, "finalize": p_finalize}
+# Page « paiements » : services à régler hors formulaire (maintenance des années suivantes, ITIN, comptabilité).
+# Non indexée, absente du menu : on envoie le lien au client.
+SV = {
+    "fr": {"k": "Paiements", "title": "Régler un service LLC Facile", "lead": "Vous êtes déjà client ? Réglez ici votre maintenance annuelle ou un service complémentaire. Pour une nouvelle LLC, passez par la page Commander.",
+           "pay": "Payer", "ask": "Demander sur WhatsApp", "itin_d": "Demande de numéro fiscal individuel (ITIN) auprès de l'IRS, si vous ne l'avez pas pris avec votre formule.",
+           "after": "Après le paiement, envoyez-nous votre numéro de dossier (LLC-…) ou le nom de votre LLC sur WhatsApp, pour que nous rattachions le paiement à votre dossier.",
+           "new": "Pas encore de LLC ?", "new_btn": "Commander ma LLC", "secure": "Paiement sécurisé par Stripe, en euros.",
+           "wa_renew": "Bonjour, je souhaite régler la maintenance annuelle de ma LLC.", "wa_ask": "Bonjour, je suis intéressé(e) par ce service LLC Facile :"},
+    "ar": {"k": "الخلاص", "title": "خلص شي خدمة ديال LLC Facile", "lead": "نتا ديجا كليان عندنا؟ خلص هنا الصيانة السنوية ولا شي خدمة زايدة. باش تحل LLC جديدة، دوز من صفحة الطلب.",
+           "pay": "خلص", "ask": "سول فالواتساب", "itin_d": "طلب الرقم الضريبي الشخصي (ITIN) عند IRS، إلا ما خديتيهش مع العرض ديالك.",
+           "after": "من بعد الخلاص، صيفط لينا رقم الملف ديالك (LLC-…) ولا سمية LLC ديالك فالواتساب، باش نربطو الخلاص بالملف ديالك.",
+           "new": "مازال ما عندكش LLC؟", "new_btn": "طلب LLC ديالي", "secure": "خلاص مؤمّن بـ Stripe، باليورو.",
+           "wa_renew": "السلام، بغيت نخلص الصيانة السنوية ديال LLC ديالي.", "wa_ask": "السلام، مهتم بهاد الخدمة ديال LLC Facile:"},
+    "en": {"k": "Payments", "title": "Pay for an LLC Facile service", "lead": "Already a client? Pay your annual maintenance or an extra service here. For a new LLC, use the Order page.",
+           "pay": "Pay", "ask": "Ask on WhatsApp", "itin_d": "Individual Taxpayer Identification Number (ITIN) application with the IRS, if you did not take it with your package.",
+           "after": "After paying, send us your file number (LLC-…) or your LLC's name on WhatsApp so we can link the payment to your file.",
+           "new": "No LLC yet?", "new_btn": "Order my LLC", "secure": "Secure payment by Stripe, in euros.",
+           "wa_renew": "Hello, I would like to pay the annual maintenance of my LLC.", "wa_ask": "Hello, I am interested in this LLC Facile service:"},
+}
+
+
+def p_services(lang):
+    t = LANGS[lang]
+    p = t["pricing"]
+    v = SV[lang]
+    wa_num = WA_MA if lang == "ar" else WA_FR
+
+    def card(title, price, desc, btn):
+        return (f'<div class="extra gold"><div style="flex:1 1 420px;display:flex;flex-direction:column;gap:6px">'
+                f'<strong style="font-size:18px">{title} {price}</strong><span>{e(desc)}</span></div>{btn}</div>\n')
+
+    def pay(link):
+        return f'<a class="btn btn-gold" href="{e(link)}" target="_blank" rel="noopener">{e(v["pay"])} {ARROW}</a>'
+
+    def ask(txt):
+        return f'<a class="btn btn-line" href="{e(wa_link(wa_num, txt))}" target="_blank" rel="noopener">{CHAT} {e(v["ask"])}</a>'
+
+    cards = card(e(p["renew_t"]), money(*RENEW, lang, per=p["per_year"]), p["renew_d"], pay(LINK_RENEW))
+    cards += card(e(p["itin_t"].rstrip(" ,:،")) + ("" if lang == "ar" else " :"), money(*ITIN, lang), v["itin_d"], pay(LINK_ITIN))
+    c = p["compta"]
+    for it in c["items"]:
+        cards += card(e(it["name"]), e(it.get("from", "")) + money(*COMPTA[it["k"]], lang, per=it["per"]), it["d"],
+                      ask(v["wa_ask"] + " " + it["name"].rstrip(" :")))
+    body = (f'<section class="band dark"><div class="wrap">\n'
+            f'<div class="toolbar"><div class="head" style="margin:0"><span class="kicker">{e(v["k"])}</span><h1>{e(v["title"])}</h1>'
+            f'<p class="lead">{e(v["lead"])}</p></div>{cur_toggle(lang)}</div>\n{cards}'
+            f'<p class="hint" style="margin-top:22px">{e(v["secure"])} {e(v["after"])}</p>\n'
+            f'<p class="hint">{e(c["note"])}</p>\n'
+            f'<div class="row" style="margin-top:20px"><a class="btn btn-wa" href="{e(wa_link(wa_num, v["wa_renew"]))}" target="_blank" rel="noopener">{CHAT} WhatsApp</a>\n'
+            f'<a class="btn btn-line" href="{href(lang, "order")}">{e(v["new"])} {e(v["new_btn"])} {ARROW}</a></div>\n'
+            f'</div></section>')
+    return body, '<meta name="robots" content="noindex, nofollow">'
+
+
+PAGES = {"home": p_home, "benefits": p_benefits, "how": p_how, "pricing": p_pricing, "faq": p_faq, "order": p_order, "contact": p_contact, "partners": p_partners, "partner_space": p_partner_space, "finalize": p_finalize, "services": p_services}
 
 
 def out_path(lang, key):
