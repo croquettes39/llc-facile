@@ -131,7 +131,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=8">
 {extra_head}
 </head>
 <body>
@@ -165,7 +165,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 </div>
 </footer>
 {chat_widget(lang)}
-<script src="/assets/lea.js?v=4" defer></script>
+<script src="/assets/lea.js?v=5" defer></script>
 <script src="/assets/site.js?v=11" defer></script>
 </body>
 </html>
@@ -255,6 +255,22 @@ def faq_list(lang, items):
 
 
 # ---------------------------------------------------------------- pages
+
+LOCK = '<svg width="{w}" height="{w}" viewBox="0 0 24 24" fill="none" stroke="#D4A63A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10.5" rx="2.2"></rect><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path><circle cx="12" cy="15.6" r="1.4"></circle></svg>'
+
+
+def privacy_band(lang, compact=False):
+    """Grand bandeau « confidentialité Wyoming » (très visible)."""
+    v = LANGS[lang]["privacy"]
+    pts = "".join(f'<li>{CHECK.format(c="#D4A63A")}<span>{e(x)}</span></li>' for x in v["points"])
+    if compact:
+        return f'''<div class="privacy-box">{LOCK.format(w=44)}<div><span class="kicker">{e(v["k"])}</span><strong>{e(v["title"])}</strong><ul>{pts}</ul><p class="pv-note">{e(v["note"])}</p></div></div>'''
+    return f'''<section class="privacy-band"><div class="wrap">
+<div class="pv-ico">{LOCK.format(w=96)}</div>
+<div class="pv-txt"><span class="kicker">{e(v["k"])}</span><h2>{e(v["title"])}</h2><p class="lead">{e(v["lead"])}</p>
+<ul class="pv-list">{pts}</ul><p class="pv-note">{e(v["note"])}</p></div>
+</div></section>'''
+
 def p_home(lang):
     t = LANGS[lang]
     h = t["home"]
@@ -275,6 +291,7 @@ def p_home(lang):
 </div>
 <div class="pic"><img src="/hero.jpg?v=2" width="1200" height="800" fetchpriority="high" alt="{e(h["img_alt"])}"></div>
 </div></section>
+{privacy_band(lang)}
 <section class="band white" style="border-top:0"><div class="wrap">
 <div class="head"><span class="kicker">{e(h["who_k"])}</span><h2>{e(h["who_t"])}</h2></div>
 <div class="grid grid-2">{who}</div>
@@ -304,7 +321,7 @@ def p_benefits(lang):
 {benefits_grid(lang)}
 <div class="card soft" style="margin-top:28px"><h2 style="font-size:26px">{e(b["what_t"])}</h2><p style="font-size:16px">{e(b["what_d"])}</p></div>
 <p class="note">{e(b["tax_note"])}</p>
-</div></section>{cta_band(lang)}'''
+</div></section>{privacy_band(lang)}{cta_band(lang)}'''
     return body, ""
 
 
@@ -318,7 +335,7 @@ def p_how(lang):
 <article class="card soft"><h2 style="font-size:24px">{e(h["docs_t"])}</h2><ul>{docs}</ul></article>
 <article class="card soft"><h2 style="font-size:24px">{e(h["delay_t"])}</h2><p style="font-size:16px">{e(h["delay_d"])}</p></article>
 </div>
-</div></section>{cta_band(lang)}'''
+</div></section>{privacy_band(lang)}{cta_band(lang)}'''
     return body, ""
 
 
@@ -330,6 +347,7 @@ def p_pricing(lang):
 <div class="toolbar"><div class="head" style="margin:0"><span class="kicker">{e(p["k"])}</span><h1>{e(p["title"])}</h1><p class="lead">{e(p["lead"])}</p></div>{cur_toggle(lang)}</div>
 {plans(lang)}
 </div></section>
+{privacy_band(lang)}
 <section class="band"><div class="wrap"><div class="card soft"><h2 style="font-size:24px">{e(p["excluded_t"])}</h2><ul>{excl}</ul></div></div></section>
 {cta_band(lang)}'''
     return body, ""
@@ -401,6 +419,7 @@ def p_order(lang):
 
 <fieldset><legend>{e(o["s_co"])}</legend>
 <p class="hint">{e(o["names_hint"])}</p>
+{privacy_band(lang, compact=True)}
 <div class="fields">
 {fld("nom_societe_1", o["name1"], req=True, attrs='dir="ltr"')}
 {fld("nom_societe_2", o["name2"], attrs='dir="ltr"')}

@@ -46,6 +46,7 @@ Déployé par Vercel à chaque push sur `main`. Pour toute modification, suivre 
 
 ## Règles
 - Ne jamais promettre : 0 impôt / optimisation fiscale, Shopify Payments inclus, ouverture de compte ou ITIN garantis.
+- **LLC anonyme (argument central, demandé par Angélica)** : utiliser le mot « anonyme » bien en vue, toujours au sens « anonyme vis-à-vis du public » (nom absent du registre public du Wyoming, agent enregistré à la place, pas de BOI FinCEN depuis août 2026), avec la petite mention que l'IRS, la banque et Stripe connaissent l'identité. Ne jamais écrire « société anonyme » (= SA en droit français). Présent sur : bandeau `privacy_band()` (accueil, avantages, comment ça marche, tarifs), encadré du formulaire de commande, coche du hero, FAQ, Léa (`id: 'anonyme'`), brochures, fiche de renseignements, scripts d'appel (kit + Tunisie) et dossier apporteur. Textes : clé `privacy` dans `tools/content_*.py`.
 
 ## Apporteurs d'affaires (espace, commissions, documents)
 - **Espace apporteur** `llcfacile.com/espace-apporteur` (FR, noindex ; `p_partner_space` dans `tools/build.py`, logique `assets/apporteur.js`) : connexion code + mot de passe, inscription d'un client pendant l'appel, suivi des clients, commissions, documents, lien personnel `llcfacile.com/commander?code=CODE`.
