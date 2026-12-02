@@ -152,7 +152,7 @@ T = {
         "pay_btn": "Pay now",
         "done_wa": "Message us on WhatsApp",
         "done_nopay": "We will send you the payment link on WhatsApp or by email very shortly.",
-        "js": {"sending": "Sending…", "err_req": "Please fill in the required fields highlighted.", "err_cgv": "Please accept the terms of sale.",
+        "js": {"redirect": "Redirecting to secure payment…", "sending": "Sending…", "err_req": "Please fill in the required fields highlighted.", "err_cgv": "Please accept the terms of sale.",
                "err_file": "Please add your passport (JPG, PNG or PDF, 10 MB max).", "err_share": "Owners' shares must add up to 100%.",
                "err_net": "Sending failed. Check your connection and try again, or message us on WhatsApp.", "err_email": "This email address does not look valid.",
                "wa_ref": "Hello, I have just sent my LLC request. My file number:"},

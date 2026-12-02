@@ -166,7 +166,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 </footer>
 {chat_widget(lang)}
 <script src="/assets/lea.js?v=5" defer></script>
-<script src="/assets/site.js?v=11" defer></script>
+<script src="/assets/site.js?v=12" defer></script>
 </body>
 </html>
 '''
@@ -712,7 +712,7 @@ FIN = {
            "paid": "Merci, votre paiement est bien reçu ✅ Vous avez reçu la confirmation par e-mail. Nous vous tenons informé sur WhatsApp à chaque étape.",
            "cancel": "Ce dossier a été annulé. Écrivez-nous sur WhatsApp si c'est une erreur.",
            "err_req": "Merci de remplir les champs obligatoires.", "err_cgv": "Merci d'accepter les conditions générales de vente.",
-           "err_file": "Fichier refusé : JPG, PNG ou PDF, 10 Mo maximum.", "err_net": "L'envoi n'a pas abouti. Réessayez ou écrivez-nous sur WhatsApp.", "sending": "Envoi en cours…"},
+           "err_file": "Fichier refusé : JPG, PNG ou PDF, 10 Mo maximum.", "err_net": "L'envoi n'a pas abouti. Réessayez ou écrivez-nous sur WhatsApp.", "sending": "Envoi en cours…", "redirect": "Redirection vers le paiement sécurisé…"},
     "ar": {"k": "الملف ديالك", "title": "كمّل الملف ديالك", "lead": "راجع المعلومات ديالك، كمّل العنوان، زيد الباسبور ومن بعد خلص أونلاين بأمان.",
            "loading": "كنحمّلو الملف ديالك…", "bad": "هاد الرابط ما صالحش ولا سالا. كتب لينا فالواتساب ونصيفطو ليك رابط جديد.",
            "recap": "ملخص", "ref": "الملف", "plan": "العرض", "amount": "المبلغ", "company": "سمية الشركة", "advisor": "المستشار ديالك", "client": "الزبون",
@@ -723,7 +723,7 @@ FIN = {
            "paid": "شكرا، توصلنا بالخلاص ديالك ✅ وصلك التأكيد فالإيميل. غادي نعلموك فالواتساب فكل مرحلة.",
            "cancel": "هاد الملف تلغى. كتب لينا فالواتساب إلا كان شي غلط.",
            "err_req": "عافاك عمّر الخانات الضرورية.", "err_cgv": "عافاك قبل الشروط العامة للبيع.",
-           "err_file": "الملف ما تقبلش: JPG، PNG ولا PDF، حتى 10 ميغا.", "err_net": "ما تصيفطش. عاود ولا كتب لينا فالواتساب.", "sending": "كيتصيفط…"},
+           "err_file": "الملف ما تقبلش: JPG، PNG ولا PDF، حتى 10 ميغا.", "err_net": "ما تصيفطش. عاود ولا كتب لينا فالواتساب.", "sending": "كيتصيفط…", "redirect": "كنحولوك لصفحة الخلاص المؤمّنة…"},
     "en": {"k": "Your file", "title": "Complete your file", "lead": "Check your details, complete your address, add your passport, then pay securely online.",
            "loading": "Loading your file…", "bad": "This link is not valid or has expired. Write to us on WhatsApp and we will send you a new link.",
            "recap": "Summary", "ref": "File", "plan": "Package", "amount": "Amount", "company": "Company name requested", "advisor": "Your advisor", "client": "Client",
@@ -734,7 +734,7 @@ FIN = {
            "paid": "Thank you, your payment has been received ✅ You received the confirmation by e-mail. We will keep you updated on WhatsApp at each step.",
            "cancel": "This file has been cancelled. Write to us on WhatsApp if this is a mistake.",
            "err_req": "Please fill in the required fields.", "err_cgv": "Please accept the terms of sale.",
-           "err_file": "File refused: JPG, PNG or PDF, 10 MB max.", "err_net": "Sending failed. Try again or write to us on WhatsApp.", "sending": "Sending…"},
+           "err_file": "File refused: JPG, PNG or PDF, 10 MB max.", "err_net": "Sending failed. Try again or write to us on WhatsApp.", "sending": "Sending…", "redirect": "Redirecting to secure payment…"},
 }
 
 
@@ -781,7 +781,7 @@ def p_finalize(lang):
 </div>
 <script type="application/json" id="fin-i18n">{i18n}</script>
 </div></section>'''
-    return body, '<meta name="robots" content="noindex, nofollow">\n<script src="/assets/finaliser.js?v=1" defer></script>'
+    return body, '<meta name="robots" content="noindex, nofollow">\n<script src="/assets/finaliser.js?v=2" defer></script>'
 
 
 PAGES = {"home": p_home, "benefits": p_benefits, "how": p_how, "pricing": p_pricing, "faq": p_faq, "order": p_order, "contact": p_contact, "partners": p_partners, "partner_space": p_partner_space, "finalize": p_finalize}

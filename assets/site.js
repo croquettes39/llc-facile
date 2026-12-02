@@ -120,8 +120,16 @@
         const wa = lang === 'ar' || $('[name=telephone]', form).value.trim().startsWith('+212') ? '212663285119' : '33780803130';
         $('#done-wa').href = `https://wa.me/${wa}?text=${encodeURIComponent(i18n.wa_ref + ' ' + data.reference)}`;
         if (data.paiement) { const p = $('#done-pay'); p.href = data.paiement; p.hidden = false; }
-        if (data.paiement_itin) { const p2 = $('#done-pay-itin'); p2.href = data.paiement_itin; p2.hidden = false; $('#done-itin-text').hidden = false; }
         else { $('#done-pay-text').hidden = true; $('#done-nopay').hidden = false; }
+        if (data.paiement_itin) { const p2 = $('#done-pay-itin'); p2.href = data.paiement_itin; p2.hidden = false; $('#done-itin-text').hidden = false; }
+        // Sans option ITIN : on envoie directement le client sur la page de paiement Stripe.
+        // Avec l'option ITIN (deux paiements), on reste sur la page avec les deux boutons.
+        if (data.paiement && !data.paiement_itin) {
+          try { sessionStorage.setItem('llcf_ref', data.reference); } catch (_) {}
+          btn.textContent = i18n.redirect || i18n.sending;
+          location.href = data.paiement;
+          return;
+        }
         form.hidden = true; done.hidden = false; done.focus();
         done.scrollIntoView({ block: 'start' });
       } catch (e) {

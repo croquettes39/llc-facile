@@ -152,7 +152,7 @@ T = {
         "pay_btn": "Payer maintenant",
         "done_wa": "Nous écrire sur WhatsApp",
         "done_nopay": "Nous vous envoyons le lien de paiement sur WhatsApp ou par e-mail très rapidement.",
-        "js": {"sending": "Envoi en cours…", "err_req": "Merci de remplir les champs obligatoires signalés.", "err_cgv": "Merci d'accepter les conditions générales de vente.",
+        "js": {"redirect": "Redirection vers le paiement sécurisé…", "sending": "Envoi en cours…", "err_req": "Merci de remplir les champs obligatoires signalés.", "err_cgv": "Merci d'accepter les conditions générales de vente.",
                "err_file": "Merci d'ajouter votre passeport (JPG, PNG ou PDF, 10 Mo maximum).", "err_share": "Le total des parts des associés doit faire 100 %.",
                "err_net": "L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez, ou écrivez-nous sur WhatsApp.", "err_email": "Cette adresse e-mail ne semble pas valide.",
                "wa_ref": "Bonjour, je viens d'envoyer ma demande de LLC. Mon numéro de dossier :"},
