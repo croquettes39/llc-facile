@@ -134,7 +134,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=8">
+<link rel="stylesheet" href="/assets/site.css?v=9">
 {extra_head}
 </head>
 <body>
@@ -168,7 +168,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 </div>
 </footer>
 {chat_widget(lang)}
-<script src="/assets/lea.js?v=5" defer></script>
+<script src="/assets/lea.js?v=6" defer></script>
 <script src="/assets/site.js?v=12" defer></script>
 </body>
 </html>
@@ -262,8 +262,29 @@ def faq_list(lang, items):
 LOCK = '<svg width="{w}" height="{w}" viewBox="0 0 24 24" fill="none" stroke="#D4A63A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10.5" rx="2.2"></rect><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path><circle cx="12" cy="15.6" r="1.4"></circle></svg>'
 
 
+PARTNER_SARL = {"k": "Ce que vous proposez", "title": "Une LLC, c'est une SARL américaine",
+    "lead": "Vous proposez la création d'une LLC : c'est exactement comme une SARL, sauf qu'aux États-Unis ça s'appelle une LLC (Limited Liability Company = société à responsabilité limitée). Une vraie société, tout à fait légale, enregistrée officiellement par l'État du Wyoming. Dites-le dès le début de l'appel : vos contacts comprennent tout de suite et voient que c'est sérieux.",
+    "points": ["Phrase clé : « Une LLC, c'est une SARL américaine »", "Société officielle, enregistrée par l'État du Wyoming", "Les clients comprennent en une seconde et vous font confiance"]}
+
+def sarl_band(lang, compact=False, v=None):
+    """Bandeau « LLC = SARL américaine » (pour que tout le monde comprenne ce qu'est une LLC)."""
+    v = v or LANGS[lang]["sarl"]
+    pts = "".join(f'<li>{CHECK.format(c="#8A6514")}<span>{e(x)}</span></li>' for x in v["points"])
+    if compact:
+        return f'''<div class="sarl-box"><span class="sarl-eq">LLC = SARL</span><div><span class="kicker">{e(v["k"])}</span><strong>{e(v["title"])}</strong><p>{e(v["lead"])}</p></div></div>'''
+    return f'''<section class="sarl-band"><div class="wrap">
+<div class="sarl-eq big">LLC<small>=</small>SARL</div>
+<div class="sarl-txt"><span class="kicker">{e(v["k"])}</span><h2>{e(v["title"])}</h2><p class="lead">{e(v["lead"])}</p>
+<ul class="sarl-list">{pts}</ul></div>
+</div></section>'''
+
 def privacy_band(lang, compact=False):
-    """Grand bandeau « confidentialité Wyoming » (très visible)."""
+    """Grand bandeau « confidentialité Wyoming » (très visible), précédé du bandeau SARL."""
+    if compact:
+        return sarl_band(lang, True) + _privacy_band(lang, True)
+    return sarl_band(lang) + _privacy_band(lang)
+
+def _privacy_band(lang, compact=False):
     v = LANGS[lang]["privacy"]
     pts = "".join(f'<li>{CHECK.format(c="#D4A63A")}<span>{e(x)}</span></li>' for x in v["points"])
     if compact:
@@ -287,6 +308,7 @@ def p_home(lang):
 <div class="txt">
 <div class="chips">{chips}</div>
 <h1>{e(h["title"])}</h1>
+<p class="sarl-pill"><b>{e(t["sarl"]["pill"])}</b> {e(t["sarl"]["pill_d"])}</p>
 <p class="lead">{e(h["lead"])}</p>
 <div class="row"><a class="btn btn-gold" href="{href(lang, "order")}">{e(t["nav"]["order"])} {ARROW}</a>
 <a class="btn btn-line" href="{href(lang, "pricing")}">{e(h["see_prices"])}</a></div>
@@ -555,7 +577,7 @@ def p_partners(lang):
     wa_btn = f'<a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">{CHAT}<span class="wa">Je veux postuler<small>WhatsApp +212 6 63 28 51 19</small></span></a>'
     role = [
         ("Appeler les contacts", "Vous téléphonez aux contacts de la liste que nous vous donnons : agences web, freelances, boutiques en ligne, petites entreprises."),
-        ("Présenter l'offre", "Avec le script fourni, vous expliquez simplement ce qu'apporte une LLC : Stripe, PayPal, compte bancaire américain."),
+        ("Présenter l'offre", "Avec le script fourni, vous expliquez simplement qu'une LLC, c'est une SARL américaine, et ce qu'elle apporte : Stripe, PayPal, compte bancaire américain."),
         ("Inscrire le client pendant l'appel", "Depuis votre espace apporteur, vous ouvrez son dossier en deux minutes : il reçoit aussitôt son lien de paiement sur WhatsApp et par e-mail."),
         ("Suivre vos appels", "Vous notez le résultat de chaque appel : à rappeler, intéressé, client, pas intéressé."),
     ]
@@ -590,6 +612,7 @@ def p_partners(lang):
 <div class="row" style="margin-top:12px">{join_btn}{pdf_btn}</div>
 <p style="color:#B8C2D1;font-size:14px;margin-top:6px">Inscription gratuite · Formation offerte · Sans engagement de durée · Déjà apporteur ? <a href="/espace-apporteur" style="color:#E8A33D">Mon espace apporteur</a></p>
 </div></div></section>
+{sarl_band("fr", v=PARTNER_SARL)}
 <section class="band"><div class="wrap">
 <div class="head"><span class="kicker">Votre rôle</span><h2>Téléphoner, présenter, transmettre</h2>
 <p class="lead">Vous n'avez pas à chercher les clients : votre mission est de les appeler et de nous envoyer les personnes intéressées. Tout le reste, c'est nous.</p></div>
@@ -873,6 +896,7 @@ def p_apply(lang):
 <h1>Je deviens apporteur d'affaires</h1>
 <p class="lead">Remplissez ce formulaire : nous préparons votre contrat, et dès la signature vous recevez votre accès privé à l'espace apporteur. Gratuit et sans engagement de durée.</p>
 </div></div></section>
+{sarl_band("fr", v=PARTNER_SARL)}
 <section class="band"><div class="wrap">
 <ol class="grid" style="list-style:none;margin:0 0 32px;padding:0">{steps_html}</ol>
 <div style="max-width:860px;margin:0 auto">

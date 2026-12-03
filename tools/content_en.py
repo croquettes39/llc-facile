@@ -24,7 +24,7 @@ T = {
         "title": "Your US LLC, 100% online, with a team that speaks your language.",
         "lead": "We form your company in the United States, get your EIN and guide you until your US bank account and Stripe are open. A real person on WhatsApp, from start to finish.",
         "see_prices": "See pricing",
-        "ticks": ["No visa, no travel", "State fees included", "Fixed price, no surprises", "6 months of follow-up", "Your name stays anonymous"],
+        "ticks": ['A real company: the American SARL', "No visa, no travel", "State fees included", "Fixed price, no surprises", "6 months of follow-up", "Your name stays anonymous"],
         "img_alt": "LLC Facile – Form your company (LLC) in the United States. Simple, fast, secure.",
         "who_k": "Who is it for?",
         "who_t": "Built for entrepreneurs who sell online",
@@ -43,6 +43,7 @@ T = {
             {"k": "FAQ", "t": "Your questions answered", "d": "Visa, timelines, taxes, Stripe, Shopify Payments: it is all explained.", "page": "faq", "link": "Read the FAQ"},
         ],
     },
+    "sarl": {'k': 'What is an LLC?', 'title': 'An LLC is the American SARL', 'pill': 'LLC = American SARL', 'pill_d': "It's the same thing as a SARL: in the US it's simply called an LLC.", 'lead': "It works exactly like a SARL, except that in the United States it's called an LLC, short for « Limited Liability Company ». A real, fully legal company, officially registered with the State of Wyoming.", 'points': ['Same principle as a SARL: your personal assets are protected', 'An official company, registered by the State of Wyoming', 'Tax number (EIN) issued by the IRS']},
     "privacy": {'k': 'Anonymous Wyoming LLC', 'title': 'Stay anonymous: your name stays off the public register', 'lead': "In Wyoming, owners' names don't have to appear in the LLC's Articles of Organization: your registered agent appears instead, with its address. Competitors, customers or anyone searching for your company won't see your name: you stay anonymous.", 'points': ['No owner name in the public filing', "Your registered agent's address instead of yours (included the 1st year)", 'No beneficial ownership (BOI) report to FinCEN since August 2026'], 'note': "Anonymous to the public: the IRS, your bank and Stripe know who you are, as the law requires."},
     "benefits": {
         "k": "Benefits", "title": "Why a US LLC?",
@@ -102,6 +103,7 @@ T = {
         "k": "FAQ", "title": "Everything you want to know",
         "lead": "Can't find your answer? Message us on WhatsApp.",
         "items": [
+            ('What is an LLC? Is it legal?', "An LLC is the American equivalent of a SARL: it works exactly like a SARL, it's just called an LLC (Limited Liability Company) in the United States. It's a real, fully legal company, officially registered with the State of Wyoming, with a tax number (EIN) issued by the IRS. As with a SARL, your personal assets are protected. Your tax and currency obligations remain those of your country of residence."),
             ("How long do you follow up with me?", "For 6 months from the formation of your LLC, whatever the package. During that time, message us on WhatsApp or by email whenever you have a question about your company, your EIN, your bank or your payments."),
             ("Do I need to live in the US or have a visa?", "No. An LLC can be formed by someone who does not live in the United States, with no visa and no travel. Everything is done online."),
             ("Do you offer bookkeeping for the LLC?", "Yes, as an option, with our partner accountant. Annual maintenance (€290) covers your US filings: registered agent, annual report and Form 5472 / 1120. It does not include bookkeeping. You can add the year's bookkeeping (€690 per year in total), Form 1065 for a multi-member LLC (from €990 per year) or a tax meeting for Morocco or France (€120 per hour). Ask us on WhatsApp."),
@@ -128,7 +130,7 @@ T = {
         "adresse": "Address", "cp": "Postcode", "ville": "City",
         "s_co": "3. Your company",
         "names_hint": "Suggest up to 3 names, in order of preference. We keep the first one available in Wyoming.",
-        "name1": "Preferred name (1st choice)", "name2": "2nd choice", "name3": "3rd choice", "suffix": "Ending",
+        "name1": "Preferred name (1st choice)", "name2": "2nd choice", "name3": "3rd choice", "suffix": "Ending (same meaning, same price)",
         "activity": "Main activity",
         "activities": [("ecommerce", "E-commerce / dropshipping"), ("digital", "Digital products / courses"), ("services", "Services / freelance / coaching"), ("saas", "Software / SaaS / apps"), ("agence", "Marketing / agency"), ("import-export", "Import-export / trading"), ("autre", "Other")],
         "website": "Website (if you have one)",

@@ -24,7 +24,7 @@ T = {
         "title": "Votre LLC américaine, 100 % en ligne, 100 % en français.",
         "lead": "On crée votre société aux États-Unis, on obtient votre EIN et on vous guide jusqu'à l'ouverture de votre compte bancaire US et de Stripe. Un vrai interlocuteur sur WhatsApp, du début à la fin.",
         "see_prices": "Voir les tarifs",
-        "ticks": ["Pas besoin de visa ni de voyage", "Frais d'État inclus", "Prix fixe, sans surprise", "Suivi pendant 6 mois", "Votre nom reste anonyme"],
+        "ticks": ['Une vraie société : la SARL américaine', "Pas besoin de visa ni de voyage", "Frais d'État inclus", "Prix fixe, sans surprise", "Suivi pendant 6 mois", "Votre nom reste anonyme"],
         "img_alt": "LLC Facile – Créez votre société (LLC) aux États-Unis. Simple, rapide, sécurisé.",
         "who_k": "Pour qui ?",
         "who_t": "Pensé pour les entrepreneurs francophones qui vendent en ligne",
@@ -43,6 +43,7 @@ T = {
             {"k": "FAQ", "t": "Vos questions, nos réponses", "d": "Visa, délais, impôts, Stripe, Shopify Payments : tout est expliqué.", "page": "faq", "link": "Lire la FAQ"},
         ],
     },
+    "sarl": {'k': "C'est quoi une LLC ?", 'title': "Une LLC, c'est une SARL américaine", 'pill': 'LLC = SARL américaine', 'pill_d': "C'est la même chose qu'une SARL : aux États-Unis, ça s'appelle simplement une LLC.", 'lead': "C'est exactement comme une SARL, sauf qu'aux États-Unis ça s'appelle une LLC. D'ailleurs, LLC veut dire « Limited Liability Company », c'est-à-dire… société à responsabilité limitée. Une vraie société, tout à fait légale, enregistrée officiellement auprès de l'État du Wyoming.", 'points': ["Même principe qu'une SARL : vos biens personnels sont protégés", "Société officielle, enregistrée par l'État du Wyoming", "Numéro fiscal EIN délivré par l'IRS (le fisc américain)"]},
     "privacy": {'k': 'LLC anonyme au Wyoming', 'title': "Restez anonyme : votre nom n'apparaît pas dans le registre public", 'lead': "Au Wyoming, le nom des propriétaires n'a pas à figurer dans les statuts de la LLC : c'est votre agent enregistré qui apparaît, avec son adresse. Vos concurrents, vos clients ou les curieux qui cherchent votre société ne voient pas votre nom : vous restez anonyme.", 'points': ['Aucun nom de propriétaire dans les statuts publics', "L'adresse de l'agent enregistré à la place de la vôtre (incluse la 1re année)", 'Pas de déclaration des bénéficiaires (BOI) au FinCEN depuis août 2026'], 'note': "Vous restez anonyme vis-à-vis du public ; l'IRS, votre banque et Stripe connaissent votre identité, comme la loi l'exige."},
     "benefits": {
         "k": "Les avantages", "title": "Pourquoi une LLC américaine ?",
@@ -102,6 +103,7 @@ T = {
         "k": "Questions fréquentes", "title": "Tout ce que vous voulez savoir",
         "lead": "Vous ne trouvez pas votre réponse ? Écrivez-nous sur WhatsApp.",
         "items": [
+            ("C'est quoi une LLC ? Est-ce légal ?", "Une LLC, c'est la SARL américaine : c'est exactement comme une SARL, sauf qu'aux États-Unis ça s'appelle une LLC (Limited Liability Company = société à responsabilité limitée). C'est une vraie société, tout à fait légale, enregistrée officiellement auprès de l'État du Wyoming, avec son numéro fiscal EIN délivré par l'IRS. Comme pour une SARL, vos biens personnels sont protégés. Vos obligations fiscales et de change restent celles de votre pays de résidence."),
             ("Pendant combien de temps suis-je suivi ?", "Pendant 6 mois à partir de la création de votre LLC, quelle que soit la formule. Pendant cette période, vous nous écrivez sur WhatsApp ou par e-mail dès que vous avez une question sur votre société, votre EIN, votre banque ou vos paiements."),
             ("Faut-il être résident américain ou avoir un visa ?", "Non. Une LLC peut être créée par une personne qui n'habite pas aux États-Unis, sans visa et sans déplacement. Tout se fait en ligne."),
             ("Proposez-vous la comptabilité de la LLC ?", "Oui, en option, avec notre comptable partenaire. La maintenance annuelle (290 €) couvre les obligations américaines : agent enregistré, rapport annuel et Form 5472 / 1120. Elle ne comprend pas la tenue des comptes. Vous pouvez y ajouter la comptabilité de l'année (690 € par an au total), la déclaration 1065 pour une LLC à plusieurs associés (dès 990 € par an) ou un rendez-vous fiscal Maroc ou France (120 € l'heure). Demandez-nous sur WhatsApp."),
@@ -128,7 +130,7 @@ T = {
         "adresse": "Adresse", "cp": "Code postal", "ville": "Ville",
         "s_co": "3. Votre société",
         "names_hint": "Proposez jusqu'à 3 noms, par ordre de préférence. On garde le premier disponible au Wyoming.",
-        "name1": "Nom souhaité (1er choix)", "name2": "2e choix", "name3": "3e choix", "suffix": "Terminaison",
+        "name1": "Nom souhaité (1er choix)", "name2": "2e choix", "name3": "3e choix", "suffix": "Terminaison (même sens et même prix, au choix)",
         "activity": "Activité principale",
         "activities": [("ecommerce", "E-commerce / dropshipping"), ("digital", "Produits numériques / formations"), ("services", "Services / freelance / coaching"), ("saas", "Logiciel / SaaS / applications"), ("agence", "Marketing / agence"), ("import-export", "Import-export / négoce"), ("autre", "Autre")],
         "website": "Site web (si vous en avez un)",
