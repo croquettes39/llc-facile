@@ -134,7 +134,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=9">
+<link rel="stylesheet" href="/assets/site.css?v=10">
 {extra_head}
 </head>
 <body>
@@ -304,7 +304,12 @@ def p_home(lang):
 <ul>{"".join(f"<li>{e(x)}</li>" for x in w["list"])}</ul></article>''' for w in h["who"])
     teasers = "".join(f'''<article class="card"><span class="kicker">{e(x["k"])}</span><h3>{e(x["t"])}</h3><p>{e(x["d"])}</p>
 <a class="more" href="{href(lang, x["page"])}">{e(x["link"])} {ARROW}</a></article>''' for x in h["teasers"])
-    body = f'''<section class="hero"><div class="wrap">
+    promo = '' if lang != "fr" else """<section class="promo-video" aria-label="Présentation LLC Facile en vidéo"><div class="wrap">
+<video class="pv pv-l" muted loop playsinline preload="none" poster="/assets/video/llcfacile-paysage.jpg" data-src="/assets/video/llcfacile-paysage.mp4" width="1280" height="720" aria-label="Vidéo : créez votre LLC au Wyoming avec LLC Facile"></video>
+<video class="pv pv-p" muted loop playsinline preload="none" poster="/assets/video/llcfacile-vertical.jpg" data-src="/assets/video/llcfacile-vertical.mp4" width="720" height="1280" aria-label="Vidéo : créez votre LLC au Wyoming avec LLC Facile"></video>
+</div><script>(function(){var m=window.matchMedia('(max-width:700px)').matches,v=document.querySelector(m?'.pv-p':'.pv-l');if(!v)return;v.src=v.dataset.src;v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});})();</script></section>
+"""
+    body = promo + f'''<section class="hero"><div class="wrap">
 <div class="txt">
 <div class="chips">{chips}</div>
 <h1>{e(h["title"])}</h1>
