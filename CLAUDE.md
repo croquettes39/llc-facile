@@ -12,6 +12,9 @@ Déployé par Vercel à chaque push sur `main`. Pour toute modification, suivre 
 ## Pages écrites à la main (français uniquement)
 - `cgv.html`, `mentions-legales.html`, `confidentialite.html`. Les zones `<span class="ph">[…]</span>` attendent des infos d'Angélica : ne jamais les inventer.
 
+## Vidéo d'accueil (FR)
+- Bandeau `promo` en haut de l'accueil français (`p_home` dans `tools/build.py`, styles `.promo-video` dans `assets/site.css`) : vidéo sans son en boucle, `assets/video/llcfacile-paysage.mp4` (ordinateur) ou `llcfacile-vertical.mp4` (mobile ≤ 700 px), une seule chargée par un petit script. Sources : animation HTML de Sarah (formules Basic 299 € / Ultimate 499 €, 2 comptes bancaires pro, domiciliation au Wyoming, LLC anonyme). Ne pas y écrire « 0 % d'impôt » ni « doublez votre chiffre d'affaires ».
+
 ## Formulaire de commande
 - Envoie vers la fonction Supabase `llcfacile-commande` (projet `gbdjiczesmhhsrqhvrgj`, schéma `llcfacile`, table `commandes`, bucket privé `llcfacile-documents`). Ne jamais toucher au schéma `public` ni à `sovereignlife`.
 - Paiement : la fonction renvoie un lien Stripe Payment Link lu dans ses secrets `STRIPE_LINK_BASIC`, `STRIPE_LINK_ULTIMATE`, `STRIPE_LINK_ULTIMATE_LAUNCH` ; l'option ITIN a son propre lien `STRIPE_LINK_ITIN` (second bouton de paiement). Les liens sont aussi écrits dans la constante `LINKS` de la fonction. Sans lien, le client est invité à attendre le lien sur WhatsApp.
