@@ -79,7 +79,7 @@ T = {
     "pricing": {
         "k": "Pricing", "title": "One fixed price, state fees included",
         "lead": "Formation in Wyoming. Prices include VAT, one-time payment, no hidden subscription.",
-        "popular": "Most popular", "once": "one-time", "choose": "Choose", "per_year": " / year",
+        "popular": "Most popular", "was_t": "Real value", "save_t": "You save", "once": "one-time", "choose": "Choose", "per_year": " / year",
         "plans": {
             "ultimate": {"name": "Ultimate", "desc": "The complete solution to start and grow your business.",
                          "features": ["Wyoming LLC formation (state fees included)", "Registered agent for the first year", "US phone number", "EIN (US tax ID)", "Payment solutions (Stripe, PayPal…)", "US business account (Mercury, Wise…)", "Full support and 6 months of follow-up"]},

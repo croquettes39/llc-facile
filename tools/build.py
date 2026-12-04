@@ -36,6 +36,8 @@ FUNCTION_URL = "https://gbdjiczesmhhsrqhvrgj.supabase.co/functions/v1/llcfacile-
 # (EUR, MAD, CHF) — MAD et CHF : conversions arrondies, indicatives
 PRICES = {"ultimate": (499, 5390, 479), "ultimate_launch": (699, 7590, 669), "premium": (999, 10850, 959)}
 # Anciennes formules (dossiers déjà enregistrés, plus proposées) : basic = Basic 299 €, retirée le 4 déc. 2026
+# Valeur si achetée séparément : Premium = Ultimate Launch (699) + maintenance et comptabilité (690)
+PLAN_VALUE = {"premium": tuple(a + b for a, b in zip((699, 7590, 669), (690, 7490, 659)))}
 PLAN_NAMES = {"basic": "Basic", "ultimate": "Ultimate", "ultimate_launch": "Ultimate Launch", "premium": "Premium"}
 ITIN = (249, 2690, 239)
 RENEW = (290, 3150, 279)
@@ -62,9 +64,9 @@ def href(lang, key):
 
 def money(eur, mad, chf, lang, plus=False, per=""):
     s = "+ " if plus else ""
-    de = f"{s}{eur} €{per}"
+    de = f"{s}{eur:,} €{per}".replace(",", " ")
     dm = f"{s}{mad:,} MAD{per}".replace(",", " ")
-    dc = f"{s}{chf} CHF{per}"
+    dc = f"{s}{chf:,} CHF{per}".replace(",", " ")
     first = dm if lang == "ar" else de
     return f'<span class="price" data-eur="{e(de)}" data-mad="{e(dm)}" data-chf="{e(dc)}">{e(first)}</span>'
 
@@ -136,7 +138,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=10">
+<link rel="stylesheet" href="/assets/site.css?v=11">
 {extra_head}
 </head>
 <body>
@@ -170,7 +172,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 </div>
 </footer>
 {chat_widget(lang)}
-<script src="/assets/lea.js?v=7" defer></script>
+<script src="/assets/lea.js?v=8" defer></script>
 <script src="/assets/site.js?v=12" defer></script>
 </body>
 </html>
@@ -213,6 +215,16 @@ def steps_grid(lang, detail=False):
     return out + "</ol>"
 
 
+def was(k, lang):
+    """Prix barré (valeur si achetée séparément) + économie, pour les formules de PLAN_VALUE."""
+    if k not in PLAN_VALUE:
+        return ""
+    p = LANGS[lang]["pricing"]
+    v, n = PLAN_VALUE[k], PRICES[k]
+    eco = tuple(a - b for a, b in zip(v, n))
+    return f'<div class="was"><span>{e(p["was_t"])}</span> <del>{money(*v, lang)}</del><span class="save">{e(p["save_t"])} {money(*eco, lang)}</span></div>'
+
+
 def plans(lang, dark=True):
     t = LANGS[lang]
     p = t["pricing"]
@@ -226,7 +238,7 @@ def plans(lang, dark=True):
         out += f'''<article class="plan{" hi" if hi else ""}">
 <div class="top-l"><h3 style="font-size:24px">{e(pl["name"])}</h3>{badge}</div>
 <p class="d">{e(pl["desc"])}</p>
-<div class="amount">{money(eur, mad, chf, lang)}<span class="d">{e(p["once"])}</span></div>
+{was(k, lang)}<div class="amount">{money(eur, mad, chf, lang)}<span class="d">{e(p["once"])}</span></div>
 <ul class="feat">{feats}</ul>
 <a class="btn" href="{href(lang, "order")}?formule={k}">{e(p["choose"])} {e(pl["name"])}</a>
 </article>'''
@@ -420,7 +432,7 @@ def p_order(lang):
     for k in PRICES:
         eur, mad, chf = PRICES[k]
         choices += f'''<label class="choice"><input type="radio" name="formule" value="{k}" data-eur="{eur}" data-mad="{mad}" data-chf="{chf}" data-itin='{{"EUR":{ITIN[0]},"MAD":{ITIN[1]},"CHF":{ITIN[2]}}}'{" checked" if k == "ultimate" else ""} required>
-<span><b>{e(p["plans"][k]["name"])}</b>{money(eur, mad, chf, lang)}<em>{e(p["plans"][k]["desc"])}</em></span></label>'''
+<span><b>{e(p["plans"][k]["name"])}</b>{money(eur, mad, chf, lang)}{f' <del style="opacity:.6;font-size:.9em">{money(*PLAN_VALUE[k], lang)}</del>' if k in PLAN_VALUE else ""}<em>{e(p["plans"][k]["desc"])}</em></span></label>'''
 
     body = page_head(o["k"], o["title"], o["lead"]) + f'''<section class="band light"><div class="wrap" style="max-width:920px">
 <form class="form" id="order" novalidate data-endpoint="{FUNCTION_URL}" data-lang="{lang}">
