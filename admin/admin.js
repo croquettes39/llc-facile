@@ -8,12 +8,12 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fdate = (d, time) => d ? new Date(d).toLocaleString('fr-FR', time ? { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' } : { day: '2-digit', month: 'short', year: 'numeric' }) : '';
-  const NOMS = { basic: 'Basic', ultimate: 'Ultimate', ultimate_launch: 'Ultimate Launch' };
+  const NOMS = { basic: 'Basic', ultimate: 'Ultimate', ultimate_launch: 'Ultimate Launch', premium: 'Premium' };
   const ACTIV = { ecommerce: 'E-commerce / dropshipping', digital: 'Produits numériques / formations', services: 'Services / freelance / coaching', saas: 'Logiciel / SaaS / applications', agence: 'Marketing / agence', 'import-export': 'Import-export / négoce', autre: 'Autre' };
   const STATUTS = { nouvelle: 'Non payé', payee: 'Payé – à démarrer', en_cours: 'En cours', terminee: 'Terminé', annulee: 'Annulé' };
 
   // ---------------- Les démarches, par formule ----------------
-  // f : formules concernées (b = basic, u = ultimate, l = ultimate_launch) · itin : seulement si l'option est prise
+  // f : formules concernées (b = basic, ancienne formule retirée ; u = ultimate, l = ultimate_launch, p = premium) · itin : seulement si l'option est prise
   const L = {
     wyobiz: ['Registre du Wyoming', 'https://wyobiz.wyo.gov/Business/FilingSearch.aspx'],
     northwest: ['Northwest', 'https://www.northwestregisteredagent.com'],
@@ -27,27 +27,31 @@
     w7: ['Formulaire W-7 (IRS)', 'https://www.irs.gov/forms-pubs/about-form-w-7'],
   };
   const STEPS = [
-    { phase: 'Démarrage', cle: 'verif', f: 'bul', t: 'Vérifier paiement, passeport et activité', d: 'Paiement visible dans Stripe, passeport lisible et valide, même nom que le formulaire, activité licite.', wa: 'recu' },
-    { phase: 'Démarrage', cle: 'nom', f: 'bul', t: 'Valider le nom de la société', d: 'Chercher les 3 noms sur le registre du Wyoming, garder le premier libre, le noter dans « Nom retenu ».', links: ['wyobiz'], wa: 'nom' },
-    { phase: 'Création', cle: 'depot', f: 'bul', t: 'Déposer la LLC (agent 25 $ + WyoBiz, ou Northwest)', d: 'Prendre l’agent enregistré (25 $/an), puis déposer les Articles of Organization sur WyoBiz (100 $ + 2,4 %) avec le nom retenu et l’agent. Sans le nom des membres (LLC anonyme). Détail : onglet « Démarches LLC ».', links: ['wyagent', 'wyobiz', 'northwest'] },
-    { phase: 'Création', cle: 'statuts', f: 'bul', t: 'Articles of Organization reçus', d: 'Déposer le PDF des statuts dans « Documents » et noter la date de création.', wa: 'creee' },
-    { phase: 'Création', cle: 'oa', f: 'bul', t: 'Operating agreement signé', d: 'Préparer l’operating agreement (modèle Northwest), le faire signer, le déposer dans « Documents ».' },
-    { phase: 'Création', cle: 'ein_envoi', f: 'bul', t: 'SS-4 envoyé à l’IRS par fax', d: 'Remplir le SS-4 avec l’aide « SS-4 pré-rempli », le faire signer, l’envoyer au fax international de l’IRS : +1 304-707-9471. Une seule méthode par client.', links: ['ss4pdf'], ss4: true, wa: 'ein_envoye' },
-    { phase: 'Création', cle: 'ein_recu', f: 'bul', t: 'EIN reçu', d: 'Noter l’EIN, déposer la lettre de l’IRS dans « Documents ».', wa: 'ein' },
-    { phase: 'Création', cle: 'tel', f: 'bul', t: 'Numéro américain activé', d: 'Activer le numéro US du client et lui envoyer ses accès.' },
-    { phase: 'Encaisser (Ultimate)', cle: 'banque', f: 'ul', t: 'Compte pro US ouvert', d: 'Préparer la demande (statuts, OA, EIN, passeport, description d’activité). Le client valide son identité dans l’app.', links: ['mercury', 'wise'], wa: 'banque' },
-    { phase: 'Encaisser (Ultimate)', cle: 'stripe', f: 'ul', t: 'Stripe activé', d: 'Compte Stripe US au nom de la LLC, relié au compte bancaire US, site ou réseau du client renseigné.', links: ['stripe'] },
-    { phase: 'Encaisser (Ultimate)', cle: 'paypal', f: 'ul', t: 'PayPal Business ouvert', d: 'Compte PayPal professionnel au nom de la LLC.', links: ['paypal'] },
-    { phase: 'Boutique (Launch)', cle: 'shopify', f: 'l', t: 'Boutique Shopify créée', d: 'Thème, pages, mentions, produits de départ à partir des éléments du client.', links: ['shopify'] },
-    { phase: 'Boutique (Launch)', cle: 'shop_pay', f: 'l', t: 'Paiements branchés + commande test', d: 'Stripe et PayPal connectés à Shopify, paiement test validé puis remboursé.' },
-    { phase: 'Boutique (Launch)', cle: 'lancement', f: 'l', t: 'Boutique lancée', d: 'Dernières vérifications, mise en ligne, conseils au client.', wa: 'boutique' },
-    { phase: 'Option ITIN', cle: 'itin_dossier', f: 'bul', itin: true, t: 'Dossier W-7 préparé', d: 'W-7 + pièces justificatives. Vérifier si une copie certifiée du passeport est nécessaire.', links: ['w7'] },
-    { phase: 'Option ITIN', cle: 'itin_envoi', f: 'bul', itin: true, t: 'Dossier ITIN envoyé à l’IRS', d: 'Noter la date d’envoi : délai IRS d’environ 7 à 11 semaines.' },
-    { phase: 'Option ITIN', cle: 'itin_recu', f: 'bul', itin: true, t: 'ITIN reçu', d: 'Déposer la lettre ITIN dans « Documents ».' },
-    { phase: 'Fin', cle: 'livraison', f: 'bul', t: 'Dossier complet remis au client', d: 'Envoyer tous les documents, passer le statut à « Terminé ».', wa: 'livre' },
+    { phase: 'Démarrage', cle: 'verif', f: 'bulp', t: 'Vérifier paiement, passeport et activité', d: 'Paiement visible dans Stripe, passeport lisible et valide, même nom que le formulaire, activité licite.', wa: 'recu' },
+    { phase: 'Démarrage', cle: 'nom', f: 'bulp', t: 'Valider le nom de la société', d: 'Chercher les 3 noms sur le registre du Wyoming, garder le premier libre, le noter dans « Nom retenu ».', links: ['wyobiz'], wa: 'nom' },
+    { phase: 'Création', cle: 'depot', f: 'bulp', t: 'Déposer la LLC (agent 25 $ + WyoBiz, ou Northwest)', d: 'Prendre l’agent enregistré (25 $/an), puis déposer les Articles of Organization sur WyoBiz (100 $ + 2,4 %) avec le nom retenu et l’agent. Sans le nom des membres (LLC anonyme). Détail : onglet « Démarches LLC ».', links: ['wyagent', 'wyobiz', 'northwest'] },
+    { phase: 'Création', cle: 'statuts', f: 'bulp', t: 'Articles of Organization reçus', d: 'Déposer le PDF des statuts dans « Documents » et noter la date de création.', wa: 'creee' },
+    { phase: 'Création', cle: 'oa', f: 'bulp', t: 'Operating agreement signé', d: 'Préparer l’operating agreement (modèle Northwest), le faire signer, le déposer dans « Documents ».' },
+    { phase: 'Création', cle: 'ein_envoi', f: 'bulp', t: 'SS-4 envoyé à l’IRS par fax', d: 'Remplir le SS-4 avec l’aide « SS-4 pré-rempli », le faire signer, l’envoyer au fax international de l’IRS : +1 304-707-9471. Une seule méthode par client.', links: ['ss4pdf'], ss4: true, wa: 'ein_envoye' },
+    { phase: 'Création', cle: 'ein_recu', f: 'bulp', t: 'EIN reçu', d: 'Noter l’EIN, déposer la lettre de l’IRS dans « Documents ».', wa: 'ein' },
+    { phase: 'Création', cle: 'tel', f: 'bulp', t: 'Numéro américain activé', d: 'Activer le numéro US du client et lui envoyer ses accès.' },
+    { phase: 'Encaisser (Ultimate)', cle: 'banque', f: 'ulp', t: 'Compte pro US ouvert', d: 'Préparer la demande (statuts, OA, EIN, passeport, description d’activité). Le client valide son identité dans l’app.', links: ['mercury', 'wise'], wa: 'banque' },
+    { phase: 'Encaisser (Ultimate)', cle: 'stripe', f: 'ulp', t: 'Stripe activé', d: 'Compte Stripe US au nom de la LLC, relié au compte bancaire US, site ou réseau du client renseigné.', links: ['stripe'] },
+    { phase: 'Encaisser (Ultimate)', cle: 'paypal', f: 'ulp', t: 'PayPal Business ouvert', d: 'Compte PayPal professionnel au nom de la LLC.', links: ['paypal'] },
+    { phase: 'Boutique (Launch)', cle: 'shopify', f: 'lp', t: 'Boutique créée (en ligne ou Shopify, au choix du client)', d: 'Thème, pages, mentions, produits de départ à partir des éléments du client.', links: ['shopify'] },
+    { phase: 'Boutique (Launch)', cle: 'shop_pay', f: 'lp', t: 'Paiements branchés + commande test', d: 'Stripe et PayPal connectés à la boutique, paiement test validé puis remboursé.' },
+    { phase: 'Boutique (Launch)', cle: 'lancement', f: 'lp', t: 'Boutique lancée', d: 'Dernières vérifications, mise en ligne, conseils au client.', wa: 'boutique' },
+    { phase: 'Option ITIN', cle: 'itin_dossier', f: 'bulp', itin: true, t: 'Dossier W-7 préparé', d: 'W-7 + pièces justificatives. Vérifier si une copie certifiée du passeport est nécessaire.', links: ['w7'] },
+    { phase: 'Option ITIN', cle: 'itin_envoi', f: 'bulp', itin: true, t: 'Dossier ITIN envoyé à l’IRS', d: 'Noter la date d’envoi : délai IRS d’environ 7 à 11 semaines.' },
+    { phase: 'Option ITIN', cle: 'itin_recu', f: 'bulp', itin: true, t: 'ITIN reçu', d: 'Déposer la lettre ITIN dans « Documents ».' },
+    { phase: 'Comptabilité (Premium)', cle: 'compta', f: 'p', t: 'Comptabilité de la 1re année tenue', d: 'Ventes, dépenses, relevés bancaires et Stripe classés tout au long de l’année, puis bilan simple envoyé au client.' },
+    { phase: 'Comptabilité (Premium)', cle: 'f5472', f: 'p', t: 'Form 5472 + 1120 pro forma de la 1re année envoyés à l’IRS', d: 'À envoyer avant le 15 avril de l’année suivant la création (fax ou courrier, voir Démarches LLC). Amende de 25 000 $ en cas d’oubli : déposer la preuve d’envoi dans « Documents ».' },
+    { phase: 'Comptabilité (Premium)', cle: 'rapport1', f: 'p', t: '1er rapport annuel du Wyoming payé + agent renouvelé', d: 'Rapport annuel sur WyoBiz (60 $ + 2,4 %) avant le 1er jour du mois anniversaire de la création, et renouvellement de l’agent enregistré (25 $) pour la 2e année.', links: ['wyobiz'] },
+    { phase: 'Fin', cle: 'maintenance_p', f: 'p', t: 'Rappel de maintenance de la 3e année programmé', d: 'La formule Premium couvre la 1re année et le 1er rapport annuel. Noter un rappel 23 mois après la date de création (lien de maintenance 290 €, ou maintenance + comptabilité 690 €).', wa: 'maintenance' },
+    { phase: 'Fin', cle: 'livraison', f: 'bulp', t: 'Dossier complet remis au client', d: 'Envoyer tous les documents, passer le statut à « Terminé ».', wa: 'livre' },
     { phase: 'Fin', cle: 'maintenance', f: 'bul', t: 'Rappel de maintenance programmé', d: 'Noter dans ton agenda un rappel 11 mois après la date de création (lien de maintenance 290 €).', wa: 'maintenance' },
   ];
-  const stepsFor = (c) => STEPS.filter(s => s.f.includes({ basic: 'b', ultimate: 'u', ultimate_launch: 'l' }[c.formule]) && (!s.itin || c.option_itin));
+  const stepsFor = (c) => STEPS.filter(s => s.f.includes({ basic: 'b', ultimate: 'u', ultimate_launch: 'l', premium: 'p' }[c.formule]) && (!s.itin || c.option_itin));
 
   // ---------------- Messages WhatsApp pré-écrits ----------------
   const WA = {
@@ -508,7 +512,7 @@ Si tout vous convient, envoyez-moi une copie de votre CIN, vos nom et prénom, v
     ['date_debut', 'Date de début du contrat *', 'date'],
   ];
   function apForm(a = {}) {
-    const c = a.commissions || { basic: 750, ultimate: 1700, ultimate_launch: 2600, itin: 0 };
+    const c = { ultimate: 1700, ultimate_launch: 2600, premium: 3800, itin: 0, ...(a.commissions || {}) };
     const field = ([k, l, ty]) => {
       const v = a[k] == null ? (k === 'date_debut' ? new Date().toISOString().slice(0, 10) : '') : String(a[k]).slice(0, ty === 'date' ? 10 : 400);
       if (ty && ty.startsWith('select:')) return `<div class="f"><label for="ap-${k}">${l}</label><select id="ap-${k}" data-k="${k}">${ty.slice(7).split('|').map(o => `<option value="${esc(o)}" ${o === v ? 'selected' : ''}>${esc(o || '—')}</option>`).join('')}</select></div>`;
@@ -516,7 +520,7 @@ Si tout vous convient, envoyez-moi une copie de votre CIN, vos nom et prénom, v
     };
     return `<div class="d-fields ap-grid">${AP_F.map(field).join('')}</div>
       <h3 style="margin:18px 0 8px;font-size:16px">Barème de commission (DH par contrat payé)</h3>
-      <div class="d-fields ap-grid">${[['basic', 'Basic'], ['ultimate', 'Ultimate'], ['ultimate_launch', 'Ultimate Launch'], ['itin', 'Option ITIN']].map(([k, l]) => `<div class="f"><label for="apc-${k}">${l}</label><input id="apc-${k}" data-c="${k}" type="number" min="0" step="50" value="${Number(c[k] || 0)}"></div>`).join('')}</div>
+      <div class="d-fields ap-grid">${[['ultimate', 'Ultimate'], ['ultimate_launch', 'Ultimate Launch'], ['premium', 'Premium'], ['itin', 'Option ITIN']].map(([k, l]) => `<div class="f"><label for="apc-${k}">${l}</label><input id="apc-${k}" data-c="${k}" type="number" min="0" step="50" value="${Number(c[k] || 0)}"></div>`).join('')}</div>
       <div class="f" style="margin-top:12px"><label for="ap-notes">Notes internes</label><textarea id="ap-notes" data-k="notes">${esc(a.notes || '')}</textarea></div>`;
   }
   const apValues = () => {

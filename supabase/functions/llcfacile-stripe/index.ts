@@ -8,9 +8,9 @@ import postgres from "npm:postgres@3.4.5";
 import nodemailer from "npm:nodemailer@6.9.16";
 
 const sql = postgres(Deno.env.get("SUPABASE_DB_URL")!, { max: 1, prepare: false });
-const PRIX: Record<string, number> = { basic: 29900, ultimate: 49900, ultimate_launch: 69900 };
+const PRIX: Record<string, number> = { basic: 29900, ultimate: 49900, ultimate_launch: 69900, premium: 99900 };
 const ITIN = 24900;
-const NOMS: Record<string, string> = { basic: "Basic", ultimate: "Ultimate", ultimate_launch: "Ultimate Launch" };
+const NOMS: Record<string, string> = { basic: "Basic", ultimate: "Ultimate", ultimate_launch: "Ultimate Launch", premium: "Premium" };
 const GUIDE_URL = "https://llcfacile.com/documents/guide-client-llc-facile.pdf";
 const FROM = Deno.env.get("SMTP_USER") ?? "contact@llcfacile.com";
 const NOTIFY = Deno.env.get("NOTIFY_EMAIL") ?? "contact@llcfacile.com";

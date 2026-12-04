@@ -5,12 +5,13 @@ import postgres from "npm:postgres@3.4.5";
 
 const ORIGINS = ["https://llcfacile.com", "https://www.llcfacile.com", "https://llc-facile.vercel.app"];
 // [EUR, MAD, CHF] — MAD et CHF : montants indicatifs (le paiement Stripe se fait en euros)
-const PRIX = { basic: [299, 3290, 289], ultimate: [499, 5390, 479], ultimate_launch: [699, 7590, 669] } as const;
+// Basic (299 €) retirée le 4 déc. 2026 : plus proposée.
+const PRIX = { ultimate: [499, 5390, 479], ultimate_launch: [699, 7590, 669], premium: [999, 10850, 959] } as const;
 const ITIN = [249, 2690, 239];
 // Liens de paiement Stripe (Payment Links). Un secret STRIPE_LINK_<FORMULE>[_ITIN] peut les remplacer.
 // L'option ITIN se paie avec un second lien, à part.
 const LINKS: Record<string, string> = {
-  STRIPE_LINK_BASIC: "https://buy.stripe.com/7sY6oJ2od9mQ8Yc4b85J60p",
+  // STRIPE_LINK_PREMIUM : à ajouter (secret ou ici) dès que le lien Stripe à 999 € existe.
   STRIPE_LINK_ULTIMATE: "https://buy.stripe.com/5kQaEZ5ApdD66Q40YW5J60q",
   STRIPE_LINK_ULTIMATE_LAUNCH: "https://buy.stripe.com/9B6cN7e6VeHa0rG2305J60r",
   STRIPE_LINK_ITIN: "https://buy.stripe.com/00w00l1k96aEb6kazw5J60s",

@@ -47,7 +47,7 @@ function champsAp(b: Record<string, any>) {
   if (b.actif !== undefined) o.actif = !!b.actif;
   if (b.commissions && typeof b.commissions === "object") {
     const c: Record<string, number> = {};
-    for (const k of ["basic", "ultimate", "ultimate_launch", "itin"]) c[k] = Math.max(0, Math.round(Number(b.commissions[k]) || 0));
+    for (const k of ["ultimate", "ultimate_launch", "premium", "itin"]) c[k] = Math.max(0, Math.round(Number(b.commissions[k]) || 0));
     o.commissions = sql.json(c);
   }
   return o;
@@ -316,7 +316,7 @@ Deno.serve(async (req) => {
         nationalite: c.nationalite, adresse: c.adresse, code_postal: c.code_postal, ville: c.ville, pays: c.pays,
         statut_juridique: c.statut_juridique, if_ice: c.if_ice, mode_paiement: c.mode_paiement, rib: c.rib, date_debut: debut,
         notes: `Candidature du ${new Date(c.created_at).toLocaleDateString("fr-FR")}.` + (c.experience ? ` Expérience : ${c.experience}` : "") + (c.disponibilite ? ` Disponibilité : ${c.disponibilite}` : ""),
-        commissions: sql.json({ basic: 750, ultimate: 1700, ultimate_launch: 2600, itin: 0 }),
+        commissions: sql.json({ ultimate: 1700, ultimate_launch: 2600, premium: 3800, itin: 0 }),
       };
       const base = String(c.prenom).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z]/g, "").toUpperCase().slice(0, 8) || "AP";
       const annee = new Date().getFullYear();

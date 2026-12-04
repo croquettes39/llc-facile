@@ -34,7 +34,9 @@ WA_FR = "33780803130"
 CONTACT_URL = "https://gbdjiczesmhhsrqhvrgj.supabase.co/functions/v1/llcfacile-contact"
 FUNCTION_URL = "https://gbdjiczesmhhsrqhvrgj.supabase.co/functions/v1/llcfacile-commande"
 # (EUR, MAD, CHF) — MAD et CHF : conversions arrondies, indicatives
-PRICES = {"basic": (299, 3290, 289), "ultimate": (499, 5390, 479), "ultimate_launch": (699, 7590, 669)}
+PRICES = {"ultimate": (499, 5390, 479), "ultimate_launch": (699, 7590, 669), "premium": (999, 10850, 959)}
+# Anciennes formules (dossiers déjà enregistrés, plus proposées) : basic = Basic 299 €, retirée le 4 déc. 2026
+PLAN_NAMES = {"basic": "Basic", "ultimate": "Ultimate", "ultimate_launch": "Ultimate Launch", "premium": "Premium"}
 ITIN = (249, 2690, 239)
 RENEW = (290, 3150, 279)
 # Liens Stripe de la page « paiements » (services hors formulaire : années suivantes, options)
@@ -168,7 +170,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 </div>
 </footer>
 {chat_widget(lang)}
-<script src="/assets/lea.js?v=6" defer></script>
+<script src="/assets/lea.js?v=7" defer></script>
 <script src="/assets/site.js?v=12" defer></script>
 </body>
 </html>
@@ -215,7 +217,7 @@ def plans(lang, dark=True):
     t = LANGS[lang]
     p = t["pricing"]
     out = '<div class="grid" style="align-items:stretch">'
-    for k in ("basic", "ultimate", "ultimate_launch"):
+    for k in PRICES:
         pl = p["plans"][k]
         hi = k == "ultimate"
         feats = "".join(f'<li>{CHECK.format(c="#D4A63A" if not hi else "#8A6514")}<span>{e(f)}</span></li>' for f in pl["features"])
@@ -304,7 +306,8 @@ def p_home(lang):
 <ul>{"".join(f"<li>{e(x)}</li>" for x in w["list"])}</ul></article>''' for w in h["who"])
     teasers = "".join(f'''<article class="card"><span class="kicker">{e(x["k"])}</span><h3>{e(x["t"])}</h3><p>{e(x["d"])}</p>
 <a class="more" href="{href(lang, x["page"])}">{e(x["link"])} {ARROW}</a></article>''' for x in h["teasers"])
-    promo = '' if lang != "fr" else """<section class="promo-video" aria-label="Présentation LLC Facile en vidéo"><div class="wrap">
+    # Vidéo d'accueil retirée le 4 déc. 2026 : elle affichait l'ancienne formule Basic 299 €. À remettre (lang == "fr") quand une nouvelle vidéo sera prête.
+    promo = '' if True else """<section class="promo-video" aria-label="Présentation LLC Facile en vidéo"><div class="wrap">
 <video class="pv pv-l" muted loop playsinline preload="none" poster="/assets/video/llcfacile-paysage.jpg" data-src="/assets/video/llcfacile-paysage.mp4" width="1280" height="720" aria-label="Vidéo : créez votre LLC au Wyoming avec LLC Facile"></video>
 <video class="pv pv-p" muted loop playsinline preload="none" poster="/assets/video/llcfacile-vertical.jpg" data-src="/assets/video/llcfacile-vertical.mp4" width="720" height="1280" aria-label="Vidéo : créez votre LLC au Wyoming avec LLC Facile"></video>
 </div><script>(function(){var m=window.matchMedia('(max-width:700px)').matches,v=document.querySelector(m?'.pv-p':'.pv-l');if(!v)return;v.src=v.dataset.src;v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});})();</script></section>
@@ -414,7 +417,7 @@ def p_order(lang):
         return f'<div class="f"><label for="{name}">{e(label)}{r}</label><select id="{name}" name="{name}"{" required" if req else ""}>{ops}</select></div>'
 
     choices = ""
-    for k in ("basic", "ultimate", "ultimate_launch"):
+    for k in PRICES:
         eur, mad, chf = PRICES[k]
         choices += f'''<label class="choice"><input type="radio" name="formule" value="{k}" data-eur="{eur}" data-mad="{mad}" data-chf="{chf}" data-itin='{{"EUR":{ITIN[0]},"MAD":{ITIN[1]},"CHF":{ITIN[2]}}}'{" checked" if k == "ultimate" else ""} required>
 <span><b>{e(p["plans"][k]["name"])}</b>{money(eur, mad, chf, lang)}<em>{e(p["plans"][k]["desc"])}</em></span></label>'''
@@ -594,7 +597,7 @@ def p_partners(lang):
         ("card", "Votre espace apporteur", "Un code et un espace personnel : vous y inscrivez vos clients et suivez leurs dossiers et vos commissions en direct."),
     ]
     give_html = "".join(f'<article class="card">{icon(i)}<h3>{e(t)}</h3><p>{e(d)}</p></article>' for i, t, d in give)
-    com = [("Basic", "3 290 DH", "≈ 750 DH"), ("Ultimate", "5 390 DH", "≈ 1 700 DH"), ("Ultimate Launch", "7 590 DH", "≈ 2 600 DH")]
+    com = [("Ultimate", "5 390 DH", "≈ 1 700 DH"), ("Ultimate Launch", "7 590 DH", "≈ 2 600 DH"), ("Premium", "10 850 DH", "≈ 3 800 DH")]
     com_html = "".join(f'''<article class="plan{" hi" if n == "Ultimate" else ""}">
 <div class="top-l"><h3 style="font-size:22px">{e(n)}</h3></div>
 <p class="d">Prix payé par le client : {e(pr)}</p>
@@ -658,7 +661,7 @@ def p_partner_space(lang):
     o = LANGS["fr"]["order"]
     acts = "".join(f'<option value="{e(v)}">{e(l)}</option>' for v, l in o["activities"])
     plans = ""
-    for k, nm in (("basic", "Basic"), ("ultimate", "Ultimate"), ("ultimate_launch", "Ultimate Launch")):
+    for k, nm in ((k, PLAN_NAMES[k]) for k in PRICES):
         eur, mad, _ = PRICES[k]
         mads = f"{mad:,}".replace(",", " ")
         plans += f'<label class="choice"><input type="radio" name="formule" value="{k}"{" checked" if k == "ultimate" else ""} required><span><b>{nm}</b><em>{eur} € · {mads} DH</em></span></label>'
@@ -776,7 +779,7 @@ def p_finalize(lang):
     o = LANGS[lang]["order"]
     f = FIN[lang]
     wa = wa_link(WA_MA, {"fr": "Bonjour, j'ai une question sur mon dossier LLC Facile.", "ar": "السلام، عندي سؤال على الملف ديالي فـ LLC Facile.", "en": "Hello, I have a question about my LLC Facile file."}[lang])
-    i18n = json.dumps({**f, "plans": {"basic": "Basic", "ultimate": "Ultimate", "ultimate_launch": "Ultimate Launch"}}, ensure_ascii=False)
+    i18n = json.dumps({**f, "plans": PLAN_NAMES}, ensure_ascii=False)
     body = page_head(f["k"], f["title"], f["lead"]) + f'''<section class="band light"><div class="wrap" style="max-width:860px" id="fin" data-endpoint="{APPORTEUR_URL}">
 <p id="fin-loading">{e(f["loading"])}</p>
 <div class="alert err" id="fin-bad" hidden>{e(f["bad"])} <a href="{e(wa)}" target="_blank" rel="noopener">WhatsApp</a></div>

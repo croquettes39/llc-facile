@@ -33,8 +33,8 @@ SOC = {
     "wa": "+212 6 63 28 51 19", "mail": "contact@llcfacile.com", "site": "llcfacile.com",
 }
 ESPACE = "llcfacile.com/espace-apporteur"
-BAREME_DEFAUT = {"basic": 750, "ultimate": 1700, "ultimate_launch": 2600, "itin": 0}
-NOMS = {"basic": "Basic", "ultimate": "Ultimate", "ultimate_launch": "Ultimate Launch", "itin": "Option ITIN"}
+BAREME_DEFAUT = {"ultimate": 1700, "ultimate_launch": 2600, "premium": 3800, "itin": 0}
+NOMS = {"basic": "Basic", "ultimate": "Ultimate", "ultimate_launch": "Ultimate Launch", "premium": "Premium", "itin": "Option ITIN"}
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
 
@@ -170,7 +170,7 @@ def table_bareme(f):
     b = bareme(f)
     rows = "".join(
         f'<tr><td>{NOMS[k]}</td><td class="n">{PRICES[k][0]} € (≈ {dh(PRICES[k][1])})</td><td class="n"><b>{dh(b[k])}</b></td></tr>'
-        for k in ("basic", "ultimate", "ultimate_launch"))
+        for k in ("ultimate", "ultimate_launch", "premium"))
     itin = (f'<tr><td>Option ITIN</td><td class="n">{ITIN[0]} € (≈ {dh(ITIN[1])})</td><td class="n"><b>{dh(b["itin"])}</b></td></tr>' if b["itin"]
             else f'<tr><td>Option ITIN</td><td class="n">{ITIN[0]} € (≈ {dh(ITIN[1])})</td><td class="n">pas de commission</td></tr>')
     return f'<table class="t"><thead><tr><th>Formule payée par le client</th><th class="n">Prix public</th><th class="n">Commission de l\'Apporteur</th></tr></thead><tbody>{rows}{itin}</tbody></table>'
@@ -249,7 +249,7 @@ def contrat_html(f=None):
 <h3 style="font-size:12pt;margin:5mm 0 1mm">1. Barème (par contrat payé)</h3>
 <p>Montants forfaitaires correspondant à 50 % du bénéfice net estimé de chaque formule (article 7). Le prix est encaissé en euros ; les montants en dirhams sont indicatifs.</p>
 {table_bareme(f)}
-<p class="note">Exemple : 2 Basic + 2 Ultimate + 1 Ultimate Launch payés = {dh(2 * bareme(f)["basic"] + 2 * bareme(f)["ultimate"] + bareme(f)["ultimate_launch"])} de commissions. Les gains dépendent du nombre de contrats payés ; ils ne sont pas garantis.</p>
+<p class="note">Exemple : 2 Ultimate + 1 Ultimate Launch + 1 Premium payés = {dh(2 * bareme(f)["ultimate"] + bareme(f)["ultimate_launch"] + bareme(f)["premium"])} de commissions. Les gains dépendent du nombre de contrats payés ; ils ne sont pas garantis.</p>
 <h3 style="font-size:12pt;margin:5mm 0 1mm">2. Calendrier des versements</h3>
 {cal_html}
 <p>Règle : une commission est versée à la première date du calendrier qui tombe au moins 14 jours après le paiement du client. <i>Exemple : contrat débuté le 1er du mois, client payé le 3 → délai de rétractation jusqu'au 17 → versement le 31.</i></p>
@@ -300,9 +300,9 @@ def kit_html(f):
     b = bareme(f)
     cal = "".join(f"<div>{fdate(x)}</div>" for x in echeances(f["date_debut"], 8)) if f.get("date_debut") else ""
     prix = "".join(f'<tr><td><b>{NOMS[k]}</b></td><td>{x}</td><td class="n">{PRICES[k][0]} €<br><span class="muted">≈ {dh(PRICES[k][1])}</span></td></tr>' for k, x in (
-        ("basic", "Création de la LLC au Wyoming (frais d'État inclus), agent enregistré 1re année, numéro américain, EIN, accompagnement de base"),
-        ("ultimate", "Tout Basic + aide pour Stripe et PayPal + compte pro US (Mercury, Wise…) + accompagnement complet. <b>La plus choisie.</b>"),
-        ("ultimate_launch", "Tout Ultimate + boutique Shopify créée et configurée, paiements Stripe/PayPal branchés, lancement accompagné")))
+        ("ultimate", "Création de la LLC au Wyoming (frais d'État inclus), agent enregistré 1re année, numéro américain, EIN, aide pour Stripe et PayPal, compte pro US (Mercury, Wise…), accompagnement complet. <b>La plus choisie.</b>"),
+        ("ultimate_launch", "Tout Ultimate + boutique en ligne ou boutique Shopify au choix, paiements Stripe/PayPal branchés, lancement accompagné"),
+        ("premium", "Tout Ultimate Launch + comptabilité de la 1re année, déclaration Form 5472 de la 1re année, 1er rapport annuel du Wyoming et agent de la 2e année. <b>L'offre complète.</b>")))
     body = head(f"Kit de démarrage<br>{e(nom)}", f"Apporteur d'affaires LLC Facile · Code <b>{code}</b>", kick="LLC Facile · Document personnel et confidentiel") + f'''
 <div class="card"><h3>Vos accès</h3><dl class="acc">
 <dt>Votre espace</dt><dd class="mono">{ESPACE}</dd>
@@ -315,7 +315,7 @@ def kit_html(f):
 <h2 style="font-size:15pt;margin:6mm 0 3mm">Inscrire un client pendant l'appel</h2>
 <ol class="steps">
 <li><b>Ouvrez votre espace</b> sur votre téléphone : {ESPACE}, onglet « + Inscrire un client ».</li>
-<li><b>Choisissez la formule</b> avec le client : Basic, Ultimate ou Ultimate Launch.</li>
+<li><b>Choisissez la formule</b> avec le client : Ultimate, Ultimate Launch ou Premium.</li>
 <li><b>Remplissez ses informations</b> : prénom, nom (comme sur le passeport), WhatsApp avec l'indicatif, e-mail, pays, ville, nom souhaité pour la société, activité. Choisissez sa langue (français, darija, anglais).</li>
 <li><b>Demandez son accord</b> et cochez la case, puis touchez « Ouvrir le dossier et envoyer le lien ».</li>
 <li><b>Envoyez-lui le lien sur WhatsApp</b> avec le bouton vert, pendant que vous l'avez encore au téléphone. Il le reçoit aussi par e-mail.</li>
@@ -337,7 +337,7 @@ def kit_html(f):
 <p><b>3. Présenter simplement</b></p><div class="say">LLC Facile vous aide à créer une société américaine, une LLC au Wyoming (une LLC, c'est comme une SARL, ça s'appelle juste comme ça aux États-Unis), 100 % en ligne et en français, sans vous déplacer. Avec elle, vous pouvez ouvrir un compte bancaire américain et demander Stripe et PayPal au nom de votre société. On s'occupe de tout, et vous avez un vrai interlocuteur sur WhatsApp du début à la fin.</div>
 <div class="sarl-say"><b>🏛️ À DIRE DÈS LE DÉBUT : UNE LLC, C'EST UNE SARL AMÉRICAINE</b><i>« Une LLC, c'est exactement comme une SARL, sauf qu'aux États-Unis ça s'appelle une LLC. C'est une vraie société, tout à fait légale, enregistrée officiellement par l'État du Wyoming. »</i><span>Beaucoup de gens ne connaissent pas le mot « LLC » et ont peur que ce ne soit pas sérieux : avec la comparaison à la SARL, ils comprennent tout de suite. LLC = Limited Liability Company = société à responsabilité limitée.</span></div>
 <div class="anon-say"><b>🔒 ARGUMENT FORT : LA LLC ANONYME</b><i>« Et en plus, au Wyoming, votre société est anonyme : votre nom n'apparaît pas dans le registre public. C'est l'adresse de votre agent enregistré qui figure à la place de la vôtre. Vos concurrents, vos clients ou les curieux ne voient pas qui est derrière la société. »</i><span>Si on vous pose la question : anonyme vis-à-vis du public. L'IRS (le fisc américain), la banque et Stripe connaissent l'identité du client, comme la loi l'exige.</span></div>
-<p><b>4. Donner le prix</b></p><div class="say">La formule la plus choisie, Ultimate, est à 499 €, soit environ 5 390 dirhams : la création de la société, le numéro EIN, et l'accompagnement pour la banque, Stripe et PayPal. Il existe aussi une formule Basic à 299 €.</div>
+<p><b>4. Donner le prix</b></p><div class="say">La formule la plus choisie, Ultimate, est à 499 €, soit environ 5 390 dirhams : la création de la société, le numéro EIN, et l'accompagnement pour la banque, Stripe et PayPal. Il existe aussi Ultimate Launch à 699 € avec votre boutique en ligne, et Premium à 999 € avec en plus la comptabilité de la première année.</div>
 <p><b>5. Conclure</b></p><div class="say">Si ça vous convient, je vous ouvre le dossier maintenant : ça prend deux minutes. Vous recevez ensuite un lien sur WhatsApp et par e-mail pour vérifier vos informations, ajouter votre passeport et payer en toute sécurité.</div>
 <p><b>6. Si la personne hésite</b></p><div class="say">Pas de souci. Je vous envoie le lien du site, et je peux vous rappeler quand vous voulez : quel jour vous arrange ?</div>
 
@@ -461,8 +461,8 @@ def attestation_html(f):
 # ---------------------------------------------------------------- dossier de présentation (générique)
 def dossier_html():
     b = BAREME_DEFAUT
-    ex = [("Petit mois", (1, 1, 0)), ("Mois régulier", (2, 2, 1)), ("Très bon mois", (3, 5, 2))]
-    exr = "".join(f'<tr><td>{t}</td><td>{a + c + l} ({a} Basic, {c} Ultimate, {l} Launch)</td><td class="n"><b>≈ {dh(a * b["basic"] + c * b["ultimate"] + l * b["ultimate_launch"])}</b></td></tr>' for t, (a, c, l) in ex)
+    ex = [("Petit mois", (2, 0, 0)), ("Mois régulier", (3, 1, 1)), ("Très bon mois", (5, 2, 2))]
+    exr = "".join(f'<tr><td>{t}</td><td>{a + c + l} ({a} Ultimate, {c} Launch, {l} Premium)</td><td class="n"><b>≈ {dh(a * b["ultimate"] + c * b["ultimate_launch"] + l * b["premium"])}</b></td></tr>' for t, (a, c, l) in ex)
     body = head("Devenez apporteur<br>d'affaires LLC Facile", "Travaillez depuis chez vous, en indépendant · <b>la moitié du bénéfice de chaque contrat</b>", kick="LLC Facile · Recrutement") + f'''
 <div class="pre">LLC Facile aide les entrepreneurs marocains et francophones à créer leur société LLC aux États-Unis (Wyoming), 100 % en ligne et en français. Une LLC, c'est la SARL américaine : exactement comme une SARL, ça s'appelle juste LLC aux États-Unis. Une vraie société, tout à fait légale. Grâce à elle, ils peuvent demander Stripe et PayPal, ouvrir un compte bancaire américain et encaisser des clients du monde entier. Argument fort : au Wyoming, la LLC est anonyme, le nom du propriétaire n'apparaît pas dans le registre public. Nous recherchons des apporteurs d'affaires indépendants qui téléphonent aux prospects depuis chez eux.</div>
 <div class="two"><div class="card"><h3>Votre rôle</h3><ul class="g"><li>Appeler les contacts de la liste que nous vous donnons : agences web, freelances, boutiques en ligne, petites entreprises.</li><li>Présenter l'offre avec le script fourni.</li><li>Inscrire le client <b>pendant l'appel</b> depuis votre espace apporteur : il reçoit son lien de paiement sur WhatsApp et par e-mail.</li><li>Suivre vos clients et vos commissions dans votre espace.</li></ul></div>
@@ -506,7 +506,7 @@ def tunisie_html():
 <div class="sarl-say"><b>🏛️ À DIRE DÈS LE DÉBUT : UNE LLC, C'EST UNE SARL AMÉRICAINE</b><i>« Une LLC, c'est exactement comme une SARL, sauf qu'aux États-Unis ça s'appelle une LLC. C'est une vraie société, tout à fait légale, enregistrée officiellement par l'État du Wyoming. »</i><span>Beaucoup de gens ne connaissent pas le mot « LLC » et ont peur que ce ne soit pas sérieux : avec la comparaison à la SARL, ils comprennent tout de suite. LLC = Limited Liability Company = société à responsabilité limitée.</span></div>
 <div class="anon-say"><b>🔒 ARGUMENT FORT : LA LLC ANONYME</b><i>« Et en plus, au Wyoming, votre société est anonyme : votre nom n'apparaît pas dans le registre public. C'est l'adresse de votre agent enregistré qui figure à la place de la vôtre. Vos concurrents, vos clients ou les curieux ne voient pas qui est derrière la société. »</i><span>Si on vous pose la question : anonyme vis-à-vis du public. L'IRS (le fisc américain), la banque et Stripe connaissent l'identité du client, comme la loi l'exige.</span></div>
 <p><b>4. Rassurer sur le retour de l'argent en Tunisie</b></p><div class="say">Et pour ramener l'argent en Tunisie, ça se fait proprement : par exemple, si vous avez déjà une société en Tunisie, votre LLC lui sous-traite le travail et lui paie ses factures par virement. Pour la Tunisie, c'est de l'export de services. On vous met en relation avec notre comptable partenaire en Tunisie, qui organise tout et s'occupe de vos déclarations pour que tout soit en règle.</div>
-<p><b>5. Donner le prix</b></p><div class="say">La formule la plus choisie, Ultimate, est à {p["ultimate"]} € : la création de la société, le numéro fiscal américain EIN, et l'accompagnement pour le compte bancaire, Stripe et PayPal. Il existe aussi une formule Basic à {p["basic"]} €, et une formule à {p["ultimate_launch"]} € avec une boutique Shopify prête à vendre.</div>
+<p><b>5. Donner le prix</b></p><div class="say">La formule la plus choisie, Ultimate, est à {p["ultimate"]} € : la création de la société, le numéro fiscal américain EIN, et l'accompagnement pour le compte bancaire, Stripe et PayPal. Il existe aussi une formule à {p["ultimate_launch"]} € avec une boutique en ligne ou Shopify prête à vendre, et la formule Premium à {p["premium"]} € avec en plus la comptabilité de la première année.</div>
 <p><b>6. Conclure</b></p><div class="say">Si ça vous convient, je vous ouvre le dossier maintenant, ça prend deux minutes. Vous recevez ensuite un lien sur WhatsApp et par e-mail pour vérifier vos informations, ajouter votre passeport et payer en ligne.</div>
 <p><b>7. Si la personne hésite</b></p><div class="say">Je comprends. Je vous envoie le lien du site sur WhatsApp, et si vous voulez, notre comptable en Tunisie peut d'abord répondre à vos questions. Je vous rappelle quel jour ?</div>
 
@@ -559,7 +559,7 @@ def maroc_html():
 <p><b>3. Présenter la solution</b></p><div class="say">LLC Facile vous crée une société américaine, une LLC au Wyoming (une LLC, c'est comme une SARL, ça s'appelle juste comme ça aux États-Unis), 100 % en ligne et en français, sans vous déplacer. Au nom de cette société, vous pouvez ouvrir un compte bancaire américain et demander Stripe et PayPal. Vos clients du monde entier vous paient par carte, en dollars ou en euros, comme ils paieraient une entreprise américaine.</div>
 <div class="sarl-say"><b>🏛️ À DIRE DÈS LE DÉBUT : UNE LLC, C'EST UNE SARL AMÉRICAINE</b><i>« Une LLC, c'est exactement comme une SARL, sauf qu'aux États-Unis ça s'appelle une LLC. C'est une vraie société, tout à fait légale, enregistrée officiellement par l'État du Wyoming. »</i><span>Beaucoup de gens ne connaissent pas le mot « LLC » et ont peur que ce ne soit pas sérieux : avec la comparaison à la SARL, ils comprennent tout de suite. LLC = Limited Liability Company = société à responsabilité limitée.</span></div>
 <div class="anon-say"><b>🔒 ARGUMENT FORT : LA LLC ANONYME</b><i>« Et en plus, au Wyoming, votre société est anonyme : votre nom n'apparaît pas dans le registre public. C'est l'adresse de votre agent enregistré qui figure à la place de la vôtre. Vos concurrents, vos clients ou les curieux ne voient pas qui est derrière la société. »</i><span>Si on vous pose la question : anonyme vis-à-vis du public. L'IRS (le fisc américain), la banque et Stripe connaissent l'identité du client, comme la loi l'exige.</span></div>
-<p><b>4. Donner le prix</b></p><div class="say">La formule la plus choisie, Ultimate, est à {dh(p["ultimate"][1])} (environ {p["ultimate"][0]} €) : la création de la société, le numéro fiscal américain EIN, et l'accompagnement pour le compte bancaire, Stripe et PayPal. Il existe aussi la formule Basic à {dh(p["basic"][1])}, et une formule à {dh(p["ultimate_launch"][1])} avec une boutique Shopify prête à vendre.</div>
+<p><b>4. Donner le prix</b></p><div class="say">La formule la plus choisie, Ultimate, est à {dh(p["ultimate"][1])} (environ {p["ultimate"][0]} €) : la création de la société, le numéro fiscal américain EIN, et l'accompagnement pour le compte bancaire, Stripe et PayPal. Il existe aussi une formule à {dh(p["ultimate_launch"][1])} avec une boutique en ligne ou Shopify prête à vendre, et la formule Premium à {dh(p["premium"][1])} avec en plus la comptabilité de la première année.</div>
 <p><b>5. Conclure</b></p><div class="say">Si ça vous convient, je vous ouvre le dossier maintenant, ça prend deux minutes. Vous recevez ensuite un lien sur WhatsApp et par e-mail pour vérifier vos informations, ajouter votre passeport et payer en ligne.</div>
 <p><b>6. Si la personne hésite</b></p><div class="say">Pas de souci. Je vous envoie la brochure et le lien du site sur WhatsApp, et je vous rappelle quand vous voulez : quel jour vous arrange ?</div>
 
@@ -603,7 +603,7 @@ def europe_html():
 <p><b>3. Présenter la solution</b></p><div class="say">LLC Facile vous crée une société américaine, une LLC au Wyoming (une LLC, c'est comme une SARL, ça s'appelle juste comme ça aux États-Unis), 100 % en ligne et en français, sans vous déplacer. Vous avez un compte bancaire américain, Stripe US et PayPal au nom de votre société, et vous accédez à tout l'écosystème américain. Les frais annuels sont faibles et la gestion est simple.</div>
 <div class="sarl-say"><b>🏛️ À DIRE DÈS LE DÉBUT : UNE LLC, C'EST UNE SARL AMÉRICAINE</b><i>« Une LLC, c'est exactement comme une SARL, sauf qu'aux États-Unis ça s'appelle une LLC. C'est une vraie société, tout à fait légale, enregistrée officiellement par l'État du Wyoming. »</i><span>Beaucoup de gens ne connaissent pas le mot « LLC » et ont peur que ce ne soit pas sérieux : avec la comparaison à la SARL, ils comprennent tout de suite. LLC = Limited Liability Company = société à responsabilité limitée.</span></div>
 <div class="anon-say"><b>🔒 ARGUMENT FORT : LA LLC ANONYME</b><i>« Et en plus, au Wyoming, votre société est anonyme : votre nom n'apparaît pas dans le registre public. C'est l'adresse de votre agent enregistré qui figure à la place de la vôtre. Vos concurrents, vos clients ou les curieux ne voient pas qui est derrière la société. »</i><span>Si on vous pose la question : anonyme vis-à-vis du public. L'IRS (le fisc américain), la banque et Stripe connaissent l'identité du client, comme la loi l'exige.</span></div>
-<p><b>4. Donner le prix</b></p><div class="say">La formule la plus choisie, Ultimate, est à {p["ultimate"][0]} € : la création de la société, le numéro fiscal américain EIN, et l'accompagnement pour le compte bancaire, Stripe et PayPal. Il existe aussi une formule Basic à {p["basic"][0]} €, et une formule à {p["ultimate_launch"][0]} € avec une boutique Shopify prête à vendre. En Suisse : {p["ultimate"][2]} CHF pour l'Ultimate.</div>
+<p><b>4. Donner le prix</b></p><div class="say">La formule la plus choisie, Ultimate, est à {p["ultimate"][0]} € : la création de la société, le numéro fiscal américain EIN, et l'accompagnement pour le compte bancaire, Stripe et PayPal. Il existe aussi une formule à {p["ultimate_launch"][0]} € avec une boutique en ligne ou Shopify prête à vendre, et la formule Premium à {p["premium"][0]} € avec en plus la comptabilité de la première année. En Suisse : {p["ultimate"][2]} CHF pour l'Ultimate.</div>
 <p><b>5. Conclure</b></p><div class="say">Si ça vous convient, je vous ouvre le dossier maintenant, ça prend deux minutes. Vous recevez ensuite un lien par e-mail et sur WhatsApp pour vérifier vos informations, ajouter votre passeport et payer en ligne.</div>
 <p><b>6. Si la personne hésite</b></p><div class="say">Je comprends. Je vous envoie la brochure et le lien du site, et je vous rappelle quand vous voulez : quel jour vous arrange ?</div>
 

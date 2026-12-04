@@ -17,7 +17,7 @@
   "if_ice": "",
   "mode_paiement": "Virement bancaire",
   "rib": "000 000 0000000000000000 00",
-  "commissions": {"basic": 750, "ultimate": 1700, "ultimate_launch": 2600, "itin": 0},
+  "commissions": {"ultimate": 1700, "ultimate_launch": 2600, "premium": 3800, "itin": 0},
 
   "releve": {
     "date_versement": "2026-12-31",
@@ -25,10 +25,10 @@
     "mode": "Virement bancaire",
     "lignes": [
       {"reference": "LLC-261203-A1B2C3", "client": "Youssef Alaoui", "formule": "ultimate", "type": "formule", "client_paye_le": "2026-12-03", "montant_dh": 1700},
-      {"reference": "LLC-261205-D4E5F6", "client": "Salma Idrissi", "formule": "basic", "type": "formule", "client_paye_le": "2026-12-05", "montant_dh": 750}
+      {"reference": "LLC-261205-D4E5F6", "client": "Salma Idrissi", "formule": "premium", "type": "formule", "client_paye_le": "2026-12-05", "montant_dh": 3800}
     ]
   },
-  "avenant": {"numero": 1, "date_effet": "2027-02-01", "commissions": {"basic": 750, "ultimate": 1700, "ultimate_launch": 2600, "itin": 500}, "autres": []},
+  "avenant": {"numero": 1, "date_effet": "2027-02-01", "commissions": {"ultimate": 1700, "ultimate_launch": 2600, "premium": 3800, "itin": 500}, "autres": []},
   "fin": {"type": "preavis_apporteur", "date_fin": "2027-06-15", "date_lettre": "2027-05-31", "commissions_restantes_dh": 2450},
   "attestation": {"du": "2026-12-01", "au": "2027-05-31", "total_dh": 18950}
 }

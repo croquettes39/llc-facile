@@ -14,9 +14,11 @@ import nodemailer from "npm:nodemailer@6.9.16";
 const SITE = "https://llcfacile.com";
 const ORIGINS = ["https://llcfacile.com", "https://www.llcfacile.com", "https://llc-facile.vercel.app"];
 // [EUR, MAD, CHF] — mêmes montants que llcfacile-commande (Stripe encaisse en euros)
-const PRIX = { basic: [299, 3290, 289], ultimate: [499, 5390, 479], ultimate_launch: [699, 7590, 669] } as const;
+// basic = ancienne formule Basic (retirée le 4 déc. 2026) : gardée pour les anciens dossiers, plus proposée (OFFRES).
+const PRIX = { basic: [299, 3290, 289], ultimate: [499, 5390, 479], ultimate_launch: [699, 7590, 669], premium: [999, 10850, 959] } as const;
+const OFFRES = ["ultimate", "ultimate_launch", "premium"];
 const ITIN = [249, 2690, 239];
-const NOMS: Record<string, string> = { basic: "Basic", ultimate: "Ultimate", ultimate_launch: "Ultimate Launch" };
+const NOMS: Record<string, string> = { basic: "Basic", ultimate: "Ultimate", ultimate_launch: "Ultimate Launch", premium: "Premium" };
 const LINKS: Record<string, string> = {
   STRIPE_LINK_BASIC: "https://buy.stripe.com/7sY6oJ2od9mQ8Yc4b85J60p",
   STRIPE_LINK_ULTIMATE: "https://buy.stripe.com/5kQaEZ5ApdD66Q40YW5J60q",
@@ -246,7 +248,7 @@ Deno.serve(async (req) => {
     case "inscrire": {
       const c = b.client ?? {};
       const formule = s(c.formule) as keyof typeof PRIX;
-      if (!(formule in PRIX)) return json({ error: "formule" }, 400);
+      if (!OFFRES.includes(formule)) return json({ error: "formule" }, 400);
       const requis = ["prenom", "nom", "email", "telephone", "pays_residence", "ville", "nom_societe_1", "activite"];
       const manquants = requis.filter((k) => !s(c[k]));
       if (manquants.length) return json({ error: "champs", champs: manquants }, 400);
