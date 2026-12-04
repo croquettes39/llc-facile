@@ -277,3 +277,4 @@ input[type=file]{font:inherit;font-size:15px;padding:12px;border:1px dashed #B9B
 @media (max-width:700px){.promo-video{padding:16px 0}.promo-video .pv-l{display:none}.promo-video .pv-p{display:block}}
 
 .was{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px;color:var(--soft)}.was del{opacity:.85;text-decoration-thickness:2px}.was del .price{font-weight:600}.was .save{background:#D4A63A;color:#0B1A33;font-weight:700;font-size:13px;padding:3px 9px;border-radius:999px}.plan.hi .was{color:var(--muted)}
+.was{margin-top:-6px}@media(min-width:961px){.plan .d{min-height:3em}}

@@ -138,7 +138,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=11">
+<link rel="stylesheet" href="/assets/site.css?v=12">
 {extra_head}
 </head>
 <body>
@@ -238,7 +238,7 @@ def plans(lang, dark=True):
         out += f'''<article class="plan{" hi" if hi else ""}">
 <div class="top-l"><h3 style="font-size:24px">{e(pl["name"])}</h3>{badge}</div>
 <p class="d">{e(pl["desc"])}</p>
-{was(k, lang)}<div class="amount">{money(eur, mad, chf, lang)}<span class="d">{e(p["once"])}</span></div>
+<div class="amount">{money(eur, mad, chf, lang)}<span class="d">{e(p["once"])}</span></div>{was(k, lang)}
 <ul class="feat">{feats}</ul>
 <a class="btn" href="{href(lang, "order")}?formule={k}">{e(p["choose"])} {e(pl["name"])}</a>
 </article>'''
