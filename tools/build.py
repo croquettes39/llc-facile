@@ -110,7 +110,7 @@ def ad_band(lang, key):
     if key in NO_ADS:
         return ""
     return f'''<section class="ad-band" hidden><div class="wrap"><p class="ad-lbl">{AD_LBL[lang]}</p><div class="ad-slot" id="ad-slot"></div></div></section>
-<script src="/assets/bannieres.js?v=3" defer></script>'''
+<script src="/assets/bannieres.js?v=4" defer></script>'''
 
 
 def layout(lang, key, title, desc, body, extra_head=""):
@@ -155,7 +155,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=26">
+<link rel="stylesheet" href="/assets/site.css?v=29">
 {extra_head}
 </head>
 <body>

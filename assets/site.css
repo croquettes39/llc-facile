@@ -421,3 +421,43 @@ input[type=file]{font:inherit;font-size:15px;padding:12px;border:1px dashed #B9B
 .snd-wide .pills{font-size:13.5px;gap:8px}
 .snd-wide .pill{padding:8px 10px}
 .snd-sq .top,.snd-wide .side{border-color:#E0115F}
+/* Bannière AlloJar (services entre voisins) — mêmes dimensions que CN2C */
+.aj{--b:#1E3FD4;--bd:#152FA8;--y:#FFC21A;--n:#0E1B3D;background:#F3F6FF;color:var(--n)}
+.aj:hover{color:var(--n)}
+.aj .side,.aj .top{background:linear-gradient(150deg,var(--b),var(--bd))}
+.aj .logo{font-size:clamp(30px,3vw,42px)}
+.aj .logo span{color:var(--y)}
+.aj .bub{flex:none;animation:ajBob 2.6s ease-in-out infinite}
+@keyframes ajBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.aj .bub .d{animation:ajBlink 3s infinite}
+@keyframes ajBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.15)}}
+.aj .bub .d{transform-origin:center;transform-box:fill-box}
+.aj .kick{color:var(--b)}
+.aj h3{color:var(--n)}
+.aj h3 mark{background:var(--y);color:var(--n);padding:0 6px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.aj .chips{display:flex;flex-wrap:wrap;gap:8px}
+.aj .chip{background:#fff;border:2px solid #D5DDFB;border-radius:99px;padding:6px 12px;font-weight:600;font-size:14px;white-space:nowrap}
+.aj .chip.hot{background:var(--y);border-color:var(--y)}
+.aj .cta{background:var(--y);color:var(--n);animation:ajPulse 1.8s ease-out infinite}
+@keyframes ajPulse{0%{box-shadow:0 0 0 0 rgba(255,194,26,.6)}70%{box-shadow:0 0 0 14px rgba(255,194,26,0)}100%{box-shadow:0 0 0 0 rgba(255,194,26,0)}}
+.aj .offer{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:99px;padding:5px 12px 5px 5px;font-weight:700;font-size:13.5px;box-shadow:0 4px 14px rgba(14,27,61,.12)}
+.aj .offer i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--b);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+.aj .earn{font-size:13.5px;color:var(--n);text-align:center;line-height:1.35}
+.aj .earn b{color:var(--b)}
+.aj-wide{grid-template-columns:22% 1fr 25%}
+.aj-wide .side{align-items:flex-start}
+.aj-wide .side .sub{font-size:14px}
+.aj-wide .offers{display:flex;flex-direction:column;gap:8px;align-items:flex-start;margin-top:6px}
+.aj-sq .top{justify-content:flex-start;gap:10px}
+.aj-sq .top .sub{margin-left:auto}
+.aj-sq .logo{font-size:32px}
+.aj-sq h3{font-size:22px}
+.aj-sq .chip{font-size:13px;padding:5px 10px}
+.aj .logo span{margin:0;padding:0;font-size:inherit;font-weight:inherit;letter-spacing:inherit}
+.aj .offer{color:var(--n)}
+.aj-wide .chips{flex-wrap:nowrap;gap:6px}
+.aj-wide .chip{font-size:13px;padding:5px 10px}
+.aj-wide .offers{flex-direction:row;flex-wrap:wrap;gap:6px}
+.aj-wide .offer{font-size:12.5px;padding:4px 10px 4px 4px}
+.aj-wide .offer i{width:22px;height:22px;font-size:11px}
+.aj .logo{display:block;gap:0}
