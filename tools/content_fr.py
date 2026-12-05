@@ -210,3 +210,66 @@ T["seo"]["apply"] = ("Je deviens apporteur d'affaires – Candidature – LLC Fa
 
 # Page « paiement confirmé » (retour Stripe) — non indexée
 T["seo"]["paid"] = ("Paiement confirmé – LLC Facile", "Merci, votre paiement est bien reçu.")
+
+# ---------------------------------------------------------------- pages pays (FR uniquement)
+# Une page par pays pour que Google et les IA (ChatGPT, Claude, Perplexity…) trouvent LLC Facile
+# quand on demande « créer une LLC depuis la France / la Belgique / la Suisse / le Maroc ».
+_COMMON_WHY = [
+    ("Une vraie société", "Une LLC, c'est comme une SARL : ça s'appelle juste LLC aux États-Unis. Elle est enregistrée officiellement par l'État du Wyoming."),
+    ("Anonyme vis-à-vis du public", "Votre nom n'apparaît pas dans le registre public du Wyoming : c'est l'adresse de l'agent enregistré qui est affichée. L'IRS, la banque et Stripe connaissent votre identité."),
+    ("Domiciliation incluse 12 mois", "L'adresse légale au Wyoming (agent enregistré) est comprise dans toutes les formules pendant 12 mois."),
+]
+T["countries"] = {
+    "c_fr": {"name": "France", "cur": "eur", "wa": "fr",
+        "title": "Créer une LLC américaine depuis la France",
+        "lead": "Oui, un résident français peut créer une LLC au Wyoming, 100 % en ligne, sans visa ni voyage. LLC Facile s'occupe de tout, en français : société, EIN, compte bancaire américain, Stripe et PayPal.",
+        "why": [("Vendre aux États-Unis et à l'international", "Banque en dollars, outils américains, marketplaces comme Amazon US : une structure pensée pour les clients du monde entier.")] + _COMMON_WHY,
+        "tax": "En tant que résident fiscal français, vous restez imposable en France sur les revenus de votre LLC : faites-vous accompagner par un expert-comptable. Nous ne donnons pas de conseil fiscal.",
+        "faq": [
+            ("Un Français peut-il créer une LLC aux États-Unis ?", "Oui. Il n'est pas nécessaire d'être américain, d'avoir un visa ni de se déplacer : la LLC se crée à distance, au Wyoming, avec une pièce d'identité."),
+            ("Combien coûte la création d'une LLC depuis la France ?", "Chez LLC Facile : 499 € (Ultimate), 699 € avec une boutique en ligne (Ultimate Launch) ou 999 € avec la comptabilité de la 1re année (Premium), frais d'État inclus, paiement unique."),
+            ("Est-ce que je paie des impôts en France ?", "Vos obligations dépendent de votre résidence fiscale : un résident français déclare en principe en France les revenus de sa LLC. Renseignez-vous auprès d'un expert-comptable."),
+            ("Pourquoi le Wyoming ?", "Frais annuels faibles, démarches simples et confidentialité : le nom du propriétaire n'apparaît pas dans le registre public."),
+        ]},
+    "c_be": {"name": "Belgique", "cur": "eur", "wa": "fr",
+        "title": "Créer une LLC américaine depuis la Belgique",
+        "lead": "Vous êtes en Belgique et vous voulez une société américaine ? LLC Facile crée votre LLC au Wyoming à distance, en français : EIN, compte bancaire US, Stripe et PayPal, avec un suivi pendant 6 mois.",
+        "why": [("Clients américains et internationaux", "Encaissez en dollars ou en euros, utilisez les banques en ligne et les outils américains, vendez partout dans le monde.")] + _COMMON_WHY,
+        "tax": "En tant que résident fiscal belge, vous restez soumis aux règles fiscales belges pour les revenus de votre LLC : faites-vous accompagner par un comptable. Nous ne donnons pas de conseil fiscal.",
+        "faq": [
+            ("Un résident belge peut-il créer une LLC aux États-Unis ?", "Oui, sans visa ni voyage. La LLC se crée en ligne, au Wyoming, avec votre pièce d'identité."),
+            ("Combien ça coûte depuis la Belgique ?", "499 € (Ultimate), 699 € avec boutique en ligne (Ultimate Launch) ou 999 € avec la comptabilité de la 1re année (Premium), frais d'État inclus."),
+            ("Combien de temps faut-il ?", "La société est généralement enregistrée au Wyoming en quelques jours ouvrés ; l'EIN peut ensuite prendre de quelques jours à plusieurs semaines selon l'IRS. Nous vous suivons à chaque étape sur WhatsApp."),
+            ("Mon nom sera-t-il public ?", "Non : au Wyoming, c'est l'adresse de l'agent enregistré qui apparaît dans le registre public. Votre LLC est anonyme vis-à-vis du public."),
+        ]},
+    "c_ch": {"name": "Suisse", "cur": "chf", "wa": "fr",
+        "title": "Créer une LLC américaine depuis la Suisse",
+        "lead": "Depuis la Suisse romande ou ailleurs en Suisse, créez votre LLC au Wyoming 100 % en ligne et en français. Prix indiqués aussi en francs suisses, paiement unique, frais d'État inclus.",
+        "why": [("Ouvrir vos ventes au monde", "Compte en dollars, Stripe et PayPal, clients américains et internationaux : une structure simple et peu coûteuse à maintenir.")] + _COMMON_WHY,
+        "tax": "En tant que résident fiscal suisse, vous restez soumis aux règles fiscales suisses et cantonales pour les revenus de votre LLC : faites-vous accompagner par une fiduciaire. Nous ne donnons pas de conseil fiscal.",
+        "faq": [
+            ("Un résident suisse peut-il créer une LLC américaine ?", "Oui, à distance, sans visa ni voyage, avec une pièce d'identité."),
+            ("Quel est le prix en francs suisses ?", "Environ 479 CHF (Ultimate), 669 CHF (Ultimate Launch, avec boutique en ligne) ou 959 CHF (Premium). Les montants en CHF sont indicatifs : le paiement se fait en euros."),
+            ("Puis-je utiliser Stripe avec ma LLC ?", "Oui, nous vous guidons pour ouvrir Stripe et PayPal au nom de votre LLC. L'ouverture reste soumise à la validation de Stripe."),
+            ("Mon nom sera-t-il public ?", "Non : au Wyoming, le registre public affiche l'adresse de l'agent enregistré, pas le nom du propriétaire."),
+        ]},
+    "c_ma": {"name": "Maroc", "cur": "mad", "wa": "ma",
+        "title": "Créer une LLC américaine depuis le Maroc",
+        "lead": "Stripe n'accepte pas les sociétés marocaines. Avec une LLC américaine, vous encaissez vos clients par carte, en dollars ou en euros, sans quitter le Maroc. LLC Facile s'occupe de tout, en français ou en darija.",
+        "why": [("Stripe et PayPal enfin accessibles", "Encaissez les cartes bancaires du monde entier pour vos formations, produits, services ou boutique en ligne.")] + _COMMON_WHY,
+        "tax": "Les règles fiscales et de change marocaines s'appliquent, notamment pour rapatrier l'argent au Maroc : renseignez-vous auprès d'un comptable. Nous ne donnons pas de conseil fiscal.",
+        "faq": [
+            ("Comment avoir Stripe au Maroc ?", "Stripe n'accepte pas les sociétés marocaines. La solution la plus utilisée est de créer une LLC aux États-Unis : vous ouvrez ensuite Stripe au nom de votre LLC (sous réserve de validation par Stripe)."),
+            ("Combien coûte une LLC depuis le Maroc ?", "Environ 5 390 DH (Ultimate), 7 590 DH avec une boutique en ligne (Ultimate Launch) ou 10 850 DH avec la comptabilité de la 1re année (Premium), frais d'État inclus. Paiement en euros, montants en dirhams indicatifs."),
+            ("Faut-il payer une domiciliation ?", "Non : la domiciliation au Wyoming est incluse pendant 12 mois dans toutes les formules (au Maroc, la domiciliation se paie à part)."),
+            ("C'est légal ?", "Oui. Une LLC, c'est comme une SARL : ça s'appelle juste LLC aux États-Unis. Elle est enregistrée officiellement par l'État du Wyoming."),
+        ]},
+}
+T["countries_k"] = "LLC Facile pour votre pays"
+T["countries_others"] = "LLC Facile depuis votre pays :"
+T["countries_short"] = "La réponse courte"
+T["countries_why"] = "Pourquoi une LLC avec LLC Facile ?"
+T["countries_prices"] = "Les formules"
+T["countries_faq"] = "Questions fréquentes"
+for _k, _c in T["countries"].items():
+    T["seo"][_k] = (f"{_c['title']} – LLC Facile", _c["lead"][:155].rsplit(" ", 1)[0] + "…")

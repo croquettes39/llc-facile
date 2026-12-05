@@ -1,4 +1,23 @@
+# Moteurs de recherche et assistants IA bienvenus (Google, Bing, ChatGPT, Claude, Perplexity…)
 User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /espace-apporteur
+Disallow: /finaliser
+Disallow: /ar/finaliser
+Disallow: /en/finalize
+
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
 Allow: /
 Disallow: /admin
 Disallow: /espace-apporteur

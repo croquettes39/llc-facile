@@ -18,13 +18,14 @@ LANGS = {"fr": FR, "ar": AR, "en": EN}
 PREFIX = {"fr": "", "ar": "/ar", "en": "/en"}
 # clé de page -> chemin (sans préfixe de langue)
 SLUGS = {
-    "fr": {"home": "/", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "partners": "/apporteurs", "partner_space": "/espace-apporteur", "finalize": "/finaliser", "services": "/paiements", "apply": "/devenir-apporteur", "paid": "/paiement-confirme"},
+    "fr": {"home": "/", "c_fr": "/creer-llc-depuis-la-france", "c_be": "/creer-llc-depuis-la-belgique", "c_ch": "/creer-llc-depuis-la-suisse", "c_ma": "/creer-llc-depuis-le-maroc", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "partners": "/apporteurs", "partner_space": "/espace-apporteur", "finalize": "/finaliser", "services": "/paiements", "apply": "/devenir-apporteur", "paid": "/paiement-confirme"},
     "ar": {"home": "/", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "finalize": "/finaliser", "services": "/paiements", "paid": "/paiement-confirme"},
     "en": {"home": "/", "benefits": "/benefits", "how": "/how-it-works", "pricing": "/pricing", "faq": "/faq", "order": "/order", "contact": "/contact", "finalize": "/finalize", "services": "/payments", "paid": "/payment-confirmed"},
 }
 NAV = ["benefits", "how", "pricing", "faq", "contact"]
 # pages qui n'existent qu'en français (pas de version darija / anglaise)
-FR_ONLY = {"partners", "partner_space", "apply"}
+COUNTRIES = ["c_fr", "c_be", "c_ch", "c_ma"]
+FR_ONLY = {"partners", "partner_space", "apply"} | set(COUNTRIES)
 # pages privées : pas dans le sitemap, balise noindex
 NOINDEX = {"partner_space", "finalize", "services", "paid"}
 APPORTEUR_URL = "https://gbdjiczesmhhsrqhvrgj.supabase.co/functions/v1/llcfacile-apporteur"
@@ -167,7 +168,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <nav aria-label="{e(t["footer_nav"])}">{footnav}</nav>
 <nav aria-label="{e(t["legal"])}">{legal}</nav>
 </div>
-<p>{e(t["contact_line"])} <a href="mailto:contact@llcfacile.com">contact@llcfacile.com</a> · WhatsApp <span class="price">+212 6 63 28 51 19</span> · <span class="price">+33 7 80 80 31 30</span></p>
+{country_links(lang)}<p>{e(t["contact_line"])} <a href="mailto:contact@llcfacile.com">contact@llcfacile.com</a> · WhatsApp <span class="price">+212 6 63 28 51 19</span> · <span class="price">+33 7 80 80 31 30</span></p>
 <p class="legal">{e(t["disclaimer"])}</p>
 </div>
 </footer>
@@ -351,12 +352,13 @@ def p_home(lang):
 <div class="grid">{teasers}</div>
 </div></section>
 {cta_band(lang)}'''
-    ld = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "LLC Facile", "url": SITE + href(lang, "home"),
+    ld = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "LLC Facile", "alternateName": ALT_NAMES, "url": SITE + href(lang, "home"),
           "image": SITE + "/hero.jpg", "email": "contact@llcfacile.com", "telephone": "+212663285119",
-          "areaServed": ["MA", "FR", "BE", "CH", "CA"], "description": t["seo"]["home"][1],
+          "areaServed": AREAS, "description": t["seo"]["home"][1],
           "parentOrganization": {"@type": "Organization", "name": "Sovereignlife immo SARL", "address": {"@type": "PostalAddress", "addressLocality": "Casablanca", "addressCountry": "MA"}},
-          "makesOffer": [{"@type": "Offer", "name": t["pricing"]["plans"][k]["name"], "price": PRICES[k][0], "priceCurrency": "EUR"} for k in PRICES]}
-    return body, f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
+          "makesOffer": offers_ld(lang)}
+    site = {"@context": "https://schema.org", "@type": "WebSite", "name": "LLC Facile", "alternateName": ALT_NAMES, "url": SITE + "/", "inLanguage": ["fr", "ar", "en"]}
+    return body, f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n<script type="application/ld+json">{json.dumps(site, ensure_ascii=False)}</script>'
 
 
 def p_benefits(lang):
@@ -395,7 +397,10 @@ def p_pricing(lang):
 {privacy_band(lang)}
 <section class="band"><div class="wrap"><div class="card soft"><h2 style="font-size:24px">{e(p["excluded_t"])}</h2><ul>{excl}</ul></div></div></section>
 {cta_band(lang)}'''
-    return body, ""
+    ld = {"@context": "https://schema.org", "@type": "Service", "name": p["title"], "serviceType": "Création de LLC au Wyoming",
+          "provider": {"@type": "ProfessionalService", "name": "LLC Facile", "alternateName": ALT_NAMES, "url": SITE + "/"},
+          "areaServed": AREAS, "offers": offers_ld(lang)}
+    return body, f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
 
 
 def p_faq(lang):
@@ -1021,7 +1026,85 @@ var w=document.getElementById('paid-wa');w.href='https://wa.me/'+w.dataset.num.r
     return body, '<meta name="robots" content="noindex, nofollow">'
 
 
+# ---------------------------------------------------------------- visibilité Google + IA
+# Noms sous lesquels les gens cherchent la marque (fautes et variantes comprises)
+ALT_NAMES = ["LLC facile", "LLCFacile", "llcfacile.com", "LLC Facile.com", "LLC facilement", "LLC-Facile"]
+AREAS = [{"@type": "Country", "name": n} for n in ("Maroc", "France", "Belgique", "Suisse", "Tunisie", "Canada")]
+
+
+def offers_ld(lang):
+    """Offres détaillées (contenu de chaque formule) pour Google et les assistants IA."""
+    pl = LANGS[lang]["pricing"]["plans"]
+    return [{"@type": "Offer", "name": pl[k]["name"], "description": pl[k]["desc"] + " " + " ; ".join(pl[k]["features"]),
+             "price": PRICES[k][0], "priceCurrency": "EUR", "url": SITE + href(lang, "order") + "?formule=" + k,
+             "availability": "https://schema.org/InStock"} for k in PRICES]
+
+
+def country_links(lang):
+    if lang != "fr":
+        return ""
+    t = LANGS["fr"]
+    links = " · ".join(f'<a href="{href("fr", k)}">{e(t["countries"][k]["title"])}</a>' for k in COUNTRIES)
+    return f'<p class="countries">{e(t["countries_others"])} {links}</p>\n'
+
+
+def make_country(key):
+    def p_country(lang):
+        t = LANGS["fr"]
+        c = t["countries"][key]
+        cur = {"eur": 0, "mad": 1, "chf": 2}[c["cur"]]
+        price_line = " · ".join(f'{t["pricing"]["plans"][k]["name"]} {PRICES[k][cur]:,}'.replace(",", " ") + (" €" if cur == 0 else " DH" if cur == 1 else " CHF") for k in PRICES)
+        why = "".join(f'<article class="card"><h3>{e(a)}</h3><p>{e(b)}</p></article>' for a, b in c["why"])
+        body = page_head(t["countries_k"] + " · " + c["name"], c["title"], c["lead"]) + f'''<section class="band"><div class="wrap">
+<div class="card soft"><span class="kicker">{e(t["countries_short"])}</span><h2 style="font-size:26px">{e(c["faq"][0][0])}</h2><p style="font-size:17px">{e(c["faq"][0][1])}</p><p style="font-size:17px"><strong>{e(price_line)}</strong></p>
+<div class="row"><a class="btn btn-gold" href="{href(lang, "order")}">{e(t["nav"]["order"])} {ARROW}</a><a class="btn btn-line" href="{href(lang, "pricing")}">{e(t["home"]["see_prices"])}</a></div></div>
+<div class="head" style="margin-top:40px"><h2>{e(t["countries_why"])}</h2></div>
+<div class="grid">{why}</div>
+<p class="note">{e(c["tax"])}</p>
+</div></section>
+{privacy_band(lang)}
+<section class="band dark"><div class="wrap">
+<div class="toolbar"><div class="head" style="margin:0"><h2>{e(t["countries_prices"])}</h2></div>{cur_toggle(lang)}</div>
+{plans(lang)}
+</div></section>
+<section class="band"><div class="wrap" style="max-width:900px"><div class="head"><h2>{e(t["countries_faq"])}</h2></div>{faq_list(lang, c["faq"])}</div></section>
+{cta_band(lang)}'''
+        faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in c["faq"]]}
+        svc = {"@context": "https://schema.org", "@type": "Service", "name": c["title"], "serviceType": "Création de LLC au Wyoming",
+               "provider": {"@type": "ProfessionalService", "name": "LLC Facile", "url": SITE + "/"},
+               "areaServed": {"@type": "Country", "name": c["name"]}, "description": c["lead"], "offers": offers_ld("fr")}
+        return body, "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in (faq, svc))
+    return p_country
+
+
+def llms_txt():
+    """Fichier /llms.txt : résumé du site pour les assistants IA (ChatGPT, Claude, Perplexity…)."""
+    t = LANGS["fr"]
+    pl = t["pricing"]["plans"]
+    lines = ["# LLC Facile", "",
+             "> LLC Facile (llcfacile.com) crée des LLC au Wyoming (États-Unis) 100 % en ligne et en français, pour les entrepreneurs du Maroc, de France, de Belgique, de Suisse et d'Afrique francophone : société, EIN, compte bancaire professionnel US, Stripe et PayPal, avec un interlocuteur sur WhatsApp.", "",
+             "- Une LLC, c'est comme une SARL : ça s'appelle juste LLC aux États-Unis.",
+             "- LLC anonyme vis-à-vis du public : le nom du propriétaire n'apparaît pas dans le registre public du Wyoming (l'IRS, la banque et Stripe connaissent son identité).",
+             "- Domiciliation au Wyoming incluse 12 mois dans toutes les formules.",
+             "- Stripe n'accepte pas les sociétés marocaines : une LLC américaine permet d'encaisser par carte.",
+             "- Pas de visa ni de voyage. Prix fixes, frais d'État inclus, paiement unique.",
+             "- LLC Facile est une marque de Sovereignlife immo SARL (Casablanca). Pas de conseil fiscal : les obligations dépendent du pays de résidence.", "",
+             "## Formules"]
+    for k in PRICES:
+        eur, mad, chf = PRICES[k]
+        lines.append(f"- {pl[k]['name']} : {eur} € (≈ {mad} DH, ≈ {chf} CHF) — " + " ; ".join(pl[k]["features"]))
+    lines.append(f"- Option ITIN : +{ITIN[0]} €. Maintenance annuelle les années suivantes : {RENEW[0]} €.")
+    lines += ["", "## Pages", f"- [Accueil]({SITE}/)", f"- [Tarifs]({SITE}/tarifs)", f"- [Comment ça marche]({SITE}/comment-ca-marche)",
+              f"- [Avantages]({SITE}/avantages)", f"- [FAQ]({SITE}/faq)", f"- [Commander]({SITE}/commander)", f"- [Contact]({SITE}/contact)"]
+    lines += [f"- [{t['countries'][k]['title']}]({SITE}{href('fr', k)})" for k in COUNTRIES]
+    lines += [f"- [English version]({SITE}/en/)", f"- [Version darija]({SITE}/ar/)", "",
+              "## Contact", "- WhatsApp Maroc : +212 6 63 28 51 19", "- WhatsApp France / Europe : +33 7 80 80 31 30", "- E-mail : contact@llcfacile.com", ""]
+    return "\n".join(lines)
+
+
 PAGES = {"home": p_home, "benefits": p_benefits, "how": p_how, "pricing": p_pricing, "faq": p_faq, "order": p_order, "contact": p_contact, "partners": p_partners, "partner_space": p_partner_space, "finalize": p_finalize, "services": p_services, "apply": p_apply, "paid": p_paid}
+PAGES.update({k: make_country(k) for k in COUNTRIES})
 
 
 def out_path(lang, key):
@@ -1063,6 +1146,8 @@ def main():
     sm.append("</urlset>")
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(sm) + "\n")
+    with open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8") as fh:
+        fh.write(llms_txt())
     print("ok", len(urls), "pages")
 
 

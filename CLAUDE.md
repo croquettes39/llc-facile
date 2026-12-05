@@ -79,3 +79,9 @@ Déployé par Vercel à chaque push sur `main`. Pour toute modification, suivre 
 - Registre des contacts déjà donnés : table `llcfacile.prospects` (`telephone_norm` et `place_id` uniques, `lot`, `categorie`, `email`, `statut`). **Toujours l'interroger avant de fournir une nouvelle liste** et y insérer chaque lot livré, pour ne jamais redonner les mêmes contacts.
 - `tools/prospection/trouver_emails.mjs` : retrouve site officiel + e-mail (à lancer dans un sandbox Vercel, Supabase et le web étant injoignables depuis le terminal).
 - `tools/prospection/excel.py lot.json sortie.xlsx "Ville"` : fichier Excel au format standard (téléphone, type de numéro, lien WhatsApp, e-mail, suivi d'appel, résumé, mode d'emploi).
+
+## Visibilité Google et assistants IA (ajouté le 5 déc. 2026)
+- **Pages pays** (FR uniquement, indexées, liées en bas de toutes les pages françaises) : `/creer-llc-depuis-la-france`, `/creer-llc-depuis-la-belgique`, `/creer-llc-depuis-la-suisse`, `/creer-llc-depuis-le-maroc`. Textes dans `T["countries"]` (`tools/content_fr.py`), page générée par `make_country()` dans `tools/build.py` (réponse courte = 1re question de la FAQ du pays, raisons, bandeaux SARL + anonyme, formules, FAQ, données FAQPage + Service). Prix tirés de `PRICES`. Ne jamais y promettre 0 impôt : chaque page a sa note fiscale.
+- **`/llms.txt`** : résumé du site pour ChatGPT, Claude, Perplexity…, régénéré par `llms_txt()` à chaque `python3 tools/build.py` (prix, formules, pages, contacts).
+- **Données structurées** : `ALT_NAMES` (variantes du nom, fautes comprises : « LLC facilement »…), `AREAS` (pays), `offers_ld()` (contenu de chaque formule) sur l'accueil (+ `WebSite`), les tarifs (`Service`) et les pages pays.
+- **`robots.txt`** : autorise explicitement les robots des moteurs et des IA (GPTBot, OAI-SearchBot, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended…) ; les zones privées restent interdites dans chaque groupe.
