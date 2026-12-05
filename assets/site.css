@@ -280,3 +280,4 @@ input[type=file]{font:inherit;font-size:15px;padding:12px;border:1px dashed #B9B
 .was{margin-top:-6px}@media(min-width:961px){.plan .d{min-height:3em}}
 
 .split{margin:8px 0 0;font-size:14px;line-height:1.45;color:var(--soft)}.split b{color:#D4A63A}.plan.hi .split{color:var(--muted)}.plan.hi .split b{color:#8A6514}
+.swiss-band{background:#fff;border-top:1px solid #EFE7D3;border-bottom:1px solid #EFE7D3;padding:18px 0}.swiss-band .wrap{display:flex;align-items:center;gap:16px}.swiss-band svg{flex:none}.swiss-band p{margin:0;font-size:16px;line-height:1.5;color:#36445A}.swiss-band b{color:#0E1B2C}
