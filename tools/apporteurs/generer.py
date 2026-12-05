@@ -315,7 +315,7 @@ BOUTIQUE_QA_T = """<div class="qa"><b>« Je peux payer en 2 fois ? »</b>Oui, po
 <div class="qa"><b>« C'est quoi, la boutique en ligne ? »</b>Un site où ses clients voient ses produits ou ses services et paient par carte (Stripe, PayPal), adapté au téléphone. Elle est comprise dans Ultimate Launch et dans Premium, et LLC Facile la lance avec lui. Le client fournit ses produits : photos, prix, descriptions.</div>
 <div class="qa"><b>« Boutique sur mesure ou Shopify ? »</b>Au choix. Sur mesure : un site léger et rapide, sans abonnement Shopify ni extensions à mettre à jour. Shopify : un outil très connu, mais avec son abonnement mensuel à la charge du client.</div>
 <div class="qa"><b>« Pourquoi pas un site WordPress ? »</b>Les sites WordPress, Joomla et autres reposent sur des extensions : ils sont souvent lourds, demandent des mises à jour sans arrêt et sont des cibles fréquentes des pirates. La boutique sur mesure est légère, rapide et protégée.</div>
-<div class="qa"><b>« Je serai trouvé par ChatGPT ? »</b>La boutique est construite pour que les IA comprennent bien ses produits, ce qui augmente ses chances d'être proposée quand quelqu'un cherche. Personne ne peut garantir une place : ne le promettez jamais.</div>
+<div class="qa"><b>« Je serai trouvé par ChatGPT ? »</b>La boutique est construite pour que les IA comprennent bien ses produits, ce qui augmente ses chances d'être proposée quand quelqu'un cherche.</div>
 """
 
 
