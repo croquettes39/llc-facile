@@ -41,6 +41,8 @@ PRICES = {"ultimate": (499, 5390, 479), "ultimate_launch": (699, 7590, 669), "pr
 PLAN_VALUE = {"premium": tuple(a + b for a, b in zip((699, 7590, 669), (690, 7490, 659)))}
 PLAN_NAMES = {"basic": "Basic", "ultimate": "Ultimate", "ultimate_launch": "Ultimate Launch", "premium": "Premium"}
 ITIN = (249, 2690, 239)
+# Paiement en 2 fois (sur demande, par WhatsApp) : (1re partie à la commande, solde avant la livraison de la boutique) — décidé le 5 déc. 2026
+SPLIT = {"ultimate_launch": ((350, 3800, 335), (349, 3790, 334)), "premium": ((500, 5430, 480), (499, 5420, 479))}
 RENEW = (290, 3150, 279)
 # Liens Stripe de la page « paiements » (services hors formulaire : années suivantes, options)
 LINK_RENEW = "https://buy.stripe.com/4gMeVf3sh2Ys4HWePM5J60t"
@@ -139,7 +141,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=12">
+<link rel="stylesheet" href="/assets/site.css?v=13">
 {extra_head}
 </head>
 <body>
@@ -173,7 +175,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 </div>
 </footer>
 {chat_widget(lang)}
-<script src="/assets/lea.js?v=10" defer></script>
+<script src="/assets/lea.js?v=11" defer></script>
 <script src="/assets/site.js?v=12" defer></script>
 </body>
 </html>
@@ -226,20 +228,29 @@ def was(k, lang):
     return f'<div class="was"><span>{e(p["was_t"])}</span> <del>{money(*v, lang)}</del><span class="save">{e(p["save_t"])} {money(*eco, lang)}</span></div>'
 
 
+def split(k, lang):
+    """Mention « ou en 2 fois » (Ultimate Launch et Premium)."""
+    if k not in SPLIT:
+        return ""
+    p = LANGS[lang]["pricing"]
+    a, b = SPLIT[k]
+    return f'<p class="split"><b>{e(p["split_t"])}</b> {money(*a, lang)} {e(p["split_m"])} {money(*b, lang)} {e(p["split_e"])}</p>'
+
+
 def plans(lang, dark=True):
     t = LANGS[lang]
     p = t["pricing"]
     out = '<div class="grid" style="align-items:stretch">'
     for k in PRICES:
         pl = p["plans"][k]
-        hi = k == "ultimate"
+        hi = k == "ultimate_launch"
         feats = "".join(f'<li>{CHECK.format(c="#D4A63A" if not hi else "#8A6514")}<span>{e(f)}</span></li>' for f in pl["features"])
         badge = f'<span class="badge">{e(p["popular"])}</span>' if hi else ""
         eur, mad, chf = PRICES[k]
         out += f'''<article class="plan{" hi" if hi else ""}">
 <div class="top-l"><h3 style="font-size:24px">{e(pl["name"])}</h3>{badge}</div>
 <p class="d">{e(pl["desc"])}</p>
-<div class="amount">{money(eur, mad, chf, lang)}<span class="d">{e(p["once"])}</span></div>{was(k, lang)}
+<div class="amount">{money(eur, mad, chf, lang)}<span class="d">{e(p["once"])}</span></div>{was(k, lang)}{split(k, lang)}
 <ul class="feat">{feats}</ul>
 <a class="btn" href="{href(lang, "order")}?formule={k}">{e(p["choose"])} {e(pl["name"])}</a>
 </article>'''
