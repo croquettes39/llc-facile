@@ -36,6 +36,12 @@ Déployé par Vercel à chaque push sur `main`. Pour toute modification, suivre 
 - Lien envoyé automatiquement : bouton « Suivre mon dossier » dans tous les e-mails de paiement du webhook `llcfacile-stripe` (`lienSuivi`, `SUIVI_T`) + lien dans l'e-mail interne. Admin : panneau « Suivi client » du dossier (envoyer sur WhatsApp fr/darija/en, copier, voir comme le client). Léa : sujet `suivi`.
 - Condition pour que ce soit utile : cocher les étapes dans l'admin au fur et à mesure et déposer les livrables.
 
+## Bannières partenaires (5 déc. 2026)
+- `assets/bannieres.js` (liste `BANNIERES` : `{ id, nom, wide, sq }`) : une bannière différente à chaque page (rotation, compteur `llcf-ban` en localStorage), dans le bandeau `ad_band()` de `tools/build.py` (avant le pied de page, étiquette « Partenaire / شريك / Partner »), absent des pages de `NO_ADS` (commander, finaliser, paiements, paiement confirmé, suivi, espace apporteur, devenir apporteur). Allongée sur ordinateur, carrée sur téléphone et tablette (≤ 1024 px, `.ad-wide` / `.ad-sq` dans `assets/site.css`). Animations en CSS pur.
+- En place : `cn2c` (CN2C expert-comptable, +212 6 61 07 54 99, https://cn2c-expertcomptable.com, styles `.cn2c-*`), `sundarly` (https://sundarly.com, styles `.snd-*`, rose #E0115F : 10 % hôtes, 0 % voyageurs, 3 réservations à 0 %), `allojar` (https://allojar.online, styles `.aj-*`, bleu #1E3FD4 et jaune #FFC21A). Liens en `rel="sponsored"`.
+- Statistiques : vue (bannière visible à moitié) et clic envoyés à `llcfacile-stats` (`t: "bv" / "bc"`, `b: id`) -> table `llcfacile.banniere_events` ; tableau « Bannières partenaires » de l'admin (Statistiques ; noms lisibles dans `BN` de `admin/admin.js`).
+- Ajouter une bannière : un objet dans `BANNIERES` (mêmes classes de base `cn2c cn2c-wide` / `cn2c cn2c-sq` pour garder les dimensions), ses styles, son nom dans `BN`, puis monter `bannieres.js?v=N` dans `ad_band()` et `site.css?v=N`.
+
 ## Panel admin (llcfacile.com/admin)
 - `admin/index.html`, `admin/admin.js`, `admin/admin.css` (page non indexée). Connexion Supabase Auth (projet partagé avec Sundarly) ; accès réservé aux e-mails de `llcfacile.admins` (contact@llcfacile.com).
 - Fonction `llcfacile-admin` (verify_jwt) : liste, dossier, étapes cochées (`llcfacile.etapes`), suivi (statut, nom retenu, EIN, date de création, notes), liens signés vers les fichiers, dépôt de livrables (`<ref>/livrables/`), messages, questions à Léa.
