@@ -6,6 +6,9 @@ Disallow: /espace-apporteur
 Disallow: /finaliser
 Disallow: /ar/finaliser
 Disallow: /en/finalize
+Disallow: /suivi
+Disallow: /ar/suivi
+Disallow: /en/tracking
 
 User-agent: GPTBot
 User-agent: OAI-SearchBot
@@ -24,5 +27,8 @@ Disallow: /espace-apporteur
 Disallow: /finaliser
 Disallow: /ar/finaliser
 Disallow: /en/finalize
+Disallow: /suivi
+Disallow: /ar/suivi
+Disallow: /en/tracking
 
 Sitemap: https://llcfacile.com/sitemap.xml

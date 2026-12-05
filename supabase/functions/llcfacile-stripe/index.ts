@@ -18,6 +18,14 @@ const NOMS: Record<string, string> = { basic: "Basic", ultimate: "Ultimate", ult
 const GUIDE_URL = "https://llcfacile.com/documents/guide-client-llc-facile.pdf";
 const FROM = Deno.env.get("SMTP_USER") ?? "contact@llcfacile.com";
 const NOTIFY = Deno.env.get("NOTIFY_EMAIL") ?? "contact@llcfacile.com";
+// Lien personnel de suivi du dossier (page /suivi, jeton jeton_client)
+const SUIVI: Record<string, string> = { fr: "/suivi", ar: "/ar/suivi", en: "/en/tracking" };
+const lienSuivi = (ref: string, jeton: string, lang: string) => `https://llcfacile.com${SUIVI[lang] ?? SUIVI.fr}?r=${encodeURIComponent(ref)}&t=${encodeURIComponent(jeton)}`;
+const SUIVI_T: Record<string, [string, string]> = {
+  fr: ["Suivez l'avancement de votre dossier à tout moment, étape par étape, avec vos documents à télécharger :", "Suivre mon dossier"],
+  ar: ["تبع التقدم ديال الملف ديالك فأي وقت، مرحلة بمرحلة، مع الوثائق ديالك للتحميل:", "تبع الملف ديالي"],
+  en: ["Follow your file at any time, step by step, with your documents to download:", "Track my file"],
+};
 
 async function verify(raw: string, header: string | null, secret: string) {
   if (!header) return false;
@@ -94,7 +102,8 @@ function texts2(lang: string, kind: Kind, prenom: string, ref: string, formule: 
   return t;
 }
 
-function html(t: T, withGuide: boolean) {
+function html(t: T, withGuide: boolean, suivi = "", lang = "fr") {
+  const [st, sb] = SUIVI_T[lang] ?? SUIVI_T.fr;
   const rows = t.rows.map(([k, v]) => `<tr><td style="padding:10px 14px;color:#3B4656;font-size:14px;border-bottom:1px solid #E2DED6">${esc(k)}</td><td style="padding:10px 14px;font-weight:700;font-size:14px;border-bottom:1px solid #E2DED6;direction:ltr;unicode-bidi:isolate">${esc(v)}</td></tr>`).join("");
   const next = t.next.map((n) => `<li style="margin:0 0 8px">${esc(n)}</li>`).join("");
   return `<!doctype html><html dir="${t.dir}"><body style="margin:0;background:#F4F2EE;font-family:Arial,Helvetica,sans-serif;color:#0E1B2C">
@@ -107,6 +116,7 @@ function html(t: T, withGuide: boolean) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #E2DED6;border-radius:10px;border-collapse:separate;margin:0 0 22px">${rows}</table>
 <p style="font-size:16px;font-weight:700;margin:0 0 10px">${esc(t.nextTitle)}</p>
 <ul style="font-size:14px;line-height:1.6;padding-inline-start:20px;margin:0 0 20px">${next}</ul>
+${suivi ? `<p style="font-size:14px;line-height:1.6;margin:0 0 12px">${esc(st)}</p><p style="margin:0 0 24px"><a href="${esc(suivi)}" style="display:inline-block;background:#D4A63A;color:#0B1A33;font-weight:800;font-size:15px;text-decoration:none;padding:13px 24px;border-radius:10px">${esc(sb)} →</a></p>` : ""}
 ${withGuide ? `<p style="font-size:14px;line-height:1.6;background:#FFF8EA;border-inline-start:4px solid #D4A63A;padding:12px 14px;margin:0 0 22px">${esc(t.guide)}</p>` : ""}
 <p style="font-size:14px;margin:0 0 4px">${esc(t.sign)}</p>
 <p style="font-size:13px;color:#3B4656;margin:0;direction:ltr">WhatsApp +212 6 63 28 51 19 · +33 7 80 80 31 30 · contact@llcfacile.com</p>
@@ -185,6 +195,12 @@ Deno.serve(async (req) => {
   const t = texts2(c.langue, kind, c.prenom, ref, NOMS[c.formule] ?? c.formule, montant, soldeTxt);
   const withGuide = kind === "formule" || kind === "acompte";
   const label = kind === "itin" ? "Option ITIN" : kind === "acompte" ? `Acompte ${NOMS[c.formule]} (solde de ${soldeTxt} à envoyer depuis l'admin avant la livraison)` : kind === "solde" ? `Solde ${NOMS[c.formule]} – formule entièrement payée` : `Formule ${NOMS[c.formule]}`;
+  let jeton = c.jeton_client as string | null;
+  if (!jeton) {
+    jeton = crypto.randomUUID().replace(/-/g, "");
+    await sql`update llcfacile.commandes set jeton_client = ${jeton} where reference = ${ref}`;
+  }
+  const suivi = lienSuivi(ref, jeton, c.langue);
   const m = mailer();
   if (!m) { console.error("SMTP_PASS manquant : e-mails non envoyés"); return new Response("ok sans e-mail"); }
 
@@ -196,7 +212,7 @@ Deno.serve(async (req) => {
     }
     await m.sendMail({
       from: `"LLC Facile" <${FROM}>`, to: email ?? c.email, replyTo: FROM,
-      subject: t.subject, html: html(t, withGuide), attachments,
+      subject: t.subject, html: html(t, withGuide, suivi, c.langue), attachments,
     });
     if (withGuide) await sql`update llcfacile.commandes set email_confirmation_le = now() where reference = ${ref}`;
   } catch (e) { console.error("e-mail client", e); }
@@ -205,7 +221,7 @@ Deno.serve(async (req) => {
     await m.sendMail({
       from: `"LLC Facile – site" <${FROM}>`, to: NOTIFY,
       subject: `💰 ${kind === "acompte" ? "Acompte" : kind === "solde" ? "Solde" : "Paiement"} reçu ${ref} – ${kind === "itin" ? "Option ITIN" : NOMS[c.formule]} – ${montant}`,
-      text: `Paiement reçu sur llcfacile.com\n\nDossier : ${ref}\nType : ${label}\nMontant : ${montant}\nClient : ${c.prenom} ${c.nom}\nE-mail : ${email ?? c.email}\nWhatsApp : ${c.telephone}\nPays : ${c.pays_residence}\nSociété souhaitée : ${c.nom_societe_1} ${c.suffixe}\nOption ITIN commandée : ${c.option_itin ? "oui" : "non"}\nDémarrage immédiat demandé : ${c.demarrage_immediat ? "oui" : "non"}\nApporteur : ${ap ? ap.prenom + " " + ap.nom + " (" + ap.code + ")" : "aucun"}\n\nDossier complet : Supabase > llcfacile.commandes`,
+      text: `Paiement reçu sur llcfacile.com\n\nDossier : ${ref}\nType : ${label}\nMontant : ${montant}\nClient : ${c.prenom} ${c.nom}\nE-mail : ${email ?? c.email}\nWhatsApp : ${c.telephone}\nPays : ${c.pays_residence}\nSociété souhaitée : ${c.nom_societe_1} ${c.suffixe}\nOption ITIN commandée : ${c.option_itin ? "oui" : "non"}\nDémarrage immédiat demandé : ${c.demarrage_immediat ? "oui" : "non"}\nApporteur : ${ap ? ap.prenom + " " + ap.nom + " (" + ap.code + ")" : "aucun"}\nLien de suivi du client : ${suivi}\n\nDossier complet : Supabase > llcfacile.commandes`,
     });
   } catch (e) { console.error("e-mail interne", e); }
 

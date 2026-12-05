@@ -24,7 +24,7 @@
       ]
     },
     {
-      "source": "/(finaliser|ar/finaliser|en/finalize)(.*)",
+      "source": "/(finaliser|ar/finaliser|en/finalize|suivi|ar/suivi|en/tracking)(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",

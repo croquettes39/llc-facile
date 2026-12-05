@@ -29,6 +29,13 @@ Déployé par Vercel à chaque push sur `main`. Pour toute modification, suivre 
 - Page de retour **paiement confirmé** (`/paiement-confirme`, `/ar/paiement-confirme`, `/en/payment-confirmed` ; `p_paid` + `PAID` dans `tools/build.py`, non indexée) : affiche le numéro de dossier (sessionStorage `llcf_ref` posé avant la redirection Stripe, ou `?ref=`). À régler dans chaque Payment Link Stripe : « Après le paiement » → rediriger vers cette page (fr ; ar/en selon la langue n'est pas possible par lien unique).
 - Le guide client se régénère depuis `tools/guide/` (guide.html + make_pdf.py, Playwright ; adapter les chemins) : en cas de changement de formule ou de délai, le mettre à jour aussi.
 
+## Suivi de dossier client (5 déc. 2026)
+- Page **suivi** (`/suivi`, `/ar/suivi`, `/en/tracking` ; `p_track` + `TRACK` + `TRACK_STEPS` dans `tools/build.py`, logique `assets/suivi.js`, styles `.tr-*` dans `assets/site.css`, non indexée, hors menu, noindex aussi dans `vercel.json` et `robots.txt`). Lien personnel sans mot de passe : `?r=<référence>&t=<jeton_client>` (même jeton que la page finaliser ; colonne avec valeur par défaut aléatoire, donc chaque commande en a un).
+- Le client voit : frise des étapes (= étapes cochées dans l'admin, mêmes clés que `STEPS` de `admin/admin.js` ; si une étape est ajoutée ou renommée, mettre à jour `TRACK_STEPS` et les libellés fr/ar/en de `TRACK`), avancement en %, société, formule, date de création, EIN, paiements (acompte / solde avec bouton « Payer le solde » une fois le lien envoyé depuis l'admin, ITIN) et livrables (`<ref>/livrables/`, liens valables 1 h).
+- Fonction Supabase `llcfacile-suivi` (verify_jwt false, lecture seule, jeton comparé en temps constant) ; note `suivi_vu_le` (dernière visite, affichée dans l'admin). Liens du solde aussi dans `SOLDE` de cette fonction.
+- Lien envoyé automatiquement : bouton « Suivre mon dossier » dans tous les e-mails de paiement du webhook `llcfacile-stripe` (`lienSuivi`, `SUIVI_T`) + lien dans l'e-mail interne. Admin : panneau « Suivi client » du dossier (envoyer sur WhatsApp fr/darija/en, copier, voir comme le client). Léa : sujet `suivi`.
+- Condition pour que ce soit utile : cocher les étapes dans l'admin au fur et à mesure et déposer les livrables.
+
 ## Panel admin (llcfacile.com/admin)
 - `admin/index.html`, `admin/admin.js`, `admin/admin.css` (page non indexée). Connexion Supabase Auth (projet partagé avec Sundarly) ; accès réservé aux e-mails de `llcfacile.admins` (contact@llcfacile.com).
 - Fonction `llcfacile-admin` (verify_jwt) : liste, dossier, étapes cochées (`llcfacile.etapes`), suivi (statut, nom retenu, EIN, date de création, notes), liens signés vers les fichiers, dépôt de livrables (`<ref>/livrables/`), messages, questions à Léa.

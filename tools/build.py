@@ -18,22 +18,23 @@ LANGS = {"fr": FR, "ar": AR, "en": EN}
 PREFIX = {"fr": "", "ar": "/ar", "en": "/en"}
 # clé de page -> chemin (sans préfixe de langue)
 SLUGS = {
-    "fr": {"home": "/", "c_fr": "/creer-llc-depuis-la-france", "c_be": "/creer-llc-depuis-la-belgique", "c_ch": "/creer-llc-depuis-la-suisse", "c_ma": "/creer-llc-depuis-le-maroc", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "partners": "/apporteurs", "partner_space": "/espace-apporteur", "finalize": "/finaliser", "services": "/paiements", "apply": "/devenir-apporteur", "paid": "/paiement-confirme"},
-    "ar": {"home": "/", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "finalize": "/finaliser", "services": "/paiements", "paid": "/paiement-confirme"},
-    "en": {"home": "/", "benefits": "/benefits", "how": "/how-it-works", "pricing": "/pricing", "faq": "/faq", "order": "/order", "contact": "/contact", "finalize": "/finalize", "services": "/payments", "paid": "/payment-confirmed"},
+    "fr": {"home": "/", "c_fr": "/creer-llc-depuis-la-france", "c_be": "/creer-llc-depuis-la-belgique", "c_ch": "/creer-llc-depuis-la-suisse", "c_ma": "/creer-llc-depuis-le-maroc", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "partners": "/apporteurs", "partner_space": "/espace-apporteur", "finalize": "/finaliser", "services": "/paiements", "apply": "/devenir-apporteur", "paid": "/paiement-confirme", "track": "/suivi"},
+    "ar": {"home": "/", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "finalize": "/finaliser", "services": "/paiements", "paid": "/paiement-confirme", "track": "/suivi"},
+    "en": {"home": "/", "benefits": "/benefits", "how": "/how-it-works", "pricing": "/pricing", "faq": "/faq", "order": "/order", "contact": "/contact", "finalize": "/finalize", "services": "/payments", "paid": "/payment-confirmed", "track": "/tracking"},
 }
 NAV = ["benefits", "how", "pricing", "faq", "contact"]
 # pages qui n'existent qu'en français (pas de version darija / anglaise)
 COUNTRIES = ["c_fr", "c_be", "c_ch", "c_ma"]
 FR_ONLY = {"partners", "partner_space", "apply"} | set(COUNTRIES)
 # pages privées : pas dans le sitemap, balise noindex
-NOINDEX = {"partner_space", "finalize", "services", "paid"}
+NOINDEX = {"partner_space", "finalize", "services", "paid", "track"}
 APPORTEUR_URL = "https://gbdjiczesmhhsrqhvrgj.supabase.co/functions/v1/llcfacile-apporteur"
 PARTNER_PDF = "/documents/dossier-apporteur-affaires-llc-facile.pdf"
 WA_MA = "212663285119"
 WA_FR = "33780803130"
 CONTACT_URL = "https://gbdjiczesmhhsrqhvrgj.supabase.co/functions/v1/llcfacile-contact"
 FUNCTION_URL = "https://gbdjiczesmhhsrqhvrgj.supabase.co/functions/v1/llcfacile-commande"
+SUIVI_URL = "https://gbdjiczesmhhsrqhvrgj.supabase.co/functions/v1/llcfacile-suivi"
 # (EUR, MAD, CHF) — MAD et CHF : conversions arrondies, indicatives
 PRICES = {"ultimate": (499, 5390, 479), "ultimate_launch": (699, 7590, 669), "premium": (999, 10850, 959)}
 # Anciennes formules (dossiers déjà enregistrés, plus proposées) : basic = Basic 299 €, retirée le 4 déc. 2026
@@ -141,7 +142,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20">
+<link rel="stylesheet" href="/assets/site.css?v=22">
 {extra_head}
 </head>
 <body>
@@ -175,7 +176,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 </div>
 </footer>
 {chat_widget(lang)}
-<script src="/assets/lea.js?v=15" defer></script>
+<script src="/assets/lea.js?v=16" defer></script>
 <script src="/assets/site.js?v=13" defer></script>
 </body>
 </html>
@@ -1021,19 +1022,19 @@ def p_apply(lang):
 # Le numéro de dossier vient de sessionStorage (llcf_ref, posé avant la redirection vers Stripe) ou de ?ref=.
 PAID = {
     "fr": {"k": "Paiement confirmé", "title": "Merci, votre paiement est bien reçu !", "ref": "Votre numéro de dossier :",
-           "lead": "Votre dossier est ouvert et nous commençons la création de votre LLC aux États-Unis. Vous allez recevoir un e-mail de confirmation avec votre guide client (pensez à regarder dans les spams).",
+           "lead": "Votre dossier est ouvert et nous commençons la création de votre LLC aux États-Unis. Vous allez recevoir un e-mail de confirmation avec votre guide client et votre lien personnel pour suivre votre dossier étape par étape (pensez à regarder dans les spams).",
            "next_t": "La suite", "next": ["Sous 24 à 48 h ouvrées : nous vérifions votre dossier et le nom de votre société.",
                                           "Ensuite : dépôt au Wyoming, operating agreement et demande d'EIN.",
                                           "Nous vous tenons informé sur WhatsApp à chaque étape."],
            "wa": "Bonjour, je viens de payer ma LLC. Mon numéro de dossier :", "home": "Retour à l'accueil", "wa_btn": "Nous écrire sur WhatsApp"},
     "ar": {"k": "تأكيد الخلاص", "title": "شكرا، توصلنا بالخلاص ديالك!", "ref": "رقم الملف ديالك:",
-           "lead": "الملف ديالك تحل وبدينا الخدمة على LLC ديالك فأمريكا. غادي يوصلك إيمايل ديال التأكيد مع دليل الزبون (شوف حتى فالسبام).",
+           "lead": "الملف ديالك تحل وبدينا الخدمة على LLC ديالك فأمريكا. غادي يوصلك إيمايل ديال التأكيد مع دليل الزبون والرابط الشخصي باش تتبع الملف ديالك مرحلة بمرحلة (شوف حتى فالسبام).",
            "next_t": "شنو اللي جاي", "next": ["من 24 حتى 48 ساعة ديال الخدمة: كنراجعو الملف وسمية الشركة.",
                                                "من بعد: التسجيل فوايومينغ، operating agreement وطلب EIN.",
                                                "غادي نعلموك فالواتساب فكل مرحلة."],
            "wa": "السلام، يالاه خلصت LLC ديالي. رقم الملف ديالي:", "home": "الرجوع للصفحة الرئيسية", "wa_btn": "كتب لينا فالواتساب"},
     "en": {"k": "Payment confirmed", "title": "Thank you, your payment has been received!", "ref": "Your file number:",
-           "lead": "Your file is open and we are starting work on your US LLC. You will receive a confirmation e-mail with your client guide (check your spam folder too).",
+           "lead": "Your file is open and we are starting work on your US LLC. You will receive a confirmation e-mail with your client guide and your personal link to track your file step by step (check your spam folder too).",
            "next_t": "What happens next", "next": ["Within 24 to 48 business hours: we check your file and your company name.",
                                                     "Then: filing in Wyoming, operating agreement and EIN application.",
                                                     "We keep you updated on WhatsApp at each step."],
@@ -1062,6 +1063,127 @@ def p_paid(lang):
 if(!r||!/^LLC-\\d{{6}}-[A-Z0-9]{{6}}$/.test(r))return;var p=document.getElementById('paid-ref');p.querySelector('strong').textContent=r;p.hidden=false;
 var w=document.getElementById('paid-wa');w.href='https://wa.me/'+w.dataset.num.replace(/[^0-9]/g,'')+'?text='+encodeURIComponent(w.dataset.base+' '+r);}})();</script>'''
     return body, '<meta name="robots" content="noindex, nofollow">'
+
+
+# Page « suivi de dossier » : lien personnel du client (?r=<référence>&t=<jeton_client>), envoyé dans l'e-mail
+# de bienvenue et copiable depuis l'admin. Logique : assets/suivi.js, données : fonction llcfacile-suivi.
+# Étapes visibles par le client = mêmes clés que STEPS dans admin/admin.js (cochées par Angélica dans l'admin).
+# f : formules concernées (b basic, u ultimate, l ultimate_launch, p premium) ; itin : seulement avec l'option.
+TRACK_STEPS = [
+    ("verif", "bulp", 0), ("nom", "bulp", 0), ("depot", "bulp", 0), ("statuts", "bulp", 0), ("oa", "bulp", 0),
+    ("ein_envoi", "bulp", 0), ("ein_recu", "bulp", 0), ("tel", "bulp", 0),
+    ("banque", "ulp", 0), ("stripe", "ulp", 0), ("paypal", "ulp", 0),
+    ("shopify", "lp", 0), ("shop_pay", "lp", 0), ("lancement", "lp", 0),
+    ("itin_dossier", "bulp", 1), ("itin_envoi", "bulp", 1), ("itin_recu", "bulp", 1),
+    ("compta", "p", 0), ("f5472", "p", 0), ("rapport1", "p", 0),
+    ("livraison", "bulp", 0),
+]
+TRACK = {
+    "fr": {"k": "Suivi de votre dossier", "title": "Où en est votre LLC ?", "loading": "Chargement de votre dossier…",
+           "bad": "Ce lien de suivi n'est pas valide. Vérifiez qu'il est complet (copiez-le depuis votre e-mail de bienvenue) ou écrivez-nous sur WhatsApp.",
+           "hello": "Bonjour", "ref": "Dossier", "company": "Société", "plan": "Formule", "created": "Date de création", "ein": "EIN",
+           "pending_name": "(nom en cours de validation)", "progress": "Avancement", "of": "sur", "steps_t": "Les étapes de votre dossier",
+           "now": "En cours", "done": "Fait", "todo": "À venir",
+           "pay_t": "Paiement", "paid": "Formule payée", "unpaid": "En attente de votre paiement",
+           "dep": "Acompte payé", "bal": "Solde", "bal_paid": "Solde payé – formule entièrement réglée",
+           "bal_due": "à régler avant la livraison de votre boutique (nous vous enverrons le lien)", "bal_btn": "Payer le solde",
+           "itin_paid": "Option ITIN payée", "itin_due": "Option ITIN : en attente du paiement",
+           "docs_t": "Vos documents", "docs_none": "Vos documents (statuts, operating agreement, lettre EIN…) apparaîtront ici dès qu'ils sont prêts.",
+           "dl": "Télécharger", "docs_note": "Lien de téléchargement valable 1 heure : rechargez la page si besoin.",
+           "cancel": "Ce dossier est annulé. Pour toute question, écrivez-nous sur WhatsApp.",
+           "finished": "Votre dossier est terminé : tous vos documents vous ont été remis. Merci pour votre confiance !",
+           "updated": "Mis à jour à chaque étape par notre équipe.", "wa_btn": "Une question ? WhatsApp",
+           "wa": "Bonjour, j'ai une question sur mon dossier", "private": "Ce lien est personnel : ne le partagez pas.",
+           "steps": {"verif": "Dossier et paiement vérifiés", "nom": "Nom de la société validé", "depot": "Dépôt de la LLC au Wyoming",
+                     "statuts": "Société enregistrée (Articles of Organization)", "oa": "Operating agreement signé",
+                     "ein_envoi": "Demande d'EIN envoyée à l'IRS", "ein_recu": "EIN reçu", "tel": "Numéro américain activé",
+                     "banque": "Compte bancaire pro US", "stripe": "Stripe activé", "paypal": "PayPal Business ouvert",
+                     "shopify": "Boutique en ligne créée", "shop_pay": "Paiements branchés sur la boutique", "lancement": "Boutique lancée",
+                     "itin_dossier": "Dossier ITIN (W-7) préparé", "itin_envoi": "Dossier ITIN envoyé à l'IRS", "itin_recu": "ITIN reçu",
+                     "compta": "Comptabilité de la 1re année", "f5472": "Form 5472 + 1120 de la 1re année envoyés",
+                     "rapport1": "1er rapport annuel du Wyoming + agent de la 2e année", "livraison": "Dossier complet remis"}},
+    "ar": {"k": "تتبع الملف ديالك", "title": "فين وصلات LLC ديالك؟", "loading": "كنحملو الملف ديالك…",
+           "bad": "هاد الرابط ديال التتبع ماشي صحيح. تأكد بلي كامل (نسخو من الإيمايل ديال الترحيب) ولا كتب لينا فالواتساب.",
+           "hello": "السلام", "ref": "الملف", "company": "الشركة", "plan": "العرض", "created": "تاريخ التأسيس", "ein": "EIN",
+           "pending_name": "(السمية كنتأكدو منها)", "progress": "التقدم", "of": "من", "steps_t": "المراحل ديال الملف ديالك",
+           "now": "دابا", "done": "تدار", "todo": "جاية",
+           "pay_t": "الخلاص", "paid": "العرض مخلص", "unpaid": "كنتسناو الخلاص ديالك",
+           "dep": "التسبيق مخلص", "bal": "الباقي", "bal_paid": "الباقي مخلص – العرض مخلص كامل",
+           "bal_due": "كيتخلص قبل ما نسلمو ليك المتجر (غادي نصيفطو ليك الرابط)", "bal_btn": "خلص الباقي",
+           "itin_paid": "اختيار ITIN مخلص", "itin_due": "اختيار ITIN: كنتسناو الخلاص",
+           "docs_t": "الوثائق ديالك", "docs_none": "الوثائق ديالك (الستاتو، operating agreement، رسالة EIN…) غادي يبانو هنا غير يوجدو.",
+           "dl": "تحميل", "docs_note": "رابط التحميل صالح ساعة وحدة: عاود حمل الصفحة إلا احتاجيتي.",
+           "cancel": "هاد الملف تلغى. لأي سؤال، كتب لينا فالواتساب.",
+           "finished": "الملف ديالك سالا: سلمنا ليك كاع الوثائق. شكرا على الثقة!",
+           "updated": "الفريق ديالنا كيحدثو فكل مرحلة.", "wa_btn": "عندك سؤال؟ واتساب",
+           "wa": "السلام، عندي سؤال على الملف ديالي", "private": "هاد الرابط شخصي: ما تعطيهش لحتى واحد.",
+           "steps": {"verif": "الملف والخلاص تراجعو", "nom": "سمية الشركة تأكدات", "depot": "تسجيل LLC فوايومينغ",
+                     "statuts": "الشركة تسجلات (Articles of Organization)", "oa": "Operating agreement توقع",
+                     "ein_envoi": "طلب EIN تصيفط لـIRS", "ein_recu": "EIN وصل", "tel": "الرقم الأمريكي تفعل",
+                     "banque": "الحساب البنكي المهني فأمريكا", "stripe": "Stripe تفعل", "paypal": "PayPal Business تحل",
+                     "shopify": "المتجر الإلكتروني توجد", "shop_pay": "الخلاص تربط بالمتجر", "lancement": "المتجر خدام",
+                     "itin_dossier": "ملف ITIN (W-7) واجد", "itin_envoi": "ملف ITIN تصيفط لـIRS", "itin_recu": "ITIN وصل",
+                     "compta": "المحاسبة ديال العام الأول", "f5472": "Form 5472 + 1120 ديال العام الأول تصيفطو",
+                     "rapport1": "أول تقرير سنوي فوايومينغ + الوكيل ديال العام الثاني", "livraison": "الملف كامل تسلم"}},
+    "en": {"k": "Your file tracking", "title": "Where is your LLC at?", "loading": "Loading your file…",
+           "bad": "This tracking link is not valid. Make sure it is complete (copy it from your welcome e-mail) or message us on WhatsApp.",
+           "hello": "Hello", "ref": "File", "company": "Company", "plan": "Package", "created": "Formation date", "ein": "EIN",
+           "pending_name": "(name being checked)", "progress": "Progress", "of": "of", "steps_t": "Your file, step by step",
+           "now": "In progress", "done": "Done", "todo": "Upcoming",
+           "pay_t": "Payment", "paid": "Package paid", "unpaid": "Waiting for your payment",
+           "dep": "Deposit paid", "bal": "Balance", "bal_paid": "Balance paid – package fully paid",
+           "bal_due": "due before your store is delivered (we will send you the link)", "bal_btn": "Pay the balance",
+           "itin_paid": "ITIN option paid", "itin_due": "ITIN option: waiting for payment",
+           "docs_t": "Your documents", "docs_none": "Your documents (articles, operating agreement, EIN letter…) will appear here as soon as they are ready.",
+           "dl": "Download", "docs_note": "Download links are valid for 1 hour: reload the page if needed.",
+           "cancel": "This file has been cancelled. For any question, message us on WhatsApp.",
+           "finished": "Your file is complete: all your documents have been delivered. Thank you for your trust!",
+           "updated": "Updated by our team at every step.", "wa_btn": "A question? WhatsApp",
+           "wa": "Hello, I have a question about my file", "private": "This link is personal: please do not share it.",
+           "steps": {"verif": "File and payment checked", "nom": "Company name approved", "depot": "LLC filed in Wyoming",
+                     "statuts": "Company registered (Articles of Organization)", "oa": "Operating agreement signed",
+                     "ein_envoi": "EIN application sent to the IRS", "ein_recu": "EIN received", "tel": "US phone number activated",
+                     "banque": "US business bank account", "stripe": "Stripe activated", "paypal": "PayPal Business opened",
+                     "shopify": "Online store created", "shop_pay": "Payments connected to the store", "lancement": "Store launched",
+                     "itin_dossier": "ITIN file (W-7) prepared", "itin_envoi": "ITIN file sent to the IRS", "itin_recu": "ITIN received",
+                     "compta": "First-year bookkeeping", "f5472": "First-year Form 5472 + 1120 filed",
+                     "rapport1": "First Wyoming annual report + agent for year 2", "livraison": "Complete file delivered"}},
+}
+
+
+def p_track(lang):
+    v = TRACK[lang]
+    wa_num = WA_MA if lang == "ar" else WA_FR
+    i18n = dict(v, plans={k: n for k, n in PLAN_NAMES.items()}, list=TRACK_STEPS, wa_num=wa_num)
+    i18n_json = json.dumps(i18n, ensure_ascii=False).replace("</", "<\\/")
+    body = f'''<section class="band dark" style="padding-bottom:40px"><div class="wrap" style="max-width:860px;text-align:center">
+<span class="kicker">{e(v["k"])}</span>
+<h1>{e(v["title"])}</h1>
+<p class="lead" id="tr-hello" hidden></p>
+</div></section>
+<section class="band light" style="padding-top:32px"><div class="wrap tr" id="tr" data-endpoint="{SUIVI_URL}" style="max-width:860px">
+<p class="hint" id="tr-loading">{e(v["loading"])}</p>
+<div class="alert err" id="tr-bad" role="alert" hidden>{e(v["bad"])}</div>
+<div id="tr-main" hidden>
+<div class="alert" id="tr-banner" hidden></div>
+<div class="tr-head card">
+<dl class="tr-info" id="tr-info"></dl>
+<div class="tr-prog"><div class="tr-prog-l"><span>{e(v["progress"])}</span><strong id="tr-pct"></strong></div>
+<div class="tr-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="tr-bar"><span></span></div></div>
+</div>
+<div class="tr-grid">
+<article class="card"><h2>{e(v["steps_t"])}</h2><ol class="tr-steps" id="tr-steps"></ol><p class="hint">{e(v["updated"])}</p></article>
+<div class="tr-side">
+<article class="card"><h2>{e(v["pay_t"])}</h2><ul class="tr-pay" id="tr-pay"></ul></article>
+<article class="card"><h2>{e(v["docs_t"])}</h2><div id="tr-docs"></div></article>
+</div></div>
+</div>
+<div class="row" style="margin-top:24px;justify-content:center">
+<a class="btn btn-wa" id="tr-wa" href="{e(wa_link(wa_num, v["wa"]))}" target="_blank" rel="noopener">{CHAT} {e(v["wa_btn"])}</a></div>
+<p class="hint" style="text-align:center;margin-top:14px">{e(v["private"])}</p>
+<script type="application/json" id="tr-i18n">{i18n_json}</script>
+</div></section>'''
+    return body, '<meta name="robots" content="noindex, nofollow">\n<script src="/assets/suivi.js?v=1" defer></script>'
 
 
 # ---------------------------------------------------------------- visibilité Google + IA
@@ -1141,7 +1263,7 @@ def llms_txt():
     return "\n".join(lines)
 
 
-PAGES = {"home": p_home, "benefits": p_benefits, "how": p_how, "pricing": p_pricing, "faq": p_faq, "order": p_order, "contact": p_contact, "partners": p_partners, "partner_space": p_partner_space, "finalize": p_finalize, "services": p_services, "apply": p_apply, "paid": p_paid}
+PAGES = {"home": p_home, "benefits": p_benefits, "how": p_how, "pricing": p_pricing, "faq": p_faq, "order": p_order, "contact": p_contact, "partners": p_partners, "partner_space": p_partner_space, "finalize": p_finalize, "services": p_services, "apply": p_apply, "paid": p_paid, "track": p_track}
 PAGES.update({k: make_country(k) for k in COUNTRIES})
 
 

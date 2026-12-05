@@ -202,6 +202,7 @@ T["order"]["code_ap_hint"] = "Did someone from the LLC Facile team call you or g
 T["seo"]["services"] = ("Pay for a service – annual maintenance, ITIN, accounting – LLC Facile", "LLC Facile clients: pay your annual maintenance, ITIN option or accounting service online.")
 
 # Page « paiement confirmé » (retour Stripe) — non indexée
+T["seo"]["track"] = ('File tracking – LLC Facile', 'Follow your LLC step by step.')
 T["seo"]["paid"] = ("Payment confirmed – LLC Facile", "Thank you, your payment has been received.")
 
 T["swiss"] = {"t": 'Founded and run by Swiss entrepreneurs.', "d": "Swiss experience, quality of work and integrity in every file: clear prices, real follow-up, and no promises we can't keep."}

@@ -173,6 +173,23 @@
       ? `Hello ${c.prenom} 👋 Your store is ready! To deliver it, the balance of ${m} remains (file ${c.reference}). Pay securely by card here:\n${soldeLink(c)}\nThank you for your trust 🙏 The LLC Facile team`
       : `Bonjour ${c.prenom} 👋 Votre boutique est prête ! Pour vous la livrer, il reste le solde de ${m} (dossier ${c.reference}). Vous pouvez le régler par carte, en toute sécurité, ici :\n${soldeLink(c)}\nMerci pour votre confiance 🙏 L'équipe LLC Facile`;
   };
+  // Lien personnel de suivi du client (page /suivi, jeton jeton_client)
+  const SUIVI_PATH = { fr: '/suivi', ar: '/ar/suivi', en: '/en/tracking' };
+  const suiviLink = (c) => c.jeton_client ? `https://llcfacile.com${SUIVI_PATH[c.langue] || SUIVI_PATH.fr}?r=${encodeURIComponent(c.reference)}&t=${encodeURIComponent(c.jeton_client)}` : '';
+  const suiviMsg = (c) => c.langue === 'ar'
+    ? `السلام ${c.prenom} 👋 هادا الرابط الشخصي ديالك باش تتبع الملف ديالك ${c.reference} مرحلة بمرحلة (والوثائق ديالك للتحميل):\n${suiviLink(c)}\nفريق LLC Facile`
+    : c.langue === 'en'
+    ? `Hello ${c.prenom} 👋 Here is your personal link to follow your file ${c.reference} step by step (with your documents to download):\n${suiviLink(c)}\nThe LLC Facile team`
+    : `Bonjour ${c.prenom} 👋 Voici votre lien personnel pour suivre votre dossier ${c.reference} étape par étape (avec vos documents à télécharger) :\n${suiviLink(c)}\nL'équipe LLC Facile`;
+  function suiviHtml(c) {
+    if (!c.jeton_client) return '';
+    const tel = String(c.telephone || '').replace(/[^\d]/g, '').replace(/^00/, '');
+    return `<div class="panel"><h2>Suivi client</h2>
+      <p class="hint" style="margin:0 0 10px">Le client voit ici l’avancement (les étapes que tu coches), ses paiements et les livrables déposés. Lien envoyé automatiquement dans l’e-mail de bienvenue.${c.suivi_vu_le ? ` Dernière visite du client : <b>${fdate(c.suivi_vu_le, true)}</b>.` : ' Pas encore consulté par le client.'}</p>
+      <div class="doc-btns"><a class="btn btn-gold" href="https://wa.me/${tel}?text=${encodeURIComponent(suiviMsg(c))}" target="_blank" rel="noopener">Envoyer le lien (WhatsApp)</a>
+      <button type="button" class="btn btn-line" id="suivi-copy">Copier le lien</button>
+      <a class="btn btn-line" href="${esc(suiviLink(c))}" target="_blank" rel="noopener">Voir comme le client</a></div></div>`;
+  }
   function deuxFoisHtml(c) {
     if (!SOLDE[c.formule] || !(c.paiement_mode === 'deux_fois' || c.acompte_paye_le)) return '';
     const tel = String(c.telephone || '').replace(/[^\d]/g, '');
@@ -245,6 +262,7 @@
           <div class="panel"><h2>Documents</h2><ul class="files">${files}</ul>
             <div class="f" style="margin-top:12px"><label for="x-up">Ajouter un livrable (PDF, image, Word)</label><input id="x-up" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx"></div></div>
           <div class="panel"><h2>Paiements</h2><ul style="margin:0;padding-inline-start:18px;font-size:14px">${pays}</ul>${deuxFoisHtml(c)}</div>
+          ${suiviHtml(c)}
           <div class="panel"><h2>Apporteur d'affaires</h2>
             <p class="hint" style="margin:0 0 10px">${c.source === 'apporteur' ? 'Dossier ouvert par l’apporteur pendant l’appel.' : c.source === 'site_code' ? 'Le client a commandé sur le site avec le code de l’apporteur.' : 'Commande passée directement sur le site.'}${c.source === 'apporteur' ? (c.finalise_le ? ` Complété par le client le ${fdate(c.finalise_le, true)}.` : ' <b>Pas encore complété par le client</b> (adresse, passeport, CGV).') : ''}</p>
             <div class="f"><label for="x-ap">Apporteur</label><select id="x-ap"><option value="">— Aucun —</option>${(d.apporteurs || []).map(a => `<option value="${a.id}" ${d.apporteur && d.apporteur.id === a.id ? 'selected' : ''}>${esc(a.prenom)} ${esc(a.nom)} (${esc(a.code)})</option>`).join('')}</select></div>
@@ -255,6 +273,8 @@
       </div>
       <dialog id="ss4-dlg"></dialog>`;
 
+    const sv = $('#suivi-copy');
+    if (sv) sv.addEventListener('click', async () => { try { await navigator.clipboard.writeText(suiviLink(c)); toast('Lien de suivi copié'); } catch (e) { prompt('Lien de suivi :', suiviLink(c)); } });
     // Paiement en 2 fois
     const sw = $('#solde-wa');
     if (sw) sw.addEventListener('click', () => { api('solde_envoye', { reference: c.reference }).catch(() => {}); });
