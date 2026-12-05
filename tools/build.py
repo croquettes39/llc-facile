@@ -100,6 +100,19 @@ def icon(name):
 
 
 # ---------------------------------------------------------------- mise en page
+# Bannières partenaires (assets/bannieres.js) : une bannière différente à chaque page, vues et clics comptés
+# (statistiques de l'admin). Pas sur les pages de commande, de paiement, de suivi ni sur l'espace apporteur.
+NO_ADS = {"order", "finalize", "services", "paid", "track", "partner_space", "apply"}
+AD_LBL = {"fr": "Partenaire", "ar": "شريك", "en": "Partner"}
+
+
+def ad_band(lang, key):
+    if key in NO_ADS:
+        return ""
+    return f'''<section class="ad-band" hidden><div class="wrap"><p class="ad-lbl">{AD_LBL[lang]}</p><div class="ad-slot" id="ad-slot"></div></div></section>
+<script src="/assets/bannieres.js?v=1" defer></script>'''
+
+
 def layout(lang, key, title, desc, body, extra_head=""):
     t = LANGS[lang]
     d = "rtl" if lang == "ar" else "ltr"
@@ -142,7 +155,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=22">
+<link rel="stylesheet" href="/assets/site.css?v=24">
 {extra_head}
 </head>
 <body>
@@ -163,6 +176,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 </header>
 <main id="main">
 {body}
+{ad_band(lang, key)}
 </main>
 <footer class="foot">
 <div class="wrap">

@@ -2,6 +2,7 @@
 // POST (texte JSON, envoyé par navigator.sendBeacon) :
 //   { t: "pv" | "hb" | "bye", v: visiteur, s: session, p: page, l: langue, r: référent, u: utm_source, tz: fuseau, w: largeur écran }
 // pv = page vue, hb = « toujours là » (toutes les 25 s), bye = l'onglet se ferme.
+// bv / bc = bannière partenaire vue / cliquée (b: identifiant de la bannière) -> llcfacile.banniere_events.
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import postgres from "npm:postgres@3.4.5";
 
@@ -108,6 +109,9 @@ Deno.serve(async (req) => {
       await sql`insert into llcfacile.presence (session, visiteur, page, langue, pays, appareil, source)
         values (${sess}, ${v}, ${page}, ${langue}, ${p}, ${app}, ${src})
         on conflict (session) do update set page = excluded.page, langue = excluded.langue, vu_le = now()`;
+    } else if (t === "bv" || t === "bc") {
+      const ban = s(b.b, 40);
+      if (/^[a-z0-9-]{2,40}$/.test(ban)) await sql`insert into llcfacile.banniere_events ${sql({ banniere: ban, type: t === "bc" ? "clic" : "vue", page, langue, pays: p, appareil: app, visiteur: v })}`;
     } else if (t === "hb") {
       await sql`insert into llcfacile.presence (session, visiteur, page, langue, pays, appareil)
         values (${sess}, ${v}, ${page}, ${langue}, ${p}, ${app})

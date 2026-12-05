@@ -431,7 +431,15 @@ Deno.serve(async (req) => {
           (select count(*)::int from llcfacile.messages where created_at >= ${debut}) as messages,
           (select count(*)::int from llcfacile.chat where created_at >= ${debut}) as questions_lea,
           (select count(distinct visiteur)::int from llcfacile.visites where created_at >= ${debut} and page ~ '/(commander|order)$') as visiteurs_commande`;
-      return json({ ok: true, jours, debut, en_ligne, total, precedent, rebond, serie, pages, sources, pays, langues, appareils, navigateurs,
+      // Bannières partenaires : vues (visibles à moitié) et clics, par bannière et par appareil
+      const bannieres = await sql`select banniere,
+          count(*) filter (where type = 'vue')::int as vues,
+          count(*) filter (where type = 'clic')::int as clics,
+          count(distinct visiteur) filter (where type = 'clic')::int as cliqueurs,
+          count(*) filter (where type = 'clic' and appareil = 'Ordinateur')::int as clics_pc,
+          count(*) filter (where type = 'clic' and appareil <> 'Ordinateur')::int as clics_mobile
+        from llcfacile.banniere_events where created_at >= ${debut} group by 1 order by 3 desc, 2 desc`;
+      return json({ ok: true, jours, debut, en_ligne, total, precedent, rebond, serie, pages, sources, pays, langues, appareils, navigateurs, bannieres,
         conversions: { ...cmd, ...autres, encaisse_centimes: enc.centimes, paiements: enc.paiements } });
     }
   }
