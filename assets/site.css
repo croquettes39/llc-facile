@@ -279,5 +279,14 @@ input[type=file]{font:inherit;font-size:15px;padding:12px;border:1px dashed #B9B
 .was{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px;color:var(--soft)}.was del{opacity:.85;text-decoration-thickness:2px}.was del .price{font-weight:600}.was .save{background:#D4A63A;color:#0B1A33;font-weight:700;font-size:13px;padding:3px 9px;border-radius:999px}.plan.hi .was{color:var(--muted)}
 .was{margin-top:-6px}@media(min-width:961px){.plan .d{min-height:3em}}
 
-.split{margin:8px 0 0;font-size:14px;line-height:1.45;color:var(--soft)}.split b{color:#D4A63A}.plan.hi .split{color:var(--muted)}.plan.hi .split b{color:#8A6514}
 .swiss-band{background:#fff;border-top:4px solid #D52B1E;border-bottom:1px solid #EFE7D3;padding:40px 0}.swiss-band .wrap{display:flex;align-items:center;gap:28px}.swiss-band svg{flex:none;border-radius:12px;box-shadow:0 6px 18px rgba(213,43,30,.25)}.swiss-band h2{margin:0 0 8px;font-size:clamp(26px,3.4vw,40px);line-height:1.15;color:#0E1B2C}.swiss-band p{margin:0;font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:#36445A;max-width:860px}@media(max-width:640px){.swiss-band .wrap{flex-direction:column;align-items:flex-start;gap:16px}.swiss-band svg{width:56px;height:56px}}
+/* tarifs : prix alignés (badge au-dessus de la carte) + paiement en 2 fois bien visible — 5 déc. 2026 */
+.plan{position:relative}
+.plan .top-l .badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:13px;padding:6px 14px;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.plan .top-l h3{white-space:nowrap}
+@media(min-width:961px){.plan .d{min-height:3.2em}}
+.split{margin:2px 0 0;padding:12px 14px;border-radius:14px;border:2px solid #D4A63A;background:rgba(212,166,58,.14);font-size:15px;line-height:1.45;color:#fff}
+.split b{display:flex;align-items:center;gap:8px;font-size:17px;color:#D4A63A;margin-bottom:2px}
+.split b:before{content:"";width:20px;height:20px;flex:none;background:#D4A63A;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='5' width='20' height='14' rx='2'/%3E%3Cpath d='M2 10h20'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='5' width='20' height='14' rx='2'/%3E%3Cpath d='M2 10h20'/%3E%3C/svg%3E") center/contain no-repeat}
+.split .price{font-weight:700}
+.plan.hi .split{background:#FBF3DC;color:#0E1B2C}.plan.hi .split b{color:#8A6514}.plan.hi .split b:before{background:#8A6514}

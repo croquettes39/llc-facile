@@ -141,7 +141,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=15">
+<link rel="stylesheet" href="/assets/site.css?v=16">
 {extra_head}
 </head>
 <body>
@@ -234,7 +234,7 @@ def split(k, lang):
         return ""
     p = LANGS[lang]["pricing"]
     a, b = SPLIT[k]
-    return f'<p class="split"><b>{e(p["split_t"])}</b> {money(*a, lang)} {e(p["split_m"])} {money(*b, lang)} {e(p["split_e"])}</p>'
+    return f'<div class="split"><b>{e(p["split_t"])}</b>{money(*a, lang)} {e(p["split_m"])} {money(*b, lang)} {e(p["split_e"])}</div>'
 
 
 def plans(lang, dark=True):

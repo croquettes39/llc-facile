@@ -79,7 +79,7 @@ T = {
     "pricing": {
         "k": "Tarifs", "title": "Un prix fixe, frais d'État inclus",
         "lead": "Création au Wyoming. Prix TTC, paiement unique, sans abonnement caché.",
-        "split_t": "Ou en 2 fois :", "split_m": "à la commande +", "split_e": "avant la livraison de la boutique (sur demande, par WhatsApp).", "popular": "Recommandée", "was_t": "Valeur réelle", "save_t": "Vous économisez", "once": "paiement unique", "choose": "Choisir", "per_year": " / an",
+        "split_t": "Paiement en 2 fois possible", "split_m": "à la commande +", "split_e": "avant la livraison de la boutique (sur demande, par WhatsApp).", "popular": "Recommandée", "was_t": "Valeur réelle", "save_t": "Vous économisez", "once": "paiement unique", "choose": "Choisir", "per_year": " / an",
         "plans": {
             "ultimate": {"name": "Ultimate", "desc": "La solution complète pour créer et faire grandir votre activité.",
                          "features": ["Création de la LLC au Wyoming (frais d'État inclus)", "Domiciliation au Wyoming incluse 12 mois (adresse légale et agent enregistré)", "Numéro de téléphone américain", "Numéro EIN (identification fiscale)", "Solutions de paiement (Stripe, PayPal…)", "Compte professionnel US (Mercury, Wise…)", "Accompagnement complet et suivi pendant 6 mois"]},
