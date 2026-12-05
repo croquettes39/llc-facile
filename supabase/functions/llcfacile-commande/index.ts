@@ -15,7 +15,11 @@ const LINKS: Record<string, string> = {
   STRIPE_LINK_ULTIMATE: "https://buy.stripe.com/5kQaEZ5ApdD66Q40YW5J60q",
   STRIPE_LINK_ULTIMATE_LAUNCH: "https://buy.stripe.com/9B6cN7e6VeHa0rG2305J60r",
   STRIPE_LINK_ITIN: "https://buy.stripe.com/00w00l1k96aEb6kazw5J60s",
+  // Paiement en 2 fois (5 déc. 2026) : acompte payé à la commande ; le solde est envoyé depuis l'admin.
+  STRIPE_LINK_ULTIMATE_LAUNCH_ACOMPTE: "https://buy.stripe.com/14AcN78MB0Qk0rG4b85J60E",
+  STRIPE_LINK_PREMIUM_ACOMPTE: "https://buy.stripe.com/dRmcN75Ap8iMeiwgXU5J60H",
 };
+const DEUX_FOIS = ["ultimate_launch", "premium"];
 const TYPES = ["image/jpeg", "image/png", "image/webp", "image/heic", "application/pdf"];
 const EXT: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/heic": "heic", "application/pdf": "pdf" };
 
@@ -48,6 +52,7 @@ Deno.serve(async (req) => {
   const dv = txt(f.get("devise"));
   const devise = dv === "MAD" || dv === "CHF" ? dv : "EUR";
   const itin = txt(f.get("option_itin")) === "1";
+  const deuxFois = txt(f.get("paiement_mode")) === "deux_fois" && DEUX_FOIS.includes(formule);
   const i = devise === "MAD" ? 1 : devise === "CHF" ? 2 : 0;
   const montant = PRIX[formule][i] + (itin ? ITIN[i] : 0);
 
@@ -114,7 +119,7 @@ Deno.serve(async (req) => {
       site_web: txt(f.get("site_web"), 200) || null, associes: sql.json(associes),
       piece_identite_path: piecePath, accepte_cgv: true, demarrage_immediat: txt(f.get("demarrage_immediat")) === "1",
       message: txt(f.get("message"), 2000) || null,
-      apporteur_id: apporteurId, source: apporteurId ? "site_code" : "site", notes_internes: noteAp, finalise_le: new Date(),
+      apporteur_id: apporteurId, source: apporteurId ? "site_code" : "site", paiement_mode: deuxFois ? "deux_fois" : "unique", notes_internes: noteAp, finalise_le: new Date(),
       ip: req.headers.get("x-forwarded-for")?.split(",")[0] ?? null, user_agent: req.headers.get("user-agent")?.slice(0, 300) ?? null,
     })}`;
   } catch (e) {
@@ -128,8 +133,8 @@ Deno.serve(async (req) => {
     const l = Deno.env.get(cle) ?? LINKS[cle] ?? null;
     return l ? `${l}${l.includes("?") ? "&" : "?"}client_reference_id=${ref}&prefilled_email=${encodeURIComponent(email)}` : null;
   };
-  const paiement = lienDe(`STRIPE_LINK_${formule.toUpperCase()}`);
+  const paiement = lienDe(`STRIPE_LINK_${formule.toUpperCase()}${deuxFois ? "_ACOMPTE" : ""}`);
   const paiement_itin = itin ? lienDe("STRIPE_LINK_ITIN") : null;
 
-  return json({ ok: true, reference: ref, montant, devise, paiement, paiement_itin });
+  return json({ ok: true, reference: ref, montant, devise, paiement, paiement_itin, paiement_mode: deuxFois ? "deux_fois" : "unique" });
 });

@@ -20,6 +20,7 @@
     $('#fin-form').hidden = true;
     const p = $('#fin-pay'); p.hidden = false;
     if (d.paiement) { const a = $('#fin-pay-btn'); a.href = d.paiement; a.hidden = false; }
+    if (d.paiement_acompte) { const a = $('#fin-pay-2x'); a.href = d.paiement_acompte; a.hidden = false; $('#fin-2x-hint').hidden = false; }
     if (d.paiement_itin) { const a = $('#fin-pay-itin'); a.href = d.paiement_itin; a.hidden = false; $('#fin-itin-hint').hidden = false; }
     p.focus();
   }
@@ -44,7 +45,7 @@
 
     const state = $('#fin-state');
     if (d.annulee) { f.hidden = true; state.hidden = false; state.innerHTML = `<p>${esc(T.cancel)}</p>`; return; }
-    if (d.paye && (!d.option_itin || d.itin_paye)) { f.hidden = true; state.hidden = false; state.innerHTML = `<p style="font-size:18px">${esc(T.paid)}</p>`; return; }
+    if ((d.paye || d.acompte_paye) && (!d.option_itin || d.itin_paye)) { f.hidden = true; state.hidden = false; state.innerHTML = `<p style="font-size:18px">${esc(T.paid)}</p>`; return; }
     if (d.finalise) showPay(d);
 
     f.addEventListener('submit', async (ev) => {
@@ -65,7 +66,7 @@
           err.textContent = out.error === 'fichier_type' || out.error === 'fichier_taille' ? T.err_file : out.error === 'cgv' ? T.err_cgv : out.error === 'champs' ? T.err_req : T.err_net;
           err.hidden = false; return;
         }
-        if (out.paiement && !out.paiement_itin) { try { sessionStorage.setItem('llcf_ref', out.reference || r); } catch (_) {} btn.textContent = T.redirect || T.sending; location.href = out.paiement; return; }
+        if (out.paiement && !out.paiement_itin && !out.paiement_acompte) { try { sessionStorage.setItem('llcf_ref', out.reference || r); } catch (_) {} btn.textContent = T.redirect || T.sending; location.href = out.paiement; return; }
         showPay(out);
       } catch (e) { err.textContent = T.err_net; err.hidden = false; }
       finally { btn.disabled = false; btn.innerHTML = old; }

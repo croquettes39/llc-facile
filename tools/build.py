@@ -141,7 +141,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=16">
+<link rel="stylesheet" href="/assets/site.css?v=19">
 {extra_head}
 </head>
 <body>
@@ -170,19 +170,25 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <nav aria-label="{e(t["footer_nav"])}">{footnav}</nav>
 <nav aria-label="{e(t["legal"])}">{legal}</nav>
 </div>
-{country_links(lang)}<p>{e(t["contact_line"])} <a href="mailto:contact@llcfacile.com">contact@llcfacile.com</a> · WhatsApp <span class="price">+212 6 63 28 51 19</span> · <span class="price">+33 7 80 80 31 30</span></p>
+{paybadge(lang, "paybadge pb-foot")}{country_links(lang)}<p>{e(t["contact_line"])} <a href="mailto:contact@llcfacile.com">contact@llcfacile.com</a> · WhatsApp <span class="price">+212 6 63 28 51 19</span> · <span class="price">+33 7 80 80 31 30</span></p>
 <p class="legal">{e(t["disclaimer"])}</p>
 </div>
 </footer>
 {chat_widget(lang)}
-<script src="/assets/lea.js?v=14" defer></script>
-<script src="/assets/site.js?v=12" defer></script>
+<script src="/assets/lea.js?v=15" defer></script>
+<script src="/assets/site.js?v=13" defer></script>
 </body>
 </html>
 '''
 
 
 # ---------------------------------------------------------------- blocs
+def paybadge(lang, cls="paybadge"):
+    """Visuel « Stripe · Visa, Mastercard, Maestro, American Express » (paiement sécurisé)."""
+    b = LANGS[lang]["paybadge"]
+    return f'<div class="{cls}"><img src="/assets/img/paiement-stripe.png?v=1" width="593" height="188" alt="{e(b["alt"])}" loading="lazy" decoding="async"><span>{e(b["t"])}</span></div>'
+
+
 def cta_band(lang):
     t = LANGS[lang]
     c = t["cta"]
@@ -194,6 +200,7 @@ def cta_band(lang):
 <a class="btn btn-wa" href="{wa_link(WA_MA, t["wa_text"])}" target="_blank" rel="noopener">{CHAT}<span class="wa">{e(c["wa_ma"])}<small>+212 6 63 28 51 19</small></span></a>
 <a class="btn btn-navy" href="{wa_link(WA_FR, t["wa_text"])}" target="_blank" rel="noopener">{CHAT}<span class="wa">{e(c["wa_fr"])}<small>+33 7 80 80 31 30</small></span></a>
 </div>
+{paybadge(lang, "paybadge pb-cta")}
 </div>
 </div></section>'''
 
@@ -255,6 +262,7 @@ def plans(lang, dark=True):
 <a class="btn" href="{href(lang, "order")}?formule={k}">{e(p["choose"])} {e(pl["name"])}</a>
 </article>'''
     out += "</div>"
+    out += paybadge(lang, "paybadge pb-plans")
     out += f'''<div class="extra gold"><div style="flex:1 1 420px;display:flex;flex-direction:column;gap:6px">
 <strong style="font-size:17px">{e(p["itin_t"])} {money(*ITIN, lang, plus=True)}</strong><span>{e(p["itin_d"])}</span></div></div>
 <div class="extra"><div style="display:flex;flex-direction:column;gap:6px">
@@ -414,8 +422,8 @@ def p_pricing(lang):
 {plans(lang)}
 </div></section>
 {privacy_band(lang)}
-<section class="band"><div class="wrap"><div class="card soft"><h2 style="font-size:24px">{e(p["excluded_t"])}</h2><ul>{excl}</ul></div></div></section>
-{cta_band(lang)}'''
+<section class="band" style="padding-top:36px;padding-bottom:0"><div class="wrap"><div class="card soft"><h2 style="font-size:24px">{e(p["excluded_t"])}</h2><ul>{excl}</ul></div></div></section>
+{cta_band(lang).replace('<section class="band">', '<section class="band" style="padding-top:28px">', 1)}'''
     ld = {"@context": "https://schema.org", "@type": "Service", "name": p["title"], "serviceType": "Création de LLC au Wyoming",
           "provider": {"@type": "ProfessionalService", "name": "LLC Facile", "alternateName": ALT_NAMES, "url": SITE + "/"},
           "areaServed": AREAS, "offers": offers_ld(lang)}
@@ -526,9 +534,15 @@ def p_order(lang):
 <p class="hint">{e(o["privacy"])}</p>
 </fieldset>
 
+<fieldset class="paymode" id="paymode" hidden><legend>{e(o["pm_t"])}</legend>
+<label class="check pm"><input type="radio" name="paiement_mode" value="unique" checked><span><b>{e(o["pm_1"])}</b> <span id="pm-1-d" dir="ltr"></span></span></label>
+<label class="check pm"><input type="radio" name="paiement_mode" value="deux_fois"><span><b>{e(o["pm_2"])}</b> <span id="pm-2-d"></span></span></label>
+<script type="application/json" id="split-data">{json.dumps({k: {"a": dict(zip(("EUR", "MAD", "CHF"), v[0])), "b": dict(zip(("EUR", "MAD", "CHF"), v[1]))} for k, v in SPLIT.items()})}</script>
+</fieldset>
 <div class="alert err" id="form-err" role="alert" hidden></div>
-<div class="total"><div><span class="hint" style="color:#B8C2D1">{e(o["total"])}</span><br><strong id="total" dir="ltr">—</strong></div>
+<div class="total"><div><span class="hint" style="color:#B8C2D1" id="total-label" data-full="{e(o["total"])}" data-today="{e(o["pm_today"])}">{e(o["total"])}</span><br><strong id="total" dir="ltr">—</strong></div>
 <button class="btn btn-gold" type="submit" id="submit">{e(o["submit"])} {ARROW}</button></div>
+{paybadge(lang, "paybadge pb-order")}
 </form>
 
 <div class="done" id="done" hidden tabindex="-1">
@@ -539,6 +553,7 @@ def p_order(lang):
 <div class="row"><a class="btn btn-gold" id="done-pay" href="#" hidden>{e(o["pay_btn"])} {ARROW}</a>
 <a class="btn btn-line" id="done-pay-itin" href="#" hidden>{e(o["pay_itin"])} {ARROW}</a>
 <a class="btn btn-navy" id="done-wa" href="#" target="_blank" rel="noopener">{CHAT} {e(o["done_wa"])}</a></div>
+{paybadge(lang, "paybadge pb-order")}
 <p class="hint" id="done-nopay" hidden>{e(o["done_nopay"])}</p>
 </div>
 <script type="application/json" id="i18n">{json.dumps(o["js"], ensure_ascii=False)}</script>
@@ -847,14 +862,17 @@ def p_finalize(lang):
 <div class="done" id="fin-pay" hidden tabindex="-1">
 <h2 style="font-size:26px">{e(f["pay_t"])}</h2><p>{e(f["pay_d"])}</p>
 <p class="hint" id="fin-itin-hint" hidden>{e(o["itin_pay_hint"])}</p>
+<p class="hint" id="fin-2x-hint" hidden>{e(o["pay_2x_hint"])}</p>
 <div class="row"><a class="btn btn-gold" id="fin-pay-btn" href="#" hidden>{e(o["pay_btn"])} {ARROW}</a>
+<a class="btn btn-line" id="fin-pay-2x" href="#" hidden>{e(o["pay_2x"])} {ARROW}</a>
 <a class="btn btn-line" id="fin-pay-itin" href="#" hidden>{e(o["pay_itin"])} {ARROW}</a>
 <a class="btn btn-navy" href="{e(wa)}" target="_blank" rel="noopener">{CHAT} {e(o["done_wa"])}</a></div>
+{paybadge(lang, "paybadge pb-order")}
 </div>
 </div>
 <script type="application/json" id="fin-i18n">{i18n}</script>
 </div></section>'''
-    return body, '<meta name="robots" content="noindex, nofollow">\n<script src="/assets/finaliser.js?v=3" defer></script>'
+    return body, '<meta name="robots" content="noindex, nofollow">\n<script src="/assets/finaliser.js?v=4" defer></script>'
 
 
 # Page « paiements » : services à régler hors formulaire (maintenance des années suivantes, ITIN, comptabilité).

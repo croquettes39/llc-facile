@@ -79,7 +79,7 @@ T = {
     "pricing": {
         "k": "Pricing", "title": "One fixed price, state fees included",
         "lead": "Formation in Wyoming. Prices include VAT, one-time payment, no hidden subscription.",
-        "split_t": "Pay in 2 installments", "split_m": "when you order +", "split_e": "before your store is delivered (on request, via WhatsApp).", "popular": "Recommended", "was_t": "Real value", "save_t": "You save", "once": "one-time", "choose": "Choose", "per_year": " / year",
+        "split_t": "Pay in 2 installments", "split_m": "when you order +", "split_e": "before your store is delivered: choose “In 2 payments” when you order.", "popular": "Recommended", "was_t": "Real value", "save_t": "You save", "once": "one-time", "choose": "Choose", "per_year": " / year",
         "plans": {
             "ultimate": {"name": "Ultimate", "desc": "The complete solution to start and grow your business.",
                          "features": ["Wyoming LLC formation (state fees included)", "Wyoming registered address included for 12 months (registered agent)", "US phone number", "EIN (US tax ID)", "Payment solutions (Stripe, PayPal…)", "US business account (Mercury, Wise…)", "Full support and 6 months of follow-up"]},
@@ -205,3 +205,9 @@ T["seo"]["services"] = ("Pay for a service – annual maintenance, ITIN, account
 T["seo"]["paid"] = ("Payment confirmed – LLC Facile", "Thank you, your payment has been received.")
 
 T["swiss"] = {"t": 'Founded and run by Swiss entrepreneurs.', "d": "Swiss experience, quality of work and integrity in every file: clear prices, real follow-up, and no promises we can't keep."}
+
+T["order"].update({"pm_t": "How would you like to pay?", "pm_1": "In one payment", "pm_2": "In 2 payments", "pm_today": "To pay today"})
+T["order"]["js"]["pm_2d"] = '{a} today, then {b} before your store is delivered'
+T["order"].update({"pay_2x": "Pay in 2 installments (1st payment)", "pay_2x_hint": "You can pay in one go, or in 2 installments: a deposit now and the balance before your store is delivered."})
+T["order"]["js"]["eur_card"] = 'charged by card'
+T["paybadge"] = {"alt": 'Secure payment by Stripe: Visa, Mastercard, Maestro, American Express', "t": '100% secure payment by Stripe'}

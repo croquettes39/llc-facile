@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=16">
+<link rel="stylesheet" href="/assets/site.css?v=19">
 <meta name="robots" content="index, follow">
 </head>
 <body>
@@ -115,9 +115,15 @@
 <p class="hint">المعلومات ديالك والباسبور محفوظين بطريقة آمنة، وكيتستعملو غير باش نديرو الشركة ديالك.</p>
 </fieldset>
 
+<fieldset class="paymode" id="paymode" hidden><legend>كيفاش بغيتي تخلص؟</legend>
+<label class="check pm"><input type="radio" name="paiement_mode" value="unique" checked><span><b>مرة وحدة</b> <span id="pm-1-d" dir="ltr"></span></span></label>
+<label class="check pm"><input type="radio" name="paiement_mode" value="deux_fois"><span><b>على جوج مرات</b> <span id="pm-2-d"></span></span></label>
+<script type="application/json" id="split-data">{"ultimate_launch": {"a": {"EUR": 350, "MAD": 3800, "CHF": 335}, "b": {"EUR": 349, "MAD": 3790, "CHF": 334}}, "premium": {"a": {"EUR": 500, "MAD": 5430, "CHF": 480}, "b": {"EUR": 499, "MAD": 5420, "CHF": 479}}}</script>
+</fieldset>
 <div class="alert err" id="form-err" role="alert" hidden></div>
-<div class="total"><div><span class="hint" style="color:#B8C2D1">المجموع للخلاص</span><br><strong id="total" dir="ltr">—</strong></div>
+<div class="total"><div><span class="hint" style="color:#B8C2D1" id="total-label" data-full="المجموع للخلاص" data-today="اللي غادي تخلص اليوم">المجموع للخلاص</span><br><strong id="total" dir="ltr">—</strong></div>
 <button class="btn btn-gold" type="submit" id="submit">صيفط ودوز للخلاص <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button></div>
+<div class="paybadge pb-order"><img src="/assets/img/paiement-stripe.png?v=1" width="593" height="188" alt="خلاص مأمن عبر Stripe: Visa، Mastercard، Maestro، American Express" loading="lazy" decoding="async"><span>خلاص مأمن 100 % عبر Stripe</span></div>
 </form>
 
 <div class="done" id="done" hidden tabindex="-1">
@@ -128,9 +134,10 @@
 <div class="row"><a class="btn btn-gold" id="done-pay" href="#" hidden>خلص دابا <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 <a class="btn btn-line" id="done-pay-itin" href="#" hidden>خلص اختيار ITIN <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 <a class="btn btn-navy" id="done-wa" href="#" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"></path></svg> كتب لينا فالواتساب</a></div>
+<div class="paybadge pb-order"><img src="/assets/img/paiement-stripe.png?v=1" width="593" height="188" alt="خلاص مأمن عبر Stripe: Visa، Mastercard، Maestro، American Express" loading="lazy" decoding="async"><span>خلاص مأمن 100 % عبر Stripe</span></div>
 <p class="hint" id="done-nopay" hidden>غادي نصيفطو ليك رابط الخلاص فالواتساب ولا فالإيميل دغيا.</p>
 </div>
-<script type="application/json" id="i18n">{"redirect": "كنحولوك لصفحة الخلاص المؤمّنة…", "sending": "كيتصيفط…", "err_req": "عافاك عمّر الخانات الضرورية اللي مبينين.", "err_cgv": "عافاك قبل الشروط العامة للبيع.", "err_file": "عافاك زيد الباسبور (JPG، PNG ولا PDF، حتى 10 ميغا).", "err_share": "مجموع النسب ديال الشركاء خاصو يكون 100%.", "err_net": "ما تصيفطش. شوف الكونيكسيون وعاود، ولا كتب لينا فالواتساب.", "err_email": "هاد الإيميل باين ماشي صحيح.", "wa_ref": "السلام، صيفطت دابا الطلب ديال LLC. رقم الملف ديالي:"}</script>
+<script type="application/json" id="i18n">{"redirect": "كنحولوك لصفحة الخلاص المؤمّنة…", "sending": "كيتصيفط…", "err_req": "عافاك عمّر الخانات الضرورية اللي مبينين.", "err_cgv": "عافاك قبل الشروط العامة للبيع.", "err_file": "عافاك زيد الباسبور (JPG، PNG ولا PDF، حتى 10 ميغا).", "err_share": "مجموع النسب ديال الشركاء خاصو يكون 100%.", "err_net": "ما تصيفطش. شوف الكونيكسيون وعاود، ولا كتب لينا فالواتساب.", "err_email": "هاد الإيميل باين ماشي صحيح.", "wa_ref": "السلام، صيفطت دابا الطلب ديال LLC. رقم الملف ديالي:", "pm_2d": "{a} اليوم، ومن بعد {b} قبل ما نسلمو ليك المتجر", "eur_card": "كيتخلصو بالكارط"}</script>
 </div></section>
 </main>
 <footer class="foot">
@@ -140,7 +147,7 @@
 <nav aria-label="خريطة الموقع"><a href="/ar/">الرئيسية</a><a href="/ar/avantages">المزايا</a><a href="/ar/comment-ca-marche">كيفاش كتخدم</a><a href="/ar/tarifs">الأثمنة</a><a href="/ar/faq">الأسئلة</a><a href="/ar/contact">تواصل معانا</a><a href="/ar/commander">دير LLC ديالك</a></nav>
 <nav aria-label="معلومات قانونية"><a href="/mentions-legales">المعلومات القانونية (بالفرنسية)</a><a href="/cgv">شروط البيع (بالفرنسية)</a><a href="/confidentialite">الخصوصية (بالفرنسية)</a></nav>
 </div>
-<p>تواصل معانا: <a href="mailto:contact@llcfacile.com">contact@llcfacile.com</a> · WhatsApp <span class="price">+212 6 63 28 51 19</span> · <span class="price">+33 7 80 80 31 30</span></p>
+<div class="paybadge pb-foot"><img src="/assets/img/paiement-stripe.png?v=1" width="593" height="188" alt="خلاص مأمن عبر Stripe: Visa، Mastercard، Maestro، American Express" loading="lazy" decoding="async"><span>خلاص مأمن 100 % عبر Stripe</span></div><p>تواصل معانا: <a href="mailto:contact@llcfacile.com">contact@llcfacile.com</a> · WhatsApp <span class="price">+212 6 63 28 51 19</span> · <span class="price">+33 7 80 80 31 30</span></p>
 <p class="legal">LLC Facile علامة تابعة لشركة Sovereignlife immo SARL (الدار البيضاء). حنا كنعاونوك فالإجراءات الإدارية فقط: ماشي مكتب محاماة ولا مكتب محاسبة، وما كنعطيوش استشارة قانونية ولا ضريبية. الالتزامات ديالك فالضرائب والصرف كتبدل على حساب البلاد اللي ساكن فيها: سول شي مختص. الوثائق القانونية ديالنا بالفرنسية، والنسخة الفرنسية هي المعتمدة.</p>
 </div>
 </footer>
@@ -166,7 +173,7 @@
 <p class="chat-note">مساعدة أوتوماتيكية: أجوبة للتوجيه فقط، بلا استشارة ضريبية ولا قانونية. لأي سؤال آخر: الواتساب.</p>
 </section>
 <script type="application/json" id="chat-i18n">{"hello": "السلام، أنا ليا، المساعدة ديال LLC Facile. سولني على أي حاجة فتأسيس LLC ديالك فأمريكا.", "placeholder": "كتب السؤال ديالك…", "listening": "كنسمع ليك…", "thinking": "ليا كتكتب…", "fallback": "ما عنديش الجواب المضبوط. كتب لينا فالواتساب +212 6 63 28 51 19، كنجاوبوك دغيا.", "voice_on": "شعل الصوت", "voice_off": "طفي الصوت", "speech": "ar-MA", "wa_ma": "212663285119", "wa_fr": "33780803130", "endpoint": "https://gbdjiczesmhhsrqhvrgj.supabase.co/functions/v1/llcfacile-contact", "lang": "ar"}</script>
-<script src="/assets/lea.js?v=14" defer></script>
-<script src="/assets/site.js?v=12" defer></script>
+<script src="/assets/lea.js?v=15" defer></script>
+<script src="/assets/site.js?v=13" defer></script>
 </body>
 </html>

@@ -81,7 +81,7 @@ Deno.serve(async (req) => {
     case "liste": {
       const rows = await sql`
         select c.reference, c.created_at, c.statut, c.formule, c.option_itin, c.prenom, c.nom, c.pays_residence, c.email, c.telephone,
-               c.nom_societe_1, c.nom_retenu, c.paye_le, c.itin_paye_le, c.montant_total, c.devise, c.langue, c.demarrage_immediat,
+               c.nom_societe_1, c.nom_retenu, c.paye_le, c.itin_paye_le, c.paiement_mode, c.acompte_paye_le, c.solde_paye_le, c.montant_total, c.devise, c.langue, c.demarrage_immediat,
                c.source, c.finalise_le, (select a.code from llcfacile.apporteurs a where a.id = c.apporteur_id) as apporteur_code,
                (select count(*) from llcfacile.etapes e where e.reference = c.reference and e.fait) as etapes_faites,
                (select max(e.maj_le) from llcfacile.etapes e where e.reference = c.reference) as derniere_action
@@ -131,7 +131,7 @@ Deno.serve(async (req) => {
       if (!refOk(ref)) return json({ error: "reference" }, 400);
       const champs: Record<string, unknown> = {};
       if (b.statut !== undefined) {
-        if (!["nouvelle", "payee", "en_cours", "terminee", "annulee"].includes(b.statut)) return json({ error: "statut" }, 400);
+        if (!["nouvelle", "acompte", "payee", "en_cours", "terminee", "annulee"].includes(b.statut)) return json({ error: "statut" }, 400);
         champs.statut = b.statut;
       }
       if (b.notes_internes !== undefined) champs.notes_internes = s(b.notes_internes, 8000) || null;
@@ -141,6 +141,27 @@ Deno.serve(async (req) => {
       if (!Object.keys(champs).length) return json({ error: "rien" }, 400);
       await sql`update llcfacile.commandes set ${sql(champs)} where reference = ${ref}`;
       if (champs.statut === "annulee") await sql`update llcfacile.commissions set statut = 'annulee', note = coalesce(note || ' · ', '') || 'Commande annulée' where reference = ${ref} and statut = 'due'`;
+      return json({ ok: true });
+    }
+
+    // Paiement en 2 fois : lien du solde envoyé, ou solde payé autrement (marqué à la main)
+    case "solde_envoye": {
+      if (!refOk(ref)) return json({ error: "reference" }, 400);
+      await sql`update llcfacile.commandes set solde_lien_envoye_le = now() where reference = ${ref}`;
+      return json({ ok: true });
+    }
+    case "solde_paye": {
+      if (!refOk(ref)) return json({ error: "reference" }, 400);
+      const [c] = await sql`update llcfacile.commandes set solde_paye_le = coalesce(solde_paye_le, now()), paye_le = coalesce(paye_le, now()),
+        statut = case when statut in ('nouvelle', 'acompte') then 'payee' else statut end
+        where reference = ${ref} returning apporteur_id, formule`;
+      if (!c) return json({ error: "introuvable" }, 404);
+      if (c.apporteur_id) {
+        const [ap] = await sql`select id, commissions, date_debut from llcfacile.apporteurs where id = ${c.apporteur_id}`;
+        if (ap) await sql`insert into llcfacile.commissions (apporteur_id, reference, type, montant_dh, client_paye_le, echeance)
+          values (${ap.id}, ${ref}, 'formule', ${Number(ap.commissions?.[c.formule] ?? 0)}, now(), llcfacile.prochaine_echeance(${ap.date_debut}::date, now()))
+          on conflict (reference, type) do nothing`;
+      }
       return json({ ok: true });
     }
 

@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=16">
+<link rel="stylesheet" href="/assets/site.css?v=19">
 <meta name="robots" content="index, follow">
 </head>
 <body>
@@ -115,9 +115,15 @@
 <p class="hint">Your data and ID document are stored securely and used only to form your company.</p>
 </fieldset>
 
+<fieldset class="paymode" id="paymode" hidden><legend>How would you like to pay?</legend>
+<label class="check pm"><input type="radio" name="paiement_mode" value="unique" checked><span><b>In one payment</b> <span id="pm-1-d" dir="ltr"></span></span></label>
+<label class="check pm"><input type="radio" name="paiement_mode" value="deux_fois"><span><b>In 2 payments</b> <span id="pm-2-d"></span></span></label>
+<script type="application/json" id="split-data">{"ultimate_launch": {"a": {"EUR": 350, "MAD": 3800, "CHF": 335}, "b": {"EUR": 349, "MAD": 3790, "CHF": 334}}, "premium": {"a": {"EUR": 500, "MAD": 5430, "CHF": 480}, "b": {"EUR": 499, "MAD": 5420, "CHF": 479}}}</script>
+</fieldset>
 <div class="alert err" id="form-err" role="alert" hidden></div>
-<div class="total"><div><span class="hint" style="color:#B8C2D1">Total to pay</span><br><strong id="total" dir="ltr">—</strong></div>
+<div class="total"><div><span class="hint" style="color:#B8C2D1" id="total-label" data-full="Total to pay" data-today="To pay today">Total to pay</span><br><strong id="total" dir="ltr">—</strong></div>
 <button class="btn btn-gold" type="submit" id="submit">Send and go to payment <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button></div>
+<div class="paybadge pb-order"><img src="/assets/img/paiement-stripe.png?v=1" width="593" height="188" alt="Secure payment by Stripe: Visa, Mastercard, Maestro, American Express" loading="lazy" decoding="async"><span>100% secure payment by Stripe</span></div>
 </form>
 
 <div class="done" id="done" hidden tabindex="-1">
@@ -128,9 +134,10 @@
 <div class="row"><a class="btn btn-gold" id="done-pay" href="#" hidden>Pay now <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 <a class="btn btn-line" id="done-pay-itin" href="#" hidden>Pay the ITIN option <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 <a class="btn btn-navy" id="done-wa" href="#" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"></path></svg> Message us on WhatsApp</a></div>
+<div class="paybadge pb-order"><img src="/assets/img/paiement-stripe.png?v=1" width="593" height="188" alt="Secure payment by Stripe: Visa, Mastercard, Maestro, American Express" loading="lazy" decoding="async"><span>100% secure payment by Stripe</span></div>
 <p class="hint" id="done-nopay" hidden>We will send you the payment link on WhatsApp or by email very shortly.</p>
 </div>
-<script type="application/json" id="i18n">{"redirect": "Redirecting to secure payment…", "sending": "Sending…", "err_req": "Please fill in the required fields highlighted.", "err_cgv": "Please accept the terms of sale.", "err_file": "Please add your passport (JPG, PNG or PDF, 10 MB max).", "err_share": "Owners' shares must add up to 100%.", "err_net": "Sending failed. Check your connection and try again, or message us on WhatsApp.", "err_email": "This email address does not look valid.", "wa_ref": "Hello, I have just sent my LLC request. My file number:"}</script>
+<script type="application/json" id="i18n">{"redirect": "Redirecting to secure payment…", "sending": "Sending…", "err_req": "Please fill in the required fields highlighted.", "err_cgv": "Please accept the terms of sale.", "err_file": "Please add your passport (JPG, PNG or PDF, 10 MB max).", "err_share": "Owners' shares must add up to 100%.", "err_net": "Sending failed. Check your connection and try again, or message us on WhatsApp.", "err_email": "This email address does not look valid.", "wa_ref": "Hello, I have just sent my LLC request. My file number:", "pm_2d": "{a} today, then {b} before your store is delivered", "eur_card": "charged by card"}</script>
 </div></section>
 </main>
 <footer class="foot">
@@ -140,7 +147,7 @@
 <nav aria-label="Site map"><a href="/en/">Home</a><a href="/en/benefits">Benefits</a><a href="/en/how-it-works">How it works</a><a href="/en/pricing">Pricing</a><a href="/en/faq">FAQ</a><a href="/en/contact">Contact</a><a href="/en/order">Start my LLC</a></nav>
 <nav aria-label="Legal information"><a href="/mentions-legales">Legal notice (FR)</a><a href="/cgv">Terms of sale (FR)</a><a href="/confidentialite">Privacy (FR)</a></nav>
 </div>
-<p>Contact: <a href="mailto:contact@llcfacile.com">contact@llcfacile.com</a> · WhatsApp <span class="price">+212 6 63 28 51 19</span> · <span class="price">+33 7 80 80 31 30</span></p>
+<div class="paybadge pb-foot"><img src="/assets/img/paiement-stripe.png?v=1" width="593" height="188" alt="Secure payment by Stripe: Visa, Mastercard, Maestro, American Express" loading="lazy" decoding="async"><span>100% secure payment by Stripe</span></div><p>Contact: <a href="mailto:contact@llcfacile.com">contact@llcfacile.com</a> · WhatsApp <span class="price">+212 6 63 28 51 19</span> · <span class="price">+33 7 80 80 31 30</span></p>
 <p class="legal">LLC Facile is a brand of Sovereignlife immo SARL (Casablanca, Morocco). We provide administrative support only: we are not a law firm or an accounting firm and do not give legal or tax advice. Your tax and currency-exchange obligations depend on your country of residence: please check with a professional. Our legal documents are in French; the French version prevails.</p>
 </div>
 </footer>
@@ -166,7 +173,7 @@
 <p class="chat-note">Automatic assistant: indicative answers, no tax or legal advice. For anything else: WhatsApp.</p>
 </section>
 <script type="application/json" id="chat-i18n">{"hello": "Hello, I'm Léa, LLC Facile's assistant. Ask me anything about forming your US LLC.", "placeholder": "Type your question…", "listening": "Listening…", "thinking": "Léa is typing…", "fallback": "I don't have the exact answer. Message us on WhatsApp at +212 6 63 28 51 19 and we'll reply quickly.", "voice_on": "Turn voice on", "voice_off": "Turn voice off", "speech": "en-GB", "wa_ma": "212663285119", "wa_fr": "33780803130", "endpoint": "https://gbdjiczesmhhsrqhvrgj.supabase.co/functions/v1/llcfacile-contact", "lang": "en"}</script>
-<script src="/assets/lea.js?v=14" defer></script>
-<script src="/assets/site.js?v=12" defer></script>
+<script src="/assets/lea.js?v=15" defer></script>
+<script src="/assets/site.js?v=13" defer></script>
 </body>
 </html>

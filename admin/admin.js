@@ -10,7 +10,7 @@
   const fdate = (d, time) => d ? new Date(d).toLocaleString('fr-FR', time ? { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' } : { day: '2-digit', month: 'short', year: 'numeric' }) : '';
   const NOMS = { basic: 'Basic', ultimate: 'Ultimate', ultimate_launch: 'Ultimate Launch', premium: 'Premium' };
   const ACTIV = { ecommerce: 'E-commerce / dropshipping', digital: 'Produits numériques / formations', services: 'Services / freelance / coaching', saas: 'Logiciel / SaaS / applications', agence: 'Marketing / agence', 'import-export': 'Import-export / négoce', autre: 'Autre' };
-  const STATUTS = { nouvelle: 'Non payé', payee: 'Payé – à démarrer', en_cours: 'En cours', terminee: 'Terminé', annulee: 'Annulé' };
+  const STATUTS = { nouvelle: 'Non payé', acompte: 'Acompte payé – solde à venir', payee: 'Payé – à démarrer', en_cours: 'En cours', terminee: 'Terminé', annulee: 'Annulé' };
 
   // ---------------- Les démarches, par formule ----------------
   // f : formules concernées (b = basic, ancienne formule retirée ; u = ultimate, l = ultimate_launch, p = premium) · itin : seulement si l'option est prise
@@ -131,7 +131,7 @@
   function renderList() {
     const q = $('#search').value.trim().toLowerCase();
     const rows = all.filter(c => {
-      if (filter === 'a_traiter' && c.statut !== 'payee') return false;
+      if (filter === 'a_traiter' && !['payee', 'acompte'].includes(c.statut)) return false;
       if (['en_cours', 'nouvelle', 'terminee'].includes(filter) && c.statut !== filter) return false;
       if (q && ![c.reference, c.prenom, c.nom, c.email, c.telephone, c.nom_societe_1, c.nom_retenu].join(' ').toLowerCase().includes(q)) return false;
       return true;
@@ -143,7 +143,7 @@
       return `<tr data-ref="${esc(c.reference)}">
         <td><a href="#d/${esc(c.reference)}">${esc(c.prenom)} ${esc(c.nom)}</a><span class="sub">${esc(c.reference)} · ${esc(c.pays_residence)}${c.apporteur_code ? ' · 🤝 ' + esc(c.apporteur_code) : ''}</span></td>
         <td>${esc(NOMS[c.formule])}${c.option_itin ? '<span class="sub">+ option ITIN</span>' : ''}</td>
-        <td>${c.paye_le ? `<span class="pay-ok">Payé</span><span class="sub">${fdate(c.paye_le)}</span>` : '<span class="pay-no">En attente</span>'}${c.option_itin ? `<span class="sub">ITIN : ${c.itin_paye_le ? 'payé' : 'en attente'}</span>` : ''}</td>
+        <td>${c.paye_le ? `<span class="pay-ok">Payé</span><span class="sub">${fdate(c.paye_le)}${c.paiement_mode === 'deux_fois' ? ' · en 2 fois' : ''}</span>` : c.acompte_paye_le ? `<span class="pay-ok" style="background:#FBF3DC;color:#8A6514">Acompte payé</span><span class="sub">solde à venir</span>` : '<span class="pay-no">En attente</span>'}${c.option_itin ? `<span class="sub">ITIN : ${c.itin_paye_le ? 'payé' : 'en attente'}</span>` : ''}</td>
         <td><span class="bar-out"><span class="bar-in" style="width:${total ? Math.round(done / total * 100) : 0}%"></span></span>${done}/${total}</td>
         <td><span class="tag t-${esc(c.statut)}">${esc(STATUTS[c.statut] || c.statut)}</span></td>
         <td>${fdate(c.created_at)}</td></tr>`;
@@ -162,6 +162,29 @@
     const d = await api('dossier', { reference: ref });
     renderDossier(d);
   }
+  // ---------------- Paiement en 2 fois : envoi du lien du solde ----------------
+  const SOLDE = { ultimate_launch: ['https://buy.stripe.com/9B6fZj2odbuY8YccHE5J60G', '349 €'], premium: ['https://buy.stripe.com/eVqfZj5Apcz26Q48ro5J60I', '499 €'] };
+  const soldeLink = (c) => SOLDE[c.formule] ? `${SOLDE[c.formule][0]}?client_reference_id=${encodeURIComponent(c.reference)}&prefilled_email=${encodeURIComponent(c.email || '')}` : '';
+  const soldeMsg = (c) => {
+    const [, m] = SOLDE[c.formule] || [];
+    return c.langue === 'ar'
+      ? `السلام ${c.prenom} 👋 المتجر ديالك واجد! باش نسلموه ليك، بقا غير الباقي ديال ${m} (الملف ${c.reference}). خلص هنا بالكارط بأمان:\n${soldeLink(c)}\nشكرا على الثقة 🙏 فريق LLC Facile`
+      : c.langue === 'en'
+      ? `Hello ${c.prenom} 👋 Your store is ready! To deliver it, the balance of ${m} remains (file ${c.reference}). Pay securely by card here:\n${soldeLink(c)}\nThank you for your trust 🙏 The LLC Facile team`
+      : `Bonjour ${c.prenom} 👋 Votre boutique est prête ! Pour vous la livrer, il reste le solde de ${m} (dossier ${c.reference}). Vous pouvez le régler par carte, en toute sécurité, ici :\n${soldeLink(c)}\nMerci pour votre confiance 🙏 L'équipe LLC Facile`;
+  };
+  function deuxFoisHtml(c) {
+    if (!SOLDE[c.formule] || !(c.paiement_mode === 'deux_fois' || c.acompte_paye_le)) return '';
+    const tel = String(c.telephone || '').replace(/[^\d]/g, '');
+    if (c.solde_paye_le) return `<p class="hint" style="margin:12px 0 0">Paiement en 2 fois : acompte payé le ${fdate(c.acompte_paye_le)}, <b>solde payé le ${fdate(c.solde_paye_le)}</b> ✅</p>`;
+    return `<div style="margin-top:14px;padding:14px;border:2px solid #D4A63A;border-radius:12px;background:#FBF3DC">
+      <p style="margin:0 0 6px;font-weight:700">Paiement en 2 fois</p>
+      <p class="hint" style="margin:0 0 10px">${c.acompte_paye_le ? `Acompte payé le ${fdate(c.acompte_paye_le)}.` : 'Acompte pas encore payé.'} Solde : <b>${SOLDE[c.formule][1]}</b>${c.solde_lien_envoye_le ? ` · lien envoyé le ${fdate(c.solde_lien_envoye_le, true)}` : ''}</p>
+      <div class="doc-btns"><a class="btn btn-gold" id="solde-wa" href="https://wa.me/${tel}?text=${encodeURIComponent(soldeMsg(c))}" target="_blank" rel="noopener">Envoyer le lien du solde (WhatsApp)</a>
+      <button type="button" class="btn btn-line" id="solde-copy">Copier le lien</button>
+      <button type="button" class="btn btn-line" id="solde-ok">Marquer le solde payé</button></div></div>`;
+  }
+
   function renderDossier(d) {
     const c = d.commande, et = Object.fromEntries(d.etapes.map(e => [e.cle, e]));
     const steps = stepsFor(c);
@@ -183,7 +206,7 @@
         </div></div>`;
     }).join('');
     const files = d.fichiers.map(f => `<li><span><span class="k">${f.type === 'client' ? 'Envoyé par le client' : 'Livrable'}</span><br>${esc(f.nom)}</span><button type="button" class="btn-link" data-file="${esc(f.path)}">Ouvrir</button></li>`).join('') || '<li>Aucun fichier.</li>';
-    const pays = d.paiements.map(p => `<li>${fdate(p.created_at, true)} · ${p.type === 'itin' ? 'Option ITIN' : 'Formule'} · ${(p.montant_centimes / 100).toLocaleString('fr-FR')} ${esc(String(p.devise || '').toUpperCase())}</li>`).join('') || '<li>Aucun paiement Stripe reçu pour ce dossier.</li>';
+    const pays = d.paiements.map(p => `<li>${fdate(p.created_at, true)} · ${({ itin: 'Option ITIN', acompte: 'Acompte (1/2)', solde: 'Solde (2/2)' })[p.type] || 'Formule'} · ${(p.montant_centimes / 100).toLocaleString('fr-FR')} ${esc(String(p.devise || '').toUpperCase())}</li>`).join('') || '<li>Aucun paiement Stripe reçu pour ce dossier.</li>';
     const ass = (c.associes || []).length ? c.associes.map(a => `${esc(a.nom)} (${a.part} %)`).join(', ') : 'Associé unique';
     const telLink = String(c.telephone || '').replace(/[^\d]/g, '');
     $('#dossier').innerHTML = `
@@ -221,7 +244,7 @@
           </dl></div>
           <div class="panel"><h2>Documents</h2><ul class="files">${files}</ul>
             <div class="f" style="margin-top:12px"><label for="x-up">Ajouter un livrable (PDF, image, Word)</label><input id="x-up" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx"></div></div>
-          <div class="panel"><h2>Paiements</h2><ul style="margin:0;padding-inline-start:18px;font-size:14px">${pays}</ul></div>
+          <div class="panel"><h2>Paiements</h2><ul style="margin:0;padding-inline-start:18px;font-size:14px">${pays}</ul>${deuxFoisHtml(c)}</div>
           <div class="panel"><h2>Apporteur d'affaires</h2>
             <p class="hint" style="margin:0 0 10px">${c.source === 'apporteur' ? 'Dossier ouvert par l’apporteur pendant l’appel.' : c.source === 'site_code' ? 'Le client a commandé sur le site avec le code de l’apporteur.' : 'Commande passée directement sur le site.'}${c.source === 'apporteur' ? (c.finalise_le ? ` Complété par le client le ${fdate(c.finalise_le, true)}.` : ' <b>Pas encore complété par le client</b> (adresse, passeport, CGV).') : ''}</p>
             <div class="f"><label for="x-ap">Apporteur</label><select id="x-ap"><option value="">— Aucun —</option>${(d.apporteurs || []).map(a => `<option value="${a.id}" ${d.apporteur && d.apporteur.id === a.id ? 'selected' : ''}>${esc(a.prenom)} ${esc(a.nom)} (${esc(a.code)})</option>`).join('')}</select></div>
@@ -231,6 +254,14 @@
         </div>
       </div>
       <dialog id="ss4-dlg"></dialog>`;
+
+    // Paiement en 2 fois
+    const sw = $('#solde-wa');
+    if (sw) sw.addEventListener('click', () => { api('solde_envoye', { reference: c.reference }).catch(() => {}); });
+    const sc = $('#solde-copy');
+    if (sc) sc.addEventListener('click', async () => { try { await navigator.clipboard.writeText(soldeLink(c)); toast('Lien du solde copié'); api('solde_envoye', { reference: c.reference }).catch(() => {}); } catch (e) { prompt('Lien du solde :', soldeLink(c)); } });
+    const so = $('#solde-ok');
+    if (so) so.addEventListener('click', async () => { if (!confirm('Marquer le solde comme payé (paiement reçu autrement que par le lien) ?')) return; try { await api('solde_paye', { reference: c.reference }); toast('Solde marqué payé ✓'); loadDossier(c.reference); } catch (e) { toast('Erreur : ' + e.message); } });
 
     // Cases à cocher
     $$('[data-step]').forEach(cb => cb.addEventListener('change', async () => {

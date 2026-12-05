@@ -45,15 +45,32 @@
     let itinP = { EUR: 249, MAD: 2690, CHF: 239 };
     try { itinP = JSON.parse(f.dataset.itin) || itinP; } catch (e) { /* défaut */ }
     const add = itin ? (itinP[cur] || 0) : 0;
-    const n = (base + add).toLocaleString('fr-FR').replace(/ | /g, ' ');
-    $('#total').textContent = cur === 'EUR' ? n + ' €' : n + ' ' + cur;
+    const fmt = (v) => { const s = Number(v).toLocaleString('fr-FR').replace(/\s/g, ' '); return cur === 'EUR' ? s + ' €' : s + ' ' + cur; };
+    // Paiement en 2 fois (Ultimate Launch et Premium) : acompte aujourd'hui, solde avant la livraison de la boutique
+    let SP = {}; try { SP = JSON.parse($('#split-data').textContent); } catch (e) { /* rien */ }
+    const pm = $('#paymode'), sp = SP[f.value];
+    if (pm) pm.hidden = !sp;
+    if (!sp) { const u = $('[name=paiement_mode][value=unique]', form); if (u) u.checked = true; }
+    const deux = !!sp && $('[name=paiement_mode][value=deux_fois]', form).checked;
+    if (sp) {
+      $('#pm-1-d').textContent = fmt(base + add);
+      $('#pm-2-d').textContent = String(i18n.pm_2d || '{a} + {b}').replace('{a}', fmt(sp.a[cur] + add)).replace('{b}', fmt(sp.b[cur]));
+    }
+    const lab = $('#total-label');
+    if (lab) lab.textContent = deux ? lab.dataset.today : lab.dataset.full;
+    $('#total').textContent = fmt(deux ? sp.a[cur] + add : base + add);
+    // Stripe encaisse en euros : on affiche aussi le montant réellement débité
+    if (cur !== 'EUR') {
+      const eur = (deux ? sp.a.EUR : Number(f.dataset.eur)) + (itin ? (itinP.EUR || 0) : 0);
+      $('#total').textContent += ` (${eur} € ${i18n.eur_card || 'par carte'})`;
+    }
   }
 
   if (form) {
     const qp = new URLSearchParams(location.search).get('formule');
     const pre = qp && $(`[name=formule][value="${CSS.escape(qp)}"]`, form);
     if (pre) pre.checked = true;
-    $$('[name=formule], [name=option_itin]', form).forEach(el => el.addEventListener('change', updateTotal));
+    $$('[name=formule], [name=option_itin], [name=paiement_mode]', form).forEach(el => el.addEventListener('change', updateTotal));
 
     // Associés
     const box = $('#partners'), rows = $('#partner-rows'), tpl = $('#partner-tpl');

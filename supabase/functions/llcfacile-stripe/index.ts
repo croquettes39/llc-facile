@@ -10,6 +10,10 @@ import nodemailer from "npm:nodemailer@6.9.16";
 const sql = postgres(Deno.env.get("SUPABASE_DB_URL")!, { max: 1, prepare: false });
 const PRIX: Record<string, number> = { basic: 29900, ultimate: 49900, ultimate_launch: 69900, premium: 99900 };
 const ITIN = 24900;
+// Paiement en 2 fois (5 déc. 2026) : acompte à la commande, solde envoyé depuis l'admin (lien + client_reference_id)
+const ACOMPTE: Record<string, number> = { ultimate_launch: 35000, premium: 50000 };
+const SOLDE: Record<string, number> = { ultimate_launch: 34900, premium: 49900 };
+type Kind = "formule" | "itin" | "acompte" | "solde";
 const NOMS: Record<string, string> = { basic: "Basic", ultimate: "Ultimate", ultimate_launch: "Ultimate Launch", premium: "Premium" };
 const GUIDE_URL = "https://llcfacile.com/documents/guide-client-llc-facile.pdf";
 const FROM = Deno.env.get("SMTP_USER") ?? "contact@llcfacile.com";
@@ -68,6 +72,28 @@ function texts(lang: string, kind: "formule" | "itin", prenom: string, ref: stri
   };
 }
 
+function texts2(lang: string, kind: Kind, prenom: string, ref: string, formule: string, montant: string, solde: string): T {
+  const t = texts(lang, kind === "itin" ? "itin" : "formule", prenom, ref, formule, montant);
+  if (kind === "acompte") {
+    if (lang === "en") { t.subject = `Deposit received – your LLC (${ref})`; t.intro = `Thank you, we have received your deposit. Your file is now open and we are starting work on your US LLC. The balance of ${solde} will be due before your store is delivered: we will send you the payment link.`; t.rows[1][1] = `${formule} – deposit (1 of 2)`; t.rows[2][0] = "Deposit paid"; }
+    else if (lang === "ar") { t.subject = `توصلنا بالتسبيق – LLC ديالك (${ref})`; t.intro = `شكرا، توصلنا بالتسبيق ديالك. الملف ديالك تحل وبدينا الخدمة على LLC ديالك فأمريكا. الباقي (${solde}) كتخلصو قبل ما نسلمو ليك المتجر: غادي نصيفطو ليك رابط الخلاص.`; t.rows[1][1] = `${formule} – تسبيق (1 من 2)`; t.rows[2][0] = "التسبيق المخلص"; }
+    else { t.subject = `Acompte reçu – votre LLC (${ref})`; t.intro = `Merci, nous avons bien reçu votre acompte. Votre dossier est ouvert et nous commençons la création de votre LLC aux États-Unis. Le solde de ${solde} sera à régler avant la livraison de votre boutique : nous vous enverrons le lien de paiement.`; t.rows[1][1] = `${formule} – acompte (1er paiement sur 2)`; t.rows[2][0] = "Acompte payé"; }
+  }
+  if (kind === "solde") {
+    if (lang === "en") { t.subject = `Balance received – thank you! (${ref})`; t.intro = "Thank you, we have received your balance: your package is now fully paid. We are finalising the delivery of your store."; t.rows[1][1] = `${formule} – balance (2 of 2)`; t.next = ["We finalise and launch your store with you.", "You then receive all your access details and documents.", "We keep you updated on WhatsApp."]; }
+    else if (lang === "ar") { t.subject = `توصلنا بالباقي – شكرا! (${ref})`; t.intro = "شكرا، توصلنا بالباقي: العرض ديالك تخلص كامل. كنكملو دابا التسليم ديال المتجر ديالك."; t.rows[1][1] = `${formule} – الباقي (2 من 2)`; t.next = ["كنكملو ونطلقو المتجر ديالك معاك.", "من بعد كتوصلك كاع المداخل والوثائق.", "غادي نعلموك فالواتساب."]; }
+    else { t.subject = `Solde reçu – merci ! (${ref})`; t.intro = "Merci, nous avons bien reçu le solde : votre formule est maintenant entièrement payée. Nous finalisons la livraison de votre boutique."; t.rows[1][1] = `${formule} – solde (2e paiement sur 2)`; t.next = ["Nous finalisons et lançons votre boutique avec vous.", "Vous recevez ensuite tous vos accès et vos documents.", "Nous vous tenons informé sur WhatsApp."]; }
+  }
+  // Bienvenue (premier paiement : formule complète ou acompte)
+  if (kind === "formule" || kind === "acompte") {
+    const p = esc(prenom);
+    if (lang === "en") { t.hello = `Hello ${p}, welcome to LLC Facile!`; t.subject = `Welcome to LLC Facile – ${t.subject}`; }
+    else if (lang === "ar") { t.hello = `السلام ${p}، مرحبا بيك عند LLC Facile!`; t.subject = `مرحبا بيك عند LLC Facile – ${t.subject}`; }
+    else { t.hello = `Bonjour ${p}, bienvenue chez LLC Facile !`; t.subject = `Bienvenue chez LLC Facile – ${t.subject}`; }
+  }
+  return t;
+}
+
 function html(t: T, withGuide: boolean) {
   const rows = t.rows.map(([k, v]) => `<tr><td style="padding:10px 14px;color:#3B4656;font-size:14px;border-bottom:1px solid #E2DED6">${esc(k)}</td><td style="padding:10px 14px;font-weight:700;font-size:14px;border-bottom:1px solid #E2DED6;direction:ltr;unicode-bidi:isolate">${esc(v)}</td></tr>`).join("");
   const next = t.next.map((n) => `<li style="margin:0 0 8px">${esc(n)}</li>`).join("");
@@ -117,18 +143,24 @@ Deno.serve(async (req) => {
 
   const amount = Number(s.amount_total ?? 0);
   const email = s.customer_details?.email ?? s.customer_email ?? null;
+  const [c] = await sql`select * from llcfacile.commandes where reference = ${ref}`;
+  if (!c) { console.error("commande introuvable", ref); return new Response("commande introuvable"); }
+
+  const kind: Kind = amount === ACOMPTE[c.formule] ? "acompte"
+    : amount === SOLDE[c.formule] ? "solde"
+    : amount === ITIN && c.option_itin && amount !== PRIX[c.formule] ? "itin" : "formule";
   try {
-    await sql`insert into llcfacile.paiements ${sql({ stripe_event: ev.id, stripe_session: s.id, reference: ref, email, montant_centimes: amount, devise: s.currency, type: amount === ITIN ? "itin" : "formule" })}`;
+    await sql`insert into llcfacile.paiements ${sql({ stripe_event: ev.id, stripe_session: s.id, reference: ref, email, montant_centimes: amount, devise: s.currency, type: kind })}`;
   } catch {
     return new Response("déjà traité");
   }
 
-  const [c] = await sql`select * from llcfacile.commandes where reference = ${ref}`;
-  if (!c) { console.error("commande introuvable", ref); return new Response("commande introuvable"); }
-
-  const kind: "formule" | "itin" = amount === ITIN && c.option_itin && amount !== PRIX[c.formule] ? "itin" : "formule";
   if (kind === "formule") {
-    await sql`update llcfacile.commandes set statut = case when statut = 'nouvelle' then 'payee' else statut end, paye_le = now(), stripe_session = ${s.id}, montant_paye_centimes = ${amount} where reference = ${ref}`;
+    await sql`update llcfacile.commandes set statut = case when statut in ('nouvelle', 'acompte') then 'payee' else statut end, paye_le = now(), stripe_session = ${s.id}, montant_paye_centimes = ${amount} where reference = ${ref}`;
+  } else if (kind === "acompte") {
+    await sql`update llcfacile.commandes set statut = case when statut = 'nouvelle' then 'acompte' else statut end, paiement_mode = 'deux_fois', acompte_paye_le = now(), acompte_centimes = ${amount}, stripe_session = ${s.id} where reference = ${ref}`;
+  } else if (kind === "solde") {
+    await sql`update llcfacile.commandes set statut = case when statut in ('nouvelle', 'acompte') then 'payee' else statut end, paiement_mode = 'deux_fois', solde_paye_le = now(), paye_le = now(), montant_paye_centimes = coalesce(acompte_centimes, 0) + ${amount} where reference = ${ref}`;
   } else {
     await sql`update llcfacile.commandes set itin_paye_le = now() where reference = ${ref}`;
   }
@@ -138,49 +170,63 @@ Deno.serve(async (req) => {
   if (c.apporteur_id) {
     try {
       [ap] = await sql`select * from llcfacile.apporteurs where id = ${c.apporteur_id}`;
-      if (ap) {
+      if (ap && kind !== "acompte") {
         const dh = Number(ap.commissions?.[kind === "itin" ? "itin" : c.formule] ?? 0);
+        const typ = kind === "itin" ? "itin" : "formule";
         await sql`insert into llcfacile.commissions (apporteur_id, reference, type, montant_dh, client_paye_le, echeance)
-          values (${ap.id}, ${ref}, ${kind}, ${dh}, now(), llcfacile.prochaine_echeance(${ap.date_debut}::date, now()))
+          values (${ap.id}, ${ref}, ${typ}, ${dh}, now(), llcfacile.prochaine_echeance(${ap.date_debut}::date, now()))
           on conflict (reference, type) do nothing`;
       }
     } catch (e) { console.error("commission", e); }
   }
 
   const montant = `${(amount / 100).toLocaleString("fr-FR", { minimumFractionDigits: 2 })} ${String(s.currency ?? "eur").toUpperCase()}`;
-  const t = texts(c.langue, kind, c.prenom, ref, NOMS[c.formule] ?? c.formule, montant);
+  const soldeTxt = SOLDE[c.formule] ? `${(SOLDE[c.formule] / 100).toLocaleString("fr-FR")} €` : "";
+  const t = texts2(c.langue, kind, c.prenom, ref, NOMS[c.formule] ?? c.formule, montant, soldeTxt);
+  const withGuide = kind === "formule" || kind === "acompte";
+  const label = kind === "itin" ? "Option ITIN" : kind === "acompte" ? `Acompte ${NOMS[c.formule]} (solde de ${soldeTxt} à envoyer depuis l'admin avant la livraison)` : kind === "solde" ? `Solde ${NOMS[c.formule]} – formule entièrement payée` : `Formule ${NOMS[c.formule]}`;
   const m = mailer();
   if (!m) { console.error("SMTP_PASS manquant : e-mails non envoyés"); return new Response("ok sans e-mail"); }
 
   try {
     const attachments = [];
-    if (kind === "formule") {
+    if (withGuide) {
       const pdf = await fetch(GUIDE_URL);
       if (pdf.ok) attachments.push({ filename: "Guide-client-LLC-Facile.pdf", content: new Uint8Array(await pdf.arrayBuffer()), contentType: "application/pdf" });
     }
     await m.sendMail({
       from: `"LLC Facile" <${FROM}>`, to: email ?? c.email, replyTo: FROM,
-      subject: t.subject, html: html(t, kind === "formule"), attachments,
+      subject: t.subject, html: html(t, withGuide), attachments,
     });
-    if (kind === "formule") await sql`update llcfacile.commandes set email_confirmation_le = now() where reference = ${ref}`;
+    if (withGuide) await sql`update llcfacile.commandes set email_confirmation_le = now() where reference = ${ref}`;
   } catch (e) { console.error("e-mail client", e); }
 
   try {
     await m.sendMail({
       from: `"LLC Facile – site" <${FROM}>`, to: NOTIFY,
-      subject: `💰 Paiement reçu ${ref} – ${kind === "formule" ? NOMS[c.formule] : "Option ITIN"} – ${montant}`,
-      text: `Paiement reçu sur llcfacile.com\n\nDossier : ${ref}\nType : ${kind === "formule" ? "Formule " + NOMS[c.formule] : "Option ITIN"}\nMontant : ${montant}\nClient : ${c.prenom} ${c.nom}\nE-mail : ${email ?? c.email}\nWhatsApp : ${c.telephone}\nPays : ${c.pays_residence}\nSociété souhaitée : ${c.nom_societe_1} ${c.suffixe}\nOption ITIN commandée : ${c.option_itin ? "oui" : "non"}\nDémarrage immédiat demandé : ${c.demarrage_immediat ? "oui" : "non"}\nApporteur : ${ap ? ap.prenom + " " + ap.nom + " (" + ap.code + ")" : "aucun"}\n\nDossier complet : Supabase > llcfacile.commandes`,
+      subject: `💰 ${kind === "acompte" ? "Acompte" : kind === "solde" ? "Solde" : "Paiement"} reçu ${ref} – ${kind === "itin" ? "Option ITIN" : NOMS[c.formule]} – ${montant}`,
+      text: `Paiement reçu sur llcfacile.com\n\nDossier : ${ref}\nType : ${label}\nMontant : ${montant}\nClient : ${c.prenom} ${c.nom}\nE-mail : ${email ?? c.email}\nWhatsApp : ${c.telephone}\nPays : ${c.pays_residence}\nSociété souhaitée : ${c.nom_societe_1} ${c.suffixe}\nOption ITIN commandée : ${c.option_itin ? "oui" : "non"}\nDémarrage immédiat demandé : ${c.demarrage_immediat ? "oui" : "non"}\nApporteur : ${ap ? ap.prenom + " " + ap.nom + " (" + ap.code + ")" : "aucun"}\n\nDossier complet : Supabase > llcfacile.commandes`,
     });
   } catch (e) { console.error("e-mail interne", e); }
 
-  if (ap?.email) {
+  if (ap?.email && kind === "acompte") {
     try {
-      const [co] = await sql`select montant_dh, echeance from llcfacile.commissions where reference = ${ref} and type = ${kind}`;
+      await m.sendMail({
+        from: `"LLC Facile" <${FROM}>`, to: ap.email, replyTo: FROM,
+        subject: `👍 Votre client ${c.prenom} ${c.nom} a payé son acompte (${ref})`,
+        text: `Bonjour ${ap.prenom},\n\nVotre client ${c.prenom} ${c.nom} a choisi de payer en 2 fois et vient de payer son acompte (${NOMS[c.formule]}, dossier ${ref}).\n\nVotre commission sera créée dès que le client aura payé le solde, avant la livraison de sa boutique.\n\nEspace apporteur : https://llcfacile.com/espace-apporteur\n\nL'équipe LLC Facile`,
+      });
+    } catch (e) { console.error("e-mail apporteur acompte", e); }
+  }
+
+  if (ap?.email && kind !== "acompte") {
+    try {
+      const [co] = await sql`select montant_dh, echeance from llcfacile.commissions where reference = ${ref} and type = ${kind === "itin" ? "itin" : "formule"}`;
       const quand = co?.echeance ? new Date(co.echeance).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : "";
       await m.sendMail({
         from: `"LLC Facile" <${FROM}>`, to: ap.email, replyTo: FROM,
         subject: `🎉 Votre client ${c.prenom} ${c.nom} a payé (${ref})`,
-        text: `Bonjour ${ap.prenom},\n\nBonne nouvelle : votre client ${c.prenom} ${c.nom} a payé ${kind === "formule" ? "sa formule " + NOMS[c.formule] : "son option ITIN"} (dossier ${ref}).\n\n` +
+        text: `Bonjour ${ap.prenom},\n\nBonne nouvelle : votre client ${c.prenom} ${c.nom} a payé ${kind === "itin" ? "son option ITIN" : "sa formule " + NOMS[c.formule]} (dossier ${ref}).\n\n` +
           (co && co.montant_dh > 0 ? `Votre commission : ${co.montant_dh.toLocaleString("fr-FR")} DH, versée le ${quand} (après le délai de rétractation de 14 jours du client).\n\n` : "") +
           `Retrouvez tous vos clients et vos commissions dans votre espace : https://llcfacile.com/espace-apporteur\n\nMerci et bravo !\nL'équipe LLC Facile`,
       });

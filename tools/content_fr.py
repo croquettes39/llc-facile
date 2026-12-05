@@ -79,7 +79,7 @@ T = {
     "pricing": {
         "k": "Tarifs", "title": "Un prix fixe, frais d'État inclus",
         "lead": "Création au Wyoming. Prix TTC, paiement unique, sans abonnement caché.",
-        "split_t": "Paiement en 2 fois possible", "split_m": "à la commande +", "split_e": "avant la livraison de la boutique (sur demande, par WhatsApp).", "popular": "Recommandée", "was_t": "Valeur réelle", "save_t": "Vous économisez", "once": "paiement unique", "choose": "Choisir", "per_year": " / an",
+        "split_t": "Paiement en 2 fois possible", "split_m": "à la commande +", "split_e": "avant la livraison de la boutique : choisissez « En 2 fois » au moment de la commande.", "popular": "Recommandée", "was_t": "Valeur réelle", "save_t": "Vous économisez", "once": "paiement unique", "choose": "Choisir", "per_year": " / an",
         "plans": {
             "ultimate": {"name": "Ultimate", "desc": "La solution complète pour créer et faire grandir votre activité.",
                          "features": ["Création de la LLC au Wyoming (frais d'État inclus)", "Domiciliation au Wyoming incluse 12 mois (adresse légale et agent enregistré)", "Numéro de téléphone américain", "Numéro EIN (identification fiscale)", "Solutions de paiement (Stripe, PayPal…)", "Compte professionnel US (Mercury, Wise…)", "Accompagnement complet et suivi pendant 6 mois"]},
@@ -276,3 +276,9 @@ for _k, _c in T["countries"].items():
     T["seo"][_k] = (f"{_c['title']} – LLC Facile", _c["lead"][:155].rsplit(" ", 1)[0] + "…")
 
 T["swiss"] = {"t": 'Fondée et dirigée par des entrepreneurs suisses.', "d": "L'expérience, la qualité de travail et la droiture suisses dans chaque dossier : des prix clairs, un vrai suivi, et aucune promesse que nous ne pouvons pas tenir."}
+
+T["order"].update({"pm_t": "Comment voulez-vous payer ?", "pm_1": "En une fois", "pm_2": "En 2 fois", "pm_today": "À payer aujourd'hui"})
+T["order"]["js"]["pm_2d"] = "{a} aujourd'hui, puis {b} avant la livraison de votre boutique"
+T["order"].update({"pay_2x": "Payer en 2 fois (1er paiement)", "pay_2x_hint": "Vous pouvez payer en une fois, ou en 2 fois : un acompte maintenant, le solde avant la livraison de votre boutique."})
+T["order"]["js"]["eur_card"] = 'débités par carte'
+T["paybadge"] = {"alt": 'Paiement sécurisé par Stripe : Visa, Mastercard, Maestro, American Express', "t": 'Paiement 100 % sécurisé par Stripe'}
