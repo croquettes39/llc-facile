@@ -141,7 +141,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=14">
+<link rel="stylesheet" href="/assets/site.css?v=15">
 {extra_head}
 </head>
 <body>
@@ -372,12 +372,12 @@ def p_home(lang):
     return body, f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n<script type="application/ld+json">{json.dumps(site, ensure_ascii=False)}</script>'
 
 
-SWISS_FLAG = '<svg width="34" height="34" viewBox="0 0 32 32" role="img" aria-label="Suisse"><rect width="32" height="32" rx="5" fill="#D52B1E"></rect><path d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z" fill="#fff"></path></svg>'
+SWISS_FLAG = '<svg width="72" height="72" viewBox="0 0 32 32" role="img" aria-label="Suisse"><rect width="32" height="32" rx="5" fill="#D52B1E"></rect><path d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z" fill="#fff"></path></svg>'
 
 
 def swiss_band(lang):
     w = LANGS[lang]["swiss"]
-    return f'<section class="swiss-band"><div class="wrap">{SWISS_FLAG}<p><b>{e(w["t"])}</b> {e(w["d"])}</p></div></section>\n'
+    return f'<section class="swiss-band"><div class="wrap">{SWISS_FLAG}<div><h2>{e(w["t"])}</h2><p>{e(w["d"])}</p></div></div></section>\n'
 
 
 def p_benefits(lang):
