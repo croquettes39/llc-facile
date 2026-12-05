@@ -141,7 +141,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=19">
+<link rel="stylesheet" href="/assets/site.css?v=20">
 {extra_head}
 </head>
 <body>
@@ -184,9 +184,11 @@ def layout(lang, key, title, desc, body, extra_head=""):
 
 # ---------------------------------------------------------------- blocs
 def paybadge(lang, cls="paybadge"):
-    """Visuel « Stripe · Visa, Mastercard, Maestro, American Express » (paiement sécurisé)."""
+    """Visuel « Stripe · Visa, Mastercard, Maestro, American Express » (paiement sécurisé), fond transparent ;
+    version claire (paiement-stripe-clair.png) sur les fonds sombres (sous les formules)."""
     b = LANGS[lang]["paybadge"]
-    return f'<div class="{cls}"><img src="/assets/img/paiement-stripe.png?v=1" width="593" height="188" alt="{e(b["alt"])}" loading="lazy" decoding="async"><span>{e(b["t"])}</span></div>'
+    img = "paiement-stripe-clair.png" if "pb-plans" in cls else "paiement-stripe.png"
+    return f'<div class="{cls}"><img src="/assets/img/{img}?v=4" width="593" height="188" alt="{e(b["alt"])}" loading="lazy" decoding="async"><span>{e(b["t"])}</span></div>'
 
 
 def cta_band(lang):
@@ -200,7 +202,6 @@ def cta_band(lang):
 <a class="btn btn-wa" href="{wa_link(WA_MA, t["wa_text"])}" target="_blank" rel="noopener">{CHAT}<span class="wa">{e(c["wa_ma"])}<small>+212 6 63 28 51 19</small></span></a>
 <a class="btn btn-navy" href="{wa_link(WA_FR, t["wa_text"])}" target="_blank" rel="noopener">{CHAT}<span class="wa">{e(c["wa_fr"])}<small>+33 7 80 80 31 30</small></span></a>
 </div>
-{paybadge(lang, "paybadge pb-cta")}
 </div>
 </div></section>'''
 
