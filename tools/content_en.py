@@ -203,4 +203,4 @@ T["seo"]["services"] = ("Pay for a service – annual maintenance, ITIN, account
 # Page « paiement confirmé » (retour Stripe) — non indexée
 T["seo"]["paid"] = ("Payment confirmed – LLC Facile", "Thank you, your payment has been received.")
 
-T["swiss"] = {"t": 'Founded and run by a Swiss entrepreneur.', "d": "Swiss experience, quality of work and integrity in every file: clear prices, real follow-up, and no promises we can't keep."}
+T["swiss"] = {"t": 'Founded and run by Swiss entrepreneurs.', "d": "Swiss experience, quality of work and integrity in every file: clear prices, real follow-up, and no promises we can't keep."}

@@ -274,4 +274,4 @@ T["countries_faq"] = "Questions fréquentes"
 for _k, _c in T["countries"].items():
     T["seo"][_k] = (f"{_c['title']} – LLC Facile", _c["lead"][:155].rsplit(" ", 1)[0] + "…")
 
-T["swiss"] = {"t": 'Fondée et dirigée par une Suissesse.', "d": "L'expérience, la qualité de travail et la droiture suisses dans chaque dossier : des prix clairs, un vrai suivi, et aucune promesse que nous ne pouvons pas tenir."}
+T["swiss"] = {"t": 'Fondée et dirigée par des entrepreneurs suisses.', "d": "L'expérience, la qualité de travail et la droiture suisses dans chaque dossier : des prix clairs, un vrai suivi, et aucune promesse que nous ne pouvons pas tenir."}
