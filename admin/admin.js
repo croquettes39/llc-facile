@@ -477,7 +477,7 @@
       topList('Pages les plus vues', d.pages, pageNom) + topList('D’où viennent-ils ?', d.sources) +
       topList('Pays', d.pays, null, paysHTML) + topList('Langue du site', d.langues, k => LANGS[k] || k) +
       topList('Appareils', d.appareils) + topList('Navigateurs', d.navigateurs);
-    const BN = { cn2c: 'CN2C – expert-comptable', sundarly: 'Sundarly – location courte durée', allojar: 'AlloJar – services entre voisins' };
+    const BN = { cn2c: 'CN2C – expert-comptable', sundarly: 'Sundarly – location courte durée', allojar: 'AlloJar – services entre voisins', jenny: 'Les Intuitions de Jenny – voyance' };
     const bn = d.bannieres || [];
     $('#st-ban').innerHTML = `<h2>Bannières partenaires</h2><p class="hint" style="margin:0 0 10px">Une bannière différente à chaque page du site (allongée sur ordinateur, carrée sur téléphone et tablette). Vue = bannière affichée à l’écran.</p>` +
       (bn.length ? `<div class="table-wrap"><table class="admin-table"><thead><tr><th>Bannière</th><th>Vues</th><th>Clics</th><th>Taux de clic</th><th>Clics ordinateur</th><th>Clics téléphone / tablette</th><th>Personnes différentes</th></tr></thead><tbody>${bn.map(r => `<tr><td><b>${esc(BN[r.banniere] || r.banniere)}</b></td><td>${nf(r.vues)}</td><td><b>${nf(r.clics)}</b></td><td>${r.vues ? (r.clics / r.vues * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' %' : '—'}</td><td>${nf(r.clics_pc)}</td><td>${nf(r.clics_mobile)}</td><td>${nf(r.cliqueurs)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="hint">Pas encore de vue ni de clic sur cette période.</p>');

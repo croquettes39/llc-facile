@@ -461,3 +461,39 @@ input[type=file]{font:inherit;font-size:15px;padding:12px;border:1px dashed #B9B
 .aj-wide .offer{font-size:12.5px;padding:4px 10px 4px 4px}
 .aj-wide .offer i{width:22px;height:22px;font-size:11px}
 .aj .logo{display:block;gap:0}
+/* Bannière Les Intuitions de Jenny (voyance) — mêmes dimensions que CN2C, étoiles qui tombent */
+.jen{--g:#E8C27A;--gd:#C9974A;background:radial-gradient(120% 140% at 20% 10%,#7B34B8 0%,#4A1D7A 45%,#2A1048 100%);color:#fff;border:1px solid rgba(232,194,122,.35)}
+.jen:hover{color:#fff}
+.jen .sky{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.jen .sky i{position:absolute;top:-10%;color:var(--g);font-style:normal;line-height:1;opacity:0;animation:jenFall linear infinite}
+.jen .sky i.h{color:#E0245E}
+@keyframes jenFall{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:1}85%{opacity:.9}100%{transform:translateY(420px) rotate(160deg);opacity:0}}
+.jen .sky b{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:jenTw 2.4s ease-in-out infinite}
+@keyframes jenTw{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.3);box-shadow:0 0 8px #fff}}
+.jen .t1{font-family:'Cormorant Garamond','Cormorant',Georgia,serif;font-weight:500;color:#fff;line-height:1}
+.jen .t2{font-family:'Great Vibes','Allura','Brush Script MT','Segoe Script',cursive;color:var(--g);line-height:.9;background:linear-gradient(90deg,#F7DFA5,#C9974A,#F7DFA5);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:jenGold 4s linear infinite}
+@keyframes jenGold{to{background-position:-200% 0}}
+.jen .ch{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(232,194,122,.6);border-radius:99px;padding:4px 12px 4px 4px;font-family:'Cormorant Garamond',Georgia,serif;font-size:15px}
+.jen .ch svg{flex:none}
+.jen .ch small{display:block;font-family:Inter,sans-serif;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--g)}
+.jen .kick{color:var(--g)}
+.jen h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;color:#fff}
+.jen h3 em{font-family:'Great Vibes','Brush Script MT','Segoe Script',cursive;font-style:normal;font-weight:400;color:#FFB3CF;font-size:1.25em}
+.jen .price{font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;color:#fff;white-space:nowrap}
+.jen .price s{color:rgba(255,255,255,.55);font-size:.75em;margin-right:8px}
+.jen .cta{background:linear-gradient(90deg,#F7DFA5,#E0B060);color:#3A1A5C;font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;animation:jenPulse 1.8s ease-out infinite}
+@keyframes jenPulse{0%{box-shadow:0 0 0 0 rgba(232,194,122,.6)}70%{box-shadow:0 0 0 14px rgba(232,194,122,0)}100%{box-shadow:0 0 0 0 rgba(232,194,122,0)}}
+.jen .url{color:rgba(255,255,255,.75)}
+.jen-wide{grid-template-columns:26% 1fr 24%}
+.jen-wide .side,.jen-sq .top{background:transparent;position:relative}
+.jen-wide .side{align-items:flex-start;gap:6px}
+.jen-wide .t1{font-size:20px}.jen-wide .t2{font-size:52px}
+.jen-wide h3{font-size:clamp(22px,2.2vw,28px)}
+.jen-wide .mid p{margin:0;font-size:14.5px;color:#E9DDF5;line-height:1.45}
+.jen-sq{min-height:360px}
+.jen-sq .top{flex-direction:column;align-items:flex-start;gap:4px;border-bottom:1px solid rgba(232,194,122,.35)}
+.jen-sq .t1{font-size:18px}.jen-sq .t2{font-size:44px}
+.jen-sq h3{font-size:22px}
+.jen-sq .body{position:relative}
+.jen-sq .body p{margin:0;font-size:14px;color:#E9DDF5;line-height:1.45}
+.jen .mid,.jen .act,.jen .body,.jen .side>*,.jen .top>*{position:relative;z-index:1}

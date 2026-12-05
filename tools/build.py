@@ -110,7 +110,7 @@ def ad_band(lang, key):
     if key in NO_ADS:
         return ""
     return f'''<section class="ad-band" hidden><div class="wrap"><p class="ad-lbl">{AD_LBL[lang]}</p><div class="ad-slot" id="ad-slot"></div></div></section>
-<script src="/assets/bannieres.js?v=4" defer></script>'''
+<script src="/assets/bannieres.js?v=6" defer></script>'''
 
 
 def layout(lang, key, title, desc, body, extra_head=""):
@@ -130,6 +130,8 @@ def layout(lang, key, title, desc, body, extra_head=""):
     fonts = "family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700"
     if lang == "ar":
         fonts += "&family=Noto+Kufi+Arabic:wght@400;600;700"
+    if key not in NO_ADS:  # polices de la bannière Jenny (bannieres.js)
+        fonts += "&family=Great+Vibes&family=Cormorant+Garamond:wght@500;600;700"
     og_locale = {"fr": "fr_FR", "ar": "ar_MA", "en": "en_US"}[lang]
     legal = "".join(f'<a href="/{p}">{e(n)}</a>' for p, n in t["legal_links"])
     footnav = "".join(f'<a href="{href(lang, k)}">{e(t["nav"][k])}</a>' for k in ["home"] + NAV + ["order"] + (["partners"] if lang == "fr" else []))
@@ -155,7 +157,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=29">
+<link rel="stylesheet" href="/assets/site.css?v=30">
 {extra_head}
 </head>
 <body>
