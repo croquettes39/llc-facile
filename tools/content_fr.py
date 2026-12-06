@@ -24,7 +24,7 @@ T = {
         "title": "Votre LLC américaine, 100 % en ligne, 100 % en français.",
         "lead": "On crée votre société aux États-Unis, on obtient votre EIN et on vous guide jusqu'à l'ouverture de votre compte bancaire US et de Stripe. Un vrai interlocuteur sur WhatsApp, du début à la fin.",
         "see_prices": "Voir les tarifs",
-        "ticks": ['Une vraie société : la SARL américaine', "Pas besoin de visa ni de voyage", "Frais d'État inclus", "Prix fixe, sans surprise", "Suivi pendant 6 mois", "Votre nom reste anonyme"],
+        "ticks": ['Une vraie société : la SARL américaine', "Numéro de téléphone américain inclus", "Pas besoin de visa ni de voyage", "Frais d'État inclus", "Prix fixe, sans surprise", "Suivi pendant 6 mois", "Votre nom reste anonyme"],
         "img_alt": "LLC Facile – Créez votre société (LLC) aux États-Unis. Simple, rapide, sécurisé.",
         "who_k": "Pour qui ?",
         "who_t": "Pensé pour les entrepreneurs francophones qui vendent en ligne",
@@ -49,8 +49,9 @@ T = {
         "k": "Les avantages", "title": "Pourquoi une LLC américaine ?",
         "lead": "La structure préférée des entrepreneurs internationaux pour vendre en ligne dans le monde entier.",
         "items": [
-            {"icon": "card", "t": "Accès à Stripe et PayPal US", "d": "Encaissez par carte vos clients du monde entier, même si Stripe n'est pas disponible dans votre pays."},
-            {"icon": "bank", "t": "Compte bancaire en dollars", "d": "Ouverture en ligne d'un compte professionnel US (Mercury, Wise Business…) pour recevoir en USD et en EUR."},
+            {"icon": "card", "t": "Stripe, PayPal et Payoneer", "d": "Encaissez par carte vos clients du monde entier et recevez vos paiements internationaux, même si Stripe n'est pas disponible dans votre pays."},
+            {"icon": "bank", "t": "Compte bancaire en dollars", "d": "Ouverture en ligne d'un compte professionnel US (Mercury, Wise Business, Airwallex…) pour recevoir en USD et en EUR."},
+            {"icon": "phone", "t": "Numéro de téléphone américain", "d": "Inclus dans toutes les formules : un numéro aux États-Unis pour votre société, pour être joignable comme une vraie entreprise américaine."},
             {"icon": "globe", "t": "Vendre partout dans le monde", "d": "Produits numériques, formations, abonnements ou e-commerce : une seule société pour vendre en Europe, aux USA et ailleurs."},
             {"icon": "shield", "t": "Responsabilité limitée", "d": "Votre patrimoine personnel est séparé de celui de la société : la LLC répond seule de ses dettes."},
             {"icon": "coin", "t": "Pas de capital minimum", "d": "Aucun capital à bloquer pour démarrer, et des frais annuels faibles dans des États comme le Wyoming."},
@@ -69,7 +70,7 @@ T = {
             {"t": "Formulaire en 10 minutes", "d": "Nom de la société, activité, associés et pièce d'identité. Tout en français.", "more": "Vous choisissez jusqu'à trois noms : on vérifie leur disponibilité au registre du Wyoming."},
             {"t": "Dépôt auprès de l'État", "d": "On dépose vos statuts au Wyoming et on prépare votre operating agreement.", "more": "Votre agent enregistré (représentant légal sur place) est inclus la première année."},
             {"t": "Numéro EIN", "d": "On obtient votre numéro fiscal américain auprès de l'IRS, sans numéro de sécurité sociale.", "more": "L'EIN est indispensable pour ouvrir un compte bancaire et recevoir des paiements."},
-            {"t": "Banque et Stripe", "d": "On vous accompagne pour ouvrir un compte en ligne (Mercury, Wise Business…) et activer Stripe et PayPal.", "more": "Inclus dans les formules Ultimate et Ultimate Launch. L'acceptation finale dépend de chaque banque ou plateforme."},
+            {"t": "Banque et Stripe", "d": "On vous accompagne pour ouvrir un compte en ligne (Mercury, Wise Business, Airwallex…) et activer Stripe, PayPal et Payoneer.", "more": "Inclus dans les formules Ultimate et Ultimate Launch. L'acceptation finale dépend de chaque banque ou plateforme."},
         ],
         "docs_t": "Documents à prévoir",
         "docs": ["Passeport en cours de validité (de préférence) ou carte d'identité", "Adresse personnelle complète", "E-mail et numéro WhatsApp", "Description de votre activité", "Nom et part de chaque associé, s'il y en a plusieurs"],
@@ -82,7 +83,7 @@ T = {
         "split_t": "Paiement en 2 fois possible", "split_m": "à la commande +", "split_e": "avant la livraison de la boutique : choisissez « En 2 fois » au moment de la commande.", "popular": "Recommandée", "was_t": "Valeur réelle", "save_t": "Vous économisez", "once": "paiement unique", "choose": "Choisir", "per_year": " / an",
         "plans": {
             "ultimate": {"name": "Ultimate", "desc": "La solution complète pour créer et faire grandir votre activité.",
-                         "features": ["Création de la LLC au Wyoming (frais d'État inclus)", "Domiciliation au Wyoming incluse 12 mois (adresse légale et agent enregistré)", "Numéro de téléphone américain", "Numéro EIN (identification fiscale)", "Solutions de paiement (Stripe, PayPal…)", "Compte professionnel US (Mercury, Wise…)", "Accompagnement complet et suivi pendant 6 mois"]},
+                         "features": ["Création de la LLC au Wyoming (frais d'État inclus)", "Domiciliation au Wyoming incluse 12 mois (adresse légale et agent enregistré)", "Numéro de téléphone américain inclus", "Numéro EIN (identification fiscale)", "Solutions de paiement (Stripe, PayPal, Payoneer…)", "Compte professionnel US (Mercury, Wise, Airwallex…)", "Accompagnement complet et suivi pendant 6 mois"]},
             "ultimate_launch": {"name": "Ultimate Launch", "desc": "Lancez votre boutique en ligne et commencez à vendre.",
                                 "features": ["Tous les services Ultimate", "Création de votre boutique en ligne ou de votre boutique Shopify, au choix", "Paiements par carte via Stripe et PayPal", "Lancement accompagné de votre boutique"]},
             "premium": {"name": "Premium", "desc": "L'offre complète : vous ne vous occupez de rien la 1re année.",
@@ -283,3 +284,7 @@ T["order"]["js"]["pm_2d"] = "{a} aujourd'hui, puis {b} avant la livraison de vot
 T["order"].update({"pay_2x": "Payer en 2 fois (1er paiement)", "pay_2x_hint": "Vous pouvez payer en une fois, ou en 2 fois : un acompte maintenant, le solde avant la livraison de votre boutique."})
 T["order"]["js"]["eur_card"] = 'débités par carte'
 T["paybadge"] = {"alt": 'Paiement sécurisé par Stripe : Visa, Mastercard, Maestro, American Express', "t": 'Paiement 100 % sécurisé par Stripe'}
+T["included"] = {"k": "Inclus dans toutes les formules", "t": "Tout ce qu'il faut pour travailler comme une vraie société américaine",
+                 "phone_t": "Votre numéro de téléphone américain", "phone_d": "Inclus dès la formule Ultimate : un numéro aux États-Unis pour votre société, pour vos clients et vos partenaires.",
+                 "items": [("bank", "Compte professionnel US", "Mercury, Wise, Airwallex…"), ("card", "Encaissements", "Stripe, PayPal, Payoneer"), ("mail", "Domiciliation 12 mois", "Adresse légale au Wyoming"), ("doc", "Numéro EIN", "Délivré par l'IRS")],
+                 "note": "L'ouverture des comptes dépend de chaque banque ou plateforme."}

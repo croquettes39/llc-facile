@@ -24,7 +24,7 @@ T = {
         "title": "Your US LLC, 100% online, with a team that speaks your language.",
         "lead": "We form your company in the United States, get your EIN and guide you until your US bank account and Stripe are open. A real person on WhatsApp, from start to finish.",
         "see_prices": "See pricing",
-        "ticks": ['A real company: the American SARL', "No visa, no travel", "State fees included", "Fixed price, no surprises", "6 months of follow-up", "Your name stays anonymous"],
+        "ticks": ['A real company: the American SARL', "US phone number included", "No visa, no travel", "State fees included", "Fixed price, no surprises", "6 months of follow-up", "Your name stays anonymous"],
         "img_alt": "LLC Facile – Form your company (LLC) in the United States. Simple, fast, secure.",
         "who_k": "Who is it for?",
         "who_t": "Built for entrepreneurs who sell online",
@@ -49,8 +49,9 @@ T = {
         "k": "Benefits", "title": "Why a US LLC?",
         "lead": "The structure international entrepreneurs prefer to sell online worldwide.",
         "items": [
-            {"icon": "card", "t": "Access to US Stripe and PayPal", "d": "Take card payments from customers worldwide, even if Stripe is not available in your country."},
-            {"icon": "bank", "t": "US dollar bank account", "d": "Open a US business account online (Mercury, Wise Business…) to receive USD and EUR."},
+            {"icon": "card", "t": "Stripe, PayPal and Payoneer", "d": "Take card payments from customers worldwide and receive international payments, even if Stripe is not available in your country."},
+            {"icon": "bank", "t": "US dollar bank account", "d": "Open a US business account online (Mercury, Wise Business, Airwallex…) to receive USD and EUR."},
+            {"icon": "phone", "t": "US phone number", "d": "Included in every package: a US number for your company, so customers and partners reach you like a real American business."},
             {"icon": "globe", "t": "Sell anywhere", "d": "Digital products, courses, subscriptions or e-commerce: one company to sell in Europe, the US and beyond."},
             {"icon": "shield", "t": "Limited liability", "d": "Your personal assets are separate from the company's: the LLC alone is liable for its debts."},
             {"icon": "coin", "t": "No minimum capital", "d": "No capital to deposit to get started, and low annual fees in states like Wyoming."},
@@ -69,7 +70,7 @@ T = {
             {"t": "10-minute form", "d": "Company name, business activity, owners and ID document.", "more": "You suggest up to three names: we check availability with the Wyoming registry."},
             {"t": "State filing", "d": "We file your Articles of Organization in Wyoming and prepare your operating agreement.", "more": "Your registered agent (local legal representative) is included for the first year."},
             {"t": "EIN", "d": "We obtain your US tax ID from the IRS, without a Social Security number.", "more": "The EIN is required to open a bank account and receive payments."},
-            {"t": "Bank and Stripe", "d": "We help you open an online account (Mercury, Wise Business…) and activate Stripe and PayPal.", "more": "Included in the Ultimate and Ultimate Launch packages. Final approval depends on each bank or platform."},
+            {"t": "Bank and Stripe", "d": "We help you open an online account (Mercury, Wise Business, Airwallex…) and activate Stripe, PayPal and Payoneer.", "more": "Included in the Ultimate and Ultimate Launch packages. Final approval depends on each bank or platform."},
         ],
         "docs_t": "Documents you will need",
         "docs": ["A valid passport (preferred) or national ID card", "Your full home address", "Email and WhatsApp number", "A description of your business", "Name and share of each owner, if there are several"],
@@ -82,7 +83,7 @@ T = {
         "split_t": "Pay in 2 installments", "split_m": "when you order +", "split_e": "before your store is delivered: choose “In 2 payments” when you order.", "popular": "Recommended", "was_t": "Real value", "save_t": "You save", "once": "one-time", "choose": "Choose", "per_year": " / year",
         "plans": {
             "ultimate": {"name": "Ultimate", "desc": "The complete solution to start and grow your business.",
-                         "features": ["Wyoming LLC formation (state fees included)", "Wyoming registered address included for 12 months (registered agent)", "US phone number", "EIN (US tax ID)", "Payment solutions (Stripe, PayPal…)", "US business account (Mercury, Wise…)", "Full support and 6 months of follow-up"]},
+                         "features": ["Wyoming LLC formation (state fees included)", "Wyoming registered address included for 12 months (registered agent)", "US phone number included", "EIN (US tax ID)", "Payment solutions (Stripe, PayPal, Payoneer…)", "US business account (Mercury, Wise, Airwallex…)", "Full support and 6 months of follow-up"]},
             "ultimate_launch": {"name": "Ultimate Launch", "desc": "Launch your online store and start selling.",
                                 "features": ["Everything in Ultimate", "Your online store or Shopify store built for you, your choice", "Card payments via Stripe and PayPal", "Guided store launch"]},
             "premium": {"name": "Premium", "desc": "The all-in-one package: nothing to worry about in year one.",
@@ -212,3 +213,7 @@ T["order"]["js"]["pm_2d"] = '{a} today, then {b} before your store is delivered'
 T["order"].update({"pay_2x": "Pay in 2 installments (1st payment)", "pay_2x_hint": "You can pay in one go, or in 2 installments: a deposit now and the balance before your store is delivered."})
 T["order"]["js"]["eur_card"] = 'charged by card'
 T["paybadge"] = {"alt": 'Secure payment by Stripe: Visa, Mastercard, Maestro, American Express', "t": '100% secure payment by Stripe'}
+T["included"] = {"k": "Included in every package", "t": "Everything you need to operate like a real American company",
+                 "phone_t": "Your US phone number", "phone_d": "Included from the Ultimate package: a US number for your company, for your customers and partners.",
+                 "items": [("bank", "US business account", "Mercury, Wise, Airwallex…"), ("card", "Get paid", "Stripe, PayPal, Payoneer"), ("mail", "12-month registered address", "Legal address in Wyoming"), ("doc", "EIN", "Issued by the IRS")],
+                 "note": "Account approval depends on each bank or platform."}

@@ -42,6 +42,10 @@ Déployé par Vercel à chaque push sur `main`. Pour toute modification, suivre 
 - Statistiques : vue (bannière visible à moitié) et clic envoyés à `llcfacile-stats` (`t: "bv" / "bc"`, `b: id`) -> table `llcfacile.banniere_events` ; tableau « Bannières partenaires » de l'admin (Statistiques ; noms lisibles dans `BN` de `admin/admin.js`).
 - Ajouter une bannière : un objet dans `BANNIERES` (mêmes classes de base `cn2c cn2c-wide` / `cn2c cn2c-sq` pour garder les dimensions), ses styles, son nom dans `BN`, puis monter `bannieres.js?v=N` dans `ad_band()` et `site.css?v=N`.
 
+## Numéro américain et outils de paiement (6 déc. 2026)
+- **Numéro de téléphone américain = argument mis en avant (demandé par Angélica)** : inclus dans toutes les formules. Présent sur : grand bandeau `included_band()` de l'accueil (sous `swiss_band()`, clé `included` des `tools/content_*.py`, carte dorée « Votre numéro de téléphone américain » + compte pro, encaissements, domiciliation, EIN ; styles `.inc-*` dans `assets/site.css`), coche du hero, avantage `phone` (icône `phone` dans `ICONS`), cartes des formules, brochures (coche + carte dorée page 1), scripts d'appel et Léa.
+- **Outils cités** : encaissements Stripe, PayPal, Payoneer ; comptes pro US Mercury, Wise, Airwallex (toujours « … » et sans garantie d'ouverture).
+
 ## Panel admin (llcfacile.com/admin)
 - `admin/index.html`, `admin/admin.js`, `admin/admin.css` (page non indexée). Connexion Supabase Auth (projet partagé avec Sundarly) ; accès réservé aux e-mails de `llcfacile.admins` (contact@llcfacile.com).
 - Fonction `llcfacile-admin` (verify_jwt) : liste, dossier, étapes cochées (`llcfacile.etapes`), suivi (statut, nom retenu, EIN, date de création, notes), liens signés vers les fichiers, dépôt de livrables (`<ref>/livrables/`), messages, questions à Léa.

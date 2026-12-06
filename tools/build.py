@@ -92,6 +92,7 @@ ICONS = {
     "mail": '<path d="M4 6h16v12H4zM4 8l8 5 8-5"></path>',
     "star": '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"></path>',
     "doc": '<path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"></path>',
+    "phone": '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2z"></path>',
 }
 
 
@@ -157,7 +158,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=30">
+<link rel="stylesheet" href="/assets/site.css?v=31">
 {extra_head}
 </head>
 <body>
@@ -192,7 +193,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 </div>
 </footer>
 {chat_widget(lang)}
-<script src="/assets/lea.js?v=16" defer></script>
+<script src="/assets/lea.js?v=17" defer></script>
 <script src="/assets/site.js?v=13" defer></script>
 </body>
 </html>
@@ -374,7 +375,7 @@ def p_home(lang):
 </div>
 <div class="pic"><img src="/hero.jpg?v=2" width="1200" height="800" fetchpriority="high" alt="{e(h["img_alt"])}"></div>
 </div></section>
-{swiss_band(lang)}{privacy_band(lang)}
+{swiss_band(lang)}{included_band(lang)}{privacy_band(lang)}
 <section class="band white" style="border-top:0"><div class="wrap">
 <div class="head"><span class="kicker">{e(h["who_k"])}</span><h2>{e(h["who_t"])}</h2></div>
 <div class="grid grid-2">{who}</div>
@@ -399,6 +400,18 @@ def p_home(lang):
 
 
 SWISS_FLAG = '<svg width="72" height="72" viewBox="0 0 32 32" role="img" aria-label="Suisse"><rect width="32" height="32" rx="5" fill="#D52B1E"></rect><path d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z" fill="#fff"></path></svg>'
+
+
+def included_band(lang):
+    w = LANGS[lang]["included"]
+    items = "".join(f'<li>{icon(i)}<div><b>{e(t)}</b><span>{e(d)}</span></div></li>' for i, t, d in w["items"])
+    return f'''<section class="inc-band"><div class="wrap">
+<div class="head"><span class="kicker">{e(w["k"])}</span><h2>{e(w["t"])}</h2></div>
+<div class="inc-grid"><div class="inc-phone">{icon("phone")}<div><b>{e(w["phone_t"])}</b><span>{e(w["phone_d"])}</span></div></div>
+<ul class="inc-list">{items}</ul></div>
+<p class="inc-note">{e(w["note"])}</p>
+</div></section>
+'''
 
 
 def swiss_band(lang):

@@ -497,3 +497,15 @@ input[type=file]{font:inherit;font-size:15px;padding:12px;border:1px dashed #B9B
 .jen-sq .body{position:relative}
 .jen-sq .body p{margin:0;font-size:14px;color:#E9DDF5;line-height:1.45}
 .jen .mid,.jen .act,.jen .body,.jen .side>*,.jen .top>*{position:relative;z-index:1}
+/* inclus dans toutes les formules : numéro de téléphone américain mis en avant — 6 déc. 2026 */
+.inc-band{background:#0E1B2C;color:#fff;padding:56px 0}.inc-band .head h2{color:#fff}.inc-band .kicker{color:#D4A63A}
+.inc-grid{display:grid;grid-template-columns:1.1fr 1.4fr;gap:24px;align-items:stretch;margin-top:8px}
+.inc-phone{display:flex;gap:20px;align-items:center;background:linear-gradient(135deg,#D4A63A,#B8862A);color:#0E1B2C;border-radius:22px;padding:28px 26px;box-shadow:0 12px 30px rgba(212,166,58,.3)}
+.inc-phone .ico{width:64px;height:64px;flex:none;stroke:#0E1B2C;stroke-width:1.6;background:rgba(255,255,255,.35);border-radius:18px;padding:12px}
+.inc-phone b{display:block;font-size:clamp(22px,2.4vw,30px);line-height:1.15;margin-bottom:6px}.inc-phone span{font-size:17px;line-height:1.45}
+.inc-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.inc-list li{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(212,166,58,.35);border-radius:16px;padding:16px 18px}
+.inc-list .ico{width:34px;height:34px;flex:none;stroke:#D4A63A}.inc-list b{display:block;font-size:17px}.inc-list span{font-size:15px;color:#C9D2DE}
+.inc-note{margin:16px 0 0;font-size:13px;color:#9FB0C4}
+@media(max-width:900px){.inc-grid{grid-template-columns:1fr}}@media(max-width:520px){.inc-list{grid-template-columns:1fr}}
+[dir=rtl] .inc-phone,[dir=rtl] .inc-list li{text-align:right}
