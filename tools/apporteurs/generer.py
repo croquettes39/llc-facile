@@ -174,16 +174,26 @@ def bareme(f):
     return b
 
 
-def table_bareme(f):
-    b = bareme(f)
+# Apporteurs en Europe (France, Belgique…) : commissions en euros, équivalents arrondis du barème en DH (7 déc. 2026)
+COM_EUR = {"ultimate": 155, "ultimate_launch": 240, "premium": 350, "ultimate_nm": 125, "itin": 0}
+
+
+def eur(n):
+    return f"{int(n):,}".replace(",", " ") + " €"
+
+
+def table_bareme(f, europe=False):
+    b = COM_EUR if europe else bareme(f)
+    cm = (lambda n: "≈ " + eur(n)) if europe else dh
+    px = (lambda e_, d_: f"{e_} €") if europe else (lambda e_, d_: f"{e_} € (≈ {dh(d_)})")
     rows = "".join(
-        f'<tr><td>{NOMS[k]}</td><td class="n">{PRICES[k][0]} € (≈ {dh(PRICES[k][1])})</td><td class="n"><b>{dh(b[k])}</b></td></tr>'
+        f'<tr><td>{NOMS[k]}</td><td class="n">{px(PRICES[k][0], PRICES[k][1])}</td><td class="n"><b>{cm(b[k])}</b></td></tr>'
         for k in ("ultimate", "ultimate_launch", "premium"))
     if dt.date.today() <= PROMO_FIN:
         rows += (f'<tr style="background:#FBF3DC"><td><b>Ultimate Nouveau-Mexique</b><br><span class="muted">Offre spéciale fin d\'année, jusqu\'au 31/12/2026</span></td>'
-                 f'<td class="n">{PROMO_NM[0]} € (≈ {dh(PROMO_NM[1])})</td><td class="n"><b>{dh(b["ultimate_nm"])}</b></td></tr>')
-    itin = (f'<tr><td>Option ITIN</td><td class="n">{ITIN[0]} € (≈ {dh(ITIN[1])})</td><td class="n"><b>{dh(b["itin"])}</b></td></tr>' if b["itin"]
-            else f'<tr><td>Option ITIN</td><td class="n">{ITIN[0]} € (≈ {dh(ITIN[1])})</td><td class="n">pas de commission</td></tr>')
+                 f'<td class="n">{px(PROMO_NM[0], PROMO_NM[1])}</td><td class="n"><b>{cm(b["ultimate_nm"])}</b></td></tr>')
+    itin = (f'<tr><td>Option ITIN</td><td class="n">{px(ITIN[0], ITIN[1])}</td><td class="n"><b>{cm(b["itin"])}</b></td></tr>' if b["itin"]
+            else f'<tr><td>Option ITIN</td><td class="n">{px(ITIN[0], ITIN[1])}</td><td class="n">pas de commission</td></tr>')
     return f'<table class="t"><thead><tr><th>Formule payée par le client</th><th class="n">Prix public</th><th class="n">Commission de l\'Apporteur</th></tr></thead><tbody>{rows}{itin}</tbody></table>'
 
 
@@ -515,42 +525,44 @@ def attestation_html(f):
 
 
 # ---------------------------------------------------------------- dossier de présentation (générique)
-def dossier_html():
-    b = BAREME_DEFAUT
+def dossier_html(europe=False):
+    b = COM_EUR if europe else BAREME_DEFAUT
+    cm = eur if europe else dh
+    wa = "+33 7 80 80 31 30" if europe else SOC["wa"]
     nm_on = dt.date.today() <= PROMO_FIN
     # (Ultimate, Ultimate Nouveau-Mexique, Launch, Premium)
     ex = [("Petit mois", (2, 2, 0, 0)), ("Mois régulier", (3, 3, 1, 1)), ("Très bon mois", (5, 5, 2, 2))] if nm_on else [("Petit mois", (2, 0, 0, 0)), ("Mois régulier", (3, 0, 1, 1)), ("Très bon mois", (5, 0, 2, 2))]
     def det(a, n, c, l):
         parts = [f"{a} Ultimate"] + ([f"{n} Nouveau-Mexique"] if n else []) + [f"{c} Launch", f"{l} Premium"]
         return ", ".join(parts)
-    exr = "".join(f'<tr><td>{t}</td><td>{a + n + c + l} ({det(a, n, c, l)})</td><td class="n"><b>≈ {dh(a * b["ultimate"] + n * b["ultimate_nm"] + c * b["ultimate_launch"] + l * b["premium"])}</b></td></tr>' for t, (a, n, c, l) in ex)
+    exr = "".join(f'<tr><td>{t}</td><td>{a + n + c + l} ({det(a, n, c, l)})</td><td class="n"><b>≈ {cm(a * b["ultimate"] + n * b["ultimate_nm"] + c * b["ultimate_launch"] + l * b["premium"])}</b></td></tr>' for t, (a, n, c, l) in ex)
     nm_note = (f'<div class="card" style="border:2px solid #C9A24A;background:#FBF3DC;margin:3mm 0"><h3>🎄 Offre spéciale fin d\'année : un argument de plus au téléphone</h3>'
-               f'<p>Jusqu\'au 31 décembre 2026, la formule <b>Ultimate Nouveau-Mexique</b> est à <b>{PROMO_NM[0]} € (≈ {dh(PROMO_NM[1])})</b> au lieu de 499 €. Même contenu que l\'Ultimate, la société est créée au Nouveau-Mexique. '
-               f'Votre commission : <b>{dh(b["ultimate_nm"])}</b> par contrat payé. Un prix plus bas et une date limite : c\'est plus facile à conclure. '
+               f'<p>Jusqu\'au 31 décembre 2026, la formule <b>Ultimate Nouveau-Mexique</b> est à <b>{PROMO_NM[0]} €{"" if europe else " (≈ " + dh(PROMO_NM[1]) + ")"}</b> au lieu de 499 €. Même contenu que l\'Ultimate, la société est créée au Nouveau-Mexique. '
+               f'Votre commission : <b>{"≈ " if europe else ""}{cm(b["ultimate_nm"])}</b> par contrat payé. Un prix plus bas et une date limite : c\'est plus facile à conclure. '
                f'Pour cette offre, envoyez au client votre lien : <b>llcfacile.com/commander?formule=ultimate_nm&amp;code=VOTRECODE</b>.</p></div>') if nm_on else ""
-    body = head("Devenez apporteur<br>d'affaires LLC Facile", "Travaillez depuis chez vous, en indépendant · <b>la moitié du bénéfice de chaque contrat</b>", kick="LLC Facile · Partenariat") + f'''
-<div class="pre">LLC Facile aide les entrepreneurs marocains et francophones à créer leur société LLC aux États-Unis (Wyoming), 100 % en ligne et en français. Une LLC, c'est la SARL américaine : exactement comme une SARL, ça s'appelle juste LLC aux États-Unis. Une vraie société, tout à fait légale. Grâce à elle, ils ont un numéro de téléphone américain, 2 ou 3 comptes bancaires américains au choix (Mercury, Wise, Airwallex), Stripe et PayPal, pour encaisser des clients du monde entier, avec 6 mois d'accompagnement. Argument fort : au Wyoming, la LLC est anonyme, le nom du propriétaire n'apparaît pas dans le registre public. Et la société est domiciliée au Wyoming pendant 12 mois, c'est inclus : pas de domiciliation à payer en plus. Nous cherchons des apporteurs d'affaires indépendants qui téléphonent aux prospects depuis chez eux.</div>
+    body = head("Devenez apporteur<br>d'affaires LLC Facile", "Travaillez depuis chez vous, en indépendant · <b>la moitié du bénéfice de chaque contrat</b>", kick="LLC Facile · Partenariat" + (" · France, Belgique, Suisse" if europe else "")) + f'''
+<div class="pre">LLC Facile aide les entrepreneurs {"francophones (France, Belgique, Suisse…)" if europe else "marocains et francophones"} à créer leur société LLC aux États-Unis (Wyoming), 100 % en ligne et en français. Une LLC, c'est la SARL américaine : exactement comme une SARL, ça s'appelle juste LLC aux États-Unis. Une vraie société, tout à fait légale. Grâce à elle, ils ont un numéro de téléphone américain, 2 ou 3 comptes bancaires américains au choix (Mercury, Wise, Airwallex), Stripe et PayPal, pour encaisser des clients du monde entier, avec 6 mois d'accompagnement. Argument fort : au Wyoming, la LLC est anonyme, le nom du propriétaire n'apparaît pas dans le registre public. Et la société est domiciliée au Wyoming pendant 12 mois, c'est inclus : pas de domiciliation à payer en plus. Nous cherchons des apporteurs d'affaires indépendants qui téléphonent aux prospects depuis chez eux.</div>
 <div class="two"><div class="card"><h3>Votre rôle</h3><ul class="g"><li>Appeler les contacts de la liste que nous vous donnons : agences web, freelances, boutiques en ligne, petites entreprises.</li><li>Présenter l'offre avec le script fourni.</li><li>Inscrire le client <b>pendant l'appel</b> depuis votre espace apporteur : il reçoit son lien de paiement sur WhatsApp et par e-mail.</li><li>Suivre vos clients et vos commissions dans votre espace.</li></ul></div>
 <div class="card"><h3>Ce que nous fournissons</h3><ul class="g"><li>Les listes de contacts, une liste personnelle renouvelée régulièrement, et des contacts chauds venus de nos publicités.</li><li>Le script d'appel, les réponses aux questions et une formation offerte.</li><li>Votre code personnel, votre espace apporteur et votre lien client.</li><li>Tout le travail après la vente : création de la société, paiement sécurisé, suivi du client.</li></ul></div></div>
 {'<div class="pb"></div>' if nm_on else ""}<h2 style="font-size:15pt;margin:{"0" if nm_on else "4mm"} 0 2mm">Combien vous gagnez</h2>
 <p>Vous recevez la moitié du bénéfice de chaque contrat payé grâce à vous (prix payé par le client, moins les frais directs du dossier), sous forme d'un montant fixe par formule :</p>
-{table_bareme({})}
+{table_bareme({}, europe)}
 {nm_note}
 <table class="t"><thead><tr><th>Exemples par mois</th><th>Contrats payés</th><th class="n">Votre gain</th></tr></thead><tbody>{exr}</tbody></table>
 <p class="note">Montants fixés dans votre contrat. Les gains dépendent du nombre de contrats payés ; ils ne sont pas garantis. Les premières semaines servent à prendre en main le script.</p>
 <div class="pb"></div>
 <h2 style="font-size:15pt;margin:0 0 2mm">Votre statut et votre paiement</h2>
-<p>Vous travaillez en indépendant, pas en salarié : vous choisissez vos horaires, vous travaillez d'où vous voulez et vous pouvez garder d'autres activités. Le statut d'auto-entrepreneur est le plus simple pour déclarer vos commissions.</p>
+<p>Vous travaillez en indépendant, pas en salarié : vous choisissez vos horaires, vous travaillez d'où vous voulez et vous pouvez garder d'autres activités. {"Vous déclarez vous-même vos commissions : en France, le statut de micro-entrepreneur est le plus simple ; en Belgique, celui d'indépendant (à titre complémentaire si vous avez déjà un emploi). Montants indiqués en euros, à titre indicatif : ils sont fixés dans votre contrat." if europe else "Le statut d'auto-entrepreneur est le plus simple pour déclarer vos commissions."}</p>
 <table class="t"><thead><tr><th>Étape</th><th>Ce qui se passe</th></tr></thead><tbody>
 <tr><td>1. Le client paie</td><td>Par carte, de façon sécurisée, avec le lien qu'il a reçu. Vous êtes prévenu(e) par e-mail.</td></tr>
 <tr><td>2. 14 jours</td><td>Le client dispose de 14 jours pour se rétracter. Passé ce délai, votre commission est validée.</td></tr>
-<tr><td>3. Versement</td><td>Tous les 15 jours à partir du début de votre contrat, avec un relevé détaillé, par virement ou Cash Plus.</td></tr></tbody></table>
-<div class="two"><div class="card"><h3>Le profil recherché</h3><ul class="g"><li>Vous parlez bien français (la darija est un plus).</li><li>Vous êtes à l'aise au téléphone, patient(e) et sérieux(se).</li><li>Vous avez un téléphone, internet et un peu de temps chaque semaine.</li></ul></div>
-<div class="card"><h3>Les règles</h3><ul class="g"><li>Jamais de promesse « 0 % d'impôt » ni de conseil fiscal ou juridique.</li><li>Jamais de compte bancaire, Stripe ou ITIN « garanti ».</li><li>Jamais d'argent encaissé vous-même.</li><li>Les listes de contacts restent confidentielles (loi 09-08).</li></ul></div></div>
+<tr><td>3. Versement</td><td>Tous les 15 jours à partir du début de votre contrat, avec un relevé détaillé, {"par virement bancaire (ou Wise)." if europe else "par virement ou Cash Plus."}</td></tr></tbody></table>
+<div class="two"><div class="card"><h3>Le profil recherché</h3><ul class="g"><li>{"Vous parlez couramment français." if europe else "Vous parlez bien français (la darija est un plus)."}</li><li>Vous êtes à l'aise au téléphone, patient(e) et sérieux(se).</li><li>Vous avez un téléphone, internet et un peu de temps chaque semaine.</li></ul></div>
+<div class="card"><h3>Les règles</h3><ul class="g"><li>Jamais de promesse « 0 % d'impôt » ni de conseil fiscal ou juridique.</li><li>Jamais de compte bancaire, Stripe ou ITIN « garanti ».</li><li>Jamais d'argent encaissé vous-même.</li><li>Les listes de contacts restent confidentielles ({"RGPD" if europe else "loi 09-08"}).</li></ul></div></div>
 <h2 style="font-size:15pt;margin:4mm 0 2mm">Comment démarrer</h2>
-<ol class="steps"><li>Écrivez-nous sur WhatsApp au {SOC["wa"]} : « Je veux devenir apporteur d'affaires ».</li><li>Court échange pour faire connaissance et répondre à vos questions.</li><li>Signature de votre contrat d'apporteur : inscription gratuite, sans engagement de durée.</li><li>Formation offerte, puis réception de votre code, de vos accès et de votre première liste.</li></ol>
-<p class="note">Aucun frais d'inscription, aucun achat obligatoire. Contact : WhatsApp {SOC["wa"]} · {SOC["mail"]} · llcfacile.com/apporteurs</p>'''
-    return page(body, "Dossier apporteur d'affaires LLC Facile")
+<ol class="steps"><li>Écrivez-nous sur WhatsApp au {wa} : « Je veux devenir apporteur d'affaires ».</li><li>Court échange pour faire connaissance et répondre à vos questions.</li><li>Signature de votre contrat d'apporteur : inscription gratuite, sans engagement de durée.</li><li>Formation offerte, puis réception de votre code, de vos accès et de votre première liste.</li></ol>
+<p class="note">Aucun frais d'inscription, aucun achat obligatoire. Contact : WhatsApp {wa} · {SOC["mail"]} · llcfacile.com/apporteurs</p>'''
+    return page(body, "Dossier apporteur d'affaires LLC Facile" + (" – Europe" if europe else ""))
 
 
 # ---------------------------------------------------------------- script d'appel Tunisie (générique)
@@ -725,6 +737,8 @@ def main():
         asyncio.run(rendre([(tunisie_html(), os.path.join(ROOT, "admin/documents/Script-appel-Tunisie.pdf"), False)])); return
     if doc == "dossier":
         asyncio.run(rendre([(dossier_html(), os.path.join(ROOT, "documents/dossier-apporteur-affaires-llc-facile.pdf"), False)])); return
+    if doc == "dossier-europe":
+        asyncio.run(rendre([(dossier_html(True), os.path.join(ROOT, "admin/documents/Dossier-apporteur-Europe-LLC-Facile.pdf"), False)])); return
     if len(args) < 2:
         print("Il manque la fiche JSON de l'apporteur."); sys.exit(1)
     f = json.load(open(args[1], encoding="utf-8"))
