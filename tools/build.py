@@ -162,7 +162,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=32">
+<link rel="stylesheet" href="/assets/site.css?v=33">
 {extra_head}
 </head>
 <body>
@@ -436,14 +436,59 @@ def swiss_band(lang):
     return f'<section class="swiss-band"><div class="wrap">{SWISS_FLAG}<div><h2>{e(w["t"])}</h2><p>{e(w["d"])}</p></div></div></section>\n'
 
 
+BROCHURE = "/documents/brochure-llc-facile-accompagnement.pdf"
+def acc6_section(lang):
+    """Avantages : les 6 mois d'accompagnement, Maroc / États-Unis, les questions (repris de la brochure PDF)."""
+    a = LANGS[lang]["acc6"]
+    note = f' <small>({e(a["dl_note"])})</small>' if a["dl_note"] else ""
+    dl = f'<a class="btn btn-gold" href="{BROCHURE}" download>{e(a["dl"])}{note}</a>'
+    bad = "".join(f"<li>{e(x)}</li>" for x in a["bad"])
+    good = "".join(f"<li>{e(x)}</li>" for x in a["good"])
+    rows = "".join(f'<div class="mx-row"><div class="mx-s">{e(s)}</div><div class="mx-ma"><span class="mx-l">{e(a["mx_h"][1])}</span>{e(m)}</div><div class="mx-us"><span class="mx-l">{e(a["mx_h"][2])}</span>{e(u)}</div></div>' for s, m, u in a["mx_rows"])
+    qs = "".join(f'<article class="a6-q"><h3><span>0{n}</span>{e(t)}</h3><ul>{"".join(f"<li>{e(x)}</li>" for x in l)}</ul></article>' for n, (t, l) in enumerate(a["qs"], 1))
+    steps = "".join(f'<article class="a6-step"><span>{n}</span><h3>{e(t)}</h3><p>{e(d)}</p></article>' for n, (t, d) in enumerate(a["steps"], 1))
+    tl = "".join(f'<div><b>{e(t)}</b><span>{e(d)}</span></div>' for t, d in a["tl"])
+    return f'''<section class="a6-why"><div class="wrap a6-why-grid">
+<div class="a6-why-txt"><span class="kicker">{e(a["k"])}</span><h2>{e(a["title"])}</h2><p class="lead">{e(a["lead"])}</p>
+<div class="a6-vs"><div class="a6-bad"><h3>{e(a["bad_t"])}</h3><ul>{bad}</ul></div><div class="a6-good"><h3>{e(a["good_t"])}</h3><ul>{good}</ul></div></div>
+<div class="a6-fine"><b>25 000 $</b><p><strong>{e(a["fine_t"])}</strong> {e(a["fine_d"])}</p></div>
+</div>
+<div class="a6-photo"><img src="/assets/img/llcfacile-equipe.webp?v=1" width="515" height="1528" loading="lazy" decoding="async" alt="{e(a["img_alt"])}"></div>
+</div>
+<div class="wrap"><div class="a6-goal"><strong>{e(a["goal_b"])}</strong> {e(a["goal_d"])}</div></div></section>
+<section class="band white"><div class="wrap">
+<div class="head"><span class="kicker">{e(a["mx_k"])}</span><h2>{e(a["mx_t"])}</h2><p class="lead">{e(a["mx_lead"])}</p></div>
+<div class="mx"><div class="mx-row mx-h"><div>{e(a["mx_h"][0])}</div><div>{e(a["mx_h"][1])}</div><div>{e(a["mx_h"][2])}</div></div>{rows}</div>
+<p class="note">{e(a["mx_note"])}</p>
+</div></section>
+<section class="band"><div class="wrap">
+<div class="head"><span class="kicker">{e(a["q_k"])}</span><h2>{e(a["q_t"])}</h2><p class="lead">{e(a["q_lead"])}</p></div>
+<div class="a6-qs">{qs}</div>
+<div class="a6-goal" style="margin-top:28px"><strong>{e(a["q_goal_b"])}</strong> {e(a["q_goal_d"])}</div>
+</div></section>
+<section class="a6-follow"><div class="wrap a6-follow-head">
+<div><span class="kicker">{e(a["s_k"])}</span><h2>{e(a["s_t"])}</h2><p class="lead">{e(a["s_lead"])}</p></div>
+<img src="/assets/img/llcfacile-portrait.webp?v=1" width="700" height="666" loading="lazy" decoding="async" alt="{e(a["img_alt"])}">
+</div></section>
+<section class="band white" style="padding-top:40px"><div class="wrap">
+<div class="a6-steps">{steps}</div>
+<div class="a6-tl">{tl}</div>
+<p class="note">{e(a["s_note"])}</p>
+<div class="a6-dl">{SWISS_FLAG}<div><h3>{e(a["dl_t"])}</h3><p>{e(a["dl_d"])}</p></div>{dl}</div>
+</div></section>'''
+
+
 def p_benefits(lang):
     t = LANGS[lang]
     b = t["benefits"]
-    body = page_head(b["k"], b["title"], b["lead"]) + f'''<section class="band"><div class="wrap">
+    a = t["acc6"]
+    note = f' <small>({e(a["dl_note"])})</small>' if a["dl_note"] else ""
+    body = page_head(b["k"], b["title"], b["lead"]) + swiss_band(lang) + f'''<section class="band"><div class="wrap">
+<p style="margin:0 0 28px"><a class="btn btn-gold" href="{BROCHURE}" download>{e(a["dl"])}{note}</a></p>
 {benefits_grid(lang)}
 <div class="card soft" style="margin-top:28px"><h2 style="font-size:26px">{e(b["what_t"])}</h2><p style="font-size:16px">{e(b["what_d"])}</p></div>
 <p class="note">{e(b["tax_note"])}</p>
-</div></section>{privacy_band(lang)}{cta_band(lang)}'''
+</div></section>{acc6_section(lang)}{privacy_band(lang)}{cta_band(lang)}'''
     return body, ""
 
 

@@ -520,3 +520,64 @@ input[type=file]{font:inherit;font-size:15px;padding:12px;border:1px dashed #B9B
 .nm-r .btn{background:#E9C46A;color:#0E1B2C;font-weight:800;width:100%;justify-content:center}.nm-r .nm-until{font-size:12.5px;color:#C9D2DE;margin:12px 0 0}
 .nm-choice{border-color:#D4A63A!important;background:#FFF8EA}.nm-mini{display:inline-block;background:#0E1B2C;color:#E9C46A;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;vertical-align:middle;margin-left:6px}
 @media(max-width:860px){.nm-box{grid-template-columns:1fr;padding:24px 20px}.nm-box .feat{grid-template-columns:1fr}}
+/* Avantages : 6 mois d'accompagnement (7 déc. 2026) */
+.a6-why{background:var(--navy);color:#fff;padding:clamp(48px,7vw,88px) 0 40px;overflow:hidden}
+.a6-why-grid{display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:end}
+.a6-why h2{color:#fff;font-size:clamp(30px,4vw,46px);line-height:1.1;margin:8px 0 14px}
+.a6-why .kicker{color:var(--gold)}
+.a6-why .lead{color:var(--soft);max-width:760px}
+.a6-photo{align-self:stretch;display:flex;align-items:flex-end;justify-content:center;position:relative}
+.a6-photo:before{content:"";position:absolute;width:290px;height:290px;border-radius:50%;border:1.5px solid rgba(212,166,58,.55);top:18%;left:50%;transform:translateX(-50%)}
+.a6-photo img{position:relative;width:100%;max-width:280px;height:auto}
+.a6-vs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+.a6-vs>div{border-radius:16px;padding:22px 24px}
+.a6-vs h3{margin:0 0 10px;font-size:19px}
+.a6-bad{background:#16263B}.a6-bad h3{color:#F2A89C}
+.a6-good{background:#fff;color:var(--ink)}.a6-good h3{color:var(--golddk)}
+.a6-vs ul{list-style:none;margin:0;padding:0;font-size:16px}
+.a6-vs li{padding:9px 0;padding-inline-start:26px;position:relative;border-top:1px dashed rgba(150,160,180,.35)}
+.a6-bad li{color:#DCE2EC}.a6-bad li:before{content:"✕";position:absolute;inset-inline-start:0;color:#F07A66;font-weight:800}
+.a6-good li:before{content:"✓";position:absolute;inset-inline-start:0;color:var(--gold);font-weight:800}
+.a6-fine{margin-top:22px;display:flex;gap:24px;align-items:center;border:1.5px solid rgba(212,166,58,.6);border-radius:16px;padding:20px 24px}
+.a6-fine b{flex:none;font-size:clamp(34px,4.4vw,52px);color:var(--gold);white-space:nowrap;line-height:1;direction:ltr}
+.a6-fine p{margin:0;color:var(--soft);font-size:16px}.a6-fine strong{color:#fff}
+.a6-goal{margin-top:28px;background:#FBF8EF;color:var(--muted);border-inline-start:5px solid var(--gold);border-radius:12px;padding:20px 24px;font-size:17px;line-height:1.55}
+.a6-goal strong{color:var(--ink)}
+.mx{border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:15.5px}
+.mx-row{display:grid;grid-template-columns:20% 34% 1fr;border-top:1px solid var(--line)}
+.mx-row>div{padding:14px 16px;line-height:1.45}
+.mx-row:first-child{border-top:0}
+.mx-h{background:var(--navy);color:#fff;font-weight:700;font-size:14px;letter-spacing:.03em}
+.mx-h>div:last-child{color:var(--gold);background:#13284A}
+.mx-s{font-weight:700;color:var(--ink);background:#FBF8EF}
+.mx-us{background:#FFFDF6}
+.mx-l{display:none}
+@media(max-width:760px){.mx-h{display:none}.mx-row{grid-template-columns:1fr}.mx-row>div{padding:10px 16px}.mx-s{padding-top:14px!important}.mx-l{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--golddk);margin-bottom:2px}.mx-row{border-top:2px solid var(--line)}}
+.a6-qs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.a6-q{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.a6-q h3{margin:0 0 10px;display:flex;align-items:center;gap:10px;font-size:20px;color:var(--ink)}
+.a6-q h3 span{background:var(--navy);color:var(--gold);font-size:13px;border-radius:7px;padding:3px 8px}
+.a6-q ul{list-style:none;margin:0;padding:0;color:var(--muted);font-size:15.5px}
+.a6-q li{padding:6px 0;padding-inline-start:20px;position:relative}
+.a6-q li:before{content:"?";position:absolute;inset-inline-start:0;color:var(--gold);font-weight:800}
+.a6-follow{background:var(--navy);color:#fff;overflow:hidden}
+.a6-follow-head{display:grid;grid-template-columns:1fr 420px;gap:30px;align-items:end}
+.a6-follow-head>div{padding:clamp(40px,6vw,72px) 0}
+.a6-follow h2{color:#fff;font-size:clamp(30px,4vw,46px);line-height:1.1;margin:8px 0 12px}
+.a6-follow .kicker{color:var(--gold)}.a6-follow .lead{color:var(--soft)}
+.a6-follow img{width:100%;height:auto;display:block}
+.a6-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.a6-step{background:#FBF8EF;border:1px solid #EFE7D3;border-radius:16px;padding:22px}
+.a6-step span{display:inline-flex;width:36px;height:36px;border-radius:9px;background:var(--navy);color:var(--gold);font-weight:800;align-items:center;justify-content:center}
+.a6-step h3{margin:12px 0 6px;font-size:19px}.a6-step p{margin:0;color:var(--muted);font-size:15.5px}
+.a6-tl{display:grid;grid-template-columns:1fr 1fr 2fr;gap:14px;margin-top:30px}
+.a6-tl div:before{content:"";display:block;height:5px;border-radius:3px;background:var(--gold);margin-bottom:10px}
+.a6-tl div:nth-child(3):before{background:var(--navy)}
+.a6-tl b{display:block;color:var(--ink);font-size:17px}.a6-tl span{color:var(--muted);font-size:15px}
+.a6-dl{margin-top:34px;display:flex;align-items:center;gap:22px;border:2px solid var(--gold);border-radius:18px;padding:22px 26px;background:#FBF8EF}
+.a6-dl svg{flex:none;width:56px;height:56px;border-radius:10px}
+.a6-dl h3{margin:0 0 4px;font-size:21px}.a6-dl p{margin:0;color:var(--muted)}
+.a6-dl>div{flex:1}
+.a6-dl .btn small{font-weight:500;opacity:.8}
+@media(max-width:900px){.a6-why-grid{grid-template-columns:1fr}.a6-photo{display:none}.a6-vs{grid-template-columns:1fr}.a6-qs,.a6-steps{grid-template-columns:1fr 1fr}.a6-follow-head{grid-template-columns:1fr}.a6-follow-head img{max-width:380px;margin:0 auto}.a6-follow-head>div{padding-bottom:0}}
+@media(max-width:620px){.a6-qs,.a6-steps,.a6-tl{grid-template-columns:1fr}.a6-dl{flex-direction:column;align-items:flex-start}.a6-fine{flex-direction:column;align-items:flex-start;gap:10px}}
