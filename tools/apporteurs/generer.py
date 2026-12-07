@@ -33,8 +33,11 @@ SOC = {
     "wa": "+212 6 63 28 51 19", "mail": "contact@llcfacile.com", "site": "llcfacile.com",
 }
 ESPACE = "llcfacile.com/espace-apporteur"
-BAREME_DEFAUT = {"ultimate": 1700, "ultimate_launch": 2600, "premium": 3800, "itin": 0}
-NOMS = {"basic": "Basic", "ultimate": "Ultimate", "ultimate_launch": "Ultimate Launch", "premium": "Premium", "itin": "Option ITIN"}
+BAREME_DEFAUT = {"ultimate": 1700, "ultimate_launch": 2600, "premium": 3800, "ultimate_nm": 1350, "itin": 0}
+NOMS = {"basic": "Basic", "ultimate": "Ultimate", "ultimate_launch": "Ultimate Launch", "premium": "Premium", "ultimate_nm": "Ultimate Nouveau-Mexique", "itin": "Option ITIN"}
+# Offre spéciale fin d'année (7 déc. 2026) : Ultimate au Nouveau-Mexique 399 € (≈ 4 310 DH), commission 1 350 DH, jusqu'au 31/12/2026.
+PROMO_NM = (399, 4310)
+PROMO_FIN = dt.date(2026, 12, 31)
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
 
@@ -171,6 +174,9 @@ def table_bareme(f):
     rows = "".join(
         f'<tr><td>{NOMS[k]}</td><td class="n">{PRICES[k][0]} € (≈ {dh(PRICES[k][1])})</td><td class="n"><b>{dh(b[k])}</b></td></tr>'
         for k in ("ultimate", "ultimate_launch", "premium"))
+    if dt.date.today() <= PROMO_FIN:
+        rows += (f'<tr style="background:#FBF3DC"><td><b>Ultimate Nouveau-Mexique</b><br><span class="muted">Offre spéciale fin d\'année, jusqu\'au 31/12/2026</span></td>'
+                 f'<td class="n">{PROMO_NM[0]} € (≈ {dh(PROMO_NM[1])})</td><td class="n"><b>{dh(b["ultimate_nm"])}</b></td></tr>')
     itin = (f'<tr><td>Option ITIN</td><td class="n">{ITIN[0]} € (≈ {dh(ITIN[1])})</td><td class="n"><b>{dh(b["itin"])}</b></td></tr>' if b["itin"]
             else f'<tr><td>Option ITIN</td><td class="n">{ITIN[0]} € (≈ {dh(ITIN[1])})</td><td class="n">pas de commission</td></tr>')
     return f'<table class="t"><thead><tr><th>Formule payée par le client</th><th class="n">Prix public</th><th class="n">Commission de l\'Apporteur</th></tr></thead><tbody>{rows}{itin}</tbody></table>'
@@ -506,15 +512,25 @@ def attestation_html(f):
 # ---------------------------------------------------------------- dossier de présentation (générique)
 def dossier_html():
     b = BAREME_DEFAUT
-    ex = [("Petit mois", (2, 0, 0)), ("Mois régulier", (3, 1, 1)), ("Très bon mois", (5, 2, 2))]
-    exr = "".join(f'<tr><td>{t}</td><td>{a + c + l} ({a} Ultimate, {c} Launch, {l} Premium)</td><td class="n"><b>≈ {dh(a * b["ultimate"] + c * b["ultimate_launch"] + l * b["premium"])}</b></td></tr>' for t, (a, c, l) in ex)
+    nm_on = dt.date.today() <= PROMO_FIN
+    # (Ultimate, Ultimate Nouveau-Mexique, Launch, Premium)
+    ex = [("Petit mois", (2, 2, 0, 0)), ("Mois régulier", (3, 3, 1, 1)), ("Très bon mois", (5, 5, 2, 2))] if nm_on else [("Petit mois", (2, 0, 0, 0)), ("Mois régulier", (3, 0, 1, 1)), ("Très bon mois", (5, 0, 2, 2))]
+    def det(a, n, c, l):
+        parts = [f"{a} Ultimate"] + ([f"{n} Nouveau-Mexique"] if n else []) + [f"{c} Launch", f"{l} Premium"]
+        return ", ".join(parts)
+    exr = "".join(f'<tr><td>{t}</td><td>{a + n + c + l} ({det(a, n, c, l)})</td><td class="n"><b>≈ {dh(a * b["ultimate"] + n * b["ultimate_nm"] + c * b["ultimate_launch"] + l * b["premium"])}</b></td></tr>' for t, (a, n, c, l) in ex)
+    nm_note = (f'<div class="card" style="border:2px solid #C9A24A;background:#FBF3DC;margin:3mm 0"><h3>🎄 Offre spéciale fin d\'année : un argument de plus au téléphone</h3>'
+               f'<p>Jusqu\'au 31 décembre 2026, la formule <b>Ultimate Nouveau-Mexique</b> est à <b>{PROMO_NM[0]} € (≈ {dh(PROMO_NM[1])})</b> au lieu de 499 €. Même contenu que l\'Ultimate, la société est créée au Nouveau-Mexique. '
+               f'Votre commission : <b>{dh(b["ultimate_nm"])}</b> par contrat payé. Un prix plus bas et une date limite : c\'est plus facile à conclure. '
+               f'Pour cette offre, envoyez au client votre lien : <b>llcfacile.com/commander?formule=ultimate_nm&amp;code=VOTRECODE</b>.</p></div>') if nm_on else ""
     body = head("Devenez apporteur<br>d'affaires LLC Facile", "Travaillez depuis chez vous, en indépendant · <b>la moitié du bénéfice de chaque contrat</b>", kick="LLC Facile · Partenariat") + f'''
-<div class="pre">LLC Facile aide les entrepreneurs marocains et francophones à créer leur société LLC aux États-Unis (Wyoming), 100 % en ligne et en français. Une LLC, c'est la SARL américaine : exactement comme une SARL, ça s'appelle juste LLC aux États-Unis. Une vraie société, tout à fait légale. Grâce à elle, ils peuvent demander Stripe et PayPal, ouvrir un compte bancaire américain et encaisser des clients du monde entier. Argument fort : au Wyoming, la LLC est anonyme, le nom du propriétaire n'apparaît pas dans le registre public. Et la société est domiciliée au Wyoming pendant 12 mois, c'est inclus : pas de domiciliation à payer en plus. Nous cherchons des apporteurs d'affaires indépendants qui téléphonent aux prospects depuis chez eux.</div>
+<div class="pre">LLC Facile aide les entrepreneurs marocains et francophones à créer leur société LLC aux États-Unis (Wyoming), 100 % en ligne et en français. Une LLC, c'est la SARL américaine : exactement comme une SARL, ça s'appelle juste LLC aux États-Unis. Une vraie société, tout à fait légale. Grâce à elle, ils ont un numéro de téléphone américain, 2 ou 3 comptes bancaires américains au choix (Mercury, Wise, Airwallex), Stripe et PayPal, pour encaisser des clients du monde entier, avec 6 mois d'accompagnement. Argument fort : au Wyoming, la LLC est anonyme, le nom du propriétaire n'apparaît pas dans le registre public. Et la société est domiciliée au Wyoming pendant 12 mois, c'est inclus : pas de domiciliation à payer en plus. Nous cherchons des apporteurs d'affaires indépendants qui téléphonent aux prospects depuis chez eux.</div>
 <div class="two"><div class="card"><h3>Votre rôle</h3><ul class="g"><li>Appeler les contacts de la liste que nous vous donnons : agences web, freelances, boutiques en ligne, petites entreprises.</li><li>Présenter l'offre avec le script fourni.</li><li>Inscrire le client <b>pendant l'appel</b> depuis votre espace apporteur : il reçoit son lien de paiement sur WhatsApp et par e-mail.</li><li>Suivre vos clients et vos commissions dans votre espace.</li></ul></div>
 <div class="card"><h3>Ce que nous fournissons</h3><ul class="g"><li>Les listes de contacts, une liste personnelle renouvelée régulièrement, et des contacts chauds venus de nos publicités.</li><li>Le script d'appel, les réponses aux questions et une formation offerte.</li><li>Votre code personnel, votre espace apporteur et votre lien client.</li><li>Tout le travail après la vente : création de la société, paiement sécurisé, suivi du client.</li></ul></div></div>
-<h2 style="font-size:15pt;margin:4mm 0 2mm">Combien vous gagnez</h2>
+{'<div class="pb"></div>' if nm_on else ""}<h2 style="font-size:15pt;margin:{"0" if nm_on else "4mm"} 0 2mm">Combien vous gagnez</h2>
 <p>Vous recevez la moitié du bénéfice de chaque contrat payé grâce à vous (prix payé par le client, moins les frais directs du dossier), sous forme d'un montant fixe par formule :</p>
 {table_bareme({})}
+{nm_note}
 <table class="t"><thead><tr><th>Exemples par mois</th><th>Contrats payés</th><th class="n">Votre gain</th></tr></thead><tbody>{exr}</tbody></table>
 <p class="note">Montants fixés dans votre contrat. Les gains dépendent du nombre de contrats payés ; ils ne sont pas garantis. Les premières semaines servent à prendre en main le script.</p>
 <div class="pb"></div>

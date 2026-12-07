@@ -699,6 +699,7 @@ def p_partners(lang):
     ]
     give_html = "".join(f'<article class="card">{icon(i)}<h3>{e(t)}</h3><p>{e(d)}</p></article>' for i, t, d in give)
     com = [("Ultimate", "5 390 DH", "≈ 1 700 DH"), ("Ultimate Launch", "7 590 DH", "≈ 2 600 DH"), ("Premium", "10 850 DH", "≈ 3 800 DH")]
+    nm_com = f'''<p class="hint" data-until="{PROMO_UNTIL}" style="margin-top:14px;background:#FFF8EA;border:2px solid #D4A63A;border-radius:14px;padding:14px 16px;color:#0E1B2C;font-size:15px">🎄 <b>Offre spéciale fin d'année</b> : jusqu'au 31 décembre 2026, la formule <b>Ultimate Nouveau-Mexique</b> est à {PROMO_NM[1]:,} DH ({PROMO_NM[0]} €) pour le client, et vous touchez <b>≈ 1 350 DH</b> par contrat payé.</p>'''.replace("4,310", "4 310")
     com_html = "".join(f'''<article class="plan{" hi" if n == "Ultimate" else ""}">
 <div class="top-l"><h3 style="font-size:22px">{e(n)}</h3></div>
 <p class="d">Prix payé par le client : {e(pr)}</p>
@@ -735,7 +736,7 @@ def p_partners(lang):
 <section class="band"><div class="wrap">
 <div class="head"><span class="kicker">Combien vous gagnez</span><h2>La moitié du bénéfice de chaque contrat</h2>
 <p class="lead">Votre commission est la moitié de ce qui reste du prix payé par le client, après les frais directs du dossier (État du Wyoming, agent enregistré, numéro américain, frais de paiement). Exemple : 5 contrats dans le mois, c'est environ 7 500 DH pour vous.</p></div>
-<div class="grid" style="align-items:stretch">{com_html}</div>
+<div class="grid" style="align-items:stretch">{com_html}</div>{nm_com}
 <p class="note">Montants estimés et arrondis (1 € = 11 DH), fixés précisément dans votre contrat d'apporteur. Les gains dépendent du nombre de contrats signés ; ils ne sont pas garantis. La commission est validée après le délai de rétractation de 14 jours du client, puis versée tous les 15 jours (virement ou Cash Plus), avec un relevé détaillé.</p>
 </div></section>
 <section class="band white"><div class="wrap">
