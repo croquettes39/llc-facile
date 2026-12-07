@@ -581,3 +581,9 @@ input[type=file]{font:inherit;font-size:15px;padding:12px;border:1px dashed #B9B
 .a6-dl .btn small{font-weight:500;opacity:.8}
 @media(max-width:900px){.a6-why-grid{grid-template-columns:1fr}.a6-photo{display:none}.a6-vs{grid-template-columns:1fr}.a6-qs,.a6-steps{grid-template-columns:1fr 1fr}.a6-follow-head{grid-template-columns:1fr}.a6-follow-head img{max-width:380px;margin:0 auto}.a6-follow-head>div{padding-bottom:0}}
 @media(max-width:620px){.a6-qs,.a6-steps,.a6-tl{grid-template-columns:1fr}.a6-dl{flex-direction:column;align-items:flex-start}.a6-fine{flex-direction:column;align-items:flex-start;gap:10px}}
+.a6-team{margin-bottom:44px}
+.a6-tms{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.a6-tm{background:var(--navy);color:#fff;border-radius:16px;padding:24px}
+.a6-tm .ico{width:34px;height:34px;color:var(--gold)}
+.a6-tm h3{margin:12px 0 6px;font-size:19px;color:#fff}.a6-tm p{margin:0;color:var(--soft);font-size:15.5px}
+@media(max-width:900px){.a6-tms{grid-template-columns:1fr 1fr}}@media(max-width:560px){.a6-tms{grid-template-columns:1fr}}

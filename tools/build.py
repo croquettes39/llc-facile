@@ -162,7 +162,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=33">
+<link rel="stylesheet" href="/assets/site.css?v=34">
 {extra_head}
 </head>
 <body>
@@ -448,6 +448,8 @@ def acc6_section(lang):
     qs = "".join(f'<article class="a6-q"><h3><span>0{n}</span>{e(t)}</h3><ul>{"".join(f"<li>{e(x)}</li>" for x in l)}</ul></article>' for n, (t, l) in enumerate(a["qs"], 1))
     steps = "".join(f'<article class="a6-step"><span>{n}</span><h3>{e(t)}</h3><p>{e(d)}</p></article>' for n, (t, d) in enumerate(a["steps"], 1))
     tl = "".join(f'<div><b>{e(t)}</b><span>{e(d)}</span></div>' for t, d in a["tl"])
+    tico = ["star", "doc", "card", "phone"]
+    team = "".join(f'<article class="a6-tm">{icon(tico[n] if tico[n] in ICONS else "doc")}<h3>{e(t)}</h3><p>{e(d)}</p></article>' for n, (t, d) in enumerate(a["team"]))
     return f'''<section class="a6-why"><div class="wrap a6-why-grid">
 <div class="a6-why-txt"><span class="kicker">{e(a["k"])}</span><h2>{e(a["title"])}</h2><p class="lead">{e(a["lead"])}</p>
 <div class="a6-vs"><div class="a6-bad"><h3>{e(a["bad_t"])}</h3><ul>{bad}</ul></div><div class="a6-good"><h3>{e(a["good_t"])}</h3><ul>{good}</ul></div></div>
@@ -471,6 +473,8 @@ def acc6_section(lang):
 <img src="/assets/img/llcfacile-portrait.webp?v=1" width="700" height="666" loading="lazy" decoding="async" alt="{e(a["img_alt"])}">
 </div></section>
 <section class="band white" style="padding-top:40px"><div class="wrap">
+<div class="a6-team"><div class="head"><span class="kicker">{e(a["team_k"])}</span><h2>{e(a["team_t"])}</h2><p class="lead">{e(a["team_lead"])}</p></div>
+<div class="a6-tms">{team}</div></div>
 <div class="a6-steps">{steps}</div>
 <div class="a6-tl">{tl}</div>
 <p class="note">{e(a["s_note"])}</p>
