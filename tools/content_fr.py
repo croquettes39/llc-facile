@@ -50,7 +50,7 @@ T = {
         "lead": "La structure préférée des entrepreneurs internationaux pour vendre en ligne dans le monde entier.",
         "items": [
             {"icon": "card", "t": "Stripe, PayPal et Payoneer", "d": "Encaissez par carte vos clients du monde entier et recevez vos paiements internationaux, même si Stripe n'est pas disponible dans votre pays."},
-            {"icon": "bank", "t": "Compte bancaire en dollars", "d": "Ouverture en ligne d'un compte professionnel US (Mercury, Wise Business, Airwallex…) pour recevoir en USD et en EUR."},
+            {"icon": "bank", "t": "2 ou 3 comptes bancaires en dollars", "d": "Ouverture de 2 ou 3 comptes bancaires professionnels US, au choix (Mercury, Wise, Airwallex), pour recevoir en USD et en EUR."},
             {"icon": "phone", "t": "Numéro de téléphone américain", "d": "Inclus dans toutes les formules : un numéro aux États-Unis pour votre société, pour être joignable comme une vraie entreprise américaine."},
             {"icon": "globe", "t": "Vendre partout dans le monde", "d": "Produits numériques, formations, abonnements ou e-commerce : une seule société pour vendre en Europe, aux USA et ailleurs."},
             {"icon": "shield", "t": "Responsabilité limitée", "d": "Votre patrimoine personnel est séparé de celui de la société : la LLC répond seule de ses dettes."},
@@ -70,7 +70,7 @@ T = {
             {"t": "Formulaire en 10 minutes", "d": "Nom de la société, activité, associés et pièce d'identité. Tout en français.", "more": "Vous choisissez jusqu'à trois noms : on vérifie leur disponibilité au registre du Wyoming."},
             {"t": "Dépôt auprès de l'État", "d": "On dépose vos statuts au Wyoming et on prépare votre operating agreement.", "more": "Votre agent enregistré (représentant légal sur place) est inclus la première année."},
             {"t": "Numéro EIN", "d": "On obtient votre numéro fiscal américain auprès de l'IRS, sans numéro de sécurité sociale.", "more": "L'EIN est indispensable pour ouvrir un compte bancaire et recevoir des paiements."},
-            {"t": "Banque et Stripe", "d": "On vous accompagne pour ouvrir un compte en ligne (Mercury, Wise Business, Airwallex…) et activer Stripe, PayPal et Payoneer.", "more": "Inclus dans les formules Ultimate et Ultimate Launch. L'acceptation finale dépend de chaque banque ou plateforme."},
+            {"t": "Banque et Stripe", "d": "Ouverture de 2 ou 3 comptes bancaires pro US au choix (Mercury, Wise, Airwallex), puis activation de Stripe, PayPal et Payoneer.", "more": "Inclus dans les formules Ultimate et Ultimate Launch. L'acceptation finale dépend de chaque banque ou plateforme."},
         ],
         "docs_t": "Documents à prévoir",
         "docs": ["Passeport en cours de validité (de préférence) ou carte d'identité", "Adresse personnelle complète", "E-mail et numéro WhatsApp", "Description de votre activité", "Nom et part de chaque associé, s'il y en a plusieurs"],
@@ -83,7 +83,7 @@ T = {
         "split_t": "Paiement en 2 fois possible", "split_m": "à la commande +", "split_e": "avant la livraison de la boutique : choisissez « En 2 fois » au moment de la commande.", "popular": "Recommandée", "was_t": "Valeur réelle", "save_t": "Vous économisez", "once": "paiement unique", "choose": "Choisir", "per_year": " / an",
         "plans": {
             "ultimate": {"name": "Ultimate", "desc": "La solution complète pour créer et faire grandir votre activité.",
-                         "features": ["Création de la LLC au Wyoming (frais d'État inclus)", "Domiciliation au Wyoming incluse 12 mois (adresse légale et agent enregistré)", "Numéro de téléphone américain inclus", "Numéro EIN (identification fiscale)", "Solutions de paiement (Stripe, PayPal, Payoneer…)", "Compte professionnel US (Mercury, Wise, Airwallex…)", "Accompagnement complet et suivi pendant 6 mois"]},
+                         "features": ["Création de la LLC au Wyoming (frais d'État inclus)", "Domiciliation au Wyoming incluse 12 mois (adresse légale et agent enregistré)", "Numéro de téléphone américain inclus", "Numéro EIN (identification fiscale)", "Solutions de paiement (Stripe, PayPal, Payoneer…)", "Ouverture de 2 ou 3 comptes bancaires pro US, au choix (Mercury, Wise, Airwallex)", "Accompagnement complet et suivi pendant 6 mois"]},
             "ultimate_launch": {"name": "Ultimate Launch", "desc": "Lancez votre boutique en ligne et commencez à vendre.",
                                 "features": ["Tous les services Ultimate", "Création de votre boutique en ligne ou de votre boutique Shopify, au choix", "Paiements par carte via Stripe et PayPal", "Lancement accompagné de votre boutique"]},
             "premium": {"name": "Premium", "desc": "L'offre complète : vous ne vous occupez de rien la 1re année.",
@@ -286,11 +286,11 @@ T["order"]["js"]["eur_card"] = 'débités par carte'
 T["paybadge"] = {"alt": 'Paiement sécurisé par Stripe : Visa, Mastercard, Maestro, American Express', "t": 'Paiement 100 % sécurisé par Stripe'}
 T["included"] = {"k": "Inclus dans toutes les formules", "t": "Tout ce qu'il faut pour travailler comme une vraie société américaine",
                  "phone_t": "Votre numéro de téléphone américain", "phone_d": "Inclus dès la formule Ultimate : un numéro aux États-Unis pour votre société, pour vos clients et vos partenaires.",
-                 "items": [("bank", "Compte professionnel US", "Mercury, Wise, Airwallex…"), ("card", "Encaissements", "Stripe, PayPal, Payoneer"), ("mail", "Domiciliation 12 mois", "Adresse légale au Wyoming"), ("doc", "Numéro EIN", "Délivré par l'IRS")],
-                 "note": "L'ouverture des comptes dépend de chaque banque ou plateforme."}
+                 "items": [("bank", "2 ou 3 comptes bancaires pro US", "Au choix : Mercury, Wise, Airwallex"), ("card", "Encaissements", "Stripe, PayPal, Payoneer"), ("mail", "Domiciliation 12 mois", "Adresse légale au Wyoming"), ("doc", "Numéro EIN", "Délivré par l'IRS")],
+                 "note": "L'ouverture des comptes reste soumise à l'acceptation de chaque banque ou plateforme."}
 T["promo_nm"] = {"tag": "Offre spéciale fin d'année", "name": "Ultimate Nouveau-Mexique",
                  "title": "Votre LLC au Nouveau-Mexique à 399 € au lieu de 499 €",
                  "lead": "Jusqu'au 31 décembre 2026 : la formule Ultimate, créée au Nouveau-Mexique, l'autre grand État des LLC anonymes. Même accompagnement, 100 € de moins.",
-                 "points": ["LLC anonyme au Nouveau-Mexique, frais d'État inclus", "Aucun rapport annuel à déposer auprès de l'État", "Numéro de téléphone américain inclus", "EIN, compte pro US, Stripe et PayPal : on vous accompagne", "Domiciliation 12 mois et suivi pendant 6 mois"],
+                 "points": ["LLC anonyme au Nouveau-Mexique, frais d'État inclus", "Aucun rapport annuel à déposer auprès de l'État", "Numéro de téléphone américain inclus", "EIN, 2 ou 3 comptes bancaires pro US au choix, Stripe et PayPal", "Domiciliation 12 mois et suivi pendant 6 mois"],
                  "cta": "J'en profite", "until": "Offre valable jusqu'au 31 décembre 2026 inclus, formule Ultimate uniquement. Vous préférez le Wyoming ? Nos formules habituelles restent disponibles.",
                  "desc": "Offre fin d'année : la formule Ultimate, au Nouveau-Mexique, jusqu'au 31/12."}

@@ -44,7 +44,7 @@ Déployé par Vercel à chaque push sur `main`. Pour toute modification, suivre 
 
 ## Numéro américain et outils de paiement (6 déc. 2026)
 - **Numéro de téléphone américain = argument mis en avant (demandé par Angélica)** : inclus dans toutes les formules. Présent sur : grand bandeau `included_band()` de l'accueil (sous `swiss_band()`, clé `included` des `tools/content_*.py`, carte dorée « Votre numéro de téléphone américain » + compte pro, encaissements, domiciliation, EIN ; styles `.inc-*` dans `assets/site.css`), coche du hero, avantage `phone` (icône `phone` dans `ICONS`), cartes des formules, brochures (coche + carte dorée page 1), scripts d'appel et Léa.
-- **Outils cités** : encaissements Stripe, PayPal, Payoneer ; comptes pro US Mercury, Wise, Airwallex (toujours « … » et sans garantie d'ouverture).
+- **Outils cités** : encaissements Stripe, PayPal, Payoneer. **Comptes bancaires (7 déc. 2026, demandé par Angélica)** : écrire « Ouverture de 2 ou 3 comptes bancaires pro US, au choix (Mercury, Wise, Airwallex) » (pas « aide pour ouvrir ») sur le site, les brochures, les scripts et Léa ; garder la petite mention « soumise à l'acceptation de chaque banque » (note du bandeau `included_band()`, CGV).
 
 ## Offre spéciale fin d'année Nouveau-Mexique (7 déc. 2026, jusqu'au 31/12/2026 inclus)
 - Formule `ultimate_nm` = Ultimate créée au **Nouveau-Mexique**, 399 € / 4 310 MAD / 385 CHF au lieu de 499 € (`PROMO_NM`, `PROMO_UNTIL` dans `tools/build.py` ; `PRIX` + `FIN_PROMO` dans `llcfacile-commande`, `PRIX` dans `llcfacile-stripe`). Contrainte `commandes_formule_check` élargie à `ultimate_nm`.

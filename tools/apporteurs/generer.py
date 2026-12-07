@@ -341,7 +341,7 @@ def kit_html(f):
     b = bareme(f)
     cal = "".join(f"<div>{fdate(x)}</div>" for x in echeances(f["date_debut"], 8)) if f.get("date_debut") else ""
     prix = "".join(f'<tr><td><b>{NOMS[k]}</b></td><td>{x}</td><td class="n">{PRICES[k][0]} €<br><span class="muted">≈ {dh(PRICES[k][1])}</span></td></tr>' for k, x in (
-        ("ultimate", "Création de la LLC au Wyoming (frais d'État inclus), <b>domiciliation au Wyoming incluse 12 mois</b>, <b>numéro de téléphone américain</b>, EIN, aide pour Stripe, PayPal et Payoneer, compte pro US (Mercury, Wise, Airwallex…), accompagnement complet."),
+        ("ultimate", "Création de la LLC au Wyoming (frais d'État inclus), <b>domiciliation au Wyoming incluse 12 mois</b>, <b>numéro de téléphone américain</b>, EIN, aide pour Stripe, PayPal et Payoneer, ouverture de 2 ou 3 comptes bancaires pro US au choix (Mercury, Wise, Airwallex), accompagnement complet."),
         ("ultimate_launch", "Tout Ultimate + boutique en ligne ou boutique Shopify au choix, paiements Stripe/PayPal branchés, lancement accompagné. <b>Notre formule recommandée</b> (paiement en 2 fois possible)."),
         ("premium", "Tout Ultimate Launch + comptabilité de la 1re année, déclaration Form 5472 de la 1re année, 1er rapport annuel du Wyoming et domiciliation de la 2e année. <b>L'offre complète : 999 € au lieu de 1 389 € (valeur réelle).</b>")))
     body = head(f"Kit de démarrage<br>{e(nom)}", f"Apporteur d'affaires LLC Facile · Code <b>{code}</b>", kick="LLC Facile · Document personnel et confidentiel") + f'''
@@ -559,7 +559,7 @@ def tunisie_html():
 
 <h2 style="font-size:15pt;margin:5mm 0 3mm">Les avantages à mettre en avant</h2>
 <div class="two">
-<div class="card"><h3>Encaisser le monde entier</h3><ul class="g"><li>Stripe, PayPal et Payoneer au nom de la société américaine</li><li>Paiement par carte de clients en France, en Europe, au Golfe, aux États-Unis</li><li>Compte bancaire américain (Mercury, Wise, Airwallex…) en dollars, et en euros selon la banque</li><li>Numéro de téléphone américain inclus</li></ul></div>
+<div class="card"><h3>Encaisser le monde entier</h3><ul class="g"><li>Stripe, PayPal et Payoneer au nom de la société américaine</li><li>Paiement par carte de clients en France, en Europe, au Golfe, aux États-Unis</li><li>2 ou 3 comptes bancaires américains au choix (Mercury, Wise, Airwallex), en dollars, et en euros selon la banque</li><li>Numéro de téléphone américain inclus</li></ul></div>
 <div class="card"><h3>Crédibilité et simplicité</h3><ul class="g"><li>Une vraie société américaine pour facturer des clients étrangers</li><li>Vendre sur Shopify, Amazon, Etsy, ou proposer ses services en ligne</li><li>100 % en ligne et en français, interlocuteur sur WhatsApp</li></ul></div></div>
 
 <h2 style="font-size:15pt;margin:3mm 0 2mm">Comment l'argent revient en Tunisie</h2>
@@ -616,7 +616,7 @@ def maroc_html():
 
 <h2 style="font-size:15pt;margin:5mm 0 3mm">Les avantages à mettre en avant</h2>
 <div class="two">
-<div class="card"><h3>Encaisser le monde entier</h3><ul class="g"><li>Stripe, PayPal et Payoneer au nom de la société américaine</li><li>Paiement par carte de clients en France, en Europe, au Golfe, aux États-Unis</li><li>Compte bancaire américain (Mercury, Wise, Airwallex…) en dollars</li><li>Numéro de téléphone américain inclus</li></ul></div>
+<div class="card"><h3>Encaisser le monde entier</h3><ul class="g"><li>Stripe, PayPal et Payoneer au nom de la société américaine</li><li>Paiement par carte de clients en France, en Europe, au Golfe, aux États-Unis</li><li>2 ou 3 comptes bancaires américains au choix (Mercury, Wise, Airwallex), en dollars</li><li>Numéro de téléphone américain inclus</li></ul></div>
 <div class="card"><h3>Anonyme, simple, crédible</h3><ul class="g"><li><b>LLC anonyme</b> : le nom du propriétaire n'est pas dans le registre public</li><li>Pas d'impôt d'État au Wyoming, frais annuels faibles</li><li>100 % en ligne et en français, interlocuteur sur WhatsApp</li></ul></div></div>
 
 <h2 style="font-size:15pt;margin:4mm 0 2mm">Questions fréquentes au Maroc</h2>
