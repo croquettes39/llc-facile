@@ -5,7 +5,7 @@
   const root = $('#ap');
   const API = root.dataset.endpoint;
   const KEY = 'llcf-apporteur';
-  const NOMS = { basic: 'Basic', ultimate: 'Ultimate', ultimate_launch: 'Ultimate Launch', premium: 'Premium' };
+  const NOMS = { basic: 'Basic', ultimate: 'Ultimate', ultimate_launch: 'Ultimate Launch', premium: 'Premium', ultimate_nm: 'Ultimate Nouveau-Mexique' };
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const dh = (n) => Number(n || 0).toLocaleString('fr-FR') + ' DH';
   const fdate = (d, long) => d ? new Date(d).toLocaleDateString('fr-FR', long ? { day: 'numeric', month: 'long', year: 'numeric' } : { day: '2-digit', month: 'short' }) : '';
@@ -127,7 +127,7 @@ ${relance ? `<div class="row"><button type="button" class="btn btn-line" data-re
     const box = $('#ap-com');
     const bar = data.apporteur.commissions || {};
     const bareme = `<div class="card soft" style="margin-bottom:20px"><h3 style="margin:0 0 8px">Votre barème (par contrat payé)</h3>
-<p class="hint" style="margin:0">Ultimate : <b>${dh(bar.ultimate)}</b> · Ultimate Launch : <b>${dh(bar.ultimate_launch)}</b> · Premium : <b>${dh(bar.premium ?? 3800)}</b>${bar.itin ? ` · Option ITIN : <b>${dh(bar.itin)}</b>` : ''}</p>
+<p class="hint" style="margin:0">Ultimate : <b>${dh(bar.ultimate)}</b> · Ultimate Launch : <b>${dh(bar.ultimate_launch)}</b> · Premium : <b>${dh(bar.premium ?? 3800)}</b> · Ultimate Nouveau-Mexique (offre jusqu'au 31/12) : <b>${dh(bar.ultimate_nm ?? 1350)}</b>${bar.itin ? ` · Option ITIN : <b>${dh(bar.itin)}</b>` : ''}</p>
 <p class="hint" style="margin:8px 0 0">Versement tous les 15 jours à partir du début de votre contrat, une fois passé le délai de rétractation de 14 jours du client. Prochaines dates : ${data.prochaines_dates.map(d => fdate(d, true)).join(' · ')}.</p></div>`;
     if (!data.commissions.length) { box.innerHTML = bareme + '<p class="hint">Vos commissions apparaîtront ici dès qu’un de vos clients aura payé.</p>'; return; }
     const st = (c) => c.statut === 'payee' ? `<span class="ap-tag t-ok">Payée le ${fdate(c.payee_le, true)}</span>`

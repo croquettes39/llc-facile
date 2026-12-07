@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=31">
+<link rel="stylesheet" href="/assets/site.css?v=32">
 <meta name="robots" content="index, follow">
 </head>
 <body>
@@ -55,7 +55,8 @@
 
 <fieldset><legend>1. Votre formule</legend>
 <div class="toolbar" style="margin:0;align-items:center"><span class="hint">Payer en :</span><div class="cur" role="group" aria-label="Devise"><button type="button" data-cur="EUR" aria-pressed="true">EUR €</button><button type="button" data-cur="MAD" aria-pressed="false">MAD</button><button type="button" data-cur="CHF" aria-pressed="false">CHF</button></div></div>
-<div class="choices"><label class="choice"><input type="radio" name="formule" value="ultimate" data-eur="499" data-mad="5390" data-chf="479" data-itin='{"EUR":249,"MAD":2690,"CHF":239}' checked required>
+<div class="choices"><label class="choice nm-choice" data-until="2026-12-31"><input type="radio" name="formule" value="ultimate_nm" data-eur="399" data-mad="4310" data-chf="385" data-itin='{"EUR":249,"MAD":2690,"CHF":239}' required>
+<span><b>Ultimate Nouveau-Mexique <small class="nm-mini">Offre spéciale fin d&#x27;année</small></b><span class="price" data-eur="399 €" data-mad="4 310 MAD" data-chf="385 CHF">399 €</span> <del style="opacity:.6;font-size:.9em"><span class="price" data-eur="499 €" data-mad="5 390 MAD" data-chf="479 CHF">499 €</span></del><em>Offre fin d&#x27;année : la formule Ultimate, au Nouveau-Mexique, jusqu&#x27;au 31/12.</em></span></label><label class="choice"><input type="radio" name="formule" value="ultimate" data-eur="499" data-mad="5390" data-chf="479" data-itin='{"EUR":249,"MAD":2690,"CHF":239}' checked required>
 <span><b>Ultimate</b><span class="price" data-eur="499 €" data-mad="5 390 MAD" data-chf="479 CHF">499 €</span><em>La solution complète pour créer et faire grandir votre activité.</em></span></label><label class="choice"><input type="radio" name="formule" value="ultimate_launch" data-eur="699" data-mad="7590" data-chf="669" data-itin='{"EUR":249,"MAD":2690,"CHF":239}' required>
 <span><b>Ultimate Launch</b><span class="price" data-eur="699 €" data-mad="7 590 MAD" data-chf="669 CHF">699 €</span><em>Lancez votre boutique en ligne et commencez à vendre.</em></span></label><label class="choice"><input type="radio" name="formule" value="premium" data-eur="999" data-mad="10850" data-chf="959" data-itin='{"EUR":249,"MAD":2690,"CHF":239}' required>
 <span><b>Premium</b><span class="price" data-eur="999 €" data-mad="10 850 MAD" data-chf="959 CHF">999 €</span> <del style="opacity:.6;font-size:.9em"><span class="price" data-eur="1 389 €" data-mad="15 080 MAD" data-chf="1 328 CHF">1 389 €</span></del><em>L&#x27;offre complète : vous ne vous occupez de rien la 1re année.</em></span></label></div>
@@ -175,7 +176,7 @@
 <p class="chat-note">Assistante automatique : réponses indicatives, sans conseil fiscal ni juridique. Pour tout le reste : WhatsApp.</p>
 </section>
 <script type="application/json" id="chat-i18n">{"hello": "Bonjour, je suis Léa, l'assistante de LLC Facile. Posez-moi vos questions sur la création de votre LLC aux États-Unis.", "placeholder": "Écrivez votre question…", "listening": "Je vous écoute…", "thinking": "Léa écrit…", "fallback": "Je n'ai pas la réponse exacte. Écrivez-nous sur WhatsApp au +212 6 63 28 51 19, on vous répond rapidement.", "voice_on": "Activer la voix", "voice_off": "Couper la voix", "speech": "fr-FR", "wa_ma": "212663285119", "wa_fr": "33780803130", "endpoint": "https://gbdjiczesmhhsrqhvrgj.supabase.co/functions/v1/llcfacile-contact", "lang": "fr"}</script>
-<script src="/assets/lea.js?v=17" defer></script>
-<script src="/assets/site.js?v=13" defer></script>
+<script src="/assets/lea.js?v=18" defer></script>
+<script src="/assets/site.js?v=14" defer></script>
 </body>
 </html>

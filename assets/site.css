@@ -509,3 +509,14 @@ input[type=file]{font:inherit;font-size:15px;padding:12px;border:1px dashed #B9B
 .inc-note{margin:16px 0 0;font-size:13px;color:#9FB0C4}
 @media(max-width:900px){.inc-grid{grid-template-columns:1fr}}@media(max-width:520px){.inc-list{grid-template-columns:1fr}}
 [dir=rtl] .inc-phone,[dir=rtl] .inc-list li{text-align:right}
+/* offre spéciale fin d'année Nouveau-Mexique — 7 déc. 2026 */
+.nm-band{padding:34px 0;background:linear-gradient(180deg,#FFF8EA,#fff)}.nm-band.nm-compact{padding:30px 0 0;background:none}
+.nm-box{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;align-items:center;background:linear-gradient(135deg,#D4A63A,#E9C46A 55%,#D4A63A);color:#0E1B2C;border-radius:24px;padding:30px 32px;box-shadow:0 14px 34px rgba(212,166,58,.35);position:relative;overflow:hidden}
+.nm-tag{display:inline-block;background:#0E1B2C;color:#E9C46A;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.nm-box h2{margin:12px 0 8px;font-size:clamp(24px,3vw,36px);line-height:1.15;color:#0E1B2C}.nm-box p{margin:0 0 10px;font-size:16px;line-height:1.5}
+.nm-box .feat{margin:6px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}.nm-box .feat li{font-size:15px}
+.nm-r{background:#0E1B2C;color:#fff;border-radius:20px;padding:24px;text-align:center}
+.nm-price del{display:block;opacity:.65;font-size:18px}.nm-price b{display:block;font-size:clamp(40px,5vw,56px);line-height:1.05;color:#E9C46A;margin:4px 0 14px}
+.nm-r .btn{background:#E9C46A;color:#0E1B2C;font-weight:800;width:100%;justify-content:center}.nm-r .nm-until{font-size:12.5px;color:#C9D2DE;margin:12px 0 0}
+.nm-choice{border-color:#D4A63A!important;background:#FFF8EA}.nm-mini{display:inline-block;background:#0E1B2C;color:#E9C46A;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;vertical-align:middle;margin-left:6px}
+@media(max-width:860px){.nm-box{grid-template-columns:1fr;padding:24px 20px}.nm-box .feat{grid-template-columns:1fr}}

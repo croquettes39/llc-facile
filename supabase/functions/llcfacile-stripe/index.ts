@@ -8,13 +8,15 @@ import postgres from "npm:postgres@3.4.5";
 import nodemailer from "npm:nodemailer@6.9.16";
 
 const sql = postgres(Deno.env.get("SUPABASE_DB_URL")!, { max: 1, prepare: false });
-const PRIX: Record<string, number> = { basic: 29900, ultimate: 49900, ultimate_launch: 69900, premium: 99900 };
+const PRIX: Record<string, number> = { basic: 29900, ultimate: 49900, ultimate_launch: 69900, premium: 99900, ultimate_nm: 39900 };
+// Barème par défaut si l'apporteur n'a pas encore de montant pour une formule (ex. offre Nouveau-Mexique ajoutée le 7 déc. 2026)
+const COM_DEFAUT: Record<string, number> = { ultimate: 1700, ultimate_launch: 2600, premium: 3800, ultimate_nm: 1350, itin: 0 };
 const ITIN = 24900;
 // Paiement en 2 fois (5 déc. 2026) : acompte à la commande, solde envoyé depuis l'admin (lien + client_reference_id)
 const ACOMPTE: Record<string, number> = { ultimate_launch: 35000, premium: 50000 };
 const SOLDE: Record<string, number> = { ultimate_launch: 34900, premium: 49900 };
 type Kind = "formule" | "itin" | "acompte" | "solde";
-const NOMS: Record<string, string> = { basic: "Basic", ultimate: "Ultimate", ultimate_launch: "Ultimate Launch", premium: "Premium" };
+const NOMS: Record<string, string> = { basic: "Basic", ultimate: "Ultimate", ultimate_launch: "Ultimate Launch", premium: "Premium", ultimate_nm: "Ultimate Nouveau-Mexique" };
 const GUIDE_URL = "https://llcfacile.com/documents/guide-client-llc-facile.pdf";
 const FROM = Deno.env.get("SMTP_USER") ?? "contact@llcfacile.com";
 const NOTIFY = Deno.env.get("NOTIFY_EMAIL") ?? "contact@llcfacile.com";
@@ -181,7 +183,8 @@ Deno.serve(async (req) => {
     try {
       [ap] = await sql`select * from llcfacile.apporteurs where id = ${c.apporteur_id}`;
       if (ap && kind !== "acompte") {
-        const dh = Number(ap.commissions?.[kind === "itin" ? "itin" : c.formule] ?? 0);
+        const ck = kind === "itin" ? "itin" : c.formule;
+        const dh = Number(ap.commissions?.[ck] ?? COM_DEFAUT[ck] ?? 0);
         const typ = kind === "itin" ? "itin" : "formule";
         await sql`insert into llcfacile.commissions (apporteur_id, reference, type, montant_dh, client_paye_le, echeance)
           values (${ap.id}, ${ref}, ${typ}, ${dh}, now(), llcfacile.prochaine_echeance(${ap.date_debut}::date, now()))
@@ -193,6 +196,7 @@ Deno.serve(async (req) => {
   const montant = `${(amount / 100).toLocaleString("fr-FR", { minimumFractionDigits: 2 })} ${String(s.currency ?? "eur").toUpperCase()}`;
   const soldeTxt = SOLDE[c.formule] ? `${(SOLDE[c.formule] / 100).toLocaleString("fr-FR")} €` : "";
   const t = texts2(c.langue, kind, c.prenom, ref, NOMS[c.formule] ?? c.formule, montant, soldeTxt);
+  if (c.formule === "ultimate_nm") t.next = t.next.map((x) => x.replace("Wyoming", "New Mexico").replace("au New Mexico", "au Nouveau-Mexique").replace("فوايومينغ", "فنيو مكسيكو"));
   const withGuide = kind === "formule" || kind === "acompte";
   const label = kind === "itin" ? "Option ITIN" : kind === "acompte" ? `Acompte ${NOMS[c.formule]} (solde de ${soldeTxt} à envoyer depuis l'admin avant la livraison)` : kind === "solde" ? `Solde ${NOMS[c.formule]} – formule entièrement payée` : `Formule ${NOMS[c.formule]}`;
   let jeton = c.jeton_client as string | null;

@@ -8,7 +8,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fdate = (d, time) => d ? new Date(d).toLocaleString('fr-FR', time ? { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' } : { day: '2-digit', month: 'short', year: 'numeric' }) : '';
-  const NOMS = { basic: 'Basic', ultimate: 'Ultimate', ultimate_launch: 'Ultimate Launch', premium: 'Premium' };
+  const NOMS = { basic: 'Basic', ultimate: 'Ultimate', ultimate_launch: 'Ultimate Launch', premium: 'Premium', ultimate_nm: 'Ultimate Nouveau-Mexique' };
   const ACTIV = { ecommerce: 'E-commerce / dropshipping', digital: 'Produits numériques / formations', services: 'Services / freelance / coaching', saas: 'Logiciel / SaaS / applications', agence: 'Marketing / agence', 'import-export': 'Import-export / négoce', autre: 'Autre' };
   const STATUTS = { nouvelle: 'Non payé', acompte: 'Acompte payé – solde à venir', payee: 'Payé – à démarrer', en_cours: 'En cours', terminee: 'Terminé', annulee: 'Annulé' };
 
@@ -51,7 +51,7 @@
     { phase: 'Fin', cle: 'livraison', f: 'bulp', t: 'Dossier complet remis au client', d: 'Envoyer tous les documents, passer le statut à « Terminé ».', wa: 'livre' },
     { phase: 'Fin', cle: 'maintenance', f: 'bul', t: 'Rappel de maintenance programmé', d: 'Noter dans ton agenda un rappel 11 mois après la date de création (lien de maintenance 290 €).', wa: 'maintenance' },
   ];
-  const stepsFor = (c) => STEPS.filter(s => s.f.includes({ basic: 'b', ultimate: 'u', ultimate_launch: 'l', premium: 'p' }[c.formule]) && (!s.itin || c.option_itin));
+  const stepsFor = (c) => STEPS.filter(s => s.f.includes({ basic: 'b', ultimate: 'u', ultimate_launch: 'l', premium: 'p', ultimate_nm: 'u' }[c.formule]) && (!s.itin || c.option_itin));
 
   // ---------------- Messages WhatsApp pré-écrits ----------------
   const WA = {

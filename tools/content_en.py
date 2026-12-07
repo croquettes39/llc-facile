@@ -217,3 +217,9 @@ T["included"] = {"k": "Included in every package", "t": "Everything you need to 
                  "phone_t": "Your US phone number", "phone_d": "Included from the Ultimate package: a US number for your company, for your customers and partners.",
                  "items": [("bank", "US business account", "Mercury, Wise, Airwallex…"), ("card", "Get paid", "Stripe, PayPal, Payoneer"), ("mail", "12-month registered address", "Legal address in Wyoming"), ("doc", "EIN", "Issued by the IRS")],
                  "note": "Account approval depends on each bank or platform."}
+T["promo_nm"] = {"tag": "Special year-end offer", "name": "Ultimate New Mexico",
+                 "title": "Your LLC in New Mexico for €399 instead of €499",
+                 "lead": "Until 31 December 2026: the Ultimate package, formed in New Mexico, the other leading state for anonymous LLCs. Same support, €100 less.",
+                 "points": ["Anonymous LLC in New Mexico, state fees included", "No annual report to file with the state", "US phone number included", "EIN, US business account, Stripe and PayPal: we guide you", "12-month registered address and 6 months of support"],
+                 "cta": "Claim the offer", "until": "Offer valid until 31 December 2026 inclusive, Ultimate package only. Prefer Wyoming? Our usual packages remain available.",
+                 "desc": "Year-end offer: the Ultimate package in New Mexico, until 31/12."}

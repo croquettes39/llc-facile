@@ -40,7 +40,11 @@ PRICES = {"ultimate": (499, 5390, 479), "ultimate_launch": (699, 7590, 669), "pr
 # Anciennes formules (dossiers déjà enregistrés, plus proposées) : basic = Basic 299 €, retirée le 4 déc. 2026
 # Valeur si achetée séparément : Premium = Ultimate Launch (699) + maintenance et comptabilité (690)
 PLAN_VALUE = {"premium": tuple(a + b for a, b in zip((699, 7590, 669), (690, 7490, 659)))}
-PLAN_NAMES = {"basic": "Basic", "ultimate": "Ultimate", "ultimate_launch": "Ultimate Launch", "premium": "Premium"}
+PLAN_NAMES = {"basic": "Basic", "ultimate": "Ultimate", "ultimate_launch": "Ultimate Launch", "premium": "Premium", "ultimate_nm": "Ultimate Nouveau-Mexique"}
+# Offre spéciale fin d'année (7 déc. 2026) : Ultimate créée au Nouveau-Mexique, 399 € au lieu de 499 €, jusqu'au 31/12/2026.
+# Mêmes montants dans llcfacile-commande / -apporteur / -stripe. Masquée côté navigateur après la date (data-until) et refusée par le serveur.
+PROMO_NM = (399, 4310, 385)
+PROMO_UNTIL = "2026-12-31"
 ITIN = (249, 2690, 239)
 # Paiement en 2 fois (sur demande, par WhatsApp) : (1re partie à la commande, solde avant la livraison de la boutique) — décidé le 5 déc. 2026
 SPLIT = {"ultimate_launch": ((350, 3800, 335), (349, 3790, 334)), "premium": ((500, 5430, 480), (499, 5420, 479))}
@@ -158,7 +162,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=31">
+<link rel="stylesheet" href="/assets/site.css?v=32">
 {extra_head}
 </head>
 <body>
@@ -193,8 +197,8 @@ def layout(lang, key, title, desc, body, extra_head=""):
 </div>
 </footer>
 {chat_widget(lang)}
-<script src="/assets/lea.js?v=17" defer></script>
-<script src="/assets/site.js?v=13" defer></script>
+<script src="/assets/lea.js?v=18" defer></script>
+<script src="/assets/site.js?v=14" defer></script>
 </body>
 </html>
 '''
@@ -261,6 +265,19 @@ def split(k, lang):
     p = LANGS[lang]["pricing"]
     a, b = SPLIT[k]
     return f'<div class="split"><b>{e(p["split_t"])}</b>{money(*a, lang)} {e(p["split_m"])} {money(*b, lang)} {e(p["split_e"])}</div>'
+
+
+def promo_band(lang, compact=False):
+    w = LANGS[lang]["promo_nm"]
+    pts = "".join(f'<li>{CHECK.format(c="#0E1B2C")}<span>{e(x)}</span></li>' for x in w["points"])
+    eur, mad, chf = PROMO_NM
+    old = money(*PRICES["ultimate"], lang)
+    return f'''<section class="nm-band{" nm-compact" if compact else ""}" data-until="{PROMO_UNTIL}"><div class="wrap"><div class="nm-box">
+<div class="nm-l"><span class="nm-tag">{e(w["tag"])}</span><h2>{e(w["title"])}</h2><p>{e(w["lead"])}</p><ul class="feat">{pts}</ul></div>
+<div class="nm-r"><div class="nm-price"><del>{old}</del><b>{money(eur, mad, chf, lang)}</b></div>
+<a class="btn" href="{href(lang, "order")}?formule=ultimate_nm">{e(w["cta"])} {ARROW}</a><p class="nm-until">{e(w["until"])}</p></div>
+</div></div></section>
+'''
 
 
 def plans(lang, dark=True):
@@ -375,7 +392,7 @@ def p_home(lang):
 </div>
 <div class="pic"><img src="/hero.jpg?v=2" width="1200" height="800" fetchpriority="high" alt="{e(h["img_alt"])}"></div>
 </div></section>
-{swiss_band(lang)}{included_band(lang)}{privacy_band(lang)}
+{promo_band(lang)}{swiss_band(lang)}{included_band(lang)}{privacy_band(lang)}
 <section class="band white" style="border-top:0"><div class="wrap">
 <div class="head"><span class="kicker">{e(h["who_k"])}</span><h2>{e(h["who_t"])}</h2></div>
 <div class="grid grid-2">{who}</div>
@@ -452,7 +469,7 @@ def p_pricing(lang):
 <div class="toolbar"><div class="head" style="margin:0"><span class="kicker">{e(p["k"])}</span><h1>{e(p["title"])}</h1><p class="lead">{e(p["lead"])}</p></div>{cur_toggle(lang)}</div>
 {plans(lang)}
 </div></section>
-{privacy_band(lang)}
+{promo_band(lang, compact=True)}{privacy_band(lang)}
 <section class="band" style="padding-top:36px;padding-bottom:0"><div class="wrap"><div class="card soft"><h2 style="font-size:24px">{e(p["excluded_t"])}</h2><ul>{excl}</ul></div></div></section>
 {cta_band(lang).replace('<section class="band">', '<section class="band" style="padding-top:28px">', 1)}'''
     ld = {"@context": "https://schema.org", "@type": "Service", "name": p["title"], "serviceType": "Création de LLC au Wyoming",
@@ -491,7 +508,9 @@ def p_order(lang):
         ops = f'<option value="">{e(o["select"])}</option>' + "".join(f'<option value="{e(v)}">{e(l)}</option>' for v, l in options)
         return f'<div class="f"><label for="{name}">{e(label)}{r}</label><select id="{name}" name="{name}"{" required" if req else ""}>{ops}</select></div>'
 
-    choices = ""
+    w_nm = LANGS[lang]["promo_nm"]
+    choices = f'''<label class="choice nm-choice" data-until="{PROMO_UNTIL}"><input type="radio" name="formule" value="ultimate_nm" data-eur="{PROMO_NM[0]}" data-mad="{PROMO_NM[1]}" data-chf="{PROMO_NM[2]}" data-itin='{{"EUR":{ITIN[0]},"MAD":{ITIN[1]},"CHF":{ITIN[2]}}}' required>
+<span><b>{e(w_nm["name"])} <small class="nm-mini">{e(w_nm["tag"])}</small></b>{money(*PROMO_NM, lang)} <del style="opacity:.6;font-size:.9em">{money(*PRICES["ultimate"], lang)}</del><em>{e(w_nm["desc"])}</em></span></label>'''
     for k in PRICES:
         eur, mad, chf = PRICES[k]
         choices += f'''<label class="choice"><input type="radio" name="formule" value="{k}" data-eur="{eur}" data-mad="{mad}" data-chf="{chf}" data-itin='{{"EUR":{ITIN[0]},"MAD":{ITIN[1]},"CHF":{ITIN[2]}}}'{" checked" if k == "ultimate" else ""} required>

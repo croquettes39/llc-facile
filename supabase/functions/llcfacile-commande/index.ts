@@ -6,7 +6,9 @@ import postgres from "npm:postgres@3.4.5";
 const ORIGINS = ["https://llcfacile.com", "https://www.llcfacile.com", "https://llc-facile.vercel.app"];
 // [EUR, MAD, CHF] — MAD et CHF : montants indicatifs (le paiement Stripe se fait en euros)
 // Basic (299 €) retirée le 4 déc. 2026 : plus proposée.
-const PRIX = { ultimate: [499, 5390, 479], ultimate_launch: [699, 7590, 669], premium: [999, 10850, 959] } as const;
+const PRIX = { ultimate: [499, 5390, 479], ultimate_launch: [699, 7590, 669], premium: [999, 10850, 959], ultimate_nm: [399, 4310, 385] } as const;
+// Offre spéciale fin d'année (7 déc. 2026) : Ultimate au Nouveau-Mexique, jusqu'au 31/12/2026 inclus (heure du Maroc).
+const FIN_PROMO: Record<string, number> = { ultimate_nm: Date.parse("2027-01-01T00:00:00+01:00") };
 const ITIN = [249, 2690, 239];
 // Liens de paiement Stripe (Payment Links). Un secret STRIPE_LINK_<FORMULE>[_ITIN] peut les remplacer.
 // L'option ITIN se paie avec un second lien, à part.
@@ -49,6 +51,7 @@ Deno.serve(async (req) => {
 
   const formule = txt(f.get("formule")) as keyof typeof PRIX;
   if (!(formule in PRIX)) return json({ error: "formule" }, 400);
+  if (FIN_PROMO[formule] && Date.now() >= FIN_PROMO[formule]) return json({ error: "formule" }, 400);
   const dv = txt(f.get("devise"));
   const devise = dv === "MAD" || dv === "CHF" ? dv : "EUR";
   const itin = txt(f.get("option_itin")) === "1";

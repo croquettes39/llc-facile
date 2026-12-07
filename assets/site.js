@@ -66,6 +66,11 @@
     }
   }
 
+  // Offres limitées dans le temps (data-until="AAAA-MM-JJ", dernier jour inclus) : retirées après la date
+  document.querySelectorAll('[data-until]').forEach(el => {
+    if (new Date() > new Date(el.dataset.until + 'T23:59:59')) el.remove();
+  });
+
   if (form) {
     const qp = new URLSearchParams(location.search).get('formule');
     const pre = qp && $(`[name=formule][value="${CSS.escape(qp)}"]`, form);
