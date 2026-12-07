@@ -232,10 +232,9 @@ def menu_html(lang, key):
                 f'<div class="dd-p" id="dd-{gid}">{inner}</div></div>')
 
     offers = link("pricing", t["nav"]["plans"]) + f'<span class="dd-h">{e(t["nav"]["countries"])}</span>' + "".join(link(k, country_name(lang, k)) for k in COUNTRIES)
-    info_keys = MENU_INFO + (["partners"] if lang == "fr" else [])
-    info = "".join(link(k) for k in info_keys)
+    info = "".join(link(k) for k in MENU_INFO)
     return (link("benefits") + group("offres", t["nav"]["offers"], ["pricing"] + COUNTRIES, offers)
-            + group("infos", t["nav"]["info"], info_keys, info))
+            + group("infos", t["nav"]["info"], MENU_INFO, info) + (link("partners") if lang == "fr" else ""))
 
 
 def breadcrumb_ld(lang, key, title):
