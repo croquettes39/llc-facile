@@ -14,20 +14,26 @@ from content_ar import T as AR  # noqa: E402
 from content_en import T as EN  # noqa: E402
 
 SITE = "https://llcfacile.com"
+HREFLANG = {"fr": "fr", "ar": "ar-MA", "en": "en"}  # darija = arabe du Maroc
 LANGS = {"fr": FR, "ar": AR, "en": EN}
 PREFIX = {"fr": "", "ar": "/ar", "en": "/en"}
 # clé de page -> chemin (sans préfixe de langue)
 SLUGS = {
-    "fr": {"home": "/", "c_fr": "/creer-llc-depuis-la-france", "c_be": "/creer-llc-depuis-la-belgique", "c_ch": "/creer-llc-depuis-la-suisse", "c_ma": "/creer-llc-depuis-le-maroc", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "partners": "/apporteurs", "partner_space": "/espace-apporteur", "finalize": "/finaliser", "services": "/paiements", "apply": "/devenir-apporteur", "paid": "/paiement-confirme", "track": "/suivi"},
+    "fr": {"home": "/", "c_fr": "/creer-llc-depuis-la-france", "c_tn": "/creer-llc-depuis-la-tunisie", "notfound": "/404", "c_be": "/creer-llc-depuis-la-belgique", "c_ch": "/creer-llc-depuis-la-suisse", "c_ma": "/creer-llc-depuis-le-maroc", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "partners": "/apporteurs", "partner_space": "/espace-apporteur", "finalize": "/finaliser", "services": "/paiements", "apply": "/devenir-apporteur", "paid": "/paiement-confirme", "track": "/suivi"},
     "ar": {"home": "/", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "finalize": "/finaliser", "services": "/paiements", "paid": "/paiement-confirme", "track": "/suivi"},
     "en": {"home": "/", "benefits": "/benefits", "how": "/how-it-works", "pricing": "/pricing", "faq": "/faq", "order": "/order", "contact": "/contact", "finalize": "/finalize", "services": "/payments", "paid": "/payment-confirmed", "track": "/tracking"},
 }
 NAV = ["benefits", "how", "pricing", "faq", "contact"]
 # pages qui n'existent qu'en français (pas de version darija / anglaise)
-COUNTRIES = ["c_fr", "c_be", "c_ch", "c_ma"]
-FR_ONLY = {"partners", "partner_space", "apply"} | set(COUNTRIES)
+COUNTRIES = ["c_ma", "c_tn", "c_fr", "c_be", "c_ch"]
+# noms des pays dans le menu (les pages pays sont en français)
+COUNTRY_NAMES = {"en": {"c_ma": "Morocco", "c_tn": "Tunisia", "c_fr": "France", "c_be": "Belgium", "c_ch": "Switzerland"},
+                 "ar": {"c_ma": "المغرب", "c_tn": "تونس", "c_fr": "فرنسا", "c_be": "بلجيكا", "c_ch": "سويسرا"}}
+# menu : groupes déroulants
+MENU_INFO = ["how", "faq", "contact"]
+FR_ONLY = {"partners", "partner_space", "apply", "notfound"} | set(COUNTRIES)
 # pages privées : pas dans le sitemap, balise noindex
-NOINDEX = {"partner_space", "finalize", "services", "paid", "track"}
+NOINDEX = {"partner_space", "finalize", "services", "paid", "track", "notfound"}
 APPORTEUR_URL = "https://gbdjiczesmhhsrqhvrgj.supabase.co/functions/v1/llcfacile-apporteur"
 PARTNER_PDF = "/documents/dossier-apporteur-affaires-llc-facile.pdf"
 WA_MA = "212663285119"
@@ -107,7 +113,7 @@ def icon(name):
 # ---------------------------------------------------------------- mise en page
 # Bannières partenaires (assets/bannieres.js) : une bannière différente à chaque page, vues et clics comptés
 # (statistiques de l'admin). Pas sur les pages de commande, de paiement, de suivi ni sur l'espace apporteur.
-NO_ADS = {"order", "finalize", "services", "paid", "track", "partner_space", "apply"}
+NO_ADS = {"order", "finalize", "services", "paid", "track", "partner_space", "apply", "notfound"}
 AD_LBL = {"fr": "Partenaire", "ar": "شريك", "en": "Partner"}
 
 
@@ -125,10 +131,9 @@ def layout(lang, key, title, desc, body, extra_head=""):
     if key in FR_ONLY:
         alts = ""
     else:
-        alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{href(l, key)}">\n' for l in LANGS)
+        alts = "".join(f'<link rel="alternate" hreflang="{HREFLANG[l]}" href="{SITE}{href(l, key)}">\n' for l in LANGS)
         alts += f'<link rel="alternate" hreflang="x-default" href="{SITE}{href("fr", key)}">'
-    nav = "".join(
-        f'<a href="{href(lang, k)}"{" aria-current=page" if k == key or (k == "partners" and key == "apply") else ""}>{e(t["nav"][k])}</a>' for k in NAV + (["partners"] if lang == "fr" else []))
+    nav = menu_html(lang, key)
     langs = "".join(
         f'<a href="{href(l, key if (key not in FR_ONLY or l == "fr") else "home")}" hreflang="{l}" lang="{l}"{" aria-current=true" if l == lang else ""}>{n}</a>'
         for l, n in (("fr", "FR"), ("ar", "دارجة"), ("en", "EN")))
@@ -162,8 +167,8 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=34">
-{extra_head}
+<link rel="stylesheet" href="/assets/site.css?v=35">
+{breadcrumb_ld(lang, key, title)}{extra_head}
 </head>
 <body>
 <a class="sr" href="#main">{e(t["skip"])}</a>
@@ -198,10 +203,50 @@ def layout(lang, key, title, desc, body, extra_head=""):
 </footer>
 {chat_widget(lang)}
 <script src="/assets/lea.js?v=20" defer></script>
-<script src="/assets/site.js?v=14" defer></script>
+<script src="/assets/site.js?v=15" defer></script>
 </body>
 </html>
 '''
+
+
+# ---------------------------------------------------------------- menu
+CHEVRON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>'
+
+
+def country_name(lang, k):
+    return LANGS["fr"]["countries"][k]["name"] if lang == "fr" else COUNTRY_NAMES[lang][k]
+
+
+def menu_html(lang, key):
+    """Avantages · Offres ▾ (formules + pays) · Infos ▾ (comment ça marche, FAQ, contact, apporteurs)."""
+    t = LANGS[lang]
+    cur = lambda k: " aria-current=page" if k == key or (k == "partners" and key == "apply") else ""
+
+    def link(k, label=None):
+        hl = ' hreflang="fr"' if lang != "fr" and k in FR_ONLY else ""
+        return f'<a href="{href("fr" if k in FR_ONLY else lang, k)}"{hl}{cur(k)}>{e(label or t["nav"][k])}</a>'
+
+    def group(gid, label, keys, inner):
+        on = " cur" if key in keys or (key == "apply" and "partners" in keys) else ""
+        return (f'<div class="dd"><button type="button" class="dd-b{on}" aria-expanded="false" aria-controls="dd-{gid}">{e(label)} {CHEVRON}</button>'
+                f'<div class="dd-p" id="dd-{gid}">{inner}</div></div>')
+
+    offers = link("pricing", t["nav"]["plans"]) + f'<span class="dd-h">{e(t["nav"]["countries"])}</span>' + "".join(link(k, country_name(lang, k)) for k in COUNTRIES)
+    info_keys = MENU_INFO + (["partners"] if lang == "fr" else [])
+    info = "".join(link(k) for k in info_keys)
+    return (link("benefits") + group("offres", t["nav"]["offers"], ["pricing"] + COUNTRIES, offers)
+            + group("infos", t["nav"]["info"], info_keys, info))
+
+
+def breadcrumb_ld(lang, key, title):
+    if key in ("home", "notfound") or key in NOINDEX:
+        return ""
+    t = LANGS[lang]
+    items = [{"@type": "ListItem", "position": 1, "name": t["crumb_home"], "item": SITE + href(lang, "home")}]
+    if key in COUNTRIES:
+        items.append({"@type": "ListItem", "position": 2, "name": t["nav"]["plans"], "item": SITE + href(lang, "pricing")})
+    items.append({"@type": "ListItem", "position": len(items) + 1, "name": title.split(" – ")[0], "item": SITE + href(lang, key)})
+    return f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}, ensure_ascii=False)}</script>\n'
 
 
 # ---------------------------------------------------------------- blocs
@@ -368,7 +413,11 @@ def _privacy_band(lang, compact=False):
 def p_home(lang):
     t = LANGS[lang]
     h = t["home"]
-    chips = "".join(f'<span class="chip">{e(c)}</span>' for c in h["chips"])
+    if lang == "fr":  # pastilles = liens vers les pages pays
+        ckeys = {LANGS["fr"]["countries"][k]["name"]: k for k in COUNTRIES}
+        chips = "".join(f'<a class="chip" href="{href("fr", ckeys[c])}">{e(c)}</a>' if c in ckeys else f'<span class="chip">{e(c)}</span>' for c in h["chips"])
+    else:
+        chips = "".join(f'<span class="chip">{e(c)}</span>' for c in h["chips"])
     ticks = "".join(f'<li>{CHECK.format(c="#8A6514")}{e(x)}</li>' for x in h["ticks"])
     who = "".join(f'''<article class="card soft"><h3 style="font-size:26px">{e(w["t"])}</h3><p style="font-size:16px">{e(w["d"])}</p>
 <ul>{"".join(f"<li>{e(x)}</li>" for x in w["list"])}</ul></article>''' for w in h["who"])
@@ -393,15 +442,11 @@ def p_home(lang):
 <div class="pic"><img src="/hero.jpg?v=2" width="1200" height="800" fetchpriority="high" alt="{e(h["img_alt"])}"></div>
 </div></section>
 {promo_band(lang)}{swiss_band(lang)}{included_band(lang)}{privacy_band(lang)}
-<section class="band white" style="border-top:0"><div class="wrap">
+{home_countries() if lang == "fr" else f"""<section class="band white" style="border-top:0"><div class="wrap">
 <div class="head"><span class="kicker">{e(h["who_k"])}</span><h2>{e(h["who_t"])}</h2></div>
 <div class="grid grid-2">{who}</div>
-</div></section>
-<section class="band"><div class="wrap">
-<div class="head"><span class="kicker">{e(t["benefits"]["k"])}</span><h2>{e(t["benefits"]["title"])}</h2></div>
-{benefits_grid(lang, 4)}
 <p style="margin-top:24px"><a class="more" href="{href(lang, "benefits")}">{e(h["all_benefits"])} {ARROW}</a></p>
-</div></section>
+</div></section>"""}
 <section class="band white"><div class="wrap">
 <div class="head"><span class="kicker">{e(h["more_k"])}</span><h2>{e(h["more_t"])}</h2></div>
 <div class="grid">{teasers}</div>
@@ -414,6 +459,20 @@ def p_home(lang):
           "makesOffer": offers_ld(lang)}
     site = {"@context": "https://schema.org", "@type": "WebSite", "name": "LLC Facile", "alternateName": ALT_NAMES, "url": SITE + "/", "inLanguage": ["fr", "ar", "en"]}
     return body, f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n<script type="application/ld+json">{json.dumps(site, ensure_ascii=False)}</script>'
+
+
+def home_countries():
+    """Accueil (FR) : une carte par pays, vers sa page, + les métiers visés."""
+    t = LANGS["fr"]
+    w = t["home_countries"]
+    cards = "".join(f'''<a class="card cty" href="{href("fr", k)}" title="{e(t["countries"][k]["title"])}"><h3>{e(t["countries"][k]["name"])}</h3><p>{e(t["countries"][k]["card"])}</p><span class="more">{e(w["link"])} {ARROW}</span></a>''' for k in COUNTRIES)
+    uses = "".join(f'<span class="chip">{e(u)}</span>' for u in w["uses"])
+    return f'''<section class="band white" style="border-top:0"><div class="wrap">
+<div class="head"><span class="kicker">{e(w["k"])}</span><h2>{e(w["t"])}</h2><p class="lead">{e(w["d"])}</p></div>
+<div class="grid cty-grid">{cards}</div>
+<div class="uses"><b>{e(w["uses_t"])} :</b> {uses}</div>
+<p style="margin-top:24px"><a class="more" href="{href("fr", "benefits")}">{e(t["home"]["all_benefits"])} {ARROW}</a></p>
+</div></section>'''
 
 
 SWISS_FLAG = '<svg width="72" height="72" viewBox="0 0 32 32" role="img" aria-label="Suisse"><rect width="32" height="32" rx="5" fill="#D52B1E"></rect><path d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z" fill="#fff"></path></svg>'
@@ -1313,19 +1372,24 @@ def make_country(key):
         cur = {"eur": 0, "mad": 1, "chf": 2}[c["cur"]]
         price_line = " · ".join(f'{t["pricing"]["plans"][k]["name"]} {PRICES[k][cur]:,}'.replace(",", " ") + (" €" if cur == 0 else " DH" if cur == 1 else " CHF") for k in PRICES)
         why = "".join(f'<article class="card"><h3>{e(a)}</h3><p>{e(b)}</p></article>' for a, b in c["why"])
+        local = "".join(f'<article class="card"><h3>{e(a)}</h3><p>{e(b)}</p></article>' for a, b in c["local"])
+        others = " · ".join(f'<a href="{href("fr", k)}">{e(t["countries"][k]["title"])}</a>' for k in COUNTRIES if k != key)
         body = page_head(t["countries_k"] + " · " + c["name"], c["title"], c["lead"]) + f'''<section class="band"><div class="wrap">
 <div class="card soft"><span class="kicker">{e(t["countries_short"])}</span><h2 style="font-size:26px">{e(c["faq"][0][0])}</h2><p style="font-size:17px">{e(c["faq"][0][1])}</p><p style="font-size:17px"><strong>{e(price_line)}</strong></p>
 <div class="row"><a class="btn btn-gold" href="{href(lang, "order")}">{e(t["nav"]["order"])} {ARROW}</a><a class="btn btn-line" href="{href(lang, "pricing")}">{e(t["home"]["see_prices"])}</a></div></div>
-<div class="head" style="margin-top:40px"><h2>{e(t["countries_why"])}</h2></div>
-<div class="grid">{why}</div>
+<div class="head" style="margin-top:48px"><span class="kicker">{e(t["countries_local_k"])}</span><h2>{e(c["local_t"])}</h2></div>
+<div class="grid local-grid">{local}</div>
 <p class="note">{e(c["tax"])}</p>
+<div class="head" style="margin-top:48px"><h2>{e(t["countries_why"])}</h2></div>
+<div class="grid">{why}</div>
 </div></section>
 {privacy_band(lang)}
 <section class="band dark"><div class="wrap">
 <div class="toolbar"><div class="head" style="margin:0"><h2>{e(t["countries_prices"])}</h2></div>{cur_toggle(lang)}</div>
 {plans(lang)}
 </div></section>
-<section class="band"><div class="wrap" style="max-width:900px"><div class="head"><h2>{e(t["countries_faq"])}</h2></div>{faq_list(lang, c["faq"])}</div></section>
+<section class="band"><div class="wrap" style="max-width:900px"><div class="head"><h2>{e(t["countries_faq"])}</h2></div>{faq_list(lang, c["faq"])}
+<p class="note"><b>{e(t["countries_other"])} :</b> {others}</p></div></section>
 {cta_band(lang)}'''
         faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in c["faq"]]}
@@ -1341,7 +1405,7 @@ def llms_txt():
     t = LANGS["fr"]
     pl = t["pricing"]["plans"]
     lines = ["# LLC Facile", "",
-             "> LLC Facile (llcfacile.com) crée des LLC au Wyoming (États-Unis) 100 % en ligne et en français, pour les entrepreneurs du Maroc, de France, de Belgique, de Suisse et d'Afrique francophone : société, EIN, compte bancaire professionnel US, Stripe et PayPal, avec un interlocuteur sur WhatsApp.", "",
+             "> LLC Facile (llcfacile.com) crée des LLC au Wyoming (États-Unis) 100 % en ligne et en français, pour les entrepreneurs du Maroc, de Tunisie, de France, de Belgique, de Suisse et d'Afrique francophone : société, EIN, compte bancaire professionnel US, Stripe et PayPal, avec un interlocuteur sur WhatsApp.", "",
              "- Une LLC, c'est comme une SARL : ça s'appelle juste LLC aux États-Unis.",
              "- LLC anonyme vis-à-vis du public : le nom du propriétaire n'apparaît pas dans le registre public du Wyoming (l'IRS, la banque et Stripe connaissent son identité).",
              "- Domiciliation au Wyoming incluse 12 mois dans toutes les formules.",
@@ -1361,7 +1425,17 @@ def llms_txt():
     return "\n".join(lines)
 
 
-PAGES = {"home": p_home, "benefits": p_benefits, "how": p_how, "pricing": p_pricing, "faq": p_faq, "order": p_order, "contact": p_contact, "partners": p_partners, "partner_space": p_partner_space, "finalize": p_finalize, "services": p_services, "apply": p_apply, "paid": p_paid, "track": p_track}
+def p_notfound(lang):
+    t = LANGS["fr"]
+    w = t["notfound"]
+    links = "".join(f'<a class="btn {"btn-gold" if i == 0 else "btn-line"}" href="{href("fr", k)}">{e(n)}</a>' for i, (k, n) in enumerate(w["links"]))
+    body = page_head(w["k"], w["t"], w["d"]) + f'''<section class="band"><div class="wrap"><div class="row">{links}</div>
+{country_links("fr")}</div></section>
+{cta_band("fr")}'''
+    return body, '<meta name="robots" content="noindex">'
+
+
+PAGES = {"notfound": p_notfound, "home": p_home, "benefits": p_benefits, "how": p_how, "pricing": p_pricing, "faq": p_faq, "order": p_order, "contact": p_contact, "partners": p_partners, "partner_space": p_partner_space, "finalize": p_finalize, "services": p_services, "apply": p_apply, "paid": p_paid, "track": p_track}
 PAGES.update({k: make_country(k) for k in COUNTRIES})
 
 
@@ -1387,6 +1461,8 @@ def main():
             with open(path, "w", encoding="utf-8") as fh:
                 fh.write(layout(lang, key, title, desc, body, head))
             urls.append((SITE + href(lang, key), key))
+    import datetime
+    today = datetime.date.today().isoformat()
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for lang in LANGS:
@@ -1395,10 +1471,10 @@ def main():
                 continue
             if key in FR_ONLY:
                 if lang == "fr":
-                    sm.append(f'  <url><loc>{SITE}{href(lang, key)}</loc></url>')
+                    sm.append(f'  <url><loc>{SITE}{href(lang, key)}</loc><lastmod>{today}</lastmod></url>')
                 continue
-            alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{href(l, key)}"/>' for l in LANGS)
-            sm.append(f'  <url><loc>{SITE}{href(lang, key)}</loc>{alts}</url>')
+            alts = "".join(f'<xhtml:link rel="alternate" hreflang="{HREFLANG[l]}" href="{SITE}{href(l, key)}"/>' for l in LANGS)
+            sm.append(f'  <url><loc>{SITE}{href(lang, key)}</loc><lastmod>{today}</lastmod>{alts}</url>')
     for p in ("cgv", "mentions-legales", "confidentialite"):
         sm.append(f"  <url><loc>{SITE}/{p}</loc></url>")
     sm.append("</urlset>")

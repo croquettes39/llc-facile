@@ -1,6 +1,6 @@
 # LLC Facile
 
-> LLC Facile (llcfacile.com) crée des LLC au Wyoming (États-Unis) 100 % en ligne et en français, pour les entrepreneurs du Maroc, de France, de Belgique, de Suisse et d'Afrique francophone : société, EIN, compte bancaire professionnel US, Stripe et PayPal, avec un interlocuteur sur WhatsApp.
+> LLC Facile (llcfacile.com) crée des LLC au Wyoming (États-Unis) 100 % en ligne et en français, pour les entrepreneurs du Maroc, de Tunisie, de France, de Belgique, de Suisse et d'Afrique francophone : société, EIN, compte bancaire professionnel US, Stripe et PayPal, avec un interlocuteur sur WhatsApp.
 
 - Une LLC, c'est comme une SARL : ça s'appelle juste LLC aux États-Unis.
 - LLC anonyme vis-à-vis du public : le nom du propriétaire n'apparaît pas dans le registre public du Wyoming (l'IRS, la banque et Stripe connaissent son identité).
@@ -23,10 +23,11 @@
 - [FAQ](https://llcfacile.com/faq)
 - [Commander](https://llcfacile.com/commander)
 - [Contact](https://llcfacile.com/contact)
+- [Créer une LLC américaine depuis le Maroc](https://llcfacile.com/creer-llc-depuis-le-maroc)
+- [Créer une LLC américaine depuis la Tunisie](https://llcfacile.com/creer-llc-depuis-la-tunisie)
 - [Créer une LLC américaine depuis la France](https://llcfacile.com/creer-llc-depuis-la-france)
 - [Créer une LLC américaine depuis la Belgique](https://llcfacile.com/creer-llc-depuis-la-belgique)
 - [Créer une LLC américaine depuis la Suisse](https://llcfacile.com/creer-llc-depuis-la-suisse)
-- [Créer une LLC américaine depuis le Maroc](https://llcfacile.com/creer-llc-depuis-le-maroc)
 - [English version](https://llcfacile.com/en/)
 - [Version darija](https://llcfacile.com/ar/)
 

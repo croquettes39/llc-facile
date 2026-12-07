@@ -11,6 +11,22 @@
     burger.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
 
+  // Menus déroulants (Offres, Infos) : clic pour ouvrir/fermer, clic ailleurs ou Échap pour fermer
+  const dds = $$('.dd');
+  const closeDd = (except) => dds.forEach(d => { if (d !== except) { d.classList.remove('open'); $('.dd-b', d).setAttribute('aria-expanded', 'false'); } });
+  dds.forEach(d => {
+    const b = $('.dd-b', d);
+    b.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      const open = !d.classList.contains('open');
+      closeDd(d);
+      d.classList.toggle('open', open);
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+  document.addEventListener('click', (ev) => { if (!ev.target.closest('.dd')) closeDd(); });
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeDd(); });
+
   // Devise (EUR / MAD / CHF), mémorisée pour le visiteur
   // Darija : toujours en dirhams à l'arrivée. Le choix du visiteur est retenu par langue.
   const CUR_KEY = 'llcf-cur-' + lang;

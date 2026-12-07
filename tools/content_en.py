@@ -281,3 +281,8 @@ T["acc6"] = {
 
 # Équipe complète (7 déc. 2026, demandé par Angélica : juriste et comptable dans l'équipe)
 T["acc6"].update({'team_k': 'A complete team', 'team_t': 'A whole team to answer your questions', 'team_lead': "For 6 months, you don't just have one contact: you have a complete team that knows business law and how companies work in Morocco and in the United States.", 'team': [('Management', 'Swiss entrepreneurs with more than 30 years of experience in creating companies, following every file.'), ('Legal department', 'Our legal expert answers your questions: company law, sales rules, terms of sale, contracts, official mail.'), ('Accounting', 'Our accountant guides you with your invoices, your bookkeeping and your filings, including Form 5472.'), ('Advisors', 'A team that answers you on WhatsApp, in French, darija or English, and explains every step.')], 'q_goal_d': 'Our legal expert and our accountant answer and explain. For your personal taxes in Morocco or a court case, we refer you to the right professional.', 's_note': "Account opening subject to each bank's approval. For your personal taxes in Morocco or a court case, we refer you to a chartered accountant or a lawyer."})
+
+# menu (7 Dec 2026)
+T["nav"].update({"offers": "Offers", "info": "Info", "plans": "Packages and pricing", "countries": "By country (in French)"})
+T["home"]["title"] = "Create your US LLC, 100% online, with a team that speaks your language."
+T["crumb_home"] = "Home"

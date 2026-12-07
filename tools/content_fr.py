@@ -352,3 +352,104 @@ T["acc6"] = {
 
 # Équipe complète (7 déc. 2026, demandé par Angélica : juriste et comptable dans l'équipe)
 T["acc6"].update({'team_k': 'Une équipe complète', 'team_t': 'Toute une équipe pour répondre à vos questions', 'team_lead': "Pendant 6 mois, vous n'avez pas un simple contact : vous avez une équipe complète, qui connaît le droit et le fonctionnement des entreprises au Maroc et aux États-Unis.", 'team': [('Direction', "Des entrepreneurs suisses, avec plus de 30 ans d'expérience dans la création d'entreprises, qui suivent chaque dossier."), ('Service juridique', 'Notre juriste répond à vos questions : droit des sociétés, règles de vente, conditions de vente, contrats, courrier officiel.'), ('Comptabilité', 'Notre comptable vous guide pour vos factures, votre comptabilité et vos déclarations, dont le Form 5472.'), ('Conseillers', 'Une équipe qui vous répond sur WhatsApp, en français ou en darija, et vous explique chaque étape.')], 'q_goal_d': 'Notre juriste et notre comptable vous répondent et vous expliquent. Pour votre fiscalité personnelle au Maroc ou une procédure devant un tribunal, nous vous orientons vers le bon professionnel.', 's_note': "Ouverture des comptes soumise à l'acceptation de chaque banque. Pour votre fiscalité personnelle au Maroc ou une procédure judiciaire, nous vous orientons vers un expert-comptable ou un avocat."})
+
+# ---------------------------------------------------------------- menu + pages pays enrichies (7 déc. 2026)
+# Menu : Avantages · Offres ▾ (formules + pays) · Infos ▾ (comment ça marche, FAQ, contact, apporteurs) · Créer ma LLC
+T["nav"].update({"offers": "Offres", "info": "Infos", "plans": "Nos formules et tarifs", "countries": "Par pays"})
+T["home"]["title"] = "Créez votre LLC américaine, 100\u00a0% en ligne, 100\u00a0% en français."
+T["home"]["chips"] = ["Maroc", "Tunisie", "France", "Belgique", "Suisse", "Afrique francophone"]
+T["home_countries"] = {
+    "k": "Pour votre pays", "t": "Une offre adaptée à votre pays",
+    "d": "Les règles de change, la banque et les impôts ne sont pas les mêmes partout : chaque pays a sa page, avec les réponses qui vous concernent.",
+    "link": "Voir l'offre", "uses_t": "Idéal pour",
+    "uses": ["Formations en ligne et coaching", "E-commerce et Shopify", "Dropshipping", "SaaS et applications", "Freelances et agences", "Monteurs vidéo, graphistes, webmasters", "Vente sur Amazon US"],
+}
+
+_TN_WHY = [("Stripe et PayPal au nom de votre société", "Stripe n'est pas disponible en Tunisie : avec une LLC américaine et son compte bancaire US, vous pouvez encaisser vos clients du monde entier par carte.")]
+T["countries"]["c_tn"] = {"name": "Tunisie", "cur": "eur", "wa": "fr",
+    "title": "Créer une LLC américaine depuis la Tunisie",
+    "lead": "Stripe n'est pas disponible en Tunisie. Avec une LLC américaine, votre société encaisse vos clients du monde entier par carte, en dollars ou en euros. LLC Facile s'occupe de tout, en français, avec un comptable partenaire en Tunisie.",
+    "why": _TN_WHY + _COMMON_WHY,
+    "tax": "Si vous résidez en Tunisie, détenir une société et des comptes à l'étranger doit être déclaré selon la réglementation tunisienne des changes : notre comptable partenaire en Tunisie vous accompagne. Si vous vivez à l'étranger, ce sont les règles de votre pays de résidence qui s'appliquent.",
+    "faq": [
+        ("Comment avoir Stripe en Tunisie ?", "Stripe n'accepte pas les sociétés tunisiennes. La solution la plus utilisée est de créer une LLC aux États-Unis : Stripe s'ouvre ensuite au nom de la LLC, avec son EIN et son compte bancaire américain (sous réserve de validation par Stripe)."),
+        ("Combien coûte une LLC depuis la Tunisie ?", "499 € (Ultimate), 699 € avec une boutique en ligne (Ultimate Launch) ou 999 € avec la comptabilité de la 1re année (Premium), frais d'État inclus. Paiement en euros, par une carte qui accepte les paiements à l'étranger."),
+        ("Est-ce légal pour un résident tunisien ?", "Oui, la LLC est une vraie société américaine. Si vous vivez en Tunisie, elle doit être déclarée selon la réglementation des changes : notre comptable partenaire en Tunisie vous aide à être en règle."),
+        ("Comment faire revenir l'argent en Tunisie ?", "L'argent arrive sur le compte américain de la LLC, puis revient par virement. Si vous avez une société en Tunisie, la LLC peut lui confier le travail en sous-traitance et payer ses factures : c'est de l'export de services, avec contrat et factures."),
+        ("Je suis Tunisien et je vis en France ou au Canada : c'est possible ?", "Oui. Dans ce cas, ce sont les règles fiscales de votre pays de résidence qui s'appliquent, pas celles de la Tunisie."),
+        ("Mon nom sera-t-il public ?", "Non : le registre public du Wyoming affiche l'adresse de l'agent enregistré, pas le nom du propriétaire. Votre LLC est anonyme vis-à-vis du public."),
+    ]}
+
+# Textes propres à chaque pays (pour que chaque page soit unique) + description Google complète
+_EXTRA = {
+    "c_ma": {"desc": "Créez votre LLC américaine depuis le Maroc pour ouvrir Stripe et PayPal : dès 5 390 DH, frais d'État inclus, accompagnement en français ou en darija.",
+        "card": "Stripe et PayPal enfin accessibles, prix en dirhams, conseiller en darija.",
+        "local_t": "Ce qui change quand on vit au Maroc",
+        "local": [
+            ("Stripe, PayPal, Payoneer", "Stripe n'ouvre pas de compte aux sociétés marocaines. Votre LLC, avec son EIN et son compte bancaire américain, peut ouvrir Stripe et PayPal à son nom et encaisser les cartes du monde entier."),
+            ("Faire revenir l'argent au Maroc", "Les paiements arrivent sur le compte américain de la LLC. Ils reviennent ensuite par virement ; si vous avez une société au Maroc, la LLC peut lui confier le travail en sous-traitance (export de services, avec contrat et factures). Notre comptable vous accompagne."),
+            ("Prix en dirhams, sans surprise", "5 390 DH (Ultimate), 7 590 DH (Ultimate Launch) ou 10 850 DH (Premium), frais d'État inclus. Paiement en 2 fois possible pour Ultimate Launch et Premium."),
+            ("Un conseiller qui parle darija", "Vous êtes suivi sur WhatsApp au +212 6 63 28 51 19, en français ou en darija, pendant 6 mois après la création."),
+        ],
+        "faq_more": [
+            ("Faut-il une carte bancaire internationale pour payer ?", "Le paiement se fait en euros par carte : il faut une carte qui accepte les paiements à l'étranger. Si besoin, nos conseillers vous expliquent les solutions sur WhatsApp."),
+            ("Comment récupérer l'argent au Maroc ?", "Par virement depuis le compte américain de la LLC. Si vous avez une société au Maroc, la LLC peut lui sous-traiter le travail et payer ses factures. Les règles de l'Office des changes s'appliquent : notre comptable vous accompagne."),
+        ]},
+    "c_tn": {"desc": "Stripe n'est pas disponible en Tunisie : créez votre LLC américaine pour encaisser par carte. Dès 499 €, frais d'État inclus, comptable partenaire en Tunisie.",
+        "card": "Stripe indisponible en Tunisie : votre LLC encaisse pour vous, avec un comptable partenaire sur place.",
+        "local_t": "Ce qui change quand on vit en Tunisie",
+        "local": [
+            ("Encaisser des clients étrangers", "Avec un compte personnel en Tunisie, recevoir des paiements par carte de l'étranger est difficile. La LLC a son compte bancaire américain et ouvre Stripe et PayPal à son nom."),
+            ("Règles de change tunisiennes", "Si vous résidez en Tunisie, la société et ses comptes à l'étranger se déclarent selon la réglementation des changes. Notre comptable partenaire en Tunisie vous accompagne pas à pas."),
+            ("Faire revenir l'argent", "Par virement depuis le compte américain, par exemple en payant les factures de votre société tunisienne qui réalise le travail en sous-traitance."),
+            ("Tunisiens à l'étranger", "Vous vivez en France, en Europe ou au Canada ? Ce sont les règles de votre pays de résidence qui s'appliquent. Nous vous suivons sur WhatsApp, en français."),
+        ],
+        "faq_more": []},
+    "c_fr": {"desc": "Créez votre LLC américaine depuis la France, 100 % en ligne et en français : EIN, comptes bancaires US, Stripe, numéro américain. Dès 499 €, frais d'État inclus.",
+        "card": "Clients américains, Amazon US, banques en dollars : votre société aux États-Unis, en français.",
+        "local_t": "Ce qui change quand on vit en France",
+        "local": [
+            ("Vendre aux États-Unis", "Une société américaine avec un numéro de téléphone US, des comptes en dollars et Stripe US : idéal pour Amazon US, les marketplaces et les clients américains."),
+            ("Vos déclarations en France", "Un résident fiscal français déclare en principe en France les revenus de sa LLC, ainsi que ses comptes bancaires à l'étranger (formulaire 3916). Votre expert-comptable vous indique le reste."),
+            ("Suivi depuis la France", "Un conseiller sur WhatsApp au +33 7 80 80 31 30, en français, pendant 6 mois après la création."),
+            ("En complément de votre activité", "Beaucoup de nos clients gardent leur activité en France et utilisent la LLC pour leurs ventes internationales. Votre comptable vous dit ce qui convient à votre situation."),
+        ],
+        "faq_more": [
+            ("Dois-je déclarer mes comptes américains ?", "Oui : un résident français déclare chaque année les comptes bancaires qu'il détient ou utilise à l'étranger (formulaire 3916, avec sa déclaration de revenus)."),
+            ("Puis-je garder ma micro-entreprise ou ma société en France ?", "Oui, la LLC est une société distincte. Faites valider l'organisation entre les deux par votre expert-comptable."),
+        ]},
+    "c_be": {"desc": "Créez votre LLC américaine depuis la Belgique, à distance et en français : EIN, comptes bancaires US, Stripe et PayPal. Dès 499 €, frais d'État inclus.",
+        "card": "Une société américaine créée à distance, en français, avec un suivi de 6 mois.",
+        "local_t": "Ce qui change quand on vit en Belgique",
+        "local": [
+            ("Clients américains et internationaux", "Encaissez en dollars ou en euros avec Stripe, PayPal et Payoneer, et ouvrez 2 ou 3 comptes bancaires pro US au choix (Mercury, Wise, Airwallex)."),
+            ("Vos déclarations en Belgique", "Un résident belge reste soumis aux règles fiscales belges et déclare ses comptes à l'étranger (Point de contact central de la Banque nationale et déclaration d'impôt). Votre comptable vous guide."),
+            ("100 % à distance", "Pas de visa, pas de voyage : une pièce d'identité suffit. Tout se fait en ligne, en français."),
+            ("Suivi sur WhatsApp", "Un conseiller au +33 7 80 80 31 30, en français, pendant 6 mois après la création."),
+        ],
+        "faq_more": [
+            ("Dois-je déclarer mes comptes américains en Belgique ?", "Oui : les comptes détenus à l'étranger se déclarent au Point de contact central de la Banque nationale de Belgique et dans la déclaration d'impôt. Votre comptable vous indique la marche à suivre."),
+        ]},
+    "c_ch": {"desc": "Créez votre LLC américaine depuis la Suisse, en français, avec des entrepreneurs suisses : dès 479 CHF, frais d'État inclus, EIN, comptes US et Stripe.",
+        "card": "Fondée par des entrepreneurs suisses : prix indiqués en francs suisses, suivi en français.",
+        "local_t": "Ce qui change quand on vit en Suisse",
+        "local": [
+            ("Des entrepreneurs suisses comme vous", "LLC Facile est fondée et dirigée par des entrepreneurs suisses : des prix clairs, un vrai suivi, et aucune promesse que nous ne pouvons pas tenir."),
+            ("Prix en francs suisses", "Environ 479 CHF (Ultimate), 669 CHF (Ultimate Launch) ou 959 CHF (Premium), frais d'État inclus. Le paiement se fait en euros."),
+            ("Vos déclarations en Suisse", "La LLC et ses comptes se déclarent dans votre déclaration d'impôt, selon les règles fédérales et cantonales. Votre fiduciaire vous guide."),
+            ("Vendre au-delà de la Suisse", "Comptes en dollars, Stripe et PayPal, numéro américain : une structure simple pour vos clients aux États-Unis et ailleurs."),
+        ],
+        "faq_more": [
+            ("Comment déclarer ma LLC en Suisse ?", "La participation dans la LLC et les comptes bancaires à l'étranger se déclarent dans votre déclaration d'impôt. Les règles varient selon le canton : votre fiduciaire vous indique comment faire."),
+        ]},
+}
+for _k, _x in _EXTRA.items():
+    _c = T["countries"][_k]
+    _c.update({k: v for k, v in _x.items() if k != "faq_more"})
+    _c["faq"] = _c["faq"] + _x["faq_more"]
+    T["seo"][_k] = (f"{_c['title']} – LLC Facile", _x["desc"])
+T["countries_local_k"] = "Votre situation"
+T["countries_other"] = "Les autres pays"
+T["crumb_home"] = "Accueil"
+T["notfound"] = {"k": "Erreur 404", "t": "Cette page n'existe pas (ou plus).", "d": "Pas de panique : voici les pages les plus utiles.", "links": [("home", "Accueil"), ("pricing", "Nos formules et tarifs"), ("faq", "Questions fréquentes"), ("contact", "Nous contacter")]}
+T["seo"]["notfound"] = ("Page introuvable – LLC Facile", "Cette page n'existe pas. Retrouvez nos formules de création de LLC, la FAQ et nos contacts.")
