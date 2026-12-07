@@ -453,3 +453,10 @@ T["countries_other"] = "Les autres pays"
 T["crumb_home"] = "Accueil"
 T["notfound"] = {"k": "Erreur 404", "t": "Cette page n'existe pas (ou plus).", "d": "Pas de panique : voici les pages les plus utiles.", "links": [("home", "Accueil"), ("pricing", "Nos formules et tarifs"), ("faq", "Questions fréquentes"), ("contact", "Nous contacter")]}
 T["seo"]["notfound"] = ("Page introuvable – LLC Facile", "Cette page n'existe pas. Retrouvez nos formules de création de LLC, la FAQ et nos contacts.")
+
+# « LLC facile » / « créer une LLC facilement » (7 déc. 2026) : le mot « facile » dans les titres Google et la FAQ
+T["seo"]["home"] = ("Créer une LLC américaine facilement, en français – LLC Facile", T["seo"]["home"][1])
+T["seo"]["how"] = ("Comment créer facilement une LLC au Wyoming – LLC Facile", T["seo"]["how"][1])
+for _k, _c in T["countries"].items():
+    T["seo"][_k] = (_c["title"].replace("Créer une LLC", "Créer facilement une LLC", 1) + " – LLC Facile", T["seo"][_k][1])
+T["faq"]["items"].insert(4, ("Est-ce facile de créer une LLC depuis l'étranger ?", "Oui, avec un bon accompagnement. Vous remplissez un formulaire en 10 minutes et vous envoyez votre pièce d'identité : nous nous occupons du dépôt au Wyoming, du numéro EIN, des comptes bancaires et de Stripe. Pas de visa, pas de voyage, et un conseiller sur WhatsApp à chaque étape."))

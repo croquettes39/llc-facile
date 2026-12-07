@@ -286,3 +286,7 @@ T["acc6"].update({'team_k': 'A complete team', 'team_t': 'A whole team to answer
 T["nav"].update({"offers": "Offers", "info": "Info", "plans": "Packages and pricing", "countries": "By country (in French)"})
 T["home"]["title"] = "Create your US LLC, 100% online, with a team that speaks your language."
 T["crumb_home"] = "Home"
+
+# « easy LLC » (7 Dec 2026)
+T["seo"]["home"] = ("Create a US LLC easily, 100% online – LLC Facile", T["seo"]["home"][1])
+T["faq"]["items"].insert(4, ("Is it easy to set up an LLC from abroad?", "Yes, with the right support. You fill in a 10-minute form and send your ID: we handle the Wyoming filing, the EIN, the bank accounts and Stripe. No visa, no travel, and an advisor on WhatsApp at every step."))
