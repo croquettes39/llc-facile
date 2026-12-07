@@ -619,7 +619,7 @@ def tunisie_html():
 <div class="two" style="margin-top:4mm">
 <div class="ok"><b>À dire</b><ul class="g" style="margin-top:2mm"><li>« Une LLC, c'est comme une SARL, ça s'appelle juste LLC aux États-Unis »</li><li>« C'est possible, et notre comptable en Tunisie vous aide à tout déclarer »</li><li>« On accompagne la demande Stripe et PayPal »</li><li>« L'argent revient en Tunisie par virement, avec des factures »</li></ul></div>
 <div class="no"><b>À ne jamais dire</b><ul class="g" style="margin-top:2mm"><li>« 0 impôt », « personne ne le saura », « pas besoin de déclarer »</li><li>« Stripe, PayPal ou la banque sont garantis »</li><li>« Gardez l'argent aux États-Unis, ça ne regarde pas la Tunisie »</li></ul></div></div>
-<p class="note" style="margin-top:3mm">LLC Facile est un service d'accompagnement administratif, pas un cabinet comptable ni juridique : les conseils fiscaux et de change sont donnés par le comptable partenaire. Contact : WhatsApp {SOC["wa"]} · {SOC["mail"]}</p>'''
+<p class="note" style="margin-top:3mm">LLC Facile a une équipe complète, avec un juriste et un comptable : les questions fiscales et de change sont traitées par notre comptable. Contact : WhatsApp {SOC["wa"]} · {SOC["mail"]}</p>'''
     return page(body, "Script d'appel Tunisie LLC Facile")
 
 
