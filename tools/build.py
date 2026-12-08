@@ -171,7 +171,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=38">
+<link rel="stylesheet" href="/assets/site.css?v=39">
 {breadcrumb_ld(lang, key, title)}{extra_head}
 </head>
 <body>
@@ -949,7 +949,7 @@ def p_partner_space(lang):
 <div class="ap-panel" data-panel="lien" hidden><div id="ap-lien"></div></div>
 </div>
 </div></section>'''
-    return body, '<meta name="robots" content="noindex, nofollow">\n<script src="/assets/apporteur.js?v=5" defer></script>'
+    return body, '<meta name="robots" content="noindex, nofollow">\n<script src="/assets/apporteur.js?v=6" defer></script>'
 
 
 # ---------------------------------------------------------------- page client « finaliser » (3 langues, privée)

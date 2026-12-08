@@ -656,3 +656,5 @@ input[type=file]{font:inherit;font-size:15px;padding:12px;border:1px dashed #B9B
 @media(max-width:620px){.of-who img{width:100%;max-width:380px;flex-basis:100%;margin:0 auto -1px}.of-who>div{padding-bottom:8px}.of-price{flex-basis:100%}.of-dl .row{width:100%}.of-dl .btn{width:100%}}
 .of-b+.band:not(.white):not(.dark){padding-top:0}
 .of-b{padding-bottom:clamp(32px,4vw,48px)}
+
+@media (max-width:700px){#ap .table-wrap{border:0;overflow:visible}#ap .ap-table,#ap .ap-table tbody,#ap .ap-table tr,#ap .ap-table td{display:block;width:100%}#ap .ap-table{background:none}#ap .ap-table thead{display:none}#ap .ap-table tr{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;padding:6px 0}#ap .ap-table td{border:0;padding:6px 14px;display:flex;gap:12px;justify-content:space-between;text-align:end}#ap .ap-table td::before{content:attr(data-l);color:var(--muted);font-size:13px;text-align:start;flex:none}}

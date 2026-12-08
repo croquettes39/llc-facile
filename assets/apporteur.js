@@ -158,7 +158,7 @@ ${relance ? `<div class="row"><button type="button" class="btn btn-line" data-re
     const st = (c) => c.statut === 'payee' ? `<span class="ap-tag t-ok">Payée le ${fdate(c.payee_le, true)}</span>`
       : c.statut === 'annulee' ? `<span class="ap-tag t-off">Annulée</span>` : `<span class="ap-tag t-wait">Versée le ${fdate(c.echeance, true)}</span>`;
     box.innerHTML = bareme + `<div class="table-wrap"><table class="ap-table"><thead><tr><th>Client</th>${(data.cabinets || []).length ? '<th>Cabinet</th>' : ''}<th>Contrat</th><th>Payé par le client</th><th>Commission</th><th>Statut</th></tr></thead><tbody>
-${data.commissions.map(c => `<tr><td>${esc(c.prenom)} ${esc(c.nom)}<br><small>${esc(c.reference)}</small></td>${(data.cabinets || []).length ? `<td>${esc(c.cabinet || '')}</td>` : ''}<td>${c.type === 'itin' ? 'Option ITIN' : NOMS[c.formule]}</td><td>${fdate(c.client_paye_le, true)}</td><td><b>${dh(c.montant_dh)}</b></td><td>${st(c)}${c.note ? `<br><small>${esc(c.note)}</small>` : ''}</td></tr>`).join('')}
+${data.commissions.map(c => `<tr><td data-l="Client">${esc(c.prenom)} ${esc(c.nom)}<br><small>${esc(c.reference)}</small></td>${(data.cabinets || []).length ? `<td data-l="Cabinet">${esc(c.cabinet || '')}</td>` : ''}<td data-l="Contrat">${c.type === 'itin' ? 'Option ITIN' : NOMS[c.formule]}</td><td data-l="Payé par le client">${fdate(c.client_paye_le, true)}</td><td data-l="Commission"><b>${dh(c.montant_dh)}</b></td><td data-l="Statut">${st(c)}${c.note ? `<br><small>${esc(c.note)}</small>` : ''}</td></tr>`).join('')}
 </tbody></table></div>`;
   }
 
@@ -188,21 +188,24 @@ ${L.map(([n, p], j) => `<p style="margin:10px 0 4px"><b>${n}</b></p><p class="ap
       return;
     }
     const code = data.apporteur.code;
-    const lien = `https://llcfacile.com/commander?code=${encodeURIComponent(code)}`;
-    const msg = `Bonjour, voici le lien pour créer votre LLC américaine avec LLC Facile. Mon code conseiller est déjà rempli : ${lien}`;
+    const LG = [
+      ['Français', '/commander', 'ltr', (l) => `Bonjour, voici le lien pour créer votre LLC américaine avec LLC Facile. Mon code conseiller est déjà rempli : ${l}`],
+      ['Darija', '/ar/commander', 'rtl', (l) => `السلام، هاهو الرابط باش تحل الشركة ديالك LLC فأمريكا مع LLC Facile. الكود ديالي ديجا معمّر: ${l}`],
+      ['English', '/en/order', 'ltr', (l) => `Hello, here is the link to create your US LLC with LLC Facile. My advisor code is already filled in: ${l}`],
+    ];
+    const url = (p) => `https://llcfacile.com${p}?code=${encodeURIComponent(code)}`;
     $('#ap-lien').innerHTML = `<div class="card soft">
 <h3 style="margin:0 0 8px">Votre code : <span dir="ltr">${esc(code)}</span></h3>
-<p class="hint">Si un client préfère tout remplir lui-même, envoyez-lui ce lien : votre code est déjà inscrit dans le formulaire, le client vous est attribué automatiquement.</p>
-<p class="ap-link" dir="ltr">${esc(lien)}</p>
-<div class="row"><button type="button" class="btn btn-gold" id="cp-lien">Copier le lien</button><button type="button" class="btn btn-line" id="cp-msg">Copier un message prêt à envoyer</button></div>
+<p class="hint">Si un client préfère tout remplir lui-même, envoyez-lui le lien dans sa langue : votre code est déjà inscrit dans le formulaire, le client vous est attribué automatiquement.</p>
+${LG.map(([n, p], j) => `<p style="margin:14px 0 4px"><b>${n}</b></p><p class="ap-link" dir="ltr">${esc(url(p))}</p><div class="row"><button type="button" class="btn ${j ? 'btn-line' : 'btn-gold'}" data-ll="${j}">Copier le lien</button><button type="button" class="btn btn-line" data-lm="${j}">Copier un message prêt à envoyer</button></div>`).join('')}
 </div>
 <div class="card soft" style="margin-top:20px"><h3 style="margin:0 0 8px">Rappel des règles</h3><ul>
 <li>Ne jamais promettre « 0 % d'impôt » ni donner de conseil fiscal ou juridique : ces questions sont renvoyées vers LLC Facile.</li>
 <li>Ne jamais promettre un compte bancaire, Stripe, PayPal ou un ITIN « garanti ».</li>
 <li>Ne jamais encaisser d'argent vous-même : le client paie uniquement par son lien sécurisé.</li>
 <li>Inscrire un client seulement s'il est d'accord, et ne plus appeler quelqu'un qui dit non.</li></ul></div>`;
-    $('#cp-lien').addEventListener('click', (e) => copy(lien, e.target));
-    $('#cp-msg').addEventListener('click', (e) => copy(msg, e.target));
+    $$('[data-ll]').forEach(b => b.addEventListener('click', () => copy(url(LG[+b.dataset.ll][1]), b)));
+    $$('[data-lm]').forEach(b => b.addEventListener('click', () => { const g = LG[+b.dataset.lm]; copy(g[3](url(g[1])), b); }));
   }
 
   // ---------------- Inscription d'un client
