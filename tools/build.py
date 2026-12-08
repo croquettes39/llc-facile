@@ -171,7 +171,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=36">
+<link rel="stylesheet" href="/assets/site.css?v=38">
 {breadcrumb_ld(lang, key, title)}{extra_head}
 </head>
 <body>
@@ -1454,11 +1454,11 @@ def make_offer(pk):
 <div class="row" style="margin-top:12px">{order}{dl}</div></div>
 <div class="of-price"><div class="of-pn">{e(pl["name"])}</div><div class="amount">{money(eur, mad, chf, lang)}<span class="d">{e(t["pricing"]["once"])}</span></div>{was(pk, lang)}{split(pk, lang)}{cur_toggle(lang)}</div></div>
 </div></section>
-<section class="band white"><div class="wrap of-who">
+<section class="band white of-whob"><div class="wrap of-who">
 <div><div class="head" style="margin-bottom:20px"><h2>{e(o["who_t"])}</h2></div><ul class="feat of-whol">{who}</ul></div>
 <img src="/assets/img/llcfacile-portrait.webp?v=1" width="700" height="666" loading="lazy" decoding="async" alt="{e(o["img_alt"])}">
 </div></section>
-<section class="band"><div class="wrap">
+<section class="band of-b"><div class="wrap">
 <div class="head"><span class="kicker">{e(pl["name"])}</span><h2>{e(o["incl_t"])}</h2></div>
 <div class="grid of-blks">{blocks}</div>
 </div></section>
@@ -1467,7 +1467,7 @@ def make_offer(pk):
 <div class="head"><h2>{e(o["steps_t"])}</h2></div>
 <ol class="of-steps">{steps}</ol>
 </div></section>
-<section class="band"><div class="wrap">
+<section class="band of-b"><div class="wrap">
 <div class="grid grid-2" style="align-items:start">
 <article class="card soft"><h2 style="font-size:24px">{e(o["know_t"])}</h2><ul>{know}</ul></article>
 <div><h2 style="font-size:24px;margin-bottom:16px">{e(o["faq_t"])}</h2>{faq_list(lang, d["faq"])}</div>

@@ -631,15 +631,16 @@ input[type=file]{font:inherit;font-size:15px;padding:12px;border:1px dashed #B9B
 .of-pn{font-family:"Space Grotesk",sans-serif;font-size:22px;font-weight:700;color:var(--gold)}
 .of-price .amount .d{color:var(--soft);font-size:15px}
 .of-price .cur{align-self:flex-start}
-.of-who{display:flex;gap:40px;align-items:center;flex-wrap:wrap}.of-who>div{flex:1 1 420px}
-.of-who img{flex:0 1 320px;width:320px;border-radius:22px;background:var(--ground)}
+.of-whob{padding-bottom:0}
+.of-who{display:flex;gap:40px;align-items:flex-end;flex-wrap:wrap}.of-who>div{flex:1 1 420px;padding-bottom:clamp(48px,7vw,88px);align-self:center}
+.of-who img{flex:0 1 460px;width:460px;display:block;margin-bottom:-1px}
 .of-whol{font-size:17px;gap:16px}
 .of-blks{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
 .of-blk .ico{width:34px;height:34px;color:var(--golddk)}
 .of-blk .feat{margin-top:6px}
 .of-ex{display:flex;gap:20px;margin-top:20px;flex-wrap:wrap}
-.of-exi{flex:0 1 260px;background:#fff;border:1px solid var(--line);border-radius:18px;display:flex;justify-content:center;align-items:flex-end;padding-top:16px;overflow:hidden}
-.of-exi img{max-height:380px;width:auto}
+.of-exi{flex:0 1 240px;display:flex;justify-content:center;align-items:flex-end}
+.of-exi img{max-height:440px;width:auto}
 .of-exc{flex:1 1 380px}
 .of-exl{display:flex;flex-direction:column}
 .of-exr{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}.of-exr:last-child{border:0}.of-exr:last-child b{color:var(--golddk);font-size:20px}
@@ -652,4 +653,6 @@ input[type=file]{font:inherit;font-size:15px;padding:12px;border:1px dashed #B9B
 .of-steps li:last-child>span{background:var(--gold);color:var(--navy)}
 .of-steps h3{font-size:18px;margin-bottom:4px}.of-steps p{color:var(--muted);font-size:15px}
 .of-dl .row{flex:none}
-@media(max-width:620px){.of-who img{width:100%;flex-basis:100%}.of-price{flex-basis:100%}.of-dl .row{width:100%}.of-dl .btn{width:100%}}
+@media(max-width:620px){.of-who img{width:100%;max-width:380px;flex-basis:100%;margin:0 auto -1px}.of-who>div{padding-bottom:8px}.of-price{flex-basis:100%}.of-dl .row{width:100%}.of-dl .btn{width:100%}}
+.of-b+.band:not(.white):not(.dark){padding-top:0}
+.of-b{padding-bottom:clamp(32px,4vw,48px)}

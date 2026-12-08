@@ -102,8 +102,8 @@ def cover(pk):
 <h1 class="d" style="font-size:40px;line-height:1.1;font-weight:800;letter-spacing:-1px">{e(d["title"])}</h1>
 <p style="margin-top:16px;font-size:16.5px;line-height:1.55;color:#D5DCE6;max-width:640px">{e(d["lead"])}</p>
 </div>
-<div style="margin:28px 56px 0;position:relative;height:440px;border-radius:20px;overflow:hidden;background:#FFFFFF">
-<img src="portrait.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 30%">
+<div style="margin:22px 56px 0;position:relative;height:460px;border-bottom:2px solid #E8A33D;display:flex;justify-content:flex-end;align-items:flex-end">
+<img src="portrait.png" style="height:460px;width:auto;display:block;margin-right:-20px">
 <div style="position:absolute;left:22px;bottom:22px;background:#0B1A33;border-radius:16px;padding:18px 22px;display:flex;align-items:center;gap:18px">
 <div class="d" style="font-size:52px;font-weight:800;color:#E8A33D;letter-spacing:-1.5px;line-height:1">{n(eur)} €</div>
 <div style="font-size:13px;line-height:1.45;color:#D5DCE6">paiement unique · soit {n(mad)} MAD<br><b style="color:#FFFFFF">6 mois d'accompagnement inclus</b>{extra}</div>
@@ -151,7 +151,7 @@ def dropship(pk, i, total):
 <div style="padding:24px 56px 0"><div class="kicker">{e(dr["k"])}</div><h2 class="t">{e(dr["t"])}</h2><p class="lead">{e(dr["lead"])}</p></div>
 <div style="padding:18px 56px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px">{st}</div>
 <div style="margin:20px 56px 0;display:flex;gap:18px">
-<div class="card" style="flex:none;width:230px;height:340px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center"><img src="tenue.jpg" style="height:100%;width:auto"></div>
+<div style="flex:none;width:200px;height:340px;display:flex;align-items:flex-end;justify-content:center;border-bottom:2px solid #E8A33D"><img src="tenue.png" style="height:100%;width:auto;display:block"></div>
 <div class="card" style="flex:1;padding:22px 24px;display:flex;flex-direction:column;gap:12px">
 <div class="kicker">{e(dr["ex_t"])}</div><h3 style="font-size:19px;font-weight:800">{e(dr["ex_h"])}</h3>
 <div style="font-size:14px">{ex}</div><p class="small" style="font-size:12px">{e(dr["ex_note"])}</p></div></div>
