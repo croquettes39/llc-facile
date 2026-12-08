@@ -18,6 +18,9 @@
 ## Pages
 - [Accueil](https://llcfacile.com/)
 - [Tarifs](https://llcfacile.com/tarifs)
+- [Formule Ultimate en détail](https://llcfacile.com/offre-ultimate)
+- [Formule Ultimate Launch en détail](https://llcfacile.com/offre-ultimate-launch)
+- [Formule Premium en détail](https://llcfacile.com/offre-premium)
 - [Comment ça marche](https://llcfacile.com/comment-ca-marche)
 - [Avantages](https://llcfacile.com/avantages)
 - [FAQ](https://llcfacile.com/faq)

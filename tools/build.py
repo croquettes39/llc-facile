@@ -19,11 +19,15 @@ LANGS = {"fr": FR, "ar": AR, "en": EN}
 PREFIX = {"fr": "", "ar": "/ar", "en": "/en"}
 # clé de page -> chemin (sans préfixe de langue)
 SLUGS = {
-    "fr": {"home": "/", "c_fr": "/creer-llc-depuis-la-france", "c_tn": "/creer-llc-depuis-la-tunisie", "notfound": "/404", "c_be": "/creer-llc-depuis-la-belgique", "c_ch": "/creer-llc-depuis-la-suisse", "c_ma": "/creer-llc-depuis-le-maroc", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "partners": "/apporteurs", "partner_space": "/espace-apporteur", "finalize": "/finaliser", "services": "/paiements", "apply": "/devenir-apporteur", "paid": "/paiement-confirme", "track": "/suivi"},
-    "ar": {"home": "/", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "finalize": "/finaliser", "services": "/paiements", "paid": "/paiement-confirme", "track": "/suivi"},
-    "en": {"home": "/", "benefits": "/benefits", "how": "/how-it-works", "pricing": "/pricing", "faq": "/faq", "order": "/order", "contact": "/contact", "finalize": "/finalize", "services": "/payments", "paid": "/payment-confirmed", "track": "/tracking"},
+    "fr": {"home": "/", "c_fr": "/creer-llc-depuis-la-france", "c_tn": "/creer-llc-depuis-la-tunisie", "notfound": "/404", "c_be": "/creer-llc-depuis-la-belgique", "c_ch": "/creer-llc-depuis-la-suisse", "c_ma": "/creer-llc-depuis-le-maroc", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "partners": "/apporteurs", "partner_space": "/espace-apporteur", "finalize": "/finaliser", "services": "/paiements", "apply": "/devenir-apporteur", "paid": "/paiement-confirme", "track": "/suivi", "of_ultimate": "/offre-ultimate", "of_ultimate_launch": "/offre-ultimate-launch", "of_premium": "/offre-premium"},
+    "ar": {"home": "/", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "finalize": "/finaliser", "services": "/paiements", "paid": "/paiement-confirme", "track": "/suivi", "of_ultimate": "/offre-ultimate", "of_ultimate_launch": "/offre-ultimate-launch", "of_premium": "/offre-premium"},
+    "en": {"home": "/", "benefits": "/benefits", "how": "/how-it-works", "pricing": "/pricing", "faq": "/faq", "order": "/order", "contact": "/contact", "finalize": "/finalize", "services": "/payments", "paid": "/payment-confirmed", "track": "/tracking", "of_ultimate": "/offer-ultimate", "of_ultimate_launch": "/offer-ultimate-launch", "of_premium": "/offer-premium"},
 }
 NAV = ["benefits", "how", "pricing", "faq", "contact"]
+# Pages « détail de l'offre » (8 déc. 2026) : une par formule, avec sa présentation PDF (sources : tools/brochure/offres/)
+OFFERS = {"of_ultimate": "ultimate", "of_ultimate_launch": "ultimate_launch", "of_premium": "premium"}
+OFFER_OF = {v: k for k, v in OFFERS.items()}
+OFFER_PDF = {"ultimate": "/documents/offre-ultimate-llc-facile.pdf", "ultimate_launch": "/documents/offre-ultimate-launch-llc-facile.pdf", "premium": "/documents/offre-premium-llc-facile.pdf"}
 # pages qui n'existent qu'en français (pas de version darija / anglaise)
 COUNTRIES = ["c_ma", "c_tn", "c_fr", "c_be", "c_ch"]
 # noms des pays dans le menu (les pages pays sont en français)
@@ -167,7 +171,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=35">
+<link rel="stylesheet" href="/assets/site.css?v=36">
 {breadcrumb_ld(lang, key, title)}{extra_head}
 </head>
 <body>
@@ -231,9 +235,9 @@ def menu_html(lang, key):
         return (f'<div class="dd"><button type="button" class="dd-b{on}" aria-expanded="false" aria-controls="dd-{gid}">{e(label)} {CHEVRON}</button>'
                 f'<div class="dd-p" id="dd-{gid}">{inner}</div></div>')
 
-    offers = link("pricing", t["nav"]["plans"]) + f'<span class="dd-h">{e(t["nav"]["countries"])}</span>' + "".join(link(k, country_name(lang, k)) for k in COUNTRIES)
+    offers = link("pricing", t["nav"]["plans"]) + "".join(f'<a class="dd-sub" href="{href(lang, ok)}"{cur(ok)}>{e(t["pricing"]["plans"][pk]["name"])}</a>' for ok, pk in OFFERS.items()) + f'<span class="dd-h">{e(t["nav"]["countries"])}</span>' + "".join(link(k, country_name(lang, k)) for k in COUNTRIES)
     info = "".join(link(k) for k in MENU_INFO)
-    return (link("benefits") + group("offres", t["nav"]["offers"], ["pricing"] + COUNTRIES, offers)
+    return (link("benefits") + group("offres", t["nav"]["offers"], ["pricing"] + COUNTRIES + list(OFFERS), offers)
             + group("infos", t["nav"]["info"], MENU_INFO, info) + (link("partners") if lang == "fr" else ""))
 
 
@@ -242,7 +246,7 @@ def breadcrumb_ld(lang, key, title):
         return ""
     t = LANGS[lang]
     items = [{"@type": "ListItem", "position": 1, "name": t["crumb_home"], "item": SITE + href(lang, "home")}]
-    if key in COUNTRIES:
+    if key in COUNTRIES or key in OFFERS:
         items.append({"@type": "ListItem", "position": 2, "name": t["nav"]["plans"], "item": SITE + href(lang, "pricing")})
     items.append({"@type": "ListItem", "position": len(items) + 1, "name": title.split(" – ")[0], "item": SITE + href(lang, key)})
     return f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}, ensure_ascii=False)}</script>\n'
@@ -339,6 +343,7 @@ def plans(lang, dark=True):
 <p class="d">{e(pl["desc"])}</p>
 <div class="amount">{money(eur, mad, chf, lang)}<span class="d">{e(p["once"])}</span></div>{was(k, lang)}{split(k, lang)}
 <ul class="feat">{feats}</ul>
+<a class="more" href="{href(lang, OFFER_OF[k])}">{e(t["offer"]["more"])} {ARROW}</a>
 <a class="btn" href="{href(lang, "order")}?formule={k}">{e(p["choose"])} {e(pl["name"])}</a>
 </article>'''
     out += "</div>"
@@ -635,6 +640,7 @@ def p_order(lang):
 <fieldset><legend>{e(o["s_plan"])}</legend>
 <div class="toolbar" style="margin:0;align-items:center"><span class="hint">{e(o["cur_hint"])}</span>{cur_toggle(lang, light=True)}</div>
 <div class="choices">{choices}</div>
+<p class="of-formlinks">{e(t["offer"]["form_more"])} {" · ".join(f'<a href="{href(lang, ok)}" target="_blank">{e(p["plans"][pk]["name"])}</a>' for ok, pk in OFFERS.items())}</p>
 <label class="check"><input type="checkbox" name="option_itin" value="1"><span>{e(p["itin_t"])} {money(*ITIN, lang, plus=True)}<br><span class="hint">{e(o["itin_hint"])}</span></span></label>
 </fieldset>
 
@@ -1399,6 +1405,86 @@ def make_country(key):
     return p_country
 
 
+SEC_ICO = {"company": "bank", "shop": "globe", "compta": "doc", "acc6": "star"}
+
+
+def make_offer(pk):
+    """Page « détail de l'offre » : tout ce que contient la formule, avant le paiement, avec la présentation PDF."""
+    def p_offer(lang):
+        t = LANGS[lang]
+        o = t["offer"]
+        d = o["plans"][pk]
+        pl = t["pricing"]["plans"][pk]
+        renew = f'{RENEW[1]:,} MAD'.replace(",", " ") if lang == "ar" else f"{RENEW[0]} €"
+        renew += {"fr": " / an", "ar": " فالعام", "en": " / year"}[lang]
+        eur, mad, chf = PRICES[pk]
+        note = f' <small>({e(o["dl_note"])})</small>' if o["dl_note"] else ""
+        dl = f'<a class="btn btn-line" href="{OFFER_PDF[pk]}" download>{e(o["dl"])}{note}</a>'
+        order = f'<a class="btn btn-gold" href="{href(lang, "order")}?formule={pk}">{e(o["order"])} {ARROW}</a>'
+        who = "".join(f'<li>{CHECK.format(c="#8A6514")}<span>{e(x)}</span></li>' for x in d["who"])
+        blocks = ""
+        for b in d["blocks"]:
+            bt, bl, items = o["blocks"][b]
+            li = "".join(f'<li>{CHECK.format(c="#8A6514")}<span>{e(x)}</span></li>' for x in items)
+            blocks += f'<article class="card of-blk">{icon(SEC_ICO[b])}<h3>{e(bt)}</h3><p>{e(bl)}</p><ul class="feat">{li}</ul></article>'
+        shop = ""
+        if "shop" in d["blocks"]:
+            dr, sh = o["drop"], o["shopify"]
+            st = "".join(f'<li class="card"><span class="num">0{n}</span><h3>{e(a)}</h3><p>{e(b)}</p></li>' for n, (a, b) in enumerate(dr["steps"], 1))
+            ex = "".join(f'<div class="of-exr"><span>{e(a)}</span><b>{e(b)}</b></div>' for a, b in dr["ex"])
+            wd = "".join(f'<article class="card"><h3>{e(a)}</h3><p>{e(b)}</p></article>' for a, b in dr["world"])
+            si = "".join(f'<article class="of-si"><h3>{e(a)}</h3><p>{e(b)}</p></article>' for a, b in sh["items"])
+            shop = f'''<section class="band"><div class="wrap">
+<div class="head"><span class="kicker">{e(dr["k"])}</span><h2>{e(dr["t"])}</h2><p class="lead">{e(dr["lead"])}</p></div>
+<ol class="grid" style="list-style:none;margin:0;padding:0">{st}</ol>
+<div class="of-ex"><div class="of-exi"><img src="/assets/img/llcfacile-equipe.webp?v=1" width="515" height="1528" loading="lazy" decoding="async" alt="{e(o["img_alt"])}"></div>
+<div class="card of-exc"><span class="kicker">{e(dr["ex_t"])}</span><h3>{e(dr["ex_h"])}</h3><div class="of-exl">{ex}</div><p class="note" style="margin-top:4px">{e(dr["ex_note"])}</p></div></div>
+<div class="grid" style="margin-top:20px">{wd}</div>
+</div></section>
+<section class="band dark"><div class="wrap">
+<div class="head"><span class="kicker" style="color:var(--gold)">{e(sh["k"])}</span><h2>{e(sh["t"])}</h2><p class="lead" style="color:var(--soft)">{e(sh["lead"])}</p></div>
+<div class="of-sis">{si}</div>
+<p class="note" style="color:var(--soft)">{e(sh["note"])}</p>
+</div></section>'''
+        steps = "".join(f'<li><span>{n}</span><div><h3>{e(a)}</h3><p>{e(b)}</p></div></li>' for n, (a, b) in enumerate(d["steps"], 1))
+        know = "".join(f'<li>{e(x.replace("{renew}", renew))}</li>' for x in d["know"])
+        body = f'''<section class="band dark of-hero"><div class="wrap">
+<p class="of-back"><a href="{href(lang, "pricing")}">{e(o["back"])}</a></p>
+<div class="of-top"><div class="head" style="margin:0"><span class="kicker" style="color:var(--gold)">{e(o["k"])}</span><h1>{e(d["title"])}</h1><p class="lead">{e(d["lead"])}</p>
+<div class="row" style="margin-top:12px">{order}{dl}</div></div>
+<div class="of-price"><div class="of-pn">{e(pl["name"])}</div><div class="amount">{money(eur, mad, chf, lang)}<span class="d">{e(t["pricing"]["once"])}</span></div>{was(pk, lang)}{split(pk, lang)}{cur_toggle(lang)}</div></div>
+</div></section>
+<section class="band white"><div class="wrap of-who">
+<div><div class="head" style="margin-bottom:20px"><h2>{e(o["who_t"])}</h2></div><ul class="feat of-whol">{who}</ul></div>
+<img src="/assets/img/llcfacile-portrait.webp?v=1" width="700" height="666" loading="lazy" decoding="async" alt="{e(o["img_alt"])}">
+</div></section>
+<section class="band"><div class="wrap">
+<div class="head"><span class="kicker">{e(pl["name"])}</span><h2>{e(o["incl_t"])}</h2></div>
+<div class="grid of-blks">{blocks}</div>
+</div></section>
+{shop}
+<section class="band white"><div class="wrap">
+<div class="head"><h2>{e(o["steps_t"])}</h2></div>
+<ol class="of-steps">{steps}</ol>
+</div></section>
+<section class="band"><div class="wrap">
+<div class="grid grid-2" style="align-items:start">
+<article class="card soft"><h2 style="font-size:24px">{e(o["know_t"])}</h2><ul>{know}</ul></article>
+<div><h2 style="font-size:24px;margin-bottom:16px">{e(o["faq_t"])}</h2>{faq_list(lang, d["faq"])}</div>
+</div>
+<div class="a6-dl of-dl">{icon("doc")}<div><h3>{e(o["dl_t"])}</h3><p>{e(o["dl_d"])}</p></div><div class="row">{dl.replace("btn-line", "btn-gold")}{order.replace("btn-gold", "btn-navy")}</div></div>
+<p class="note"><a href="{href(lang, "pricing")}">{e(o["back"])}</a></p>
+</div></section>
+{cta_band(lang)}'''
+        ld = {"@context": "https://schema.org", "@type": "Product", "name": "LLC Facile – " + pl["name"], "description": d["lead"],
+              "brand": {"@type": "Brand", "name": "LLC Facile"},
+              "offers": {"@type": "Offer", "price": eur, "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": SITE + href(lang, "order") + "?formule=" + pk}}
+        faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in d["faq"]]}
+        return body, "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in (ld, faq))
+    return p_offer
+
+
 def llms_txt():
     """Fichier /llms.txt : résumé du site pour les assistants IA (ChatGPT, Claude, Perplexity…)."""
     t = LANGS["fr"]
@@ -1416,7 +1502,7 @@ def llms_txt():
         eur, mad, chf = PRICES[k]
         lines.append(f"- {pl[k]['name']} : {eur} € (≈ {mad} DH, ≈ {chf} CHF) — " + " ; ".join(pl[k]["features"]))
     lines.append(f"- Option ITIN : +{ITIN[0]} €. Maintenance annuelle les années suivantes : {RENEW[0]} €.")
-    lines += ["", "## Pages", f"- [Accueil]({SITE}/)", f"- [Tarifs]({SITE}/tarifs)", f"- [Comment ça marche]({SITE}/comment-ca-marche)",
+    lines += ["", "## Pages", f"- [Accueil]({SITE}/)", f"- [Tarifs]({SITE}/tarifs)", ] + [f"- [Formule {pl[k]['name']} en détail]({SITE}{href('fr', OFFER_OF[k])})" for k in PRICES] + [f"- [Comment ça marche]({SITE}/comment-ca-marche)",
               f"- [Avantages]({SITE}/avantages)", f"- [FAQ]({SITE}/faq)", f"- [Commander]({SITE}/commander)", f"- [Contact]({SITE}/contact)"]
     lines += [f"- [{t['countries'][k]['title']}]({SITE}{href('fr', k)})" for k in COUNTRIES]
     lines += [f"- [English version]({SITE}/en/)", f"- [Version darija]({SITE}/ar/)", "",
@@ -1436,6 +1522,7 @@ def p_notfound(lang):
 
 PAGES = {"notfound": p_notfound, "home": p_home, "benefits": p_benefits, "how": p_how, "pricing": p_pricing, "faq": p_faq, "order": p_order, "contact": p_contact, "partners": p_partners, "partner_space": p_partner_space, "finalize": p_finalize, "services": p_services, "apply": p_apply, "paid": p_paid, "track": p_track}
 PAGES.update({k: make_country(k) for k in COUNTRIES})
+PAGES.update({k: make_offer(v) for k, v in OFFERS.items()})
 
 
 def out_path(lang, key):
