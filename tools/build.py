@@ -938,7 +938,8 @@ def p_partner_space(lang):
 </div></fieldset>
 <label class="check"><input type="checkbox" name="accord" required><span>Le client est d'accord pour être inscrit et pour recevoir son lien de paiement par e-mail et WhatsApp. Je ne lui ai fait aucune promesse d'impôt, de compte bancaire, de Stripe ou d'ITIN garanti.</span></label>
 <div class="alert err" id="a-err" role="alert" hidden></div>
-<button class="btn btn-gold" type="submit" id="a-submit">Ouvrir le dossier et envoyer le lien {ARROW}</button>
+<button class="btn btn-gold" type="submit" id="a-submit">Créer le dossier et envoyer le lien de paiement au client {ARROW}</button>
+<p class="hint" style="margin:10px 0 0">Le client reçoit tout de suite un lien personnel par e-mail (et vous pourrez aussi l'envoyer sur WhatsApp) : il vérifie ses informations, ajoute son passeport, accepte les conditions et paie par carte (en une fois, ou en 2 fois pour Launch et Premium). Le client vous est attribué automatiquement et votre commission est créée dès son paiement.</p>
 </form>
 <div class="done" id="a-done" hidden tabindex="-1"></div>
 </div>
