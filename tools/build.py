@@ -949,7 +949,7 @@ def p_partner_space(lang):
 <div class="ap-panel" data-panel="lien" hidden><div id="ap-lien"></div></div>
 </div>
 </div></section>'''
-    return body, '<meta name="robots" content="noindex, nofollow">\n<script src="/assets/apporteur.js?v=2" defer></script>'
+    return body, '<meta name="robots" content="noindex, nofollow">\n<script src="/assets/apporteur.js?v=4" defer></script>'
 
 
 # ---------------------------------------------------------------- page client « finaliser » (3 langues, privée)

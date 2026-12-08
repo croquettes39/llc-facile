@@ -208,6 +208,12 @@ Deno.serve(async (req) => {
     where se.jeton_hash = ${await sha256(jeton)} and se.expire_le > now()` : [];
   if (!a) return json({ error: "non_connecte" }, 401);
   if (!a.actif) return json({ error: "inactif" }, 403);
+  // Partenaire « cabinet » (8 déc. 2026) : un compte parent (connexion) + un code par cabinet (cabinet_parent = parent).
+  // Le parent voit les clients et commissions de tous ses cabinets, avec le résultat cabinet par cabinet.
+  const kids = await sql`select id, code, prenom, nom, libelle, adresse, code_postal, ville, pays, telephone, commissions
+    from llcfacile.apporteurs where cabinet_parent = ${a.id} and actif order by libelle`;
+  const ids: string[] = [a.id, ...kids.map((k: any) => k.id)];
+  const lib = (id: string) => (kids.find((k: any) => k.id === id) as any)?.libelle ?? null;
 
   switch (b.action) {
     case "deconnexion":
@@ -216,14 +222,14 @@ Deno.serve(async (req) => {
 
     case "tableau": {
       const clients = await sql`
-        select reference, created_at, prenom, nom, telephone, email, formule, option_itin, statut, source,
+        select reference, created_at, prenom, nom, telephone, email, formule, option_itin, statut, source, apporteur_id,
                finalise_le, paye_le, itin_paye_le, nom_societe_1, nom_retenu, date_creation_llc, jeton_client, langue
-        from llcfacile.commandes where apporteur_id = ${a.id} order by created_at desc limit 500`;
+        from llcfacile.commandes where apporteur_id = any(${sql.array(ids)}::uuid[]) order by created_at desc limit 500`;
       const commissions = await sql`
         select co.id, co.reference, co.type, co.montant_dh, co.statut, co.client_paye_le, co.echeance, co.payee_le, co.note,
-               c.prenom, c.nom, c.formule
+               c.prenom, c.nom, c.formule, co.apporteur_id
         from llcfacile.commissions co join llcfacile.commandes c on c.reference = co.reference
-        where co.apporteur_id = ${a.id} order by co.created_at desc`;
+        where co.apporteur_id = any(${sql.array(ids)}::uuid[]) order by co.created_at desc`;
       const dates = await sql`select (${a.date_debut}::date + 15 * n)::date as d from generate_series(1, 400) n
         where ${a.date_debut}::date + 15 * n >= (now() at time zone 'Africa/Casablanca')::date limit 3`;
       // Documents de l'apporteur déposés par l'admin : apporteurs/<id>/
@@ -242,16 +248,35 @@ Deno.serve(async (req) => {
           return { nom: x.name, date: x.created_at, url: d ? `${URL_}/storage/v1${d.signedURL}` : null };
         }));
       }
+      const cabinets = kids.map((k: any) => {
+        const cl = clients.filter((c: any) => c.apporteur_id === k.id);
+        const co = commissions.filter((c: any) => c.apporteur_id === k.id);
+        return {
+          code: k.code, libelle: k.libelle, adresse: [k.adresse, [k.code_postal, k.ville].filter(Boolean).join(" "), k.pays].filter(Boolean).join(", "),
+          telephone: k.telephone, commissions: k.commissions,
+          clients: cl.length, payes: cl.filter((c: any) => c.paye_le && c.statut !== "annulee").length,
+          a_venir: co.filter((c: any) => c.statut === "due").reduce((t: number, c: any) => t + c.montant_dh, 0),
+          paye: co.filter((c: any) => c.statut === "payee").reduce((t: number, c: any) => t + c.montant_dh, 0),
+        };
+      });
       return json({
         ok: true,
-        apporteur: { prenom: a.prenom, nom: a.nom, code: a.code, date_debut: a.date_debut, ref_contrat: a.ref_contrat, commissions: a.commissions },
-        clients: clients.map((c: any) => ({ ...c, lien: lienFinaliser(c.reference, c.jeton_client, c.langue), jeton_client: undefined })),
-        commissions, prochaines_dates: dates.map((x: any) => x.d), documents,
+        apporteur: { prenom: a.prenom, nom: a.nom, code: a.code, date_debut: a.date_debut, ref_contrat: a.ref_contrat, commissions: a.commissions, libelle: a.libelle },
+        clients: clients.map((c: any) => ({ ...c, cabinet: lib(c.apporteur_id), apporteur_id: undefined, lien: lienFinaliser(c.reference, c.jeton_client, c.langue), jeton_client: undefined })),
+        commissions: commissions.map((c: any) => ({ ...c, cabinet: lib(c.apporteur_id), apporteur_id: undefined })),
+        cabinets, prochaines_dates: dates.map((x: any) => x.d), documents,
       });
     }
 
     case "inscrire": {
       const c = b.client ?? {};
+      // Compte cabinet : le client est rattaché au cabinet choisi (Tanger, Paris, Casablanca…)
+      let cible: any = a;
+      if (kids.length) {
+        const k = kids.find((k: any) => String(k.code).toUpperCase() === s(c.cabinet, 40).toUpperCase());
+        if (!k) return json({ error: "cabinet" }, 400);
+        cible = { ...a, id: k.id, code: k.code, prenom: k.prenom || a.prenom, nom: k.nom || a.nom };
+      }
       const formule = s(c.formule) as keyof typeof PRIX;
       if (!OFFRES.includes(formule)) return json({ error: "formule" }, 400);
       const requis = ["prenom", "nom", "email", "telephone", "pays_residence", "ville", "nom_societe_1", "activite"];
@@ -275,35 +300,36 @@ Deno.serve(async (req) => {
         suffixe: ["LLC", "L.L.C.", "Limited Liability Company"].includes(s(c.suffixe)) ? s(c.suffixe) : "LLC",
         activite: s(c.activite, 120), description_activite: s(c.description_activite, 1500) || null, site_web: s(c.site_web, 200) || null,
         associes: sql.json([]), accepte_cgv: false, demarrage_immediat: false,
-        message: s(c.note, 2000) ? `Note de l'apporteur ${a.code} : ${s(c.note, 2000)}` : null,
-        apporteur_id: a.id, source: "apporteur", jeton_client: jc,
+        message: s(c.note, 2000) ? `Note de l'apporteur ${cible.code} : ${s(c.note, 2000)}` : null,
+        apporteur_id: cible.id, source: "apporteur", jeton_client: jc,
         ip: req.headers.get("x-forwarded-for")?.split(",")[0] ?? null, user_agent: req.headers.get("user-agent")?.slice(0, 300) ?? null,
       };
       try { await sql`insert into llcfacile.commandes ${sql(row)}`; } catch (e) { console.error(e); return json({ error: "base" }, 500); }
       const cmd = { ...row };
-      const mail = c.envoyer_email === false ? false : await envoyerClient(cmd, a);
+      const mail = c.envoyer_email === false ? false : await envoyerClient(cmd, cible);
       const lien = lienFinaliser(ref, jc, langue);
       const m = mailer();
       if (m) m.sendMail({
         from: `"LLC Facile – site" <${FROM}>`, to: NOTIFY,
-        subject: `🤝 Nouveau client apporté ${ref} – ${a.prenom} ${a.nom} (${a.code})`,
-        text: `L'apporteur ${a.prenom} ${a.nom} (${a.code}) vient d'inscrire un client.\n\nDossier : ${ref}\nClient : ${row.prenom} ${row.nom}\nWhatsApp : ${row.telephone}\nE-mail : ${email}\nFormule : ${NOMS[formule]}${itin ? " + ITIN" : ""}\nSociété souhaitée : ${row.nom_societe_1}\n\nLe client a reçu le lien pour finaliser et payer : ${lien}\nE-mail au client envoyé : ${mail ? "oui" : "non"}`,
+        subject: `🤝 Nouveau client apporté ${ref} – ${cible.prenom} ${cible.nom} (${cible.code})`,
+        text: `L'apporteur ${cible.prenom} ${cible.nom} (${cible.code}) vient d'inscrire un client.\n\nDossier : ${ref}\nClient : ${row.prenom} ${row.nom}\nWhatsApp : ${row.telephone}\nE-mail : ${email}\nFormule : ${NOMS[formule]}${itin ? " + ITIN" : ""}\nSociété souhaitée : ${row.nom_societe_1}\n\nLe client a reçu le lien pour finaliser et payer : ${lien}\nE-mail au client envoyé : ${mail ? "oui" : "non"}`,
       }).catch((e: unknown) => console.error("notif", e));
       const tel = s(c.telephone, 40).replace(/[^\d]/g, "").replace(/^00/, "");
-      return json({ ok: true, reference: ref, lien, email_envoye: mail, message_wa: texteWa(cmd, a.prenom, lien), tel_wa: tel });
+      return json({ ok: true, reference: ref, lien, email_envoye: mail, message_wa: texteWa(cmd, cible.prenom, lien), tel_wa: tel });
     }
 
     case "renvoyer": {
       const ref = s(b.reference, 40);
-      const [c] = await sql`select * from llcfacile.commandes where reference = ${ref} and apporteur_id = ${a.id}`;
+      const [c] = await sql`select * from llcfacile.commandes where reference = ${ref} and apporteur_id = any(${sql.array(ids)}::uuid[])`;
       if (!c) return json({ error: "introuvable" }, 404);
       if (c.paye_le) return json({ error: "deja_paye" }, 400);
       let jc = c.jeton_client;
       if (!jc) { jc = alea(18); await sql`update llcfacile.commandes set jeton_client = ${jc} where reference = ${ref}`; }
       const cmd = { ...c, jeton_client: jc };
-      const mail = await envoyerClient(cmd, a);
+      const qui: any = kids.find((k: any) => k.id === c.apporteur_id) ?? a;
+      const mail = await envoyerClient(cmd, qui);
       const lien = lienFinaliser(ref, jc, c.langue);
-      return json({ ok: true, email_envoye: mail, lien, message_wa: texteWa(cmd, a.prenom, lien), tel_wa: String(c.telephone).replace(/[^\d]/g, "").replace(/^00/, "") });
+      return json({ ok: true, email_envoye: mail, lien, message_wa: texteWa(cmd, qui.prenom || a.prenom, lien), tel_wa: String(c.telephone).replace(/[^\d]/g, "").replace(/^00/, "") });
     }
   }
   return json({ error: "action" }, 400);
