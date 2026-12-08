@@ -106,9 +106,13 @@
     let box = $('#ap-cab');
     if (!(data.cabinets || []).length) { if (box) box.remove(); return; }
     if (!box) { box = document.createElement('div'); box.id = 'ap-cab'; box.style.margin = '20px 0'; $('#ap-tiles').after(box); }
-    box.innerHTML = `<h3 style="margin:0 0 10px">Résultat par cabinet</h3><div class="table-wrap"><table class="ap-table"><thead><tr><th>Cabinet</th><th>Code</th><th>Clients inscrits</th><th>Clients payés</th><th>Commissions à venir</th><th>Déjà payées</th></tr></thead><tbody>
-${data.cabinets.map(k => `<tr><td><b>${esc(k.libelle)}</b><br><small>${esc(k.adresse)}</small></td><td dir="ltr">${esc(k.code)}</td><td>${k.clients}</td><td>${k.payes}</td><td><b>${dh(k.a_venir)}</b></td><td>${dh(k.paye)}</td></tr>`).join('')}
-</tbody></table></div>`;
+    const st = (k, v, strong) => `<div style="background:#F4F2EE;border-radius:10px;padding:10px 12px"><span style="display:block;font-size:12px;color:var(--muted)">${k}</span><b style="font-size:${strong ? 18 : 16}px">${v}</b></div>`;
+    box.innerHTML = `<h3 style="margin:0 0 10px">Résultat par cabinet</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">
+${data.cabinets.map(k => `<article class="ap-item" style="margin:0">
+<div class="ap-item-top"><b>${esc(k.libelle)}</b><span class="ap-tag t-ok" dir="ltr">${esc(k.code)}</span></div>
+<p class="hint" style="margin:4px 0 12px">${esc(k.adresse)}${k.telephone ? ` · <span dir="ltr">${esc(k.telephone)}</span>` : ''}</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${st('Clients inscrits', k.clients)}${st('Clients payés', k.payes)}${st('Commissions à venir', dh(k.a_venir), 1)}${st('Déjà payées', dh(k.paye))}</div>
+</article>`).join('')}</div>`;
   }
   function cabinetField() {
     const old = $('#a-cab-f');
