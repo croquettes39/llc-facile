@@ -573,3 +573,26 @@ T["offer"] = {
                     ("Mes impôts personnels sont-ils compris ?", "Non. Vos impôts dépendent de votre pays de résidence : pour votre fiscalité personnelle, on vous oriente vers un expert-comptable.")]},
     },
 }
+
+# Comparatif SARL au Maroc / LLC Facile (page Tarifs, 8 déc. 2026, demandé par Angélica)
+T["cmp"] = {
+    "k": "Comparez",
+    "title": "SARL au Maroc ou LLC avec LLC Facile : combien ça coûte vraiment ?",
+    "lead": "Une LLC, c'est comme une SARL : ça s'appelle juste LLC aux États-Unis. Voici, poste par poste, le prix d'une SARL créée par un prestataire au Maroc et celui d'une LLC avec nous.",
+    "h": ["", "SARL via un prestataire au Maroc", "LLC Facile (Wyoming)"],
+    "rows": [
+        ("Création de la société", "3 700 – 15 000 DH", "statuts, certificat négatif, RC, publications légales", "5 390 DH", "Ultimate : frais de l'État du Wyoming inclus, 100 % en ligne", False),
+        ("Numéro fiscal", "Inclus", "dans le pack de création", "Inclus", "numéro EIN américain obtenu pour vous", True),
+        ("Domiciliation (adresse officielle)", "1 800 – 24 000 DH/an", "150 à 2 000 DH par mois", "Incluse 12 mois", "adresse légale et agent enregistré au Wyoming", False),
+        ("Ligne téléphonique", "Non incluse", "à prendre à part chez un opérateur", "Incluse", "numéro de téléphone américain pour votre société", False),
+        ("Encaisser des clients étrangers par carte", "Pas de Stripe", "Stripe n'est pas disponible pour une société marocaine", "Inclus", "Stripe, PayPal, Payoneer + 2 ou 3 comptes bancaires pro US", False),
+        ("Accompagnement après la création", "Non prévu", "un pack de création classique s'arrête aux formalités", "6 mois inclus", "suivi sur WhatsApp : banque, Stripe, PayPal, vos questions", False),
+        ("Chaque année", "15 000 – 50 000 DH/an", "comptabilité, CNSS, patente, domiciliation", "3 150 DH/an", "à partir de la 2e année : domiciliation, rapport annuel, déclaration fédérale", False),
+    ],
+    "total": ("Total de la 1re année", "≈ 18 700 – 65 000 DH", "dès 5 390 DH"),
+    "note": "Prix marocains : estimations publiques de décembre 2026 (ClicPaie, Upsilon Consulting, LesMRE) ; ils varient selon la ville, l'activité et le prestataire. Une SARL reste la bonne solution si vous travaillez surtout au Maroc avec des clients marocains. Vos impôts dépendent de votre pays de résidence (au Maroc, pensez aussi aux règles de l'Office des Changes).",
+    "dl_t": "Le comparatif en PDF",
+    "dl_d": "2 pages à garder ou à partager : le tableau complet et nos formules en dirhams.",
+    "dl": "Télécharger la brochure",
+    "dl_note": "",
+}

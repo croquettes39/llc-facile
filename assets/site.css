@@ -658,3 +658,21 @@ input[type=file]{font:inherit;font-size:15px;padding:12px;border:1px dashed #B9B
 .of-b{padding-bottom:clamp(32px,4vw,48px)}
 
 @media (max-width:700px){#ap .table-wrap{border:0;overflow:visible}#ap .ap-table,#ap .ap-table tbody,#ap .ap-table tr,#ap .ap-table td{display:block;width:100%}#ap .ap-table{background:none}#ap .ap-table thead{display:none}#ap .ap-table tr{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;padding:6px 0}#ap .ap-table td{border:0;padding:6px 14px;display:flex;gap:12px;justify-content:space-between;text-align:end}#ap .ap-table td::before{content:attr(data-l);color:var(--muted);font-size:13px;text-align:start;flex:none}}
+/* Comparatif SARL au Maroc / LLC Facile (page Tarifs, 8 déc. 2026) */
+.cmp{border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:15.5px;background:#fff}
+.cmp-row{display:grid;grid-template-columns:26% 37% 1fr;border-top:1px solid var(--line)}
+.cmp-row:first-child{border-top:0}
+.cmp-row>div{padding:14px 16px;line-height:1.4}
+.cmp-h{background:var(--navy);color:#fff;font-weight:700;font-size:14px;letter-spacing:.03em}
+.cmp-h>div:last-child{color:var(--gold);background:#13284A}
+.cmp-s{font-weight:700;color:var(--ink);background:#FBF8EF}
+.cmp-ma b,.cmp-us b{display:block;font-size:17px}
+.cmp-ma b{color:#9B2C22}.cmp-ma.same b{color:var(--ink)}
+.cmp-us{background:#FFFBEF}.cmp-us b{color:#1F6B45}
+.cmp-row small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.cmp-t{border-top:2px solid var(--navy)}
+.cmp-t .cmp-us{background:var(--navy)}.cmp-t .cmp-us b{color:var(--gold);font-size:20px}.cmp-t .cmp-ma b{font-size:20px}
+.cmp-l{display:none}
+.cmp-dl{margin-top:24px}
+@media(max-width:760px){.cmp-h{display:none}.cmp-row{grid-template-columns:1fr 1fr;border-top:2px solid var(--line)}.cmp-s{grid-column:1/-1;padding:12px 14px 6px!important}.cmp-row>div{padding:8px 14px 12px}.cmp-l{display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--golddk);margin-bottom:3px}.cmp-t .cmp-us .cmp-l{color:var(--gold)}.cmp-ma b,.cmp-us b{font-size:15.5px}.cmp-t .cmp-us b,.cmp-t .cmp-ma b{font-size:17px}}
+

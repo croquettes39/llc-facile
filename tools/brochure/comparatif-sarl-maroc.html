@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style>
+  @page { size: A4; margin: 0; }
+  :root { --navy:#0B1A33; --navy2:#13284a; --gold:#D4A63A; --gold-d:#8A6514; --bg:#F4F2EE; --txt:#1c2533; --muted:#3B4656; --red:#9b2c22; --green:#1f6b45; }
+  * { box-sizing: border-box; }
+  body { font-family: "Inter", sans-serif; color: var(--txt); font-size: 10.5pt; line-height: 1.42; margin: 0; }
+  h1, h2, .logo, .big { font-family: "Inter Display", "Inter", sans-serif; }
+  .page { width: 210mm; height: 297mm; padding: 14mm 15mm 12mm; position: relative; overflow: hidden; break-after: page; }
+  .page:last-child { break-after: auto; }
+  .hero { background: var(--navy); color: #fff; margin: -14mm -15mm 0; padding: 12mm 15mm 9mm; }
+  .logo { font-size: 15pt; font-weight: 600; }
+  .logo i { color: var(--gold); font-weight: 700; }
+  .logo span { color: #9aa3b2; font-weight: 400; }
+  .hero h1 { font-size: 22pt; line-height: 1.12; margin: 12px 0 8px; }
+  .hero h1 em { color: var(--gold); font-style: normal; }
+  .hero p { color: #d6dae2; margin: 0; font-size: 11pt; max-width: 150mm; }
+  h2 { color: var(--navy); font-size: 14pt; margin: 12px 0 7px; padding-bottom: 4px; border-bottom: 2px solid var(--gold); }
+  .kpis { display: flex; gap: 8px; margin-top: 14px; }
+  .kpi { flex: 1; border-radius: 10px; padding: 11px 12px; }
+  .kpi.sarl { background: #fbeceb; border: 1px solid #efcdc9; }
+  .kpi.llc { background: var(--navy); color: #fff; }
+  .kpi .lbl { font-size: 9pt; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  .kpi.sarl .lbl { color: var(--red); }
+  .kpi.llc .lbl { color: var(--gold); }
+  .kpi .big { font-size: 20pt; font-weight: 700; line-height: 1.1; margin: 4px 0 2px; }
+  .kpi.sarl .big { color: var(--red); }
+  .kpi .sub { font-size: 9pt; }
+  .kpi.llc .sub { color: #cfd5df; } .kpi.sarl .sub { color: var(--muted); }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 9.6pt; }
+  th { text-align: left; padding: 8px 9px; font-weight: 700; font-size: 9.5pt; }
+  th.c0 { background: transparent; }
+  th.c1 { background: #e9e4da; color: var(--navy); border-radius: 8px 0 0 0; }
+  th.c2 { background: #e9e4da; color: var(--navy); border-radius: 8px 0 0 0; width: 38%; }
+  th.c3 { background: var(--navy); color: var(--gold); border-radius: 0 8px 0 0; }
+  td { padding: 5px 9px; border-bottom: 1px solid #e3ded4; vertical-align: top; }
+  td.c0 { font-weight: 600; color: var(--navy); width: 26%; }
+  td.c3 { background: #f6f1e4; font-weight: 600; color: var(--navy); }
+  .amt { font-weight: 700; white-space: nowrap; }
+  .c1 .amt, .c2 .amt { color: var(--red); }
+  .c3 .amt { color: var(--green); }
+  .note { font-size: 8.2pt; color: var(--muted); font-weight: 400; display: block; margin-top: 2px; }
+  tr.total td { border-bottom: none; border-top: 2px solid var(--navy); font-size: 10.2pt; }
+  tr.total td.c3 { background: var(--navy); color: #fff; }
+  tr.total td.c3 .amt { color: var(--gold); }
+  .formulas { display: flex; gap: 8px; margin-top: 6px; }
+  .f { flex: 1; background: var(--bg); border-radius: 10px; padding: 11px 12px; position: relative; }
+  .f.star { background: var(--navy); color: #fff; }
+  .f h3 { white-space: nowrap; font-family: "Inter Display", sans-serif; margin: 0; font-size: 12pt; color: var(--navy); }
+  .f.star h3 { color: #fff; }
+  .f .p { font-family: "Inter Display", sans-serif; font-size: 17pt; font-weight: 700; color: var(--gold-d); margin: 3px 0 5px; }
+  .f.star .p { color: var(--gold); }
+  .f ul { margin: 0; padding-left: 14px; font-size: 8.7pt; }
+  .f li { margin-bottom: 2px; }
+  .badge { position: absolute; top: -8px; right: 10px; background: var(--gold); color: var(--navy); font-size: 7.6pt; font-weight: 700; padding: 2px 8px; border-radius: 12px; text-transform: uppercase; }
+  .why { display: flex; gap: 8px; }
+  .why div { flex: 1; border-left: 3px solid var(--gold); padding: 3px 0 3px 10px; font-size: 9.6pt; }
+  .why b { display: block; color: var(--navy); font-size: 10.2pt; }
+  .honest { background: var(--bg); border-radius: 10px; padding: 10px 13px; font-size: 9pt; color: var(--muted); margin-top: 12px; }
+  .honest b { color: var(--navy); }
+  .cta { background: var(--navy); color: #fff; border-radius: 12px; padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+  .cta .t { font-family: "Inter Display", sans-serif; font-size: 13.5pt; font-weight: 600; }
+  .cta .t span { color: var(--gold); }
+  .cta .wa { background: var(--gold); color: var(--navy); font-weight: 700; padding: 9px 14px; border-radius: 9px; font-size: 11.5pt; white-space: nowrap; }
+  .src { position: absolute; bottom: 9mm; left: 15mm; right: 15mm; font-size: 7.3pt; color: #6b7484; line-height: 1.35; border-top: 1px solid #ddd8cf; padding-top: 5px; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page">
+  <div class="hero">
+    <div class="logo"><i>LLC</i> Facile<span>.com</span></div>
+    <h1>Créer sa société au Maroc ou une LLC américaine :<br><em>combien ça coûte vraiment ?</em></h1>
+    <p>Une LLC, c'est comme une SARL : ça s'appelle juste LLC aux États-Unis. Vous vendez à l'étranger ? Comparez les prix d'une SARL créée par un prestataire marocain et d'une LLC au Wyoming avec LLC Facile, ligne par ligne.</p>
+    <div class="kpis">
+      <div class="kpi sarl"><div class="lbl">SARL via un prestataire au Maroc · 1re année</div><div class="big">18 700 à 65 000 DH</div><div class="sub">création + frais annuels (comptable, CNSS, patente, domiciliation)</div></div>
+      <div class="kpi llc"><div class="lbl">LLC Facile · 1re année</div><div class="big">dès 5 390 DH</div><div class="sub">tout compris : domiciliation, ligne téléphonique US, Stripe, PayPal et <b style="color:var(--gold)">6 mois d'accompagnement</b>, puis 3 150 DH/an à partir de la 2e année</div></div>
+    </div>
+  </div>
+
+  <h2>La comparaison, poste par poste</h2>
+  <table>
+    <tr><th class="c0"></th><th class="c2">SARL via un prestataire marocain</th><th class="c3">LLC Facile (Wyoming)</th></tr>
+    <tr>
+      <td class="c0">Création de la société</td>
+      <td class="c2"><span class="amt">3 700 – 15 000 DH</span><span class="note">statuts, certificat négatif, RC, publications légales</span></td>
+      <td class="c3"><span class="amt">5 390 DH</span><span class="note">Ultimate : frais de l'État du Wyoming inclus, 100 % en ligne</span></td>
+    </tr>
+    <tr>
+      <td class="c0">Numéro fiscal</td>
+      <td class="c2">Inclus dans le pack</td>
+      <td class="c3"><span class="amt">Inclus</span><span class="note">EIN américain obtenu pour vous</span></td>
+    </tr>
+    <tr>
+      <td class="c0">Domiciliation (adresse officielle)</td>
+      <td class="c2"><span class="amt">1 800 – 24 000 DH/an</span><span class="note">comprise dans la ligne « chaque année »</span></td>
+      <td class="c3"><span class="amt">Incluse</span><span class="note">domiciliation au Wyoming 12 mois (adresse légale et agent enregistré), puis comprise dans la maintenance</span></td>
+    </tr>
+    <tr>
+      <td class="c0">Ligne téléphonique</td>
+      <td class="c2"><span class="amt">Non incluse</span><span class="note">à prendre à part chez un opérateur</span></td>
+      <td class="c3"><span class="amt">Incluse</span><span class="note">numéro de téléphone américain pour votre société</span></td>
+    </tr>
+    <tr>
+      <td class="c0">Encaisser des clients étrangers par carte (Stripe)</td>
+      <td class="c2">Stripe n'est pas disponible pour une société marocaine</td>
+      <td class="c3"><span class="amt">Inclus</span><span class="note">Stripe, PayPal, Payoneer + ouverture de 2 ou 3 comptes bancaires pro US</span></td>
+    </tr>
+    <tr>
+      <td class="c0">Accompagnement après la création</td>
+      <td class="c2"><span class="amt">Non prévu</span><span class="note">un pack de création classique s'arrête aux formalités</span></td>
+      <td class="c3"><span class="amt">6 mois inclus</span><span class="note">suivi sur WhatsApp pendant 6 mois : banque, Stripe, PayPal, vos questions</span></td>
+    </tr>
+    <tr>
+      <td class="c0">Obligations chaque année</td>
+      <td class="c2"><span class="amt">15 000 – 50 000 DH/an</span><span class="note">comptabilité, CNSS, patente, domiciliation</span></td>
+      <td class="c3"><span class="amt">3 150 DH/an</span><span class="note">dès la 2e année : agent, rapport annuel, déclarations américaines (Form 5472 + 1120)</span></td>
+    </tr>
+    <tr class="total">
+      <td class="c0">Total 1re année</td>
+      <td class="c2"><span class="amt">≈ 18 700 – 65 000 DH</span></td>
+      <td class="c3"><span class="amt">5 390 DH (Ultimate)<br>7 590 DH (Launch)<br>10 850 DH (Premium)</span></td>
+    </tr>
+  </table>
+
+  <div class="src">Sources des prix marocains (estimations publiques, décembre 2026) : ClicPaie, « Créer une SARL au Maroc 2026 » (prestataire 3 660–6 110 DH) · Upsilon Consulting, « Coût création SARL Maroc 2026 » (5 000–15 000 DH hors capital ; frais récurrents 15 000–50 000 DH/an ; domiciliation dès 150 DH HT/mois) · LesMRE, domiciliation agréée 500–2 000 DH/mois. Les prix réels varient selon la ville, l'activité et le prestataire. Les totaux de la 1re année additionnent création + frais annuels.</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <div class="logo" style="color:var(--navy)"><i>LLC</i> Facile<span>.com</span></div>
+
+  <h2>Nos formules, tout compris</h2>
+  <div class="formulas">
+    <div class="f">
+      <h3>Ultimate</h3><div class="p">5 390 DH</div>
+      <ul><li>LLC au Wyoming, frais d'État inclus</li><li>Domiciliation au Wyoming 12 mois (adresse légale et agent enregistré)</li><li>Ligne téléphonique américaine</li><li>EIN (numéro fiscal)</li><li>Stripe, PayPal, Payoneer</li><li>2 ou 3 comptes bancaires pro US, au choix (Mercury, Wise, Airwallex)</li><li><b>6 mois d'accompagnement</b> sur WhatsApp</li></ul>
+    </div>
+    <div class="f star"><span class="badge">Recommandée</span>
+      <h3>Ultimate Launch</h3><div class="p">7 590 DH</div>
+      <ul><li>Tout Ultimate, dont les <b>6 mois d'accompagnement</b></li><li>Boutique en ligne ou boutique Shopify, au choix</li><li>Paiements par carte via Stripe et PayPal</li><li>Lancement accompagné de votre boutique</li><li>Possible en 2 fois : 3 800 DH + 3 790 DH</li></ul>
+    </div>
+    <div class="f">
+      <h3>Premium</h3><div class="p">10 850 DH <del style="font-size:10pt;color:#8a8f99;font-weight:500">15 080 DH</del></div>
+      <ul><li>Tout Ultimate Launch</li><li>Comptabilité de la 1re année</li><li>Déclaration Form 5472 / 1120 de la 1re année</li><li>1er rapport annuel et domiciliation de la 2e année</li><li>Possible en 2 fois : 5 430 DH + 5 420 DH</li></ul>
+    </div>
+  </div>
+  <p style="font-size:9pt;color:var(--muted);margin:7px 0 0">Option ITIN : + 2 690 DH (sans garantie d'obtention). Maintenance les années suivantes : 3 150 DH/an (domiciliation, rapport annuel, déclaration fédérale), paiement une fois par an, sans abonnement.</p>
+
+  <h2>Pourquoi les entrepreneurs marocains choisissent la LLC</h2>
+  <div class="why">
+    <div><b>Encaisser par carte</b>Vos clients étrangers paient avec Stripe ou PayPal, en dollars ou en euros.</div>
+    <div><b>100 % à distance</b>Aucun voyage aux États-Unis. Tout se fait en ligne, en français ou en darija.</div>
+    <div><b>Peu de frais fixes</b>Pas de loyer ni de domiciliation à payer chaque mois au Maroc pour la LLC.</div>
+    <div><b>6 mois d'accompagnement</b>Une équipe au Maroc vous suit sur WhatsApp pendant 6 mois après la création.</div>
+  </div>
+
+  <h2>Comment ça marche</h2>
+  <div class="why">
+    <div><b>1. Formulaire</b>10 minutes en ligne.</div>
+    <div><b>2. Création</b>Dépôt au Wyoming en quelques jours ouvrés.</div>
+    <div><b>3. EIN</b>De quelques jours à quelques semaines.</div>
+    <div><b>4. Banque et Stripe</b>On vous accompagne pour l'ouverture.</div>
+  </div>
+
+  <div class="honest"><b>Pour être clair avec vous :</b> la LLC sert à vendre à des clients à l'étranger. Si vous travaillez surtout au Maroc avec des clients marocains, une SARL reste la bonne solution. Le Wyoming ne prélève pas d'impôt sur les sociétés, mais vos impôts dépendent de votre pays de résidence : au Maroc, renseignez-vous auprès d'un fiscaliste et sur les règles de l'Office des Changes. L'ouverture des comptes bancaires, de Stripe, de PayPal et l'obtention de l'ITIN sont soumises à l'acceptation de chaque organisme. Pour votre fiscalité personnelle, notre équipe vous oriente vers un expert-comptable.</div>
+
+  <div class="cta">
+    <div class="t">Votre LLC, prête à encaisser,<br><span>dès 5 390 DH, 6 mois d'accompagnement compris.</span></div>
+    <div class="wa">WhatsApp +212 6 63 28 51 19</div>
+  </div>
+
+  <div class="src">LLC Facile · llcfacile.com · contact@llcfacile.com · marque de Sovereignlife immo SARL, RC 722751 Casablanca. Prix LLC Facile en vigueur en décembre 2026 ; les montants en dirhams sont indicatifs, le paiement est encaissé en euros (Ultimate 499 €, Ultimate Launch 699 €, Premium 999 €, maintenance 290 €/an).</div>
+</div>
+
+</body>
+</html>

@@ -5,7 +5,7 @@ Usage : python3 tools/build.py   (depuis la racine du dépôt)
 Le contenu est dans tools/content_fr.py, content_ar.py, content_en.py.
 Les pages légales (cgv.html, mentions-legales.html, confidentialite.html) sont écrites à la main, en français.
 """
-import html, json, os, sys
+import html, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -171,7 +171,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=39">
+<link rel="stylesheet" href="/assets/site.css?v=40">
 {breadcrumb_ld(lang, key, title)}{extra_head}
 </head>
 <body>
@@ -573,6 +573,29 @@ def p_how(lang):
     return body, ""
 
 
+CMP_PDF = "/documents/comparatif-sarl-maroc-llc-facile.pdf"
+def cmp_section(lang):
+    """Tarifs : comparatif SARL via un prestataire au Maroc / LLC Facile, + brochure PDF à télécharger (8 déc. 2026)."""
+    c = LANGS[lang]["cmp"]
+    h = c["h"]
+    # Darija : montants (chiffres + espaces) affichés de gauche à droite, sinon « 3 700 – 15 000 » se mélange en RTL.
+    amt = lambda x: f'<b>{re.sub(r"[≈\d][\d  ,–≈-]*\d|\d", lambda m: f"<bdi dir=\"ltr\">{m.group(0)}</bdi>", e(x)) if lang == "ar" else e(x)}</b>'
+    rows = "".join(
+        f'<div class="cmp-row"><div class="cmp-s">{e(s)}</div>'
+        f'<div class="cmp-ma{" same" if same else ""}"><span class="cmp-l">{e(h[1])}</span>{amt(a)}<small>{e(ad)}</small></div>'
+        f'<div class="cmp-us"><span class="cmp-l">{e(h[2])}</span>{amt(b)}<small>{e(bd)}</small></div></div>'
+        for s, a, ad, b, bd, same in c["rows"])
+    t = c["total"]
+    note = f' <small>({e(c["dl_note"])})</small>' if c["dl_note"] else ""
+    return f'''<section class="band white" id="comparatif"><div class="wrap">
+<div class="head"><span class="kicker">{e(c["k"])}</span><h2>{e(c["title"])}</h2><p class="lead">{e(c["lead"])}</p></div>
+<div class="cmp"><div class="cmp-row cmp-h"><div>{e(h[0])}</div><div>{e(h[1])}</div><div>{e(h[2])}</div></div>{rows}
+<div class="cmp-row cmp-t"><div class="cmp-s">{e(t[0])}</div><div class="cmp-ma"><span class="cmp-l">{e(h[1])}</span>{amt(t[1])}</div><div class="cmp-us"><span class="cmp-l">{e(h[2])}</span>{amt(t[2])}</div></div></div>
+<p class="note">{e(c["note"])}</p>
+<div class="a6-dl cmp-dl"><div><h3>{e(c["dl_t"])}</h3><p>{e(c["dl_d"])}</p></div><a class="btn btn-gold" href="{CMP_PDF}" download>{e(c["dl"])}{note}</a></div>
+</div></section>'''
+
+
 def p_pricing(lang):
     t = LANGS[lang]
     p = t["pricing"]
@@ -581,7 +604,7 @@ def p_pricing(lang):
 <div class="toolbar"><div class="head" style="margin:0"><span class="kicker">{e(p["k"])}</span><h1>{e(p["title"])}</h1><p class="lead">{e(p["lead"])}</p></div>{cur_toggle(lang)}</div>
 {plans(lang)}
 </div></section>
-{promo_band(lang, compact=True)}{privacy_band(lang)}
+{promo_band(lang, compact=True)}{cmp_section(lang)}{privacy_band(lang)}
 <section class="band" style="padding-top:36px;padding-bottom:0"><div class="wrap"><div class="card soft"><h2 style="font-size:24px">{e(p["excluded_t"])}</h2><ul>{excl}</ul></div></div></section>
 {cta_band(lang).replace('<section class="band">', '<section class="band" style="padding-top:28px">', 1)}'''
     ld = {"@context": "https://schema.org", "@type": "Service", "name": p["title"], "serviceType": "Création de LLC au Wyoming",
@@ -950,7 +973,7 @@ def p_partner_space(lang):
 <div class="ap-panel" data-panel="lien" hidden><div id="ap-lien"></div></div>
 </div>
 </div></section>'''
-    return body, '<meta name="robots" content="noindex, nofollow">\n<script src="/assets/apporteur.js?v=7" defer></script>'
+    return body, '<meta name="robots" content="noindex, nofollow">\n<script src="/assets/apporteur.js?v=8" defer></script>'
 
 
 # ---------------------------------------------------------------- page client « finaliser » (3 langues, privée)

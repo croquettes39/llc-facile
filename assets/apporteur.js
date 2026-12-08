@@ -199,6 +199,7 @@ ${data.commissions.map(c => `<tr><td data-l="Client">${esc(c.prenom)} ${esc(c.no
     const clients = [
       ['Brochure LLC Facile – Maroc (en dirhams)', '/admin/documents/Brochure-LLC-Facile-Maroc-MAD.pdf'],
       ['Brochure LLC Facile – France / Europe (en euros)', '/admin/documents/Brochure-LLC-Facile-Europe-EUR.pdf'],
+      ['Comparatif SARL au Maroc / LLC Facile (en dirhams)', '/documents/comparatif-sarl-maroc-llc-facile.pdf'],
       ['Présentation de l’offre Ultimate (499 €)', '/documents/offre-ultimate-llc-facile.pdf'],
       ['Présentation de l’offre Ultimate Launch (699 €, recommandée)', '/documents/offre-ultimate-launch-llc-facile.pdf'],
       ['Présentation de l’offre Premium (999 €)', '/documents/offre-premium-llc-facile.pdf'],

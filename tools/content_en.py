@@ -402,3 +402,26 @@ T["offer"] = {
                     ("Are my personal taxes included?", "No. Your taxes depend on your country of residence: for your personal taxes, we refer you to an accountant.")]},
     },
 }
+
+# Comparison: SARL in Morocco vs LLC Facile (Pricing page, 8 Dec 2026)
+T["cmp"] = {
+    "k": "Compare",
+    "title": "A Moroccan SARL or an LLC with LLC Facile: what does it really cost?",
+    "lead": "An LLC is like a SARL (limited company): in the United States it is simply called an LLC. Here is, line by line, the cost of a SARL set up by a provider in Morocco and of an LLC with us.",
+    "h": ["", "SARL through a provider in Morocco", "LLC Facile (Wyoming)"],
+    "rows": [
+        ("Company formation", "3,700 – 15,000 MAD", "articles, name certificate, trade register, legal notices", "5,390 MAD", "Ultimate: Wyoming state fees included, 100% online", False),
+        ("Tax number", "Included", "in the formation package", "Included", "US EIN obtained for you", True),
+        ("Registered address", "1,800 – 24,000 MAD/year", "150 to 2,000 MAD per month", "Included for 12 months", "legal address and registered agent in Wyoming", False),
+        ("Phone line", "Not included", "to buy separately from an operator", "Included", "a US phone number for your company", False),
+        ("Card payments from foreign clients", "No Stripe", "Stripe is not available to Moroccan companies", "Included", "Stripe, PayPal, Payoneer + 2 or 3 US business bank accounts", False),
+        ("Support after formation", "Not provided", "a standard formation package stops at the paperwork", "6 months included", "WhatsApp follow-up: bank, Stripe, PayPal, your questions", False),
+        ("Every year", "15,000 – 50,000 MAD/year", "accounting, social security (CNSS), business tax, address", "3,150 MAD/year", "from year 2: registered address, annual report, federal filing", False),
+    ],
+    "total": ("Total for year 1", "≈ 18,700 – 65,000 MAD", "from 5,390 MAD"),
+    "note": "Moroccan prices: public estimates from December 2026 (ClicPaie, Upsilon Consulting, LesMRE); they vary by city, activity and provider. A SARL remains the right choice if you mainly work in Morocco with Moroccan clients. Your taxes depend on your country of residence (in Morocco, also check the Office des Changes rules).",
+    "dl_t": "The comparison as a PDF",
+    "dl_d": "2 pages to keep or share: the full table and our plans in dirhams.",
+    "dl": "Download the brochure",
+    "dl_note": "in French",
+}
