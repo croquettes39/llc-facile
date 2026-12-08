@@ -62,6 +62,11 @@
   }
   $$('.ap-tabs [role=tab]').forEach(b => b.addEventListener('click', () => tab(b.dataset.tab)));
 
+  // Compte groupe : cabinet comptable (cabinets) ou centre d'appel (téléphonistes)
+  const W = () => (data && data.apporteur && data.apporteur.groupe === 'centre')
+    ? { centre: true, un: 'téléphoniste', Un: 'Téléphoniste', des: 'téléphonistes', res: 'Résultat par téléphoniste', esp: 'Espace responsable du centre d’appel', qui: 'Téléphoniste qui inscrit le client', err: 'Choisissez le téléphoniste qui inscrit le client.' }
+    : { centre: false, un: 'cabinet', Un: 'Cabinet', des: 'cabinets', res: 'Résultat par cabinet', esp: 'Espace partenaire cabinet', qui: 'Cabinet qui inscrit le client', err: 'Choisissez le cabinet qui inscrit le client.' };
+
   // ---------------- Chargement du tableau de bord
   async function load() {
     try { data = await api('tableau'); }
@@ -70,7 +75,7 @@
     const a = data.apporteur;
     const groupe = (data.cabinets || []).length > 0;
     $('#ap-hello').textContent = groupe ? `Bienvenue, ${a.libelle || a.nom} 👋` : `Bonjour ${a.prenom} 👋`;
-    $('#ap-sub').textContent = groupe ? `Espace partenaire cabinet · ${data.cabinets.length} cabinets${a.ref_contrat ? ' · Contrat ' + a.ref_contrat : ''}`
+    $('#ap-sub').textContent = groupe ? `${W().esp} · ${data.cabinets.length} ${W().des}${a.ref_contrat ? ' · Contrat ' + a.ref_contrat : ''}`
       : `Code apporteur : ${a.code}${a.ref_contrat ? ' · Contrat ' + a.ref_contrat : ''}`;
     renderTiles(); renderCabinets(); renderClients(); renderCom(); renderDocs(); renderLien(); cabinetField();
   }
@@ -106,13 +111,40 @@
     let box = $('#ap-cab');
     if (!(data.cabinets || []).length) { if (box) box.remove(); return; }
     if (!box) { box = document.createElement('div'); box.id = 'ap-cab'; box.style.margin = '20px 0'; $('#ap-tiles').after(box); }
+    const w = W();
     const st = (k, v, strong) => `<div style="background:#F4F2EE;border-radius:10px;padding:10px 12px"><span style="display:block;font-size:12px;color:var(--muted)">${k}</span><b style="font-size:${strong ? 18 : 16}px">${v}</b></div>`;
-    box.innerHTML = `<h3 style="margin:0 0 10px">Résultat par cabinet</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">
-${data.cabinets.map(k => `<article class="ap-item" style="margin:0">
-<div class="ap-item-top"><b>${esc(k.libelle)}</b><span class="ap-tag t-ok" dir="ltr">${esc(k.code)}</span></div>
-<p class="hint" style="margin:4px 0 12px">${esc(k.adresse)}${k.telephone ? ` · <span dir="ltr">${esc(k.telephone)}</span>` : ''}</p>
+    const vu = (k) => k.derniere_connexion ? `Dernière connexion : ${new Date(k.derniere_connexion).toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}` : 'Ne s’est encore jamais connecté';
+    box.innerHTML = `<h3 style="margin:0 0 10px">${w.res}</h3>${w.centre ? '<p class="hint" style="margin:0 0 12px">Chaque téléphoniste a son propre code et son mot de passe : il inscrit ses clients depuis son espace et ne voit que les siens. Vous voyez tout ici, et vous gérez leurs accès.</p>' : ''}<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">
+${data.cabinets.map((k, i) => `<article class="ap-item" style="margin:0${k.actif === false ? ';opacity:.65' : ''}">
+<div class="ap-item-top"><b>${esc(k.libelle)}</b><span class="ap-tag ${k.actif === false ? 't-off' : 't-ok'}" dir="ltr">${esc(k.code)}${k.actif === false ? ' · bloqué' : ''}</span></div>
+<p class="hint" style="margin:4px 0 12px">${w.centre ? vu(k) : `${esc(k.adresse)}${k.telephone ? ` · <span dir="ltr">${esc(k.telephone)}</span>` : ''}`}</p>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${st('Clients inscrits', k.clients)}${st('Clients payés', k.payes)}${st('Commissions à venir', dh(k.a_venir), 1)}${st('Déjà payées', dh(k.paye))}</div>
+${w.centre ? `<div class="row" style="margin-top:12px"><button type="button" class="btn btn-line" data-mn="${i}">Renommer</button><button type="button" class="btn btn-line" data-mp="${i}">Nouveau mot de passe</button><button type="button" class="btn btn-line" data-ma="${i}">${k.actif === false ? 'Débloquer' : 'Bloquer l’accès'}</button></div><div data-mres="${i}"></div>` : ''}
 </article>`).join('')}</div>`;
+    if (!w.centre) return;
+    $$('[data-mn]').forEach(b => b.addEventListener('click', async () => {
+      const k = data.cabinets[+b.dataset.mn];
+      const n = (prompt(`Prénom et nom de ${k.libelle} (le client verra ce prénom dans ses messages) :`, k.libelle) || '').trim();
+      if (!n) return;
+      try { await api('membre_nom', { code: k.code, prenom: n }); load(); } catch (e) { alert('La modification n’a pas abouti. Réessayez.'); }
+    }));
+    $$('[data-ma]').forEach(b => b.addEventListener('click', async () => {
+      const k = data.cabinets[+b.dataset.ma];
+      const on = k.actif === false;
+      if (!on && !confirm(`Bloquer l’accès de ${k.libelle} ? Il sera déconnecté et ne pourra plus inscrire de clients. Ses clients restent visibles ici.`)) return;
+      try { await api('membre_actif', { code: k.code, actif: on }); load(); } catch (e) { alert('La modification n’a pas abouti. Réessayez.'); }
+    }));
+    $$('[data-mp]').forEach(b => b.addEventListener('click', async () => {
+      const i = +b.dataset.mp, k = data.cabinets[i];
+      if (!confirm(`Créer un nouveau mot de passe pour ${k.libelle} ? L’ancien ne marchera plus.`)) return;
+      try {
+        const d = await api('membre_mdp', { code: k.code });
+        const msg = `Bonjour ${k.libelle}, voici votre accès LLC Facile :\nLien : https://llcfacile.com/espace-apporteur\nCode : ${k.code}\nMot de passe : ${d.mdp}\nGardez-le pour vous.`;
+        const box = $(`[data-mres="${i}"]`);
+        box.innerHTML = `<div class="card soft" style="margin-top:12px"><p style="margin:0 0 6px"><b>Nouveau mot de passe : <span dir="ltr">${esc(d.mdp)}</span></b></p><p class="hint" style="margin:0 0 8px">Il ne s’affiche qu’une fois : copiez-le et envoyez-le à ${esc(k.libelle)}.</p><div class="row"><button type="button" class="btn btn-gold" data-cpm>Copier le message avec l’accès</button></div></div>`;
+        box.querySelector('[data-cpm]').addEventListener('click', (e) => copy(msg, e.target));
+      } catch (e) { alert('La modification n’a pas abouti. Réessayez.'); }
+    }));
   }
   function cabinetField() {
     const old = $('#a-cab-f');
@@ -120,7 +152,7 @@ ${data.cabinets.map(k => `<article class="ap-item" style="margin:0">
     if (old) return;
     const f = document.createElement('div');
     f.className = 'f'; f.id = 'a-cab-f'; f.style.gridColumn = '1/-1';
-    f.innerHTML = `<label for="a-cabinet">Cabinet qui inscrit le client <span class="req" aria-hidden="true">*</span></label><select id="a-cabinet" name="cabinet" required><option value="">Choisir…</option>${data.cabinets.map(k => `<option value="${esc(k.code)}">${esc(k.libelle)}</option>`).join('')}</select>`;
+    f.innerHTML = `<label for="a-cabinet">${W().qui} <span class="req" aria-hidden="true">*</span></label><select id="a-cabinet" name="cabinet" required><option value="">Choisir…</option>${data.cabinets.filter(k => k.actif !== false).map(k => `<option value="${esc(k.code)}">${esc(k.libelle)}</option>`).join('')}</select>`;
     form.prepend(f);
   }
 
@@ -157,29 +189,48 @@ ${relance ? `<div class="row"><button type="button" class="btn btn-line" data-re
     if (!data.commissions.length) { box.innerHTML = bareme + '<p class="hint">Vos commissions apparaîtront ici dès qu’un de vos clients aura payé.</p>'; return; }
     const st = (c) => c.statut === 'payee' ? `<span class="ap-tag t-ok">Payée le ${fdate(c.payee_le, true)}</span>`
       : c.statut === 'annulee' ? `<span class="ap-tag t-off">Annulée</span>` : `<span class="ap-tag t-wait">Versée le ${fdate(c.echeance, true)}</span>`;
-    box.innerHTML = bareme + `<div class="table-wrap"><table class="ap-table"><thead><tr><th>Client</th>${(data.cabinets || []).length ? '<th>Cabinet</th>' : ''}<th>Contrat</th><th>Payé par le client</th><th>Commission</th><th>Statut</th></tr></thead><tbody>
-${data.commissions.map(c => `<tr><td data-l="Client">${esc(c.prenom)} ${esc(c.nom)}<br><small>${esc(c.reference)}</small></td>${(data.cabinets || []).length ? `<td data-l="Cabinet">${esc(c.cabinet || '')}</td>` : ''}<td data-l="Contrat">${c.type === 'itin' ? 'Option ITIN' : NOMS[c.formule]}</td><td data-l="Payé par le client">${fdate(c.client_paye_le, true)}</td><td data-l="Commission"><b>${dh(c.montant_dh)}</b></td><td data-l="Statut">${st(c)}${c.note ? `<br><small>${esc(c.note)}</small>` : ''}</td></tr>`).join('')}
+    box.innerHTML = bareme + `<div class="table-wrap"><table class="ap-table"><thead><tr><th>Client</th>${(data.cabinets || []).length ? `<th>${W().Un}</th>` : ''}<th>Contrat</th><th>Payé par le client</th><th>Commission</th><th>Statut</th></tr></thead><tbody>
+${data.commissions.map(c => `<tr><td data-l="Client">${esc(c.prenom)} ${esc(c.nom)}<br><small>${esc(c.reference)}</small></td>${(data.cabinets || []).length ? `<td data-l="${W().Un}">${esc(c.cabinet || '')}</td>` : ''}<td data-l="Contrat">${c.type === 'itin' ? 'Option ITIN' : NOMS[c.formule]}</td><td data-l="Payé par le client">${fdate(c.client_paye_le, true)}</td><td data-l="Commission"><b>${dh(c.montant_dh)}</b></td><td data-l="Statut">${st(c)}${c.note ? `<br><small>${esc(c.note)}</small>` : ''}</td></tr>`).join('')}
 </tbody></table></div>`;
   }
 
   function renderDocs() {
     const box = $('#ap-docs');
-    const base = [
+    const clients = [
+      ['Brochure LLC Facile – Maroc (en dirhams)', '/admin/documents/Brochure-LLC-Facile-Maroc-MAD.pdf'],
+      ['Brochure LLC Facile – France / Europe (en euros)', '/admin/documents/Brochure-LLC-Facile-Europe-EUR.pdf'],
+      ['Présentation de l’offre Ultimate (499 €)', '/documents/offre-ultimate-llc-facile.pdf'],
+      ['Présentation de l’offre Ultimate Launch (699 €, recommandée)', '/documents/offre-ultimate-launch-llc-facile.pdf'],
+      ['Présentation de l’offre Premium (999 €)', '/documents/offre-premium-llc-facile.pdf'],
+      ['Brochure « 6 mois d’accompagnement »', '/documents/brochure-llc-facile-accompagnement.pdf'],
+      ['Guide client (après le paiement)', '/documents/guide-client-llc-facile.pdf'],
+      ['Fiche de renseignements à remplir', '/admin/documents/Fiche-renseignements-LLC-Facile.pdf'],
+    ];
+    const vous = [
+      ['Script d’appel – Maroc', '/admin/documents/Script-appel-Maroc.pdf'],
+      ['Script d’appel – France / Europe', '/admin/documents/Script-appel-France-Europe.pdf'],
+      ['Script d’appel – Tunisie', '/admin/documents/Script-appel-Tunisie.pdf'],
+      ['Méthode de relance des clients', '/admin/documents/Methode-relance-apporteurs.pdf'],
       ['Dossier de présentation du programme', '/documents/dossier-apporteur-affaires-llc-facile.pdf'],
-      ['Guide client (pour répondre aux questions)', '/documents/guide-client-llc-facile.pdf'],
+      ['Fichier Excel de suivi des appels', '/admin/documents/Suivi-contacts-apporteurs.xlsx'],
     ];
     const perso = data.documents.filter(d => d.url);
-    box.innerHTML = (perso.length ? perso.map(d => `<article class="ap-item"><div class="ap-item-top"><b>${esc(d.nom.replace(/[-_]/g, ' ').replace(/\.\w+$/, ''))}</b><a class="btn btn-gold" href="${esc(d.url)}" target="_blank" rel="noopener">Ouvrir</a></div><p class="hint">Document personnel · ajouté le ${fdate(d.date, true)}</p></article>`).join('')
-      : '<p class="hint">Vos documents personnels (contrat signé, kit de démarrage, relevés de commissions) apparaîtront ici.</p>')
-      + base.map(([t, u]) => `<article class="ap-item"><div class="ap-item-top"><b>${t}</b><a class="btn btn-line" href="${u}" target="_blank" rel="noopener">Ouvrir</a></div></article>`).join('');
+    const item = ([t, u], share) => `<article class="ap-item"><div class="ap-item-top"><b>${t}</b><span class="row" style="margin:0"><a class="btn btn-line" href="${u}" target="_blank" rel="noopener">Ouvrir</a>${share ? `<button type="button" class="btn btn-line" data-dl="${esc('https://llcfacile.com' + u)}">Copier le lien</button>` : ''}</span></div></article>`;
+    box.innerHTML = `<h3 style="margin:0 0 6px">À donner aux clients</h3><p class="hint" style="margin:0 0 10px">Envoyez le PDF ou son lien sur WhatsApp ou par e-mail.</p>${clients.map(d => item(d, true)).join('')}
+<h3 style="margin:24px 0 10px">Pour vos appels</h3>${vous.map(d => item(d, false)).join('')}
+<h3 style="margin:24px 0 10px">Vos documents personnels</h3>`
+      + (perso.length ? perso.map(d => `<article class="ap-item"><div class="ap-item-top"><b>${esc(d.nom.replace(/[-_]/g, ' ').replace(/\.\w+$/, ''))}</b><a class="btn btn-gold" href="${esc(d.url)}" target="_blank" rel="noopener">Ouvrir</a></div><p class="hint">Document personnel · ajouté le ${fdate(d.date, true)}</p></article>`).join('')
+      : '<p class="hint">Vos documents personnels (contrat signé, kit de démarrage, relevés de commissions) apparaîtront ici.</p>');
+    $$('[data-dl]').forEach(b => b.addEventListener('click', () => copy(b.dataset.dl, b)));
   }
 
   function renderLien() {
     if ((data.cabinets || []).length) {
       const L = [['Français', '/commander'], ['Darija', '/ar/commander'], ['English', '/en/order']];
       const url = (k, p) => `https://llcfacile.com${p}?code=${encodeURIComponent(k.code)}`;
-      $('#ap-lien').innerHTML = data.cabinets.map((k, i) => `<div class="card soft" style="margin-bottom:16px"><h3 style="margin:0 0 6px">${esc(k.libelle)} · code cabinet <span dir="ltr">${esc(k.code)}</span></h3>
-<p class="hint">Liens à envoyer aux clients de ce cabinet : le code du cabinet est déjà rempli et le client est attribué automatiquement à ${esc(k.libelle)}.</p>
+      const w = W();
+      $('#ap-lien').innerHTML = data.cabinets.map((k, i) => k.actif === false ? '' : `<div class="card soft" style="margin-bottom:16px"><h3 style="margin:0 0 6px">${esc(k.libelle)} · code ${w.un} <span dir="ltr">${esc(k.code)}</span></h3>
+<p class="hint">Liens à envoyer aux clients ${w.centre ? 'de ce téléphoniste' : 'de ce cabinet'} : le code est déjà rempli et le client est attribué automatiquement à ${esc(k.libelle)}.</p>
 ${L.map(([n, p], j) => `<p style="margin:10px 0 4px"><b>${n}</b></p><p class="ap-link" dir="ltr">${esc(url(k, p))}</p><div class="row"><button type="button" class="btn btn-line" data-cl="${i}-${j}">Copier le lien ${n.toLowerCase()}</button></div>`).join('')}</div>`).join('')
         + `<div class="card soft"><h3 style="margin:0 0 8px">Rappel des règles</h3><ul>
 <li>Ne jamais promettre « 0 % d'impôt » ni un compte bancaire, Stripe, PayPal ou un ITIN « garanti ».</li>
@@ -239,7 +290,7 @@ ${LG.map(([n, p], j) => `<p style="margin:14px 0 4px"><b>${n}</b></p><p class="a
       $('#d-new').addEventListener('click', () => { form.reset(); done.hidden = true; form.hidden = false; window.scrollTo(0, root.offsetTop - 80); });
       load();
     } catch (e) {
-      err.textContent = e.code === 401 ? 'Votre session a expiré : reconnectez-vous.' : e.message === 'cabinet' ? 'Choisissez le cabinet qui inscrit le client.' : e.message === 'email' ? 'L’adresse e-mail ne semble pas valide.' : 'L’envoi n’a pas abouti. Vérifiez votre connexion et réessayez.';
+      err.textContent = e.code === 401 ? 'Votre session a expiré : reconnectez-vous.' : e.message === 'cabinet' ? W().err : e.message === 'email' ? 'L’adresse e-mail ne semble pas valide.' : 'L’envoi n’a pas abouti. Vérifiez votre connexion et réessayez.';
       err.hidden = false;
       if (e.code === 401) showLogin();
     } finally { btn.disabled = false; btn.innerHTML = old; }

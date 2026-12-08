@@ -210,8 +210,10 @@ Deno.serve(async (req) => {
   if (!a.actif) return json({ error: "inactif" }, 403);
   // Partenaire « cabinet » (8 déc. 2026) : un compte parent (connexion) + un code par cabinet (cabinet_parent = parent).
   // Le parent voit les clients et commissions de tous ses cabinets, avec le résultat cabinet par cabinet.
-  const kids = await sql`select id, code, prenom, nom, libelle, adresse, code_postal, ville, pays, telephone, commissions
-    from llcfacile.apporteurs where cabinet_parent = ${a.id} and actif order by libelle`;
+  // Centre d'appel (groupe = 'centre') : chaque téléphoniste a sa propre connexion ; le responsable voit et gère tout.
+  const kids = await sql`select id, code, prenom, nom, libelle, adresse, code_postal, ville, pays, telephone, commissions, actif,
+      derniere_connexion, (mdp_hash is not null) as acces
+    from llcfacile.apporteurs where cabinet_parent = ${a.id} order by code`;
   const ids: string[] = [a.id, ...kids.map((k: any) => k.id)];
   const lib = (id: string) => (kids.find((k: any) => k.id === id) as any)?.libelle ?? null;
 
@@ -253,7 +255,7 @@ Deno.serve(async (req) => {
         const co = commissions.filter((c: any) => c.apporteur_id === k.id);
         return {
           code: k.code, libelle: k.libelle, adresse: [k.adresse, [k.code_postal, k.ville].filter(Boolean).join(" "), k.pays].filter(Boolean).join(", "),
-          telephone: k.telephone, commissions: k.commissions,
+          telephone: k.telephone, commissions: k.commissions, prenom: k.prenom, actif: k.actif, acces: k.acces, derniere_connexion: k.derniere_connexion,
           clients: cl.length, payes: cl.filter((c: any) => c.paye_le && c.statut !== "annulee").length,
           a_venir: co.filter((c: any) => c.statut === "due").reduce((t: number, c: any) => t + c.montant_dh, 0),
           paye: co.filter((c: any) => c.statut === "payee").reduce((t: number, c: any) => t + c.montant_dh, 0),
@@ -261,7 +263,7 @@ Deno.serve(async (req) => {
       });
       return json({
         ok: true,
-        apporteur: { prenom: a.prenom, nom: a.nom, code: a.code, date_debut: a.date_debut, ref_contrat: a.ref_contrat, commissions: a.commissions, libelle: a.libelle },
+        apporteur: { prenom: a.prenom, nom: a.nom, code: a.code, date_debut: a.date_debut, ref_contrat: a.ref_contrat, commissions: a.commissions, libelle: a.libelle, groupe: a.groupe },
         clients: clients.map((c: any) => ({ ...c, cabinet: lib(c.apporteur_id), apporteur_id: undefined, lien: lienFinaliser(c.reference, c.jeton_client, c.langue), jeton_client: undefined })),
         commissions: commissions.map((c: any) => ({ ...c, cabinet: lib(c.apporteur_id), apporteur_id: undefined })),
         cabinets, prochaines_dates: dates.map((x: any) => x.d), documents,
@@ -273,7 +275,7 @@ Deno.serve(async (req) => {
       // Compte cabinet : le client est rattaché au cabinet choisi (Tanger, Paris, Casablanca…)
       let cible: any = a;
       if (kids.length) {
-        const k = kids.find((k: any) => String(k.code).toUpperCase() === s(c.cabinet, 40).toUpperCase());
+        const k = kids.find((k: any) => k.actif && String(k.code).toUpperCase() === s(c.cabinet, 40).toUpperCase());
         if (!k) return json({ error: "cabinet" }, 400);
         cible = { ...a, id: k.id, code: k.code, prenom: k.prenom || a.prenom, nom: k.nom || a.nom };
       }
@@ -316,6 +318,32 @@ Deno.serve(async (req) => {
       }).catch((e: unknown) => console.error("notif", e));
       const tel = s(c.telephone, 40).replace(/[^\d]/g, "").replace(/^00/, "");
       return json({ ok: true, reference: ref, lien, email_envoye: mail, message_wa: texteWa(cmd, cible.prenom, lien), tel_wa: tel });
+    }
+
+    // ------------------------------------------------ responsable : gestion de ses téléphonistes
+    case "membre_nom":
+    case "membre_mdp":
+    case "membre_actif": {
+      const k: any = kids.find((k: any) => String(k.code).toUpperCase() === s(b.code, 40).toUpperCase());
+      if (!k) return json({ error: "membre" }, 404);
+      if (b.action === "membre_nom") {
+        const pr = s(b.prenom, 80);
+        if (!pr) return json({ error: "champs" }, 400);
+        await sql`update llcfacile.apporteurs set prenom = ${pr}, libelle = ${pr} where id = ${k.id}`;
+        return json({ ok: true });
+      }
+      if (b.action === "membre_actif") {
+        const on = b.actif === true;
+        await sql`update llcfacile.apporteurs set actif = ${on} where id = ${k.id}`;
+        if (!on) await sql`delete from llcfacile.apporteur_sessions where apporteur_id = ${k.id}`;
+        return json({ ok: true });
+      }
+      const abc = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const mdp = [...crypto.getRandomValues(new Uint8Array(10))].map((x) => abc[x % abc.length]).join("");
+      const sel = alea(16);
+      await sql`update llcfacile.apporteurs set mdp_hash = ${await hashMdp(mdp, sel)}, mdp_sel = ${sel}, echecs = 0, bloque_jusqua = null where id = ${k.id}`;
+      await sql`delete from llcfacile.apporteur_sessions where apporteur_id = ${k.id}`;
+      return json({ ok: true, mdp });
     }
 
     case "renvoyer": {
