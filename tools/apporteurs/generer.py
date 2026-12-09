@@ -35,8 +35,8 @@ SOC = {
 ESPACE = "llcfacile.com/espace-apporteur"
 BAREME_DEFAUT = {"ultimate": 1700, "ultimate_launch": 2600, "premium": 3800, "ultimate_nm": 1350, "itin": 0}
 NOMS = {"basic": "Basic", "ultimate": "Ultimate", "ultimate_launch": "Ultimate Launch", "premium": "Premium", "ultimate_nm": "Ultimate Nouveau-Mexique", "itin": "Option ITIN"}
-# Offre spéciale fin d'année (7 déc. 2026) : Ultimate au Nouveau-Mexique 399 € (≈ 4 310 DH), commission 1 350 DH, jusqu'au 31/12/2026.
-PROMO_NM = (399, 4310)
+# Offre spéciale fin d'année (7 déc. 2026) : Ultimate au Nouveau-Mexique 299 € (≈ 3 290 DH, prix exceptionnel depuis le 9 déc. 2026), commission 1 350 DH, jusqu'au 31/12/2026.
+PROMO_NM = (299, 3290)
 PROMO_FIN = dt.date(2026, 12, 31)
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]

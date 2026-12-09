@@ -8,7 +8,7 @@ import postgres from "npm:postgres@3.4.5";
 import nodemailer from "npm:nodemailer@6.9.16";
 
 const sql = postgres(Deno.env.get("SUPABASE_DB_URL")!, { max: 1, prepare: false });
-const PRIX: Record<string, number> = { basic: 29900, ultimate: 49900, ultimate_launch: 69900, premium: 99900, ultimate_nm: 39900 };
+const PRIX: Record<string, number> = { basic: 29900, ultimate: 49900, ultimate_launch: 69900, premium: 99900, ultimate_nm: 29900 };
 // Barème par défaut si l'apporteur n'a pas encore de montant pour une formule (ex. offre Nouveau-Mexique ajoutée le 7 déc. 2026)
 const COM_DEFAUT: Record<string, number> = { ultimate: 1700, ultimate_launch: 2600, premium: 3800, ultimate_nm: 1350, itin: 0 };
 const ITIN = 24900;

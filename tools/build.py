@@ -51,9 +51,9 @@ PRICES = {"ultimate": (499, 5390, 479), "ultimate_launch": (699, 7590, 669), "pr
 # Valeur si achetée séparément : Premium = Ultimate Launch (699) + maintenance et comptabilité (690)
 PLAN_VALUE = {"premium": tuple(a + b for a, b in zip((699, 7590, 669), (690, 7490, 659)))}
 PLAN_NAMES = {"basic": "Basic", "ultimate": "Ultimate", "ultimate_launch": "Ultimate Launch", "premium": "Premium", "ultimate_nm": "Ultimate Nouveau-Mexique"}
-# Offre spéciale fin d'année (7 déc. 2026) : Ultimate créée au Nouveau-Mexique, 399 € au lieu de 499 €, jusqu'au 31/12/2026.
+# Offre spéciale fin d'année (7 déc. 2026) : Ultimate créée au Nouveau-Mexique, 299 € au lieu de 499 € (prix exceptionnel décidé le 9 déc. 2026, avant : 399 €), jusqu'au 31/12/2026.
 # Mêmes montants dans llcfacile-commande / -apporteur / -stripe. Masquée côté navigateur après la date (data-until) et refusée par le serveur.
-PROMO_NM = (399, 4310, 385)
+PROMO_NM = (299, 3290, 289)
 PROMO_UNTIL = "2026-12-31"
 ITIN = (249, 2690, 239)
 # Paiement en 2 fois (sur demande, par WhatsApp) : (1re partie à la commande, solde avant la livraison de la boutique) — décidé le 5 déc. 2026
@@ -835,7 +835,7 @@ def p_partners(lang):
     ]
     give_html = "".join(f'<article class="card">{icon(i)}<h3>{e(t)}</h3><p>{e(d)}</p></article>' for i, t, d in give)
     com = [("Ultimate", "5 390 DH", "≈ 1 700 DH"), ("Ultimate Launch", "7 590 DH", "≈ 2 600 DH"), ("Premium", "10 850 DH", "≈ 3 800 DH")]
-    nm_com = f'''<p class="hint" data-until="{PROMO_UNTIL}" style="margin-top:14px;background:#FFF8EA;border:2px solid #D4A63A;border-radius:14px;padding:14px 16px;color:#0E1B2C;font-size:15px">🎄 <b>Offre spéciale fin d'année</b> : jusqu'au 31 décembre 2026, la formule <b>Ultimate Nouveau-Mexique</b> est à {PROMO_NM[1]:,} DH ({PROMO_NM[0]} €) pour le client, et vous touchez <b>≈ 1 350 DH</b> par contrat payé.</p>'''.replace("4,310", "4 310")
+    nm_com = f'''<p class="hint" data-until="{PROMO_UNTIL}" style="margin-top:14px;background:#FFF8EA;border:2px solid #D4A63A;border-radius:14px;padding:14px 16px;color:#0E1B2C;font-size:15px">🎄 <b>Offre spéciale fin d'année</b> : jusqu'au 31 décembre 2026, la formule <b>Ultimate Nouveau-Mexique</b> est à {f"{PROMO_NM[1]:,}".replace(",", " ")} DH ({PROMO_NM[0]} €) pour le client, et vous touchez <b>≈ 1 350 DH</b> par contrat payé.</p>'''
     com_html = "".join(f'''<article class="plan{" hi" if n == "Ultimate" else ""}">
 <div class="top-l"><h3 style="font-size:22px">{e(n)}</h3></div>
 <p class="d">Prix payé par le client : {e(pr)}</p>
