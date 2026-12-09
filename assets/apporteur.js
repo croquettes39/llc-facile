@@ -209,6 +209,8 @@ ${data.commissions.map(c => `<tr><td data-l="Client">${esc(c.prenom)} ${esc(c.no
       ['Fiche de renseignements à remplir', '/admin/documents/Fiche-renseignements-LLC-Facile.pdf'],
     ];
     const vous = [
+      ['Script « Offres du moment » – Maroc (Nouveau-Mexique + Ma compta)', '/admin/documents/Script-offres-du-moment-Maroc.pdf', 'Nouveau', 'À utiliser en priorité jusqu’au 31 décembre : l’offre Nouveau-Mexique et l’application Ma compta offerte, en dirhams et en darija, avec le message WhatsApp à envoyer après l’appel.'],
+      ['Script « Offres du moment » – France / Europe', '/admin/documents/Script-offres-du-moment-France-Europe.pdf', 'Nouveau', 'Le même script en euros pour la France et l’Europe.'],
       ['Script d’appel – Maroc', '/admin/documents/Script-appel-Maroc.pdf'],
       ['Script d’appel – France / Europe', '/admin/documents/Script-appel-France-Europe.pdf'],
       ['Script d’appel – Tunisie', '/admin/documents/Script-appel-Tunisie.pdf'],

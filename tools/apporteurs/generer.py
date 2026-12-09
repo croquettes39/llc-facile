@@ -739,6 +739,74 @@ def europe_html():
     return page(body, "Script d'appel France et Europe LLC Facile")
 
 
+
+def offres_html(maroc=True):
+    """Script d'appel « Offres du moment » (9 déc. 2026, demandé par Angélica) : Nouveau-Mexique 299 € jusqu'au 31/12/2026
+    + application « Ma compta » offerte 1 an jusqu'au 9 mars 2027 (COMPTA_UNTIL de tools/build.py). Maroc (dirhams, phrases en darija) ou France / Europe (euros)."""
+    P = PRICES
+    px = (lambda k: f"{dh(P[k][1])} (environ {P[k][0]} €)") if maroc else (lambda k: f"{P[k][0]} €")
+    nm = f"{dh(PROMO_NM[1])} (environ {PROMO_NM[0]} €)" if maroc else f"{PROMO_NM[0]} €"
+    nm_old = dh(P["ultimate"][1]) if maroc else f"{P['ultimate'][0]} €"
+    sp = _split_txt("mad" if maroc else "eur")
+    renew = dh(RENEW[1]) if maroc else f"{RENEW[0]} €"
+    zone = "Maroc" if maroc else "France / Europe"
+    villes = "Casablanca, Rabat, Marrakech, Tanger, Agadir et tout le Maroc" if maroc else "France, Belgique, Suisse, Luxembourg et toute l'Europe francophone"
+    besoin = ("Au Maroc, la réponse est souvent : « Stripe n'accepte pas le Maroc », « je passe par un ami en France », « mes clients ne peuvent pas payer par carte ». C'est exactement le problème qu'on règle."
+              if maroc else "En France, on entend souvent : « je vends surtout à l'international », « je veux une structure simple pour mon activité en ligne », « Stripe et PayPal me compliquent la vie ». Écoutez, puis présentez la LLC comme un outil pour vendre en ligne et à l'international, jamais comme un moyen d'éviter l'impôt.")
+    darija = ""
+    if maroc:
+        darija = """<div class="say" dir="rtl" style="text-align:right"><b>بالدارجة :</b> « دابا عندنا جوج عروض مزيانين : حتى لـ 31 دجنبر، LLC فنيو مكسيكو بـ 3 290 درهم عوض 5 390، وكلشي داخل. وزيد على هادشي، أي واحد تسجل قبل 9 مارس كياخد فابور لمدة عام التطبيق ديالنا « Ma compta » باش يتبع المبيعات والمصاريف والفواتير، والمحاسب ديالو كياخد الملف كامل بكليك وحدة. »</div>"""
+    wa = ("Bonjour [prénom], c'est [votre prénom] de LLC Facile, merci pour notre échange 🙏<br>Comme promis :<br>🔥 Jusqu'au 31 décembre : votre LLC au Nouveau-Mexique à " + nm + " au lieu de " + nm_old
+          + ", tout compris (numéro américain, EIN, comptes bancaires US, Stripe, PayPal, 6 mois de suivi).<br>🎁 Jusqu'au 9 mars 2027 : l'application « Ma compta » offerte pendant 1 an avec toutes les formules.<br>"
+          + "La brochure : llcfacile.com/documents/ma-compta-llc-facile.pdf<br>Pour commander : llcfacile.com/commander?code=VOTRECODE<br>Je reste disponible pour toute question.")
+    wa_ar = ""
+    if maroc:
+        wa_ar = """<div class="say" dir="rtl" style="text-align:right">السلام [الاسم]، معاك [سميتك] من LLC Facile، شكرا على المكالمة 🙏<br>بحال ما قلت ليك :<br>🔥 حتى لـ 31 دجنبر : LLC ديالك فنيو مكسيكو بـ 3 290 درهم عوض 5 390، كلشي داخل.<br>🎁 حتى لـ 9 مارس 2027 : التطبيق « Ma compta » فابور لمدة عام مع جميع العروض.<br>باش تسجل : llcfacile.com/ar/commander?code=VOTRECODE<br>إلى عندك شي سؤال، أنا هنا.</div>"""
+    body = head(f"Script d'appel<br>Offres du moment · {zone}", f"Décembre 2026 à mars 2027 · <b>{villes}</b>", kick="LLC Facile · Document interne apporteurs") + f"""
+<div class="pre"><b>Pourquoi appeler maintenant :</b> deux offres limitées dans le temps donnent une vraie raison de se décider vite. <b>1.</b> Jusqu'au <b>31 décembre 2026</b>, la LLC au Nouveau-Mexique à <b>{nm}</b> au lieu de {nm_old}. <b>2.</b> Jusqu'au <b>9 mars 2027</b>, l'application <b>« Ma compta »</b> est offerte pendant 1 an avec <b>toutes les formules</b>. Utilisez ces dates : c'est le meilleur argument pour conclure pendant l'appel.</div>
+
+<h2 style="font-size:15pt;margin:4mm 0 2mm">Les offres en un coup d'œil</h2>
+<div class="two">
+<div class="card"><h3>🔥 Ultimate Nouveau-Mexique · {nm}</h3><ul class="g"><li>Au lieu de {nm_old}, <b>jusqu'au 31 décembre 2026</b></li><li>LLC anonyme au Nouveau-Mexique, frais d'État inclus</li><li>Numéro de téléphone américain, EIN</li><li>Domiciliation aux États-Unis 12 mois</li><li>2 ou 3 comptes bancaires pro US au choix (Mercury, Wise, Airwallex)</li><li>Stripe, PayPal, Payoneer · 6 mois de suivi</li><li>Aucun rapport annuel à déposer auprès de l'État</li></ul></div>
+<div class="card"><h3>🎁 Application « Ma compta » offerte 1 an</h3><ul class="g"><li>Avec <b>toutes les formules</b>, pour toute souscription <b>jusqu'au 9 mars 2027</b></li><li>Ventes, dépenses et résultat de la LLC en un coup d'œil</li><li>Factures en photo ou en PDF, classées automatiquement</li><li>Dossier complet pour le comptable (Excel + factures) en un clic</li><li>Sur ordinateur et téléphone, réservée aux clients LLC Facile</li></ul></div></div>
+<div class="two" style="margin-top:3mm">
+<div class="card"><h3>Nos formules habituelles (Wyoming)</h3><ul class="g"><li><b>Ultimate</b> : {px("ultimate")}</li><li><b>Ultimate Launch</b> (recommandée, avec boutique en ligne) : {px("ultimate_launch")} · en 2 fois : {sp["ultimate_launch"]}</li><li><b>Premium</b> (+ comptabilité de la 1re année) : {px("premium")} · en 2 fois : {sp["premium"]}</li><li>🎁 « Ma compta » offerte 1 an avec chacune</li></ul></div>
+<div class="card"><h3>Quelle offre pour qui ?</h3><ul class="g"><li><b>Petit budget, veut juste encaisser</b> (Stripe, PayPal) : Nouveau-Mexique</li><li><b>Vend en ligne ou veut se lancer</b> : Ultimate Launch</li><li><b>Veut être tranquille côté comptabilité</b> : Premium</li><li><b>Préfère le Wyoming</b> : Ultimate classique</li></ul></div></div>
+
+<h2 style="font-size:15pt;margin:5mm 0 2mm">Le script</h2>
+<p><b>1. Se présenter (10 secondes)</b></p><div class="say">Bonjour, je suis [prénom], de LLC Facile. Je vous appelle parce qu'on a deux offres de fin d'année pour les entrepreneurs qui vendent en ligne ou à l'étranger. Vous avez deux minutes ?</div>
+<p><b>2. Trouver le besoin</b></p><div class="say">Vous vendez en ligne ou vous avez des clients à l'étranger ? Aujourd'hui, comment vos clients vous paient ? Vous avez déjà essayé Stripe ou PayPal ?</div>
+<p class="note">{besoin}</p>
+<p><b>3. Présenter la LLC</b></p><div class="say">LLC Facile vous crée une société américaine, une LLC : c'est comme une SARL, ça s'appelle juste LLC aux États-Unis. Tout se fait en ligne et en français. Au nom de la société, vous avez un numéro américain, des comptes bancaires américains, et vous demandez Stripe et PayPal pour encaisser vos clients du monde entier. Et votre LLC est anonyme : votre nom n'apparaît pas dans le registre public.</div>
+<p><b>4. L'offre de fin d'année</b></p><div class="say">Et c'est le bon moment : jusqu'au 31 décembre, on crée votre LLC au Nouveau-Mexique à {nm} au lieu de {nm_old}, tout compris. Le Nouveau-Mexique, c'est l'autre grand État des LLC anonymes, et il n'y a même pas de rapport annuel à déposer. Vous gardez tout l'accompagnement : le numéro américain, l'EIN, les comptes bancaires, Stripe, et 6 mois de suivi après la création.</div>
+<p><b>5. Le cadeau « Ma compta »</b></p><div class="say">Et en plus, si vous vous inscrivez avant le 9 mars, vous recevez gratuitement pendant un an notre application « Ma compta ». Vous notez vos ventes et vos dépenses, vous prenez vos factures en photo avec le téléphone, et en fin d'année votre comptable reçoit tout le dossier en un clic. Plus de papiers perdus, et votre déclaration annuelle américaine est beaucoup plus simple à préparer.</div>
+{darija}
+<p><b>6. Si la personne vend en ligne</b></p><div class="say">Vous vendez des produits ou des formations ? Alors je vous conseille plutôt Ultimate Launch à {px("ultimate_launch")} : en plus de la société, on vous crée votre boutique en ligne ou Shopify, avec le paiement par carte déjà branché. Et vous pouvez payer en 2 fois : {sp["ultimate_launch"]}. L'application « Ma compta » est offerte aussi.</div>
+<p><b>7. Conclure</b></p><div class="say">Le prix de fin d'année s'arrête le 31 décembre. Si ça vous convient, je vous envoie le lien maintenant sur WhatsApp : vous remplissez vos informations, vous ajoutez votre passeport et vous payez par carte en ligne. Ça prend cinq minutes.</div>
+<p class="note"><b>Offre Nouveau-Mexique :</b> elle ne s'inscrit pas depuis votre espace. Envoyez au client le lien <b>llcfacile.com/commander?formule=ultimate_nm&amp;code=VOTRECODE</b> (votre code est ajouté automatiquement). Pour les autres formules, inscrivez le client depuis votre espace comme d'habitude, ou envoyez <b>llcfacile.com/commander?code=VOTRECODE</b>.</p>
+<p><b>8. Si la personne hésite</b></p><div class="say">Pas de souci. Je vous envoie la brochure de l'application et le lien du site sur WhatsApp. Le prix du Nouveau-Mexique s'arrête le 31 décembre : je vous rappelle quel jour ?</div>
+
+<h2 style="font-size:15pt;margin:5mm 0 2mm">Le message WhatsApp à envoyer après l'appel</h2>
+<div class="say">{wa}</div>
+{wa_ar}
+
+<h2 style="font-size:15pt;margin:5mm 0 2mm">Questions fréquentes sur ces offres</h2>
+<div class="qa"><b>« Pourquoi le Nouveau-Mexique et pas le Wyoming ? »</b>Ce sont les deux grands États des LLC anonymes. Le Nouveau-Mexique ne demande pas de rapport annuel. Le contenu de l'offre est le même que l'Ultimate. Si le client préfère le Wyoming, l'Ultimate classique reste disponible à {px("ultimate")}.</div>
+<div class="qa"><b>« Jusqu'à quand ? »</b>Nouveau-Mexique : jusqu'au 31 décembre 2026 inclus, formule Ultimate uniquement. Après, le site ne la propose plus. Application « Ma compta » offerte : pour toute souscription jusqu'au 9 mars 2027 inclus.</div>
+<div class="qa"><b>« Je peux payer l'offre Nouveau-Mexique en 2 fois ? »</b>Non : le paiement en 2 fois existe seulement pour Ultimate Launch ({sp["ultimate_launch"]}) et Premium ({sp["premium"]}).</div>
+<div class="qa"><b>« L'application est payante après ? »</b>Elle est offerte la première année. Ensuite, le client choisit de la renouveler ou non ; LLC Facile lui donnera le tarif à ce moment-là. Dans tous les cas, ses données restent consultables et téléchargeables.</div>
+<div class="qa"><b>« L'application remplace le comptable ? »</b>Non. C'est un outil de suivi : elle prépare tout pour le comptable (tableau Excel + factures), qui fait les déclarations. Le résultat affiché est indicatif.</div>
+<div class="qa"><b>« Comment j'ai accès à l'application ? »</b>Après le paiement, LLC Facile envoie au client son code d'accès personnel sur WhatsApp. Il l'ouvre sur llcfacile.com/compta, et peut l'installer sur son ordinateur ou son téléphone.</div>
+<div class="qa"><b>« Il y a des frais chaque année ? »</b>Oui, dès la 2e année : {renew} par an (agent enregistré, domiciliation, déclarations fédérales américaines).</div>
+
+<div class="two" style="margin-top:4mm">
+<div class="ok"><b>À dire</b><ul class="g" style="margin-top:2mm"><li>« Prix de fin d'année, jusqu'au 31 décembre »</li><li>« Application offerte pendant 1 an, jusqu'au 9 mars »</li><li>« Elle prépare tout pour votre comptable »</li><li>« Une LLC, c'est comme une SARL, ça s'appelle juste LLC aux États-Unis »</li></ul></div>
+<div class="no"><b>À ne jamais dire</b><ul class="g" style="margin-top:2mm"><li>« L'application est gratuite à vie » ou « elle remplace le comptable »</li><li>« 0 impôt », « le fisc ne saura rien »</li><li>« Stripe, PayPal ou la banque sont garantis »</li><li>Inventer une autre remise ou une autre date</li></ul></div></div>
+<p class="note" style="margin-top:3mm">Brochure à envoyer : « Application Ma compta offerte 1 an » (espace apporteur → Documents → À donner aux clients). Contact LLC Facile : WhatsApp {SOC["wa"]} · {SOC["mail"]}</p>"""
+    return page(body, f"Script offres du moment {zone} LLC Facile")
+
+
+
 # ---------------------------------------------------------------- main
 def main():
     args = sys.argv[1:]
@@ -750,6 +818,10 @@ def main():
         sortie = args[args.index("--sortie") + 1]
     if doc == "type":
         asyncio.run(rendre([(contrat_html(None), os.path.join(ROOT, "admin/documents/Contrat-type-apporteur-affaires.pdf"), True)])); return
+    if doc == "offres-maroc":
+        asyncio.run(rendre([(offres_html(True), os.path.join(ROOT, "admin/documents/Script-offres-du-moment-Maroc.pdf"), False)])); return
+    if doc == "offres-europe":
+        asyncio.run(rendre([(offres_html(False), os.path.join(ROOT, "admin/documents/Script-offres-du-moment-France-Europe.pdf"), False)])); return
     if doc == "maroc":
         asyncio.run(rendre([(maroc_html(), os.path.join(ROOT, "admin/documents/Script-appel-Maroc.pdf"), False)])); return
     if doc == "europe":
