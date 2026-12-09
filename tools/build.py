@@ -154,6 +154,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
     og_img = (f'<meta property="og:image" content="{SITE}/{_og}?v=1">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">'
               if os.path.exists(os.path.join(ROOT, _og)) else f'<meta property="og:image" content="{SITE}/hero.jpg">')
     legal = "".join(f'<a href="/{p}">{e(n)}</a>' for p, n in t["legal_links"])
+    legal += f'<a href="/compta/">{e(t["compta_app"]["app_title"])}</a>'
     footnav = "".join(f'<a href="{href(lang, k)}">{e(t["nav"][k])}</a>' for k in ["home"] + NAV + ["order"] + (["partners"] if lang == "fr" else []))
     return f'''<!doctype html>
 <html lang="{lang}" dir="{d}">
@@ -177,7 +178,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=43">
+<link rel="stylesheet" href="/assets/site.css?v=44">
 {breadcrumb_ld(lang, key, title)}{extra_head}
 </head>
 <body>
@@ -191,6 +192,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <button class="burger" type="button" aria-expanded="false" aria-controls="menu">{e(t["menu"])}</button>
 <nav class="menu" id="menu" aria-label="{e(t["menu"])}">
 {nav}
+<a class="app" href="/compta/" title="{e(t["compta_app"]["app_title"])}">{APP_ICON}<span>Ma compta</span></a>
 <a class="cta" href="{href(lang, "order")}"{" aria-current=page" if key == "order" else ""}>{e(t["nav"]["order"])}</a>
 <div class="langs" aria-label="Langue / Language">{langs}</div>
 </nav>
@@ -220,6 +222,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 
 
 # ---------------------------------------------------------------- menu
+APP_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2.5"></rect><path d="M9 7h6M9 11h6M9 15h3"></path></svg>'
 CHEVRON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>'
 
 
@@ -340,7 +343,7 @@ def compta_band(lang, compact=False, v=None):
     pts = "".join(f'<li>{CHECK.format(c="#D4A63A")}<span>{e(x)}</span></li>' for x in w["points"])
     return f'''<section class="ca-band{" ca-compact" if compact else ""}" data-until="{COMPTA_UNTIL}"><div class="wrap"><div class="ca-box">
 <div class="ca-txt"><span class="ca-tag">{e(w["tag"])}</span><h2>{e(w["title"])}</h2><p>{e(w["lead"])}</p><ul class="feat">{pts}</ul>
-<div class="ca-btns"><a class="btn" href="{href(lang, "order")}">{e(w["cta"])} {ARROW}</a><a class="btn ca-dl" href="{COMPTA_PDF}" download>{e(w["dl"])}</a></div><p class="ca-until">{e(w["until"])}</p></div>
+<div class="ca-btns"><a class="btn" href="{href(lang, "order")}">{e(w["cta"])} {ARROW}</a><a class="btn ca-dl" href="{COMPTA_PDF}" download>{e(w["dl"])}</a></div><p class="ca-until">{e(w["until"])}</p><p class="ca-open">{e(w["already"])} <a href="/compta/">{e(w["open"])} {ARROW}</a></p></div>
 <div class="ca-img"><span class="ca-badge">{e(w["badge"])}</span><img src="/assets/img/ma-compta-apercu.webp" width="1600" height="940" loading="lazy" decoding="async" alt="{e(w["alt"])}"></div>
 </div></div></section>
 '''

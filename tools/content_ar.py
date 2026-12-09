@@ -461,3 +461,6 @@ T["shop_demo"] = {
     "note": "مثال توضيحي (حانوت ماشي حقيقي). البيع كيتعلق بالسلعة اللي كتختار وبالإشهار ديالك.",
     "alt": "مثال ديال حانوت أونلاين فيه منتوجات رائجة، على البيسي وعلى التيليفون",
 }
+
+# Bouton d'accès à l'application « Ma compta » (en-tête, pied de page, bandeau)
+T["compta_app"].update({"app_title": 'فضاء الزبون: Ma compta', "already": 'ديجا كليان عندنا؟', "open": 'دخل لـ Ma compta'})

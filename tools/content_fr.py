@@ -634,3 +634,6 @@ T["shop_demo"] = {
     "note": "Aperçu d'exemple (boutique fictive). Les ventes dépendent des produits choisis et de votre publicité.",
     "alt": "Exemple de boutique en ligne avec des produits tendance, sur ordinateur portable et sur téléphone",
 }
+
+# Bouton d'accès à l'application « Ma compta » (en-tête, pied de page, bandeau)
+T["compta_app"].update({"app_title": 'Espace client : Ma compta', "already": 'Déjà client ?', "open": 'Ouvrir Ma compta'})

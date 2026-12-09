@@ -703,3 +703,11 @@ input[type=file]{font:inherit;font-size:15px;padding:12px;border:1px dashed #B9B
 .sd-st b{display:block;color:#fff}.sd-st span{color:var(--soft);font-size:14px}
 @media (max-width:900px){.sd-pts{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.sd-pts,.sd-sts{grid-template-columns:1fr}}
+
+/* Bouton « Ma compta » (accès clients à l'application) */
+.menu a.app{display:inline-flex;align-items:center;gap:7px;border:1.5px solid rgba(232,163,61,.7);border-radius:10px;padding:9px 14px;color:#fff;font-weight:600}
+.menu a.app:hover{border-color:var(--gold);background:rgba(232,163,61,.12)}
+.menu a.app svg{color:var(--gold)}
+@media (max-width:960px){.menu a.app{justify-content:center;margin-top:8px;border:1.5px solid rgba(232,163,61,.7)}}
+.ca-open{margin-top:10px;font-size:15px}.ca-open a{color:var(--gold);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.ca-compact .ca-open{font-size:14px}
