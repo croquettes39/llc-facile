@@ -591,5 +591,7 @@ table{width:100%;border-collapse:collapse}th,td{border:1px solid #E2DED6;padding
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/compta/sw.js', { scope: '/compta/' }).catch(() => { });
 
   // ---------------- Démarrage ----------------
+  // Ouverture depuis l'admin LLC Facile : /compta/#j=<jeton de session>
+  { const m = location.hash.match(/^#j=([A-Za-z0-9_-]{20,})$/); if (m) { store.set(m[1]); history.replaceState(null, '', location.pathname); } }
   if (store.get()) loadApp().catch(() => showLogin()); else showLogin();
 })();

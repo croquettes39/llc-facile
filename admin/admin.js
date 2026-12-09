@@ -784,7 +784,7 @@ Si tout vous convient, envoyez-moi une copie de votre CIN, vos nom et prénom, v
         <td>${c.operations} opération${c.operations > 1 ? 's' : ''} · ${c.pieces} facture${c.pieces > 1 ? 's' : ''}<span class="sub">${c.derniere_connexion ? 'vu le ' + fdate(c.derniere_connexion, true) : 'jamais connecté'}${c.comptable ? ' · 👤 comptable invité' : ''}</span></td>
         <td><input type="date" value="${fin}" data-cpd="${c.id}" aria-label="Accès jusqu'au"> ${exp ? '<span class="tag t-annulee">Terminé</span>' : ''}<div style="margin-top:4px"><button type="button" class="btn-link" data-cpy="${c.id}">+1 an</button></div></td>
         <td dir="ltr">…${esc(c.code_indice)}</td>
-        <td style="white-space:nowrap"><button type="button" class="btn-link" data-cpc="${c.id}">Nouveau code</button><br><button type="button" class="btn-link" data-cpa="${c.id}">${c.actif ? 'Désactiver' : 'Réactiver'}</button></td></tr>`;
+        <td style="white-space:nowrap"><button type="button" class="btn btn-gold" style="padding:6px 12px;font-size:13px;margin-bottom:4px" data-cpo="${c.id}">Ouvrir l'application</button><br><button type="button" class="btn-link" data-cpc="${c.id}">Nouveau code</button><br><button type="button" class="btn-link" data-cpa="${c.id}">${c.actif ? 'Désactiver' : 'Réactiver'}</button></td></tr>`;
     }).join('') : '<tr><td colspan="5" class="empty">Aucun accès pour le moment.</td></tr>';
     $('#cp-sans').innerHTML = cpData.sans_acces.length ? cpData.sans_acces.map(c => `<tr><td>${esc(c.prenom)} ${esc(c.nom)}<span class="sub">${esc(c.reference)} · ${esc(NOMS[c.formule] || c.formule)}</span></td>
       <td>${esc([c.nom_retenu || c.nom_societe_1, c.suffixe].filter(Boolean).join(' '))}</td><td><button type="button" class="btn btn-gold" data-cpn="${esc(c.reference)}">Créer l'accès</button></td></tr>`).join('')
@@ -800,6 +800,12 @@ Si tout vous convient, envoyez-moi une copie de votre CIN, vos nom et prénom, v
       const c = find(t.dataset.cpy); const base = String(c.acces_jusqua).slice(0, 10), today = new Date().toISOString().slice(0, 10);
       const d = new Date((base > today ? base : today) + 'T12:00:00Z'); d.setUTCFullYear(d.getUTCFullYear() + 1);
       return cpMaj(c.id, { acces_jusqua: d.toISOString().slice(0, 10) }, 'Accès prolongé d’un an');
+    }
+    if (t.dataset.cpo) {
+      const w = window.open('about:blank', '_blank');
+      try { const r = await api('compta_ouvrir', { id: t.dataset.cpo }); if (w) w.location = `/compta/#j=${r.jeton}`; else location.href = `/compta/#j=${r.jeton}`; }
+      catch (x) { if (w) w.close(); toast('Erreur : ' + x.message); }
+      return;
     }
     if (t.dataset.cpa) { const c = find(t.dataset.cpa); return cpMaj(c.id, { actif: !c.actif }, c.actif ? 'Accès désactivé' : 'Accès réactivé'); }
     if (t.dataset.cpc) {

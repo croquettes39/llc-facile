@@ -507,6 +507,16 @@ Deno.serve(async (req) => {
       await sql`delete from llcfacile.compta_sessions where compte_id = ${id} and role = 'client'`;
       return json({ ok: true, code });
     }
+    case "compta_ouvrir": {
+      // Ouvre l'application du client depuis l'admin (session client de 2 h, sans code)
+      const id = s(b.id, 40);
+      if (!/^[0-9a-f-]{36}$/.test(id)) return json({ error: "introuvable" }, 404);
+      const [c] = await sql`select id from llcfacile.compta_comptes where id = ${id}`;
+      if (!c) return json({ error: "introuvable" }, 404);
+      const jeton = b64url(crypto.getRandomValues(new Uint8Array(32)));
+      await sql`insert into llcfacile.compta_sessions (jeton_hash, compte_id, role, expire_le) values (${await sha256(jeton)}, ${id}, 'client', now() + interval '2 hours')`;
+      return json({ ok: true, jeton });
+    }
   }
   return json({ error: "action" }, 400);
 });
