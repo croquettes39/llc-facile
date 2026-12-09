@@ -109,6 +109,7 @@ table.t td.n,table.t th.n{text-align:right;white-space:nowrap}
 table.t tfoot td{font-weight:700;background:#FAF6EC!important;border-top:2px solid #C9A245}
 .cal{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5mm 4mm;font-size:8.6pt;margin:2mm 0 4mm}
 .cal div{border-bottom:1px dotted #D9D2C2;padding:1mm 0}
+.annexe .cal{grid-template-columns:repeat(6,1fr);gap:.6mm 3mm;font-size:8.2pt;margin:1mm 0 2mm}.annexe .cal div{padding:.6mm 0}.annexe h3{font-size:11.5pt!important;margin:3mm 0 1mm!important}.annexe p{margin:1mm 0}
 .sign{display:grid;grid-template-columns:1fr 1fr;gap:8mm;margin-top:6mm;break-inside:avoid}
 .sign .box{min-height:34mm}
 .sign h4{font-size:6.8pt;letter-spacing:.3em;color:#8A6514;margin:0 0 2mm;font-weight:600}
@@ -266,7 +267,7 @@ def contrat_html(f=None):
         cal_html = f'<p>Date de début du contrat : <b>{debut}</b>. Dates de versement des 12 premiers mois (puis tous les 15 jours) :</p><div class="cal">{cal}</div>'
     else:
         cal_html = "<p>Les commissions sont versées tous les 15 jours à compter de la date de début du contrat : J + 15, J + 30, J + 45, etc. Le calendrier daté figure dans le contrat personnalisé et dans l'espace apporteur.</p>"
-    annexe = f'''<div class="pb"></div><h2 style="font-size:17pt;margin-bottom:1mm">Annexe 1</h2><p class="muted" style="margin-top:0">Barème des commissions et calendrier des versements · Contrat {ref}{" · " + e(nom) if nom else ""}</p>
+    annexe = f'''<div class="pb"></div><div class="annexe"><h2 style="font-size:17pt;margin-bottom:1mm">Annexe 1</h2><p class="muted" style="margin-top:0">Barème des commissions et calendrier des versements · Contrat {ref}{" · " + e(nom) if nom else ""}</p>
 <h3 style="font-size:12pt;margin:5mm 0 1mm">1. Barème (par contrat payé)</h3>
 <p>Montants forfaitaires correspondant à 50 % du bénéfice net estimé de chaque formule (article 7). Le prix est encaissé en euros ; les montants en dirhams sont indicatifs.</p>
 {table_bareme(f)}
@@ -276,7 +277,7 @@ def contrat_html(f=None):
 <p>Règle : une commission est versée à la première date du calendrier qui tombe au moins 14 jours après le paiement du client. <i>Exemple : contrat débuté le 1er du mois, client payé le 3 → délai de rétractation jusqu'au 17 → versement le 31.</i></p>
 <h3 style="font-size:12pt;margin:5mm 0 1mm">3. Coordonnées de paiement</h3>
 <p>Mode : {v(f, "mode_paiement", "virement bancaire / Cash Plus : ……………………")} · RIB ou n° : {v(f, "rib")}</p>
-<div class="sign" style="margin-top:8mm"><div class="box w" style="min-height:26mm;position:relative"><h4>POUR LA SOCIÉTÉ</h4>{signature_societe(f, court=True) if perso and f.get("signe_societe") else ""}</div><div class="box w" style="min-height:26mm"><h4>L'APPORTEUR D'AFFAIRES</h4></div></div>'''
+<div class="sign" style="margin-top:4mm;break-inside:avoid"><div class="box w" style="min-height:24mm;position:relative"><h4>POUR LA SOCIÉTÉ</h4>{signature_societe(f, court=True) if perso and f.get("signe_societe") else ""}</div><div class="box w" style="min-height:24mm"><h4>L'APPORTEUR D'AFFAIRES</h4></div></div></div>'''
 
     pre = ('<div class="pre"><b>Préambule.</b> La Société propose notamment, sous sa marque <b>LLC Facile</b>, un service d\'accompagnement administratif à la création de sociétés aux États-Unis (LLC, l\'équivalent américain de la SARL), ainsi que des services immobiliers et d\'accompagnement à l\'installation au Maroc. Elle souhaite s\'appuyer sur des apporteurs d\'affaires indépendants pour présenter ses services. L\'Apporteur d\'affaires déclare disposer des compétences et de la disponibilité nécessaires. Les Parties ont donc convenu de ce qui suit.</div>')
     soc = f'''<div class="box"><h3>La Société</h3><p><b>{SOC["nom"]}</b></p><p>{SOC["forme"]}</p><p>RC {SOC["ville"]} n° {SOC["rc"]} · ICE {SOC["ice"]}</p><p class="muted">Ci-après « la Société »</p></div>'''
