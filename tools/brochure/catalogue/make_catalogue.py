@@ -180,18 +180,29 @@ def card(i, p):
 
 
 def cover():
-    cats = ["Tech & santé", "Beauté", "Animaux", "Maison & cuisine", "Mode & hiver", "Sport & bien-être"]
-    chips = "".join(f'<span style="border:1px solid #2A3B57;border-radius:999px;padding:7px 14px;font-size:13px;color:#D5DCE6">{c}</span>' for c in cats)
-    grid = "".join(f'<div style="background:#13243D;border-radius:14px;display:flex;align-items:center;justify-content:center;height:96px"><svg viewBox="0 0 24 24" style="width:52px;height:52px;fill:none;stroke:#E8A33D;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round">{IC[k]}</svg></div>' for k in ["ring", "mask", "petcam", "espresso", "vest", "gps", "blender", "projector", "serum", "stars", "massage", "jewel"])
+    pts = [("Aucun stock à acheter", "Vous vendez d'abord, le produit est commandé ensuite."),
+           ("Le fournisseur livre", "Emballage et envoi faits pour vous, directement au client."),
+           ("Boutique Shopify prête", "Créée, configurée et reliée aux fournisseurs."),
+           ("Paiements encaissés", "Stripe et PayPal, sur votre LLC américaine.")]
+    pills = "".join(f'<div style="background:#13243D;border:1px solid #2A3B57;border-radius:14px;padding:12px 14px"><div style="font-size:14px;font-weight:800;color:#E8A33D">✓ {e(t)}</div><div style="font-size:12px;line-height:1.4;color:#C9D1DD;margin-top:3px">{e(d)}</div></div>' for t, d in pts)
+    ids = [2, 8, 4, 15, 14, 20, 7, 12, 22, 17, 26, 30]
+    cells = []
+    for i in ids:
+        ph = photo(i)
+        cells.append(f'<div style="background:#fff;border-radius:12px;height:124px;overflow:hidden;display:flex;align-items:center;justify-content:center"><img src="{ph}" style="width:100%;height:100%;object-fit:{"contain" if i in CONTAIN else "cover"}"></div>' if ph else '')
+    grid = "".join(cells)
+    st = [("1", "Le client commande", "sur votre boutique et paie en ligne."), ("2", "Le fournisseur reçoit", "la commande automatiquement."), ("3", "Il livre votre client", "et vous gardez la différence.")]
+    steps = "".join(f'<div style="border-top:3px solid #E8A33D;padding-top:10px"><div class="d" style="font-size:26px;font-weight:800;color:#E8A33D">{n}</div><div style="font-size:14px;font-weight:700">{e(t)}</div><div style="font-size:12px;color:#C9D1DD;line-height:1.4">{e(d)}</div></div>' for n, t, d in st)
     return f'''<section class="page" style="background:#0B1A33;color:#fff">
-<div style="display:flex;justify-content:space-between;align-items:center;padding:40px 56px 0"><div class="logo" style="font-size:24px"><i>LLC</i> Facile<span>.com</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;padding:36px 56px 0"><div class="logo" style="font-size:24px"><i>LLC</i> Facile<span>.com</span></div>
 <div style="font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#E8A33D;border:1px solid #E8A33D;border-radius:999px;padding:7px 16px">Formule Ultimate Launch</div></div>
-<div style="padding:44px 56px 0"><div class="kicker" style="color:#E8A33D">Catalogue · décembre 2026</div>
-<h1 class="d" style="margin-top:12px;font-size:54px;line-height:1.04;font-weight:800;letter-spacing:-1.5px">30 produits tendance<br><span style="color:#E8A33D">à vendre sans stock</span></h1>
-<p style="margin-top:18px;font-size:17px;line-height:1.55;color:#D5DCE6;max-width:620px">Pour chaque produit : à qui le vendre, le prix d'achat, le prix de vente conseillé, la marge, un scénario chiffré et les fournisseurs pour l'Europe, les États-Unis et la Chine.</p>
-<div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:8px">{chips}</div></div>
-<div style="margin:34px 56px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px">{grid}</div>
-<div style="margin-top:auto;padding:0 56px 30px;display:flex;justify-content:space-between;font-size:12px;color:#9AA6B8"><span>On choisit avec vous les produits de votre boutique</span><span>llcfacile.com</span></div></section>'''
+<div style="padding:30px 56px 0"><div class="kicker" style="color:#E8A33D">Catalogue · 30 produits tendance · décembre 2026</div>
+<h1 class="d" style="margin-top:12px;font-size:48px;line-height:1.05;font-weight:800;letter-spacing:-1.4px">Vendez en ligne<br><span style="color:#E8A33D">sans stock, sans livraison</span></h1>
+<p style="margin-top:14px;font-size:16px;line-height:1.55;color:#D5DCE6;max-width:640px">Le dropshipping avec Shopify : vous choisissez les produits, vous faites connaître votre boutique, et le fournisseur s'occupe du reste. Pas d'entrepôt, pas de colis, pas de logistique.</p>
+<div style="margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px">{pills}</div></div>
+<div style="margin:20px 56px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px">{grid}</div>
+<div style="margin:20px 56px 0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">{steps}</div>
+<div style="margin-top:auto;padding:0 56px 26px;display:flex;justify-content:space-between;font-size:12px;color:#9AA6B8"><span>Pour chaque produit : prix d'achat, prix de vente, marge et fournisseurs</span><span>llcfacile.com</span></div></section>'''
 
 
 def guide():
