@@ -55,9 +55,9 @@ P = [
  ("Presse à café portable", "Maison & cuisine", "espresso", "Presse manuelle avec filtre espresso, pour le voyage ou le bureau.", "Amateurs de café, voyageurs", 20, 40, 59, 99, "Toute l'année", "Solidité et nettoyage : lire les avis du fournisseur.", (EU, US, CN)),
  ("Projecteur solaire d'extérieur", "Maison & jardin", "solar", "Panneau solaire et télécommande, sans câble ni facture.", "Jardins, cours, garages", 5, 12, 25, 39, "Printemps-été", "Vendre en lot de 2 pour augmenter le panier.", (EU, US, CN)),
  ("Diffuseur effet flamme", "Maison & déco", "diffuseur" if False else "diffuser", "Humidificateur d'huiles essentielles avec effet de flamme apaisant.", "Déco cocooning, bien-être", 10, 20, 35, 55, "Automne-hiver", "Bien indiquer la contenance et l'autonomie.", (EU, US, CN)),
- ("Rangements de cuisine", "Maison", "organizer", "Organiseurs de tiroirs, frigo et placards.", "Familles, petits appartements", 5, 12, 19, 35, "Janvier (rangement), rentrée", "Vendre en kit plutôt qu'à l'unité.", (EU, US, CN)),
- ("Plaid chauffant", "Maison & hiver", "blanket", "Couverture chauffante électrique, plusieurs niveaux.", "Personnes frileuses, seniors, télétravail", 20, 40, 59, 99, "Automne-hiver", "Normes électriques CE / UL obligatoires.", (EU, US, CN)),
- ("Caméra pour animaux avec IA", "Animaux", "petcam", "Voir, parler et lancer des friandises à son animal à distance.", "Propriétaires de chiens et chats qui travaillent", 20, 40, 69, 119, "Toute l'année", "La fiabilité du Wi-Fi et de l'appli fait tout.", (EU, US, CN)),
+ ("Boîtes de conservation", "Maison", "organizer", "Boîtes hermétiques avec égouttoir pour fruits et légumes au frigo.", "Familles, petits appartements", 5, 12, 19, 35, "Janvier (rangement), rentrée", "Vendre en lot de 3 tailles plutôt qu'à l'unité.", (EU, US, CN)),
+ ("Plaid chauffant à porter", "Maison & hiver", "blanket", "Poncho doux à zip, chauffant en USB, plusieurs couleurs.", "Frileux, seniors, télétravail", 20, 40, 59, 99, "Automne-hiver", "Normes électriques CE / UL obligatoires.", (EU, US, CN)),
+ ("Gamelle connectée avec caméra", "Animaux", "petcam", "Repas à heure fixe, caméra et appli pour voir son animal à distance.", "Maîtres qui travaillent", 25, 45, 69, 119, "Toute l'année", "La fiabilité du Wi-Fi et de l'appli fait tout.", (EU, US, CN)),
  ("Collier GPS pour animaux", "Animaux", "gps", "Localiser son chien ou son chat en temps réel.", "Animaux fugueurs, campagne, voyages", 15, 35, 49, 89, "Toute l'année", "Préciser si un abonnement GSM est nécessaire.", (EU, "Essential Pet Products · Spocket · CJ (USA)", CN)),
  ("Fontaine à eau pour chat", "Animaux", "fountain", "Eau filtrée qui coule en continu : les chats boivent plus.", "Propriétaires de chats", 10, 20, 35, 55, "Toute l'année", "Proposer les filtres de rechange (vente répétée).", (EU, "Essential Pet Products · Spocket · CJ (USA)", CN)),
  ("Lit apaisant pour animaux", "Animaux", "petbed", "Lit rond et moelleux qui rassure chiens et chats.", "Propriétaires d'animaux anxieux", 10, 20, 35, 59, "Automne-hiver", "Volumineux : vérifier les frais de port.", (EU, "Essential Pet Products · Spocket · CJ (USA)", CN)),
@@ -77,12 +77,12 @@ P = [
 assert len(P) == 30
 # Prix relevés (à compléter au fur et à mesure) : numéro -> (AliExpress, fournisseur local)
 RELEVES = {1: ("12–34 €<small>129–364 DH, 8/12/2026</small>", None)}
-KW = ['smart ring', 'red light therapy mask', 'posture corrector brace', 'massage gun', 'sleep earbuds', 'waterproof bluetooth speaker', 'sunrise alarm clock', 'mini portable projector', 'portable blender', 'portable coffee press espresso', 'solar flood light remote', 'flame aroma diffuser', 'kitchen organizer', 'heated blanket', 'pet camera treat dispenser', 'pet gps tracker collar', 'cat water fountain', 'calming pet bed', 'cat steam brush', 'hot air brush', 'under eye patches', 'gua sha facial tool', 'face serum', 'heated vest', 'heated socks', 'women lounge set', 'stainless steel necklace', 'smart water bottle temperature', 'acupressure mat', 'star projector night light']
+KW = ['smart ring', 'red light therapy mask', 'posture corrector brace', 'massage gun', 'sleep earbuds', 'waterproof bluetooth speaker', 'sunrise alarm clock', 'mini portable projector', 'portable blender', 'portable coffee press espresso', 'solar flood light remote', 'flame aroma diffuser', 'food storage container drain basket', 'wearable heated blanket', 'automatic pet feeder camera', 'pet gps tracker collar', 'cat water fountain', 'calming pet bed', 'cat steam brush', 'hot air brush', 'under eye patches', 'gua sha facial tool', 'face serum', 'heated vest', 'heated socks', 'women lounge set', 'stainless steel necklace', 'smart water bottle temperature', 'acupressure mat', 'star projector night light']
 SITES = {"BigBuy": "https://www.bigbuy.eu", "Syncee": "https://syncee.com", "CJ": "https://cjdropshipping.com", "CJdropshipping": "https://cjdropshipping.com",
          "Spocket": "https://www.spocket.co", "Zendrop": "https://www.zendrop.com", "AliExpress": "https://www.aliexpress.com", "DSers": "https://www.dsers.com",
          "BrandsGateway": "https://brandsgateway.com", "SelfNamed": "https://selfnamed.com", "Trendsi": "https://www.trendsi.com", "Blanka": "https://blankabrand.com",
          "Supliful": "https://supliful.com", "Essential Pet Products": "https://www.essentialpetproducts.com"}
-CONTAIN = {2, 4, 5, 6, 7, 8, 9, 10, 11}  # photos carrées montrées en entier
+CONTAIN = {2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15}  # photos carrées montrées en entier
 import re as _re
 
 
