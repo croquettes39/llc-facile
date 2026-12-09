@@ -209,8 +209,9 @@ dialog form { display: flex; flex-direction: column; max-height: calc(100vh - 24
   .who #who-soc { max-width: 130px; }
   h1 { font-size: 22px; }
   .kpis { grid-template-columns: 1fr; gap: 10px; }
-  .kpi { padding: 14px 16px; }
-  .kpi .v { font-size: 24px; }
+  .kpi { padding: 12px 16px; }
+  .kpi .v { font-size: 23px; margin-top: 0; }
+  .kpi.in .s, .kpi.out .s { display: none; }
   .grid2 { grid-template-columns: 1fr; }
   .owner .ow { grid-template-columns: 1fr; }
   #add { position: fixed; right: 16px; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 25; box-shadow: 0 10px 25px rgba(0,0,0,.25); border-radius: 99px; min-height: 52px; padding: 0 22px; }

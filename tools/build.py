@@ -55,6 +55,7 @@ PLAN_NAMES = {"basic": "Basic", "ultimate": "Ultimate", "ultimate_launch": "Ulti
 # Mêmes montants dans llcfacile-commande / -apporteur / -stripe. Masquée côté navigateur après la date (data-until) et refusée par le serveur.
 PROMO_NM = (299, 3290, 289)
 PROMO_UNTIL = "2026-12-31"
+COMPTA_UNTIL = "2027-03-09"  # application « Ma compta » offerte 1 an pour les souscriptions jusqu'à cette date incluse
 ITIN = (249, 2690, 239)
 # Paiement en 2 fois (sur demande, par WhatsApp) : (1re partie à la commande, solde avant la livraison de la boutique) — décidé le 5 déc. 2026
 SPLIT = {"ultimate_launch": ((350, 3800, 335), (349, 3790, 334)), "premium": ((500, 5430, 480), (499, 5420, 479))}
@@ -171,7 +172,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=40">
+<link rel="stylesheet" href="/assets/site.css?v=41">
 {breadcrumb_ld(lang, key, title)}{extra_head}
 </head>
 <body>
@@ -206,7 +207,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 </div>
 </footer>
 {chat_widget(lang)}
-<script src="/assets/lea.js?v=20" defer></script>
+<script src="/assets/lea.js?v=21" defer></script>
 <script src="/assets/site.js?v=15" defer></script>
 </body>
 </html>
@@ -328,6 +329,18 @@ def promo_band(lang, compact=False):
 '''
 
 
+def compta_band(lang, compact=False):
+    """Bandeau « Ma compta » : application offerte 1 an (souscriptions jusqu'à COMPTA_UNTIL)."""
+    w = LANGS[lang]["compta_app"]
+    pts = "".join(f'<li>{CHECK.format(c="#D4A63A")}<span>{e(x)}</span></li>' for x in w["points"])
+    return f'''<section class="ca-band{" ca-compact" if compact else ""}" data-until="{COMPTA_UNTIL}"><div class="wrap"><div class="ca-box">
+<div class="ca-txt"><span class="ca-tag">{e(w["tag"])}</span><h2>{e(w["title"])}</h2><p>{e(w["lead"])}</p><ul class="feat">{pts}</ul>
+<a class="btn" href="{href(lang, "order")}">{e(w["cta"])} {ARROW}</a><p class="ca-until">{e(w["until"])}</p></div>
+<div class="ca-img"><span class="ca-badge">{e(w["badge"])}</span><img src="/assets/img/ma-compta-apercu.webp" width="1600" height="940" loading="lazy" decoding="async" alt="{e(w["alt"])}"></div>
+</div></div></section>
+'''
+
+
 def plans(lang, dark=True):
     t = LANGS[lang]
     p = t["pricing"]
@@ -342,6 +355,7 @@ def plans(lang, dark=True):
 <div class="top-l"><h3 style="font-size:24px">{e(pl["name"])}</h3>{badge}</div>
 <p class="d">{e(pl["desc"])}</p>
 <div class="amount">{money(eur, mad, chf, lang)}<span class="d">{e(p["once"])}</span></div>{was(k, lang)}{split(k, lang)}
+<p class="ca-gift" data-until="{COMPTA_UNTIL}">🎁 {e(t["compta_app"]["gift"])}</p>
 <ul class="feat">{feats}</ul>
 <a class="more" href="{href(lang, OFFER_OF[k])}">{e(t["offer"]["more"])} {ARROW}</a>
 <a class="btn" href="{href(lang, "order")}?formule={k}">{e(p["choose"])} {e(pl["name"])}</a>
@@ -445,7 +459,7 @@ def p_home(lang):
 </div>
 <div class="pic"><img src="/hero.jpg?v=2" width="1200" height="800" fetchpriority="high" alt="{e(h["img_alt"])}"></div>
 </div></section>
-{promo_band(lang)}{swiss_band(lang)}{included_band(lang)}{privacy_band(lang)}
+{promo_band(lang)}{swiss_band(lang)}{included_band(lang)}{compta_band(lang)}{privacy_band(lang)}
 {home_countries() if lang == "fr" else f"""<section class="band white" style="border-top:0"><div class="wrap">
 <div class="head"><span class="kicker">{e(h["who_k"])}</span><h2>{e(h["who_t"])}</h2></div>
 <div class="grid grid-2">{who}</div>
@@ -604,7 +618,7 @@ def p_pricing(lang):
 <div class="toolbar"><div class="head" style="margin:0"><span class="kicker">{e(p["k"])}</span><h1>{e(p["title"])}</h1><p class="lead">{e(p["lead"])}</p></div>{cur_toggle(lang)}</div>
 {plans(lang)}
 </div></section>
-{promo_band(lang, compact=True)}{cmp_section(lang)}{privacy_band(lang)}
+{promo_band(lang, compact=True)}{compta_band(lang, compact=True)}{cmp_section(lang)}{privacy_band(lang)}
 <section class="band" style="padding-top:36px;padding-bottom:0"><div class="wrap"><div class="card soft"><h2 style="font-size:24px">{e(p["excluded_t"])}</h2><ul>{excl}</ul></div></div></section>
 {cta_band(lang).replace('<section class="band">', '<section class="band" style="padding-top:28px">', 1)}'''
     ld = {"@context": "https://schema.org", "@type": "Service", "name": p["title"], "serviceType": "Création de LLC au Wyoming",

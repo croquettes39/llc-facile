@@ -425,3 +425,23 @@ T["cmp"] = {
     "dl": "Download the brochure",
     "dl_note": "in French",
 }
+
+# "Ma compta" app offered (Dec 9, 2026) — sign-ups until March 9, 2027 included
+T["compta_app"] = {
+    "tag": "New · free",
+    "title": "Your bookkeeping in an app, free for 1 year",
+    "lead": "Sign up before March 9, 2027 and get \"Ma compta\" for free: the LLC Facile app reserved for our clients. Record your sales and expenses, snap a photo of each invoice, and send your accountant a complete file in one click.",
+    "points": [
+        "Your LLC's sales, expenses and result at a glance",
+        "Invoices as photos or PDFs, filed automatically",
+        "Complete file for your accountant (Excel + invoices) in one click",
+        "Read-only access for your accountant",
+        "On computer (Windows, Mac) and on your phone",
+        "Reserved for LLC Facile clients, with your personal code",
+    ],
+    "badge": "1 year free",
+    "cta": "Create my LLC and get the app",
+    "until": "Offer valid for any sign-up until March 9, 2027 included. The app is in French. It is a tracking tool and does not replace your accountant.",
+    "alt": "Preview of the LLC Facile Ma compta app on computer and phone (sample figures)",
+    "gift": "Free: the \"Ma compta\" app for 1 year (sign up before March 9, 2027)",
+}

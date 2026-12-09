@@ -596,3 +596,23 @@ T["cmp"] = {
     "dl": "Télécharger la brochure",
     "dl_note": "",
 }
+
+# Application « Ma compta » offerte (9 déc. 2026, demandé par Angélica) — souscriptions jusqu'au 9 mars 2027 inclus
+T["compta_app"] = {
+    "tag": "Nouveau · offert",
+    "title": "Votre comptabilité dans une application, offerte pendant 1 an",
+    "lead": "Pour toute souscription avant le 9 mars 2027, vous recevez gratuitement « Ma compta », l'application LLC Facile réservée à nos clients. Vous notez vos ventes et vos dépenses, vous prenez la facture en photo, et votre comptable reçoit un dossier complet en un clic.",
+    "points": [
+        "Ventes, dépenses et résultat de votre LLC en un coup d'œil",
+        "Factures en photo ou en PDF, classées automatiquement",
+        "Dossier complet pour le comptable (Excel + factures) en un clic",
+        "Accès en lecture seule pour votre comptable",
+        "Sur ordinateur (Windows, Mac) et sur téléphone",
+        "Réservée aux clients LLC Facile, avec votre code personnel",
+    ],
+    "badge": "1 an offert",
+    "cta": "Créer ma LLC et recevoir l'application",
+    "until": "Offre valable pour toute souscription jusqu'au 9 mars 2027 inclus. Application de suivi : elle ne remplace pas votre comptable.",
+    "alt": "Aperçu de l'application Ma compta de LLC Facile sur ordinateur et sur téléphone (chiffres d'exemple)",
+    "gift": "Offert : l'application « Ma compta » pendant 1 an (souscription avant le 9 mars 2027)",
+}

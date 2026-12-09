@@ -676,3 +676,17 @@ input[type=file]{font:inherit;font-size:15px;padding:12px;border:1px dashed #B9B
 .cmp-dl{margin-top:24px}
 @media(max-width:760px){.cmp-h{display:none}.cmp-row{grid-template-columns:1fr 1fr;border-top:2px solid var(--line)}.cmp-s{grid-column:1/-1;padding:12px 14px 6px!important}.cmp-row>div{padding:8px 14px 12px}.cmp-l{display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--golddk);margin-bottom:3px}.cmp-t .cmp-us .cmp-l{color:var(--gold)}.cmp-ma b,.cmp-us b{font-size:15.5px}.cmp-t .cmp-us b,.cmp-t .cmp-ma b{font-size:17px}}
 
+/* Application « Ma compta » offerte (9 déc. 2026) */
+.ca-band{padding:40px 0}.ca-band.ca-compact{padding:30px 0 0}
+.ca-box{display:grid;grid-template-columns:1fr 1.15fr;gap:32px;align-items:center;background:linear-gradient(135deg,#0B1A33,#13284A);color:#fff;border-radius:24px;padding:34px;border:2px solid #D4A63A;box-shadow:0 18px 40px rgba(11,26,51,.25)}
+.ca-tag{display:inline-block;background:#D4A63A;color:#0B1A33;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.ca-box h2{color:#fff;margin:12px 0 10px;font-size:clamp(24px,3vw,36px);line-height:1.15}
+.ca-box p{color:#D6DCE6;margin:0 0 12px;font-size:16px;line-height:1.55}
+.ca-box .feat{margin:4px 0 18px;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}.ca-box .feat li{color:#fff;font-size:15px}
+.ca-box .btn{background:#D4A63A;color:#0B1A33}
+.ca-until{font-size:12.5px!important;color:#9FAABB!important;margin:12px 0 0!important}
+.ca-img{position:relative}.ca-img img{width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.ca-badge{position:absolute;top:-14px;inset-inline-end:-10px;background:#E8A33D;color:#0B1A33;font-weight:800;font-size:15px;padding:8px 14px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.3);transform:rotate(4deg);z-index:1}
+.ca-gift{margin:12px 0 4px;padding:10px 12px;border-radius:12px;background:rgba(212,166,58,.14);border:1px dashed #D4A63A;font-size:14px;font-weight:600;line-height:1.4}
+.plan.hi .ca-gift{background:#FFF3D6}
+@media (max-width:900px){.ca-box{grid-template-columns:1fr;padding:24px 20px;gap:22px}.ca-img{order:-1}.ca-box .feat{grid-template-columns:1fr}.ca-badge{top:-10px;inset-inline-end:-4px;font-size:13px}}
