@@ -67,9 +67,9 @@ P = [
  ("Gua sha et rouleau visage", "Beauté", "guasha", "Gua sha et rouleau en quartz rose, très présents sur TikTok.", "Passionnées de skincare", 3, 8, 19, 35, "Toute l'année, Noël", "Indiquer la vraie pierre (quartz rose, jade…).", (EU, US, CN)),
  ("Sérum à votre marque", "Beauté (marque privée)", "serum", "Pas sur AliExpress : sérums fabriqués et expédiés avec votre nom et votre logo, sans minimum.", "Clients qui veulent une vraie marque", 6, 12, 29, 49, "Toute l'année", "Prix d'achat plus élevé, mais clients fidèles.", ("SelfNamed (Lettonie)", "Blanka · Supliful", "—")),
  ("Gilet chauffant", "Mode & hiver", "vest", "Gilet doudoune sans manches, zones chauffantes et batterie USB.", "Travailleurs en extérieur, motards, ski", 20, 35, 59, 99, "Automne-hiver (maintenant)", "Batterie certifiée, sinon refus des transporteurs.", (EU, US, CN)),
- ("Gants et chaussettes chauffants", "Mode & hiver", "socks", "Mains et pieds au chaud, rechargeables.", "Frileux, sports d'hiver, seniors", 10, 20, 35, 59, "Automne-hiver (maintenant)", "Saisonnier : arrêter les pubs au printemps.", (EU, US, CN)),
- ("Ensemble confort (loungewear)", "Mode", "lounge", "Ensembles doux pour la maison et la rue.", "Femmes 20–40 ans", 12, 25, 39, 69, "Toute l'année", "Guide des tailles précis pour limiter les retours.", ("BrandsGateway · Syncee", "Trendsi · Spocket", CN)),
- ("Bijoux acier inoxydable", "Mode & accessoires", "jewel", "Colliers et bagues minimalistes qui ne noircissent pas.", "Femmes et hommes, cadeaux", 2, 6, 19, 39, "Toute l'année, fêtes", "Préciser « acier inoxydable » et non « or ».", (EU, US, CN)),
+ ("Chaussettes chauffantes", "Mode & hiver", "socks", "Pieds au chaud grâce à 2 boîtiers à piles, en gris ou en noir.", "Frileux, sports d'hiver, seniors", 10, 20, 35, 59, "Automne-hiver (maintenant)", "Saisonnier : arrêter les pubs au printemps.", (EU, US, CN)),
+ ("Pyjama polaire", "Mode", "lounge", "Ensemble polaire tout doux pour la maison, plusieurs couleurs.", "Femmes 20–40 ans", 12, 25, 39, 69, "Toute l'année", "Guide des tailles précis pour limiter les retours.", ("BrandsGateway · Syncee", "Trendsi · Spocket", CN)),
+ ("Bijoux acier inoxydable", "Mode & accessoires", "jewel", "Colliers dorés à pendentif, en acier qui ne noircit pas.", "Femmes et hommes, cadeaux", 2, 6, 19, 39, "Toute l'année, fêtes", "Préciser « acier inoxydable » et non « or ».", (EU, US, CN)),
  ("Gourde isotherme intelligente", "Sport", "bottle", "Affiche la température et rappelle de boire.", "Sportifs, étudiants, bureau", 6, 12, 25, 39, "Toute l'année", "Personnalisation (prénom) = marge plus haute.", (EU, US, CN)),
  ("Tapis d'acupression", "Bien-être", "mat", "Tapis à picots pour se détendre le dos.", "Stressés, sportifs, yoga", 8, 15, 29, 49, "Janvier (bonnes résolutions)", "Rester sur « détente », pas « soin ».", (EU, US, CN)),
  ("Projecteur d'étoiles enfants", "Enfants & déco", "stars", "Veilleuse qui projette ciel étoilé et galaxie.", "Parents, chambres d'enfants et d'ados", 6, 12, 25, 39, "Toute l'année, Noël", "Jouets / enfants : normes CE obligatoires.", (EU, US, CN)),
@@ -77,14 +77,14 @@ P = [
 assert len(P) == 30
 # Prix relevés (à compléter au fur et à mesure) : numéro -> (AliExpress, fournisseur local)
 RELEVES = {1: ("12–34 €<small>129–364 DH, 8/12/2026</small>", None)}
-KW = ['smart ring', 'red light therapy mask', 'posture corrector brace', 'massage gun', 'sleep earbuds', 'waterproof bluetooth speaker', 'sunrise alarm clock', 'mini portable projector', 'portable blender', 'portable coffee press espresso', 'solar flood light remote', 'flame aroma diffuser', 'food storage container drain basket', 'wearable heated blanket', 'automatic pet feeder camera', 'pet tracker collar', 'stainless steel pet water fountain', 'cat cave bed', 'cat steam brush', 'hot air brush', 'under eye patches', 'gua sha facial tool', 'face serum', 'heated vest', 'heated socks', 'women lounge set', 'stainless steel necklace', 'smart water bottle temperature', 'acupressure mat', 'star projector night light']
+KW = ['smart ring', 'red light therapy mask', 'posture corrector brace', 'massage gun', 'sleep earbuds', 'waterproof bluetooth speaker', 'sunrise alarm clock', 'mini portable projector', 'portable blender', 'portable coffee press espresso', 'solar flood light remote', 'flame aroma diffuser', 'food storage container drain basket', 'wearable heated blanket', 'automatic pet feeder camera', 'pet tracker collar', 'stainless steel pet water fountain', 'cat cave bed', 'cat steam brush', 'hot air brush', 'under eye patches', 'gua sha facial tool', 'face serum', 'heated vest', 'heated socks battery', 'women fleece pajama set', 'stainless steel flower pendant necklace', 'smart water bottle temperature', 'acupressure mat', 'star projector night light']
 SITES = {"BigBuy": "https://www.bigbuy.eu", "Syncee": "https://syncee.com", "CJ": "https://cjdropshipping.com", "CJdropshipping": "https://cjdropshipping.com",
          "Spocket": "https://www.spocket.co", "Zendrop": "https://www.zendrop.com", "AliExpress": "https://www.aliexpress.com", "DSers": "https://www.dsers.com",
          "BrandsGateway": "https://brandsgateway.com", "SelfNamed": "https://selfnamed.com", "Trendsi": "https://www.trendsi.com", "Blanka": "https://blankabrand.com",
          "Supliful": "https://supliful.com", "Essential Pet Products": "https://www.essentialpetproducts.com"}
 # Liens « Voir le produit » qui ne vont pas vers AliExpress
 LIENS = {23: "https://www.selfnamed.com/en/private-label-products/face-care/vitamin-c-serum"}
-CONTAIN = {2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24}  # photos carrées montrées en entier
+CONTAIN = {2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27}  # photos carrées montrées en entier
 import re as _re
 
 
