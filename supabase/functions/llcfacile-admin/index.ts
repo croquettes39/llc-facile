@@ -39,6 +39,14 @@ async function poserMdp(id: string) {
   await sql`delete from llcfacile.apporteur_sessions where apporteur_id = ${id}`;
   return mdp;
 }
+// --- Application « Ma compta » : codes d'accès des clients ---
+async function sha256(t: string) {
+  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+const codeCompta = () => `LLCF-${tirage(4)}-${tirage(4)}-${tirage(4)}`;
+const normCode = (c: string) => c.toUpperCase().replace(/[^A-Z0-9]/g, "");
+const DEVISES = ["USD", "EUR", "MAD", "CHF"];
 const AP_CHAMPS = ["civilite", "prenom", "nom", "telephone", "email", "cin", "lieu_naissance", "nationalite", "adresse", "code_postal", "ville", "pays", "statut_juridique", "if_ice", "mode_paiement", "rib", "notes"];
 function champsAp(b: Record<string, any>) {
   const o: Record<string, unknown> = {};
@@ -441,6 +449,63 @@ Deno.serve(async (req) => {
         from llcfacile.banniere_events where created_at >= ${debut} group by 1 order by 3 desc, 2 desc`;
       return json({ ok: true, jours, debut, en_ligne, total, precedent, rebond, serie, pages, sources, pays, langues, appareils, navigateurs, bannieres,
         conversions: { ...cmd, ...autres, encaisse_centimes: enc.centimes, paiements: enc.paiements } });
+    }
+
+    // ------------------------------------------------ Application « Ma compta »
+    case "compta_liste": {
+      const comptes = await sql`select c.id, c.created_at, c.reference, c.societe, c.prenom, c.nom, c.email, c.telephone, c.devise,
+          c.code_indice, (c.code_comptable_hash is not null) as comptable, c.acces_jusqua, c.actif, c.notes, c.derniere_connexion,
+          (select count(*)::int from llcfacile.compta_operations o where o.compte_id = c.id) as operations,
+          (select count(*)::int from llcfacile.compta_operations o where o.compte_id = c.id and o.piece_path is not null) as pieces,
+          (select max(o.created_at) from llcfacile.compta_operations o where o.compte_id = c.id) as derniere_saisie
+        from llcfacile.compta_comptes c order by c.created_at desc`;
+      const sans = await sql`select reference, prenom, nom, nom_retenu, nom_societe_1, suffixe, email, telephone, formule
+        from llcfacile.commandes c where (paye_le is not null or acompte_paye_le is not null) and statut <> 'annulee'
+          and not exists (select 1 from llcfacile.compta_comptes x where x.reference = c.reference)
+        order by created_at desc limit 300`;
+      return json({ ok: true, comptes, sans_acces: sans });
+    }
+    case "compta_creer": {
+      let societe = s(b.societe, 150), prenom = s(b.prenom, 80) || null, nom = s(b.nom, 80) || null, mail = s(b.email, 150) || null, tel = s(b.telephone, 40) || null;
+      let reference: string | null = null;
+      if (ref) {
+        if (!refOk(ref)) return json({ error: "reference" }, 400);
+        const [c] = await sql`select * from llcfacile.commandes where reference = ${ref}`;
+        if (!c) return json({ error: "introuvable" }, 404);
+        const [deja] = await sql`select id from llcfacile.compta_comptes where reference = ${ref}`;
+        if (deja) return json({ error: "deja" }, 409);
+        reference = ref;
+        societe ||= [c.nom_retenu || c.nom_societe_1, c.suffixe].filter(Boolean).join(" ");
+        prenom ??= c.prenom; nom ??= c.nom; mail ??= c.email; tel ??= c.telephone;
+      }
+      if (!societe) return json({ error: "societe" }, 400);
+      const devise = DEVISES.includes(s(b.devise, 3)) ? s(b.devise, 3) : "USD";
+      const code = codeCompta();
+      const [r] = await sql`insert into llcfacile.compta_comptes (reference, societe, prenom, nom, email, telephone, devise, code_hash, code_indice)
+        values (${reference}, ${societe}, ${prenom}, ${nom}, ${mail}, ${tel}, ${devise}, ${await sha256(normCode(code))}, ${code.slice(-4)}) returning id, acces_jusqua`;
+      return json({ ok: true, id: r.id, code, acces_jusqua: r.acces_jusqua });
+    }
+    case "compta_maj": {
+      const id = s(b.id, 40);
+      const o: Record<string, unknown> = {};
+      if (b.societe !== undefined) o.societe = s(b.societe, 150) || null;
+      if (b.notes !== undefined) o.notes = s(b.notes, 2000) || null;
+      if (b.telephone !== undefined) o.telephone = s(b.telephone, 40) || null;
+      if (b.actif !== undefined) o.actif = !!b.actif;
+      if (b.acces_jusqua !== undefined) { const d = s(b.acces_jusqua, 10); if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return json({ error: "date" }, 400); o.acces_jusqua = d; }
+      if (b.devise !== undefined && DEVISES.includes(s(b.devise, 3))) o.devise = s(b.devise, 3);
+      if (!Object.keys(o).length || o.societe === null) return json({ error: "champs" }, 400);
+      await sql`update llcfacile.compta_comptes set ${sql(o)} where id = ${id}`;
+      if (o.actif === false) await sql`delete from llcfacile.compta_sessions where compte_id = ${id}`;
+      return json({ ok: true });
+    }
+    case "compta_code": {
+      const id = s(b.id, 40);
+      const code = codeCompta();
+      const r = await sql`update llcfacile.compta_comptes set code_hash = ${await sha256(normCode(code))}, code_indice = ${code.slice(-4)} where id = ${id} returning id`;
+      if (!r.length) return json({ error: "introuvable" }, 404);
+      await sql`delete from llcfacile.compta_sessions where compte_id = ${id} and role = 'client'`;
+      return json({ ok: true, code });
     }
   }
   return json({ error: "action" }, 400);

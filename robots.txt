@@ -9,6 +9,7 @@ Disallow: /en/finalize
 Disallow: /suivi
 Disallow: /ar/suivi
 Disallow: /en/tracking
+Disallow: /compta
 
 User-agent: GPTBot
 User-agent: OAI-SearchBot
@@ -30,5 +31,6 @@ Disallow: /en/finalize
 Disallow: /suivi
 Disallow: /ar/suivi
 Disallow: /en/tracking
+Disallow: /compta
 
 Sitemap: https://llcfacile.com/sitemap.xml

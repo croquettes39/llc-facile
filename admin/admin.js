@@ -760,6 +760,72 @@ Si tout vous convient, envoyez-moi une copie de votre CIN, vos nom et prénom, v
     });
   }
 
+
+  // ---------------- Application « Ma compta » (codes d'accès clients) ----------------
+  let cpData = null;
+  const cpMsg = (prenom, societe, code, jusqua) => `Bonjour ${prenom || ''},\n\nBonne nouvelle : en tant que client LLC Facile, vous avez accès gratuitement à « Ma compta », notre application pour suivre la comptabilité de ${societe} : vos ventes, vos dépenses et toutes vos factures (photo ou PDF), au même endroit.\n\n👉 https://llcfacile.com/compta\nVotre code d'accès : ${code}\nAccès offert jusqu'au ${fdate(jusqua)}.\n\nAstuce : sur ordinateur ou téléphone, vous pouvez l'installer comme une application (bouton « Installer » dans l'onglet Comptable).\nEn fin d'année, un clic suffit pour envoyer le dossier complet à votre comptable.\n\nGardez ce code pour vous.` + SIGN;
+  function cpShow(row, code) {
+    const msg = cpMsg(row.prenom, row.societe, code, row.acces_jusqua);
+    const tel = String(row.telephone || '').replace(/[^\d]/g, '');
+    $('#cp-new').innerHTML = `<div class="panel" style="border-color:#E8A33D"><h2>Code d'accès de ${esc(row.societe)}</h2>
+      <p style="font:700 22px ui-monospace,Consolas,monospace;letter-spacing:.05em" dir="ltr">${esc(code)}</p>
+      <p class="hint">Ce code ne sera plus affiché : envoyez-le maintenant.</p><div class="msg-body" style="white-space:pre-wrap;background:#F4F2EE;border-radius:10px;padding:12px;font-size:14px">${esc(msg)}</div>
+      <div class="doc-btns" style="margin-top:10px"><button type="button" class="btn btn-gold" id="cp-copy">Copier le message</button>${tel ? `<a class="btn btn-line" target="_blank" rel="noopener" href="https://wa.me/${tel}?text=${encodeURIComponent(msg)}">Envoyer sur WhatsApp</a>` : ''}</div></div>`;
+    $('#cp-copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(msg); toast('Message copié'); } catch (e) { toast('Copie impossible'); } });
+    window.scrollTo(0, 0);
+  }
+  function cpRender() {
+    const q = ($('#cp-q').value || '').toLowerCase();
+    const today = new Date().toISOString().slice(0, 10);
+    const rows = cpData.comptes.filter(c => !q || [c.societe, c.prenom, c.nom, c.reference, c.email].some(x => String(x || '').toLowerCase().includes(q)));
+    $('#cp-rows').innerHTML = rows.length ? rows.map(c => {
+      const fin = String(c.acces_jusqua).slice(0, 10), exp = fin < today;
+      return `<tr data-cp="${c.id}"><td><b>${esc(c.societe)}</b><span class="sub">${esc([c.prenom, c.nom].filter(Boolean).join(' '))}${c.reference ? ` · <a href="#d/${esc(c.reference)}">${esc(c.reference)}</a>` : ''}${c.actif ? '' : ' · <b style="color:#B5452F">désactivé</b>'}</span></td>
+        <td>${c.operations} opération${c.operations > 1 ? 's' : ''} · ${c.pieces} facture${c.pieces > 1 ? 's' : ''}<span class="sub">${c.derniere_connexion ? 'vu le ' + fdate(c.derniere_connexion, true) : 'jamais connecté'}${c.comptable ? ' · 👤 comptable invité' : ''}</span></td>
+        <td><input type="date" value="${fin}" data-cpd="${c.id}" aria-label="Accès jusqu'au"> ${exp ? '<span class="tag t-annulee">Terminé</span>' : ''}<div style="margin-top:4px"><button type="button" class="btn-link" data-cpy="${c.id}">+1 an</button></div></td>
+        <td dir="ltr">…${esc(c.code_indice)}</td>
+        <td style="white-space:nowrap"><button type="button" class="btn-link" data-cpc="${c.id}">Nouveau code</button><br><button type="button" class="btn-link" data-cpa="${c.id}">${c.actif ? 'Désactiver' : 'Réactiver'}</button></td></tr>`;
+    }).join('') : '<tr><td colspan="5" class="empty">Aucun accès pour le moment.</td></tr>';
+    $('#cp-sans').innerHTML = cpData.sans_acces.length ? cpData.sans_acces.map(c => `<tr><td>${esc(c.prenom)} ${esc(c.nom)}<span class="sub">${esc(c.reference)} · ${esc(NOMS[c.formule] || c.formule)}</span></td>
+      <td>${esc([c.nom_retenu || c.nom_societe_1, c.suffixe].filter(Boolean).join(' '))}</td><td><button type="button" class="btn btn-gold" data-cpn="${esc(c.reference)}">Créer l'accès</button></td></tr>`).join('')
+      : '<tr><td colspan="3" class="empty">Tous les clients payés ont leur accès.</td></tr>';
+  }
+  async function loadCompta() { cpData = await api('compta_liste'); cpRender(); }
+  async function cpMaj(id, data, msg) { try { await api('compta_maj', { id, ...data }); toast(msg); await loadCompta(); } catch (e) { toast('Erreur : ' + e.message); } }
+  $('#cp-q').addEventListener('input', () => cpData && cpRender());
+  $('#v-compta').addEventListener('change', (e) => { const d = e.target.dataset.cpd; if (d) cpMaj(d, { acces_jusqua: e.target.value }, 'Date de fin enregistrée'); });
+  $('#v-compta').addEventListener('click', async (e) => {
+    const t = e.target, find = (id) => cpData.comptes.find(c => c.id === id);
+    if (t.dataset.cpy) {
+      const c = find(t.dataset.cpy); const base = String(c.acces_jusqua).slice(0, 10), today = new Date().toISOString().slice(0, 10);
+      const d = new Date((base > today ? base : today) + 'T12:00:00Z'); d.setUTCFullYear(d.getUTCFullYear() + 1);
+      return cpMaj(c.id, { acces_jusqua: d.toISOString().slice(0, 10) }, 'Accès prolongé d’un an');
+    }
+    if (t.dataset.cpa) { const c = find(t.dataset.cpa); return cpMaj(c.id, { actif: !c.actif }, c.actif ? 'Accès désactivé' : 'Accès réactivé'); }
+    if (t.dataset.cpc) {
+      const c = find(t.dataset.cpc);
+      if (!confirm(`Créer un nouveau code pour ${c.societe} ? L'ancien ne marchera plus.`)) return;
+      try { const r = await api('compta_code', { id: c.id }); cpShow(c, r.code); } catch (x) { toast('Erreur : ' + x.message); }
+      return;
+    }
+    if (t.dataset.cpn) {
+      t.disabled = true;
+      try {
+        const r = await api('compta_creer', { reference: t.dataset.cpn });
+        await loadCompta(); const c = cpData.comptes.find(x => x.id === r.id); cpShow(c, r.code); toast('Accès créé');
+      } catch (x) { toast(x.message === 'deja' ? 'Ce client a déjà un accès' : 'Erreur : ' + x.message); t.disabled = false; }
+    }
+  });
+  $('#cpn-go').addEventListener('click', async () => {
+    const v = { societe: $('#cpn-societe').value.trim(), prenom: $('#cpn-prenom').value.trim(), nom: $('#cpn-nom').value.trim(), telephone: $('#cpn-tel').value.trim(), devise: $('#cpn-dev').value };
+    if (!v.societe) return toast('Indiquez le nom de la société');
+    try {
+      const r = await api('compta_creer', v);
+      ['societe', 'prenom', 'nom', 'tel'].forEach(k => { $('#cpn-' + k).value = ''; });
+      await loadCompta(); cpShow(cpData.comptes.find(x => x.id === r.id), r.code); toast('Accès créé');
+    } catch (x) { toast('Erreur : ' + x.message); }
+  });
+
   // ---------------- Navigation ----------------
   async function route() {
     const h = location.hash.slice(1) || 'dossiers';
@@ -771,6 +837,7 @@ Si tout vous convient, envoyez-moi une copie de votre CIN, vos nom et prénom, v
       else if (h === 'candidatures') { show('v-candidatures'); setNav('candidatures'); await loadCands(); }
       else if (h.startsWith('cand/')) { show('v-candidatures'); setNav('candidatures'); $('#cand-box').innerHTML = '<p class="loading">Chargement…</p>'; await loadCand(h.slice(5)); }
       else if (h === 'contrats') { show('v-contrats'); setNav('contrats'); await loadContrats(); }
+      else if (h === 'compta') { show('v-compta'); setNav('compta'); $('#cp-new').innerHTML = ''; await loadCompta(); }
       else if (h === 'documents') { show('v-documents'); setNav('documents'); await loadDocs(); }
       else if (h === 'apporteurs') { show('v-apporteurs'); setNav('apporteurs'); renderApporteurs(); await loadApList(); }
       else if (h.startsWith('ap/')) { show('v-ap'); setNav('apporteurs'); $('#ap-fiche').innerHTML = '<p class="loading">Chargement…</p>'; await loadAp(h.slice(3)); }

@@ -23,6 +23,7 @@
       <a href="#stats" data-view="stats">Statistiques</a>
       <a href="#messages" data-view="messages">Messages <span class="count" id="msg-count" hidden></span></a>
       <a href="#chat" data-view="chat">Questions à Léa</a>
+      <a href="#compta" data-view="compta">Ma compta</a>
       <a href="#apporteurs" data-view="apporteurs">Apporteurs</a>
       <a href="#candidatures" data-view="candidatures">Candidatures <span class="count" id="cand-count" hidden></span></a>
       <a href="#demarches" data-view="demarches">Démarches LLC</a>
@@ -119,6 +120,33 @@
     <h1>Questions posées à Léa</h1>
     <p class="hint">Les 200 dernières questions : utile pour savoir ce que les visiteurs veulent savoir.</p>
     <div id="chat-list" class="stack-list"></div>
+  </section>
+
+  <!-- Application « Ma compta » des clients -->
+  <section id="v-compta" hidden>
+    <h1>Ma compta – accès clients</h1>
+    <p class="hint">L'application de suivi comptable réservée à vos clients : <a href="/compta" target="_blank" rel="noopener">llcfacile.com/compta</a>. Créez un code d'accès pour chaque client (1re année offerte), envoyez-le sur WhatsApp, et prolongez l'accès quand il renouvelle. Après la date de fin, le client peut encore consulter et télécharger ses données, mais plus rien ajouter.</p>
+    <div id="cp-new"></div>
+    <div class="panel">
+      <div class="admin-head" style="margin:0 0 12px"><h2 style="margin:0">Clients avec un accès</h2><input type="search" id="cp-q" class="search" style="max-width:280px;margin:0" placeholder="Rechercher…" aria-label="Rechercher"></div>
+      <div class="table-wrap"><table class="admin-table"><thead><tr><th>Société / client</th><th>Utilisation</th><th>Accès jusqu'au</th><th>Code</th><th></th></tr></thead><tbody id="cp-rows"><tr><td colspan="5" class="loading">Chargement…</td></tr></tbody></table></div>
+    </div>
+    <div class="panel">
+      <h2>Clients payés sans accès</h2>
+      <p class="hint" style="margin-top:-8px">Un clic crée le code d'accès (valable 1 an à partir d'aujourd'hui).</p>
+      <div class="table-wrap"><table class="admin-table"><thead><tr><th>Client</th><th>Société</th><th></th></tr></thead><tbody id="cp-sans"></tbody></table></div>
+    </div>
+    <div class="panel">
+      <h2>Créer un accès pour un client hors site</h2>
+      <div class="d-fields ap-grid">
+        <div class="f"><label for="cpn-societe">Nom de la société *</label><input id="cpn-societe" placeholder="Ex. Atlas Trading LLC"></div>
+        <div class="f"><label for="cpn-prenom">Prénom</label><input id="cpn-prenom"></div>
+        <div class="f"><label for="cpn-nom">Nom</label><input id="cpn-nom"></div>
+        <div class="f"><label for="cpn-tel">WhatsApp</label><input id="cpn-tel" placeholder="+212…"></div>
+        <div class="f"><label for="cpn-dev">Devise principale</label><select id="cpn-dev"><option>USD</option><option>EUR</option><option>MAD</option><option>CHF</option></select></div>
+      </div>
+      <button type="button" class="btn btn-gold" id="cpn-go" style="margin-top:12px">Créer l'accès</button>
+    </div>
   </section>
 
   <!-- Apporteurs d'affaires -->
@@ -287,7 +315,7 @@
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
-<script src="/admin/admin.js?v=17" defer></script>
+<script src="/admin/admin.js?v=18" defer></script>
 
 </body>
 </html>

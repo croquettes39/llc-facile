@@ -1,0 +1,16 @@
+{
+  "name": "Ma compta – LLC Facile",
+  "short_name": "Ma compta",
+  "description": "Suivi des recettes, dépenses et factures de votre LLC – réservé aux clients LLC Facile.",
+  "lang": "fr",
+  "start_url": "/compta/",
+  "scope": "/compta/",
+  "display": "standalone",
+  "background_color": "#0B1A33",
+  "theme_color": "#0B1A33",
+  "icons": [
+    { "src": "/compta/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/compta/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/compta/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
