@@ -149,6 +149,10 @@ def layout(lang, key, title, desc, body, extra_head=""):
     if key not in NO_ADS:  # polices de la bannière Jenny (bannieres.js)
         fonts += "&family=Great+Vibes&family=Cormorant+Garamond:wght@500;600;700"
     og_locale = {"fr": "fr_FR", "ar": "ar_MA", "en": "en_US"}[lang]
+    # image d'aperçu des liens (WhatsApp, Facebook) : og/<lang>-<page>.jpg (tools/og/make_og.py), sinon hero.jpg
+    _og = f"og/{lang}-{key}.jpg"
+    og_img = (f'<meta property="og:image" content="{SITE}/{_og}?v=1">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">'
+              if os.path.exists(os.path.join(ROOT, _og)) else f'<meta property="og:image" content="{SITE}/hero.jpg">')
     legal = "".join(f'<a href="/{p}">{e(n)}</a>' for p, n in t["legal_links"])
     footnav = "".join(f'<a href="{href(lang, k)}">{e(t["nav"][k])}</a>' for k in ["home"] + NAV + ["order"] + (["partners"] if lang == "fr" else []))
     return f'''<!doctype html>
@@ -166,7 +170,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{canon}">
-<meta property="og:image" content="{SITE}/hero.jpg">
+{og_img}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B1A33">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
