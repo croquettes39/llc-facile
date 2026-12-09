@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style>
+  @page { size: A4; margin: 16mm 16mm 18mm 16mm; }
+  :root { --navy:#0B1A33; --gold:#D4A63A; --gold-d:#8A6514; --bg:#F4F2EE; --txt:#1c2533; --muted:#3B4656; }
+  * { box-sizing: border-box; }
+  body { font-family: "Inter", sans-serif; color: var(--txt); font-size: 11pt; line-height: 1.45; margin: 0; }
+  h1, h2, h3, .logo { font-family: "Inter Display", "Inter", sans-serif; }
+  .cover { background: var(--navy); color: #fff; border-radius: 10px; padding: 26px 28px 24px; margin-bottom: 18px; }
+  .logo { font-size: 15pt; font-weight: 600; }
+  .logo i { color: var(--gold); font-weight: 700; }
+  .logo span { color: #9aa3b2; font-weight: 400; }
+  .cover h1 { font-size: 23pt; margin: 14px 0 6px; line-height: 1.15; }
+  .cover p { color: #d6dae2; margin: 0; font-size: 11pt; }
+  .tag { display:inline-block; background: var(--gold); color: var(--navy); font-weight: 700; font-size: 8.5pt; padding: 3px 9px; border-radius: 20px; letter-spacing: .04em; text-transform: uppercase; }
+  h2 { color: var(--navy); font-size: 15pt; margin: 22px 0 8px; padding-bottom: 5px; border-bottom: 2px solid var(--gold); break-after: avoid; }
+  h2 .n { color: var(--gold-d); margin-right: 6px; }
+  p.lead { break-after: avoid; color: var(--muted); margin: 0 0 10px; }
+  .rules { counter-reset: r; list-style: none; padding: 0; margin: 0; }
+  .rules li { counter-increment: r; position: relative; padding: 8px 10px 8px 44px; background: var(--bg); border-radius: 8px; margin-bottom: 6px; break-inside: avoid; }
+  .rules li::before { content: counter(r); position: absolute; left: 10px; top: 8px; width: 24px; height: 24px; border-radius: 50%; background: var(--navy); color: var(--gold); font-weight: 700; text-align: center; line-height: 24px; font-size: 10pt; }
+  .steps { display: flex; gap: 6px; margin: 8px 0 4px; }
+  .steps div { flex: 1; background: var(--navy); color: #fff; border-radius: 8px; padding: 8px 10px; font-size: 9.5pt; }
+  .steps b { color: var(--gold); display: block; font-size: 10.5pt; margin-bottom: 2px; }
+  table { break-inside: avoid; width: 100%; border-collapse: collapse; font-size: 10pt; margin: 6px 0; }
+  th { background: var(--navy); color: #fff; text-align: left; padding: 7px 8px; font-weight: 600; }
+  td { padding: 7px 8px; border-bottom: 1px solid #ddd8cf; vertical-align: top; }
+  tr:nth-child(even) td { background: #faf9f6; }
+  td.price { white-space: nowrap; font-weight: 700; color: var(--navy); }
+  .card { border: 1px solid #e2ddd2; border-radius: 9px; margin: 0 0 9px; overflow: hidden; break-inside: avoid; }
+  .card .q { background: var(--bg); padding: 8px 12px; font-weight: 600; color: var(--navy); }
+  .card .q::before { content: "Le client : "; color: var(--gold-d); font-weight: 700; }
+  .card .a { padding: 8px 12px 9px; }
+  .card .a::before { content: "Tu réponds : "; font-weight: 700; color: var(--navy); }
+  .card .tip { padding: 0 12px 9px; color: var(--muted); font-size: 9.5pt; }
+  .card .tip b { color: var(--gold-d); }
+  .box { background: var(--navy); color: #fff; border-radius: 9px; padding: 12px 14px; margin: 10px 0; break-inside: avoid; }
+  .box b { color: var(--gold); }
+  .no { list-style: none; padding: 0; margin: 6px 0; }
+  .no li { padding: 6px 10px 6px 30px; position: relative; border-bottom: 1px solid #e8e3d9; break-inside: avoid; }
+  .no li::before { content: "✕"; position: absolute; left: 9px; color: #b3261e; font-weight: 700; }
+  .no li span { color: var(--muted); font-size: 9.5pt; display: block; }
+  .page-break { break-before: page; }
+  .foot { margin-top: 16px; font-size: 8.5pt; color: var(--muted); border-top: 1px solid #ddd8cf; padding-top: 6px; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="logo"><i>LLC</i> Facile<span>.com</span></div>
+  <h1>« C'est cher ! »<br>Répondre aux objections des clients</h1>
+  <p>Guide pratique pour les apporteurs d'affaires · ce que les clients disent, et ce que tu réponds.</p>
+  <p style="margin-top:10px"><span class="tag">Document interne · décembre 2026</span></p>
+</div>
+
+<h2><span class="n">1</span>Les 5 règles d'or</h2>
+<p class="lead">Un client qui dit « c'est cher » ne dit presque jamais non : il teste. Ton rôle n'est pas de baisser le prix, mais de lui montrer ce qu'il achète.</p>
+<ol class="rules">
+  <li><b>Rester calme et poli.</b> Ne jamais se vexer ni critiquer le client. Commencer par : « Je comprends, c'est normal de comparer. »</li>
+  <li><b>Poser une question avant de répondre.</b> « Cher par rapport à quoi ? » ou « Vous avez vu une autre offre ? » Sa réponse te dit quoi argumenter.</li>
+  <li><b>Aucune remise inventée.</b> Tu ne baisses pas le prix, tu ne promets pas de geste commercial et tu ne partages pas ta commission. Si le budget bloque vraiment, tu proposes la formule en dessous (Premium → Ultimate Launch → Ultimate), le paiement en 2 fois (Launch et Premium) ou une date de rappel.</li>
+  <li><b>Paiement uniquement par le lien officiel LLC Facile.</b> Jamais d'espèces, de virement ou de paiement à toi. C'est ce qui protège le client (reçu, suivi du dossier) et toi (ta commission est enregistrée avec ton code partenaire).</li>
+  <li><b>Ne jamais promettre ce qu'on ne contrôle pas.</b> Pas de « zéro impôt », pas de garantie de banque, de Stripe ou d'ITIN. Un client qui se sent trompé après coup coûte plus cher qu'une vente perdue.</li>
+</ol>
+
+<div class="steps">
+  <div><b>1. Écouter</b>Laisser le client finir, sans couper.</div>
+  <div><b>2. Questionner</b>« Cher par rapport à quoi ? »</div>
+  <div><b>3. Montrer la valeur</b>Ce qui est inclus, ce qu'il évite.</div>
+  <div><b>4. Proposer une action</b>Envoyer le lien, fixer une relance.</div>
+</div>
+
+<h2><span class="n">2</span>Ce que le client paie vraiment</h2>
+<p class="lead">Avant de défendre un prix, il faut le connaître par cœur. Le prix est tout compris : le client n'a pas de frais cachés à la création.</p>
+<table>
+  <tr><th style="width:22%">Formule</th><th style="width:20%">Prix</th><th>Ce qui est inclus</th></tr>
+  <tr><td><b>Ultimate</b></td><td class="price">499 € · 5 390 MAD</td><td>Création de la LLC au Wyoming (frais d'État inclus), domiciliation au Wyoming 12 mois (adresse légale et agent enregistré), ligne téléphonique américaine, EIN (numéro fiscal de la société), Stripe et PayPal, ouverture de 2 ou 3 comptes bancaires pro US au choix (Mercury, Wise, Airwallex), Payoneer, <b>6 mois d'accompagnement</b>.</td></tr>
+  <tr><td><b>Ultimate Launch</b><br><span style="color:var(--gold-d);font-size:9pt">recommandée · possible en 2 fois</span></td><td class="price">699 € · 7 590 MAD</td><td>Tout Ultimate (dont les 6 mois d'accompagnement) + boutique Shopify créée et configurée avec Stripe et PayPal + lancement accompagné.</td></tr>
+  <tr><td><b>Premium</b><br><span style="color:var(--gold-d);font-size:9pt">possible en 2 fois</span></td><td class="price">999 € · 10 850 MAD</td><td>Tout Ultimate Launch + comptabilité de la 1re année, déclaration Form 5472 / 1120 de la 1re année, 1er rapport annuel du Wyoming et domiciliation de la 2e année. Valeur 1 389 € : le client économise 390 €.</td></tr>
+  <tr><td>Option ITIN</td><td class="price">+ 249 € · + 2 690 MAD</td><td>Aide à la demande de numéro ITIN. Sans garantie d'obtention.</td></tr>
+  <tr><td>Maintenance</td><td class="price">290 €/an · 3 150 MAD</td><td>À partir de la 2e année : agent enregistré, rapport annuel, déclarations obligatoires (Form 5472 + 1120). Paiement une fois par an, pas d'abonnement.</td></tr>
+</table>
+
+<div class="box"><b>La phrase à retenir :</b> « Vous ne payez pas des papiers, vous payez une société américaine prête à encaisser vos clients par carte, montée à distance, en français, avec quelqu'un qui vous suit pendant 6 mois. »</div>
+
+<h2><span class="n">3</span>Objections sur le prix</h2>
+
+<div class="card">
+  <div class="q">« C'est trop cher. »</div>
+  <div class="a">« Je comprends. Cher par rapport à quoi : à une autre offre, ou à votre budget du moment ? » Puis selon la réponse : « Dans le prix, il y a déjà les frais de l'État du Wyoming, la domiciliation au Wyoming, une ligne téléphonique américaine, le numéro fiscal EIN et 6 mois d'accompagnement. Il n'y a rien à rajouter à la création. »</div>
+  <div class="tip"><b>Astuce :</b> ramener au résultat. « Avec une seule vente à l'étranger encaissée par carte, combien vous gagnez ? Souvent la LLC est remboursée en quelques ventes. »</div>
+</div>
+
+<div class="card">
+  <div class="q">« 499 € juste pour des papiers ? »</div>
+  <div class="a">« Ce ne sont pas que des papiers. On crée la société, on obtient l'EIN, on vous aide à ouvrir le compte pro américain, Stripe et PayPal. C'est la partie la plus longue et la plus compliquée, et c'est celle qu'on fait avec vous. »</div>
+</div>
+
+<div class="card">
+  <div class="q">« Je n'ai pas le budget en ce moment. »</div>
+  <div class="a">« Pas de souci. Je vous envoie le lien et on se reparle quand vous êtes prêt : quelle date vous arrange ? Gardez en tête qu'avec l'Ultimate, quelques ventes à l'étranger encaissées par carte suffisent souvent à la rembourser. »</div>
+  <div class="tip"><b>Astuce :</b> toujours repartir avec une date de rappel notée dans le suivi.</div>
+</div>
+
+<div class="card">
+  <div class="q">« Et en plus il faut payer 290 € tous les ans ? »</div>
+  <div class="a">« Toute LLC américaine a des obligations chaque année : un agent au Wyoming, un rapport annuel et des déclarations auprès du fisc américain. Ce n'est pas LLC Facile qui les invente, c'est la loi. La maintenance s'en occupe pour vous, et elle ne commence qu'à la 2e année. »</div>
+  <div class="tip"><b>Argument fort :</b> oublier la déclaration Form 5472 peut entraîner une amende américaine de 25 000 $. La maintenance, c'est une assurance tranquillité.</div>
+</div>
+
+<div class="card">
+  <div class="q">« Pourquoi l'ITIN est en plus ? »</div>
+  <div class="a">« Parce que tout le monde n'en a pas besoin. Pour Stripe et PayPal, l'EIN suffit. L'ITIN sert surtout pour Shopify Payments ou certains services américains. On ne vous fait payer que si c'est utile pour vous. »</div>
+  <div class="tip"><b>Attention :</b> toujours dire que l'ITIN n'est pas garanti, c'est l'administration américaine qui décide.</div>
+</div>
+
+<h2><span class="n">4</span>Comparaisons et « je peux le faire moi-même »</h2>
+
+<div class="card">
+  <div class="q">« J'ai vu moins cher ailleurs / sur internet. »</div>
+  <div class="a">« C'est possible. Vous pouvez me dire ce qui est inclus dans leur prix ? Souvent, les frais de l'État, l'agent ou l'EIN sont en plus, et il n'y a pas d'aide pour la banque ni Stripe. Chez nous tout est compris, en français, avec 6 mois d'accompagnement sur WhatsApp. Ça, la plupart des offres ne le proposent pas. »</div>
+  <div class="tip"><b>Astuce :</b> ne jamais dénigrer un concurrent. Comparer ligne par ligne avec le tableau de la partie 2.</div>
+</div>
+
+<div class="card">
+  <div class="q">« Je peux le faire moi-même sur le site du Wyoming pour 100 $. »</div>
+  <div class="a">« Oui, l'enregistrement seul coûte autour de 100 $. Mais ensuite il faut une adresse d'agent au Wyoming, obtenir l'EIN sans numéro de sécurité sociale américain (des semaines d'attente, en anglais), ouvrir la banque, Stripe, et faire les déclarations chaque année. Nous, on fait tout ça pour vous, à distance et en français. »</div>
+</div>
+
+<div class="card">
+  <div class="q">« Un ami / un cousin l'a fait pour moins cher. »</div>
+  <div class="a">« Tant mieux pour lui ! Demandez-lui s'il a eu l'EIN, le compte pro américain, Stripe, et s'il fait sa déclaration chaque année. Si oui, super. Sinon, c'est justement ce qu'on fait pour vous, et une erreur sur ces points peut coûter beaucoup plus cher que l'économie. »</div>
+</div>
+
+<div class="card">
+  <div class="q">« Je veux juste la société, sans Stripe : vous n'avez pas moins cher ? »</div>
+  <div class="a">« Notre formule de départ est l'Ultimate, et elle est tout compris. On a fait ce choix parce que c'est à l'étape banque et Stripe que les gens restent bloqués quand ils sont seuls. Avec nous, vous repartez avec une société prête à encaisser, pas seulement des papiers. »</div>
+</div>
+
+<div class="card">
+  <div class="q">« Et une fois la société créée, je me débrouille seul ? »</div>
+  <div class="a">« Non, c'est notre grande différence. Vous avez 6 mois d'accompagnement inclus : on vous suit sur WhatsApp pour la banque, Stripe, PayPal et toutes vos questions. Un prestataire classique, même pour une SARL au Maroc, s'arrête en général une fois les papiers remis. »</div>
+  <div class="tip"><b>Astuce :</b> c'est l'argument à sortir dès qu'un client compare avec un concurrent moins cher.</div>
+</div>
+
+<h2><span class="n">5</span>Négociations et propositions à refuser</h2>
+<p class="lead">Certains clients essaient de « s'arranger » avec l'apporteur. Tu restes aimable mais ferme : les prix et le paiement ne se négocient pas avec toi.</p>
+
+<div class="card">
+  <div class="q">« Fais-moi un petit prix. »</div>
+  <div class="a">« Je ne peux pas, les prix sont les mêmes pour tout le monde, c'est ce qui est juste. Par contre, je peux vous aider à choisir la formule qui correspond à votre budget. »</div>
+</div>
+
+<div class="card">
+  <div class="q">« Je te paie en cash / par virement directement, c'est plus simple. »</div>
+  <div class="a">« Non, le paiement se fait uniquement par le lien sécurisé LLC Facile. C'est ce qui vous donne votre reçu et lance votre dossier. Je ne peux pas encaisser à la place de la société. »</div>
+  <div class="tip"><b>Important :</b> si un client insiste pour payer en dehors du site, préviens Angélica.</div>
+</div>
+
+<div class="card">
+  <div class="q">« Partage ta commission avec moi et je signe. »</div>
+  <div class="a">« Ça ne fonctionne pas comme ça. Mais si vous connaissez d'autres personnes intéressées, LLC Facile a un programme partenaire : je peux vous mettre en contact avec l'équipe. »</div>
+</div>
+
+<div class="card">
+  <div class="q">« Si je ramène 2 ou 3 amis, tu me fais moins cher ? »</div>
+  <div class="a">« Ce n'est pas moi qui décide des prix, mais je transmets votre demande à l'équipe LLC Facile, qui vous répondra. En attendant, je ne peux rien vous promettre. »</div>
+</div>
+
+<div class="card">
+  <div class="q">« Je paie la moitié maintenant, le reste plus tard. »</div>
+  <div class="a">« Le paiement se fait en une fois par le lien officiel. S'il existe une possibilité particulière, c'est l'équipe LLC Facile qui décide, pas moi : je peux lui poser la question. »</div>
+</div>
+
+<div class="card">
+  <div class="q">« Je vais réfléchir. »</div>
+  <div class="a">« Bien sûr. Qu'est-ce qui vous fait hésiter : le prix, la formule, ou quelque chose que je n'ai pas bien expliqué ? » Puis : « Je vous envoie le lien sur WhatsApp, le formulaire prend 10 minutes. Je vous rappelle jeudi ? »</div>
+</div>
+
+<h2><span class="n">6</span>Doutes et confiance</h2>
+
+<div class="card">
+  <div class="q">« Et si la banque ou Stripe refuse ? J'ai payé pour rien ? »</div>
+  <div class="a">« La société et l'EIN, vous les avez dans tous les cas, ce sont des documents officiels à votre nom. Pour la banque et Stripe, ce sont eux qui décident, personne ne peut le garantir honnêtement. Mais on vous accompagne pour présenter le dossier correctement et, si besoin, essayer une autre solution. »</div>
+  <div class="tip"><b>Pour un remboursement :</b> ne rien promettre, renvoyer aux conditions générales de vente du site.</div>
+</div>
+
+<div class="card">
+  <div class="q">« Comment je sais que ce n'est pas une arnaque ? »</div>
+  <div class="a">« LLC Facile est une marque de Sovereignlife immo SARL, société marocaine enregistrée à Casablanca. Le paiement passe par Stripe, sécurisé, avec reçu. Vous suivez votre dossier, vous avez un WhatsApp, et les documents viennent directement de l'État du Wyoming à votre nom. »</div>
+</div>
+
+<div class="card">
+  <div class="q">« Avec la LLC, je ne paie plus d'impôts ? »</div>
+  <div class="a">« Le Wyoming ne prélève aucun impôt sur le revenu des sociétés. Et une LLC détenue par une personne qui n'habite pas aux États-Unis, sans activité sur place, ne paie en général aucun impôt fédéral américain. Côté impôts dans votre pays, tout dépend de l'endroit où vous habitez : je vous recommande d'en parler à un fiscaliste. »</div>
+  <div class="tip"><b>À dire mot pour mot.</b> Au Maroc, rappeler aussi les règles de l'Office des Changes.</div>
+</div>
+
+<div class="card">
+  <div class="q">« Ça prend combien de temps ? »</div>
+  <div class="a">« La société est créée au Wyoming en quelques jours ouvrés. L'EIN prend de quelques jours à plusieurs semaines, ça dépend de l'administration américaine. Vous n'avez pas besoin d'aller aux États-Unis, tout se fait à distance. »</div>
+</div>
+
+<div style="break-inside:avoid"><h2><span class="n">7</span>Phrases interdites</h2>
+<p class="lead">Elles font peut-être signer aujourd'hui, mais elles sont fausses et mettent LLC Facile en danger.</p>
+<ul class="no">
+  <li>« Zéro impôt » / « Vous ne paierez plus d'impôts »<span>Faux pour un résident marocain ou français.</span></li>
+  <li>« La France / le Maroc ne verra rien » / « Pas besoin de déclarer »<span>Incitation à la fraude.</span></li>
+  <li>« La banque / Stripe / l'ITIN, c'est garanti »<span>Ce sont des décisions de tiers.</span></li>
+  <li>« Shopify Payments est inclus »<span>Il exige un ITIN ou un SSN ; la boutique se configure avec Stripe et PayPal.</span></li>
+  <li>« Je vous fais un prix » / « Payez-moi directement »<span>Les prix et le paiement passent uniquement par LLC Facile.</span></li>
+</ul>
+</div>
+
+<div class="foot">LLC Facile · llcfacile.com · WhatsApp Maroc +212 6 63 28 51 19 · France +33 7 80 80 31 30 · contact@llcfacile.com<br>
+Accompagnement administratif, pas de conseil juridique ou fiscal. Document réservé aux apporteurs d'affaires.</div>
+
+</body>
+</html>

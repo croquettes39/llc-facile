@@ -212,6 +212,7 @@ ${data.commissions.map(c => `<tr><td data-l="Client">${esc(c.prenom)} ${esc(c.no
       ['Script d’appel – France / Europe', '/admin/documents/Script-appel-France-Europe.pdf'],
       ['Script d’appel – Tunisie', '/admin/documents/Script-appel-Tunisie.pdf'],
       ['Méthode de relance des clients', '/admin/documents/Methode-relance-apporteurs.pdf'],
+      ['Répondre aux objections « c’est cher »', '/admin/documents/Reponses-objections-prix.pdf'],
       ['Dossier de présentation du programme', '/documents/dossier-apporteur-affaires-llc-facile.pdf'],
       ['Fichier Excel de suivi des appels', '/admin/documents/Suivi-contacts-apporteurs.xlsx'],
     ];
