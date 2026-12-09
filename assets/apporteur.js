@@ -197,9 +197,9 @@ ${data.commissions.map(c => `<tr><td data-l="Client">${esc(c.prenom)} ${esc(c.no
   function renderDocs() {
     const box = $('#ap-docs');
     const clients = [
+      ['Comparatif des prix : SARL au Maroc / LLC Facile (en dirhams)', '/documents/comparatif-sarl-maroc-llc-facile.pdf', 'Nouveau', 'Le client voit qu’une SARL via un prestataire marocain coûte 18 700 à 65 000 DH la 1re année, contre 5 390 DH chez nous. Avec l’alerte des 25 000 $ d’amende si la déclaration annuelle américaine n’est pas déposée.'],
       ['Brochure LLC Facile – Maroc (en dirhams)', '/admin/documents/Brochure-LLC-Facile-Maroc-MAD.pdf'],
       ['Brochure LLC Facile – France / Europe (en euros)', '/admin/documents/Brochure-LLC-Facile-Europe-EUR.pdf'],
-      ['Comparatif SARL au Maroc / LLC Facile (en dirhams)', '/documents/comparatif-sarl-maroc-llc-facile.pdf'],
       ['Présentation de l’offre Ultimate (499 €)', '/documents/offre-ultimate-llc-facile.pdf'],
       ['Présentation de l’offre Ultimate Launch (699 €, recommandée)', '/documents/offre-ultimate-launch-llc-facile.pdf'],
       ['Présentation de l’offre Premium (999 €)', '/documents/offre-premium-llc-facile.pdf'],
@@ -216,13 +216,36 @@ ${data.commissions.map(c => `<tr><td data-l="Client">${esc(c.prenom)} ${esc(c.no
       ['Fichier Excel de suivi des appels', '/admin/documents/Suivi-contacts-apporteurs.xlsx'],
     ];
     const perso = data.documents.filter(d => d.url);
-    const item = ([t, u], share) => `<article class="ap-item"><div class="ap-item-top"><b>${t}</b><span class="row" style="margin:0"><a class="btn btn-line" href="${u}" target="_blank" rel="noopener">Ouvrir</a>${share ? `<button type="button" class="btn btn-line" data-dl="${esc('https://llcfacile.com' + u)}">Copier le lien</button>` : ''}</span></div></article>`;
-    box.innerHTML = `<h3 style="margin:0 0 6px">À donner aux clients</h3><p class="hint" style="margin:0 0 10px">Envoyez le PDF ou son lien sur WhatsApp ou par e-mail.</p>${clients.map(d => item(d, true)).join('')}
+    const item = ([t, u, badge, desc], share) => {
+      const full = 'https://llcfacile.com' + u;
+      const btns = share
+        ? `<a class="btn btn-line" href="${u}" target="_blank" rel="noopener">Ouvrir</a><a class="btn btn-line" href="${u}" download>Télécharger</a><button type="button" class="btn btn-line" data-print="${esc(u)}">Imprimer</button><button type="button" class="btn btn-gold" data-share="${esc(full)}" data-title="${esc(t)}">Partager</button><button type="button" class="btn btn-line" data-dl="${esc(full)}">Copier le lien</button>`
+        : `<a class="btn btn-line" href="${u}" target="_blank" rel="noopener">Ouvrir</a>`;
+      return `<article class="ap-item"><div class="ap-item-top"><b>${t}${badge ? ` <span class="pill" style="background:#D4A63A;color:#0B1A33;font-size:11px;padding:2px 8px;border-radius:10px;margin-left:4px">${badge}</span>` : ''}</b></div>${desc ? `<p class="hint" style="margin:4px 0 0">${desc}</p>` : ''}<div class="row" style="margin:8px 0 0;flex-wrap:wrap;gap:6px">${btns}</div></article>`;
+    };
+    box.innerHTML = `<h3 style="margin:0 0 6px">À donner aux clients</h3><p class="hint" style="margin:0 0 10px">Téléchargez, imprimez ou partagez les PDF (WhatsApp, e-mail…) avec vos clients.</p>${clients.map(d => item(d, true)).join('')}
 <h3 style="margin:24px 0 10px">Pour vos appels</h3>${vous.map(d => item(d, false)).join('')}
 <h3 style="margin:24px 0 10px">Vos documents personnels</h3>`
       + (perso.length ? perso.map(d => `<article class="ap-item"><div class="ap-item-top"><b>${esc(d.nom.replace(/[-_]/g, ' ').replace(/\.\w+$/, ''))}</b><a class="btn btn-gold" href="${esc(d.url)}" target="_blank" rel="noopener">Ouvrir</a></div><p class="hint">Document personnel · ajouté le ${fdate(d.date, true)}</p></article>`).join('')
       : '<p class="hint">Vos documents personnels (contrat signé, kit de démarrage, relevés de commissions) apparaîtront ici.</p>');
     $$('[data-dl]').forEach(b => b.addEventListener('click', () => copy(b.dataset.dl, b)));
+    $$('[data-share]').forEach(b => b.addEventListener('click', async () => {
+      const url = b.dataset.share, title = b.dataset.title;
+      if (navigator.share) { try { await navigator.share({ title, text: title + ' – LLC Facile', url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+      window.open('https://wa.me/?text=' + encodeURIComponent(title + ' – LLC Facile : ' + url), '_blank', 'noopener');
+    }));
+    $$('[data-print]').forEach(b => b.addEventListener('click', () => {
+      const u = b.dataset.print;
+      // Ordinateur : impression directe via un cadre caché ; téléphone : le PDF s'ouvre, puis Partager → Imprimer.
+      if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) { window.open(u, '_blank', 'noopener'); return; }
+      let f = document.getElementById('ap-print-frame');
+      if (f) f.remove();
+      f = document.createElement('iframe');
+      f.id = 'ap-print-frame'; f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+      f.src = u;
+      f.onload = () => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { window.open(u, '_blank', 'noopener'); } };
+      document.body.appendChild(f);
+    }));
   }
 
   function renderLien() {
