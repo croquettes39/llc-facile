@@ -61,12 +61,12 @@ P = [
  ("Collier localisateur pour animaux", "Animaux", "gps", "Collier avec balise : on retrouve son chat ou son chien sur le téléphone.", "Animaux fugueurs, voyages", 8, 20, 29, 49, "Toute l'année", "Dire si c'est une balise Bluetooth (portée limitée) ou un GPS avec abonnement.", (EU, "Essential Pet Products · Spocket · CJ (USA)", CN)),
  ("Fontaine à eau en inox", "Animaux", "fountain", "Fontaine filtrée de 3,2 L en inox : chats et chiens boivent plus.", "Chats et petits chiens", 15, 30, 45, 69, "Toute l'année", "Proposer les filtres de rechange (vente répétée).", (EU, "Essential Pet Products · Spocket · CJ (USA)", CN)),
  ("Lit grotte pour animaux", "Animaux", "petbed", "Lit en peluche fermé, douillet, où le chat se cache pour dormir.", "Chats et petits chiens", 10, 20, 35, 59, "Automne-hiver", "Volumineux : vérifier les frais de port.", (EU, "Essential Pet Products · Spocket · CJ (USA)", CN)),
- ("Brosse vapeur pour animaux", "Animaux", "petbrush", "Brosse qui retire les poils morts avec une fine vapeur.", "Propriétaires de chats et chiens à poils longs", 4, 8, 19, 29, "Printemps (mue)", "Prix bas : vendre en lot ou avec un accessoire.", (EU, US, CN)),
- ("Brosse soufflante", "Beauté", "hairbrush", "Sèche et coiffe en même temps, effet brushing.", "Femmes, cheveux longs", 15, 30, 49, 79, "Toute l'année, Noël", "Normes électriques et adaptateur selon le pays.", (EU, US, CN)),
- ("Patchs yeux hydratants", "Beauté", "patch", "Patchs anti-cernes et hydratants, vente en boîtes.", "Femmes et hommes, routine beauté", 2, 5, 15, 25, "Toute l'année", "Cosmétiques : composition conforme à l'UE.", ("SelfNamed · BigBuy · Syncee", "Blanka · Spocket", CN)),
- ("Gua sha et rouleau visage", "Beauté", "guasha", "Pierres de massage du visage, très présentes sur TikTok.", "Passionnées de skincare", 3, 8, 19, 35, "Toute l'année, Noël", "Indiquer la vraie pierre (quartz, jade…).", (EU, US, CN)),
- ("Sérum à votre marque", "Beauté (marque privée)", "serum", "Soins fabriqués pour vous, avec votre logo, sans minimum.", "Clients qui veulent une vraie marque", 6, 12, 29, 49, "Toute l'année", "Prix d'achat plus élevé, mais clients fidèles.", ("SelfNamed (Lettonie)", "Blanka · Supliful", "—")),
- ("Gilet chauffant", "Mode & hiver", "vest", "Gilet avec résistances chauffantes et batterie.", "Travailleurs en extérieur, motards, ski", 20, 35, 59, 99, "Automne-hiver (maintenant)", "Batterie certifiée, sinon refus des transporteurs.", (EU, US, CN)),
+ ("Brosse vapeur pour animaux", "Animaux", "petbrush", "Brosse patte de chat qui retire les poils morts avec une fine vapeur.", "Propriétaires de chats et chiens à poils longs", 4, 8, 19, 29, "Printemps (mue)", "Prix bas : vendre en lot ou avec un accessoire.", (EU, US, CN)),
+ ("Brosse soufflante", "Beauté", "hairbrush", "Brosse plate soufflante : sèche et lisse en même temps, effet brushing.", "Femmes, cheveux longs", 15, 30, 49, 79, "Toute l'année, Noël", "Normes électriques et adaptateur selon le pays.", (EU, US, CN)),
+ ("Patchs yeux hydratants", "Beauté", "patch", "Patchs hydratants au collagène, en pot de 60.", "Femmes et hommes, routine beauté", 2, 5, 15, 25, "Toute l'année", "Cosmétiques : composition conforme à l'UE.", ("SelfNamed · BigBuy · Syncee", "Blanka · Spocket", CN)),
+ ("Gua sha et rouleau visage", "Beauté", "guasha", "Gua sha et rouleau en quartz rose, très présents sur TikTok.", "Passionnées de skincare", 3, 8, 19, 35, "Toute l'année, Noël", "Indiquer la vraie pierre (quartz rose, jade…).", (EU, US, CN)),
+ ("Sérum à votre marque", "Beauté (marque privée)", "serum", "Pas sur AliExpress : sérums fabriqués et expédiés avec votre nom et votre logo, sans minimum.", "Clients qui veulent une vraie marque", 6, 12, 29, 49, "Toute l'année", "Prix d'achat plus élevé, mais clients fidèles.", ("SelfNamed (Lettonie)", "Blanka · Supliful", "—")),
+ ("Gilet chauffant", "Mode & hiver", "vest", "Gilet doudoune sans manches, zones chauffantes et batterie USB.", "Travailleurs en extérieur, motards, ski", 20, 35, 59, 99, "Automne-hiver (maintenant)", "Batterie certifiée, sinon refus des transporteurs.", (EU, US, CN)),
  ("Gants et chaussettes chauffants", "Mode & hiver", "socks", "Mains et pieds au chaud, rechargeables.", "Frileux, sports d'hiver, seniors", 10, 20, 35, 59, "Automne-hiver (maintenant)", "Saisonnier : arrêter les pubs au printemps.", (EU, US, CN)),
  ("Ensemble confort (loungewear)", "Mode", "lounge", "Ensembles doux pour la maison et la rue.", "Femmes 20–40 ans", 12, 25, 39, 69, "Toute l'année", "Guide des tailles précis pour limiter les retours.", ("BrandsGateway · Syncee", "Trendsi · Spocket", CN)),
  ("Bijoux acier inoxydable", "Mode & accessoires", "jewel", "Colliers et bagues minimalistes qui ne noircissent pas.", "Femmes et hommes, cadeaux", 2, 6, 19, 39, "Toute l'année, fêtes", "Préciser « acier inoxydable » et non « or ».", (EU, US, CN)),
@@ -82,7 +82,9 @@ SITES = {"BigBuy": "https://www.bigbuy.eu", "Syncee": "https://syncee.com", "CJ"
          "Spocket": "https://www.spocket.co", "Zendrop": "https://www.zendrop.com", "AliExpress": "https://www.aliexpress.com", "DSers": "https://www.dsers.com",
          "BrandsGateway": "https://brandsgateway.com", "SelfNamed": "https://selfnamed.com", "Trendsi": "https://www.trendsi.com", "Blanka": "https://blankabrand.com",
          "Supliful": "https://supliful.com", "Essential Pet Products": "https://www.essentialpetproducts.com"}
-CONTAIN = {2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18}  # photos carrées montrées en entier
+# Liens « Voir le produit » qui ne vont pas vers AliExpress
+LIENS = {23: "https://www.selfnamed.com/en/skincare-drop-shipping"}
+CONTAIN = {2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24}  # photos carrées montrées en entier
 import re as _re
 
 
@@ -167,7 +169,7 @@ def card(i, p):
     ph = photo(i)
     fit = ' style="object-fit:contain;object-position:50% 50%"' if i in CONTAIN else ''
     pic = f'<div class="pic ph" style="background:#fff"><img src="{ph}"{fit}><div class="n" style="background:#0B1A33;border-radius:10px;padding:2px 8px">{i:02d}</div><div class="cat">{e(cat)}</div></div>' if ph else f'<div class="pic"><div class="n">{i:02d}</div>{svg(ic)}<div class="cat">{e(cat)}</div></div>'
-    url = "https://www.aliexpress.com/w/wholesale-" + KW[i - 1].replace(" ", "-") + ".html"
+    url = LIENS.get(i) or "https://www.aliexpress.com/w/wholesale-" + KW[i - 1].replace(" ", "-") + ".html"
     return f'''<div class="prod">{pic}
 <div class="body"><h3>{e(name)}<a class="go" href="{url}">Voir le produit →</a></h3><p class="desc">{e(desc)}</p>
 <div class="meta"><div><b>Pour qui :</b> {e(who)}</div><div><b>Saison :</b> {e(season)}</div></div>
