@@ -205,6 +205,7 @@ ${data.commissions.map(c => `<tr><td data-l="Client">${esc(c.prenom)} ${esc(c.no
       ['Présentation de l’offre Ultimate (499 €)', '/documents/offre-ultimate-llc-facile.pdf'],
       ['Présentation de l’offre Ultimate Launch (699 €, recommandée)', '/documents/offre-ultimate-launch-llc-facile.pdf'],
       ['Présentation de l’offre Premium (999 €)', '/documents/offre-premium-llc-facile.pdf'],
+      ['Catalogue dropshipping : 30 produits tendance (offre Launch)', '/admin/documents/Catalogue-30-produits-tendance-LLC-Facile.pdf'],
       ['Brochure « 6 mois d’accompagnement »', '/documents/brochure-llc-facile-accompagnement.pdf'],
       ['Guide client (après le paiement)', '/documents/guide-client-llc-facile.pdf'],
       ['Fiche de renseignements à remplir', '/admin/documents/Fiche-renseignements-LLC-Facile.pdf'],
