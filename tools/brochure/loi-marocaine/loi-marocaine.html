@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- Brochure « LLC et loi marocaine » (9 déc. 2026, demandée par Angélica). Sources vérifiées le 9 déc. 2026 (IGOC 2026, CGI art. 23,
+     déclarations de l'Office des Changes). PDF : python3 tools/brochure/loi-marocaine/make_pdf.py -> documents/llc-et-loi-marocaine.pdf
+     À faire relire par le juriste de LLC Facile ; à revérifier à chaque nouvelle IGOC (chaque 1er janvier) ou loi de finances. -->
+<style>
+  @page { size: A4; margin: 0; }
+  :root { --navy:#0B1A33; --gold:#D4A63A; --gold2:#E9C46A; --gold-d:#8A6514; --bg:#F4F2EE; --txt:#1c2533; --muted:#3B4656; --red:#B5452F; --green:#1F8A5B; }
+  * { box-sizing: border-box; }
+  body { font-family: "Inter", sans-serif; color: var(--txt); font-size: 10.2pt; line-height: 1.45; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h1, h2, h3, .logo { font-family: "Inter Display", "Inter", sans-serif; }
+  .page { width: 210mm; height: 297mm; padding: 13mm 15mm 14mm; position: relative; overflow: hidden; break-after: page; }
+  .page:last-child { break-after: auto; }
+  .hero { background: radial-gradient(circle at 20% 0%, #1b2d4f, var(--navy) 60%); color: #fff; margin: -13mm -15mm 0; padding: 10mm 15mm 8mm; }
+  .top { display: flex; justify-content: space-between; align-items: center; }
+  .logo { font-size: 16pt; font-weight: 800; font-style: italic; }
+  .logo i { color: var(--gold); } .logo span { color: #9aa3b2; font-weight: 500; font-size: 11pt; }
+  .tag { background: var(--gold); color: var(--navy); font-weight: 800; font-size: 8.5pt; letter-spacing: .06em; text-transform: uppercase; padding: 5px 11px; border-radius: 99px; }
+  .hero h1 { font-size: 24pt; line-height: 1.1; margin: 10px 0 8px; }
+  .hero h1 em { color: var(--gold2); font-style: normal; }
+  .hero p { color: #d6dae2; margin: 0; font-size: 11pt; }
+  .answer { margin-top: 5mm; display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .box { border-radius: 12px; padding: 4mm 5mm; }
+  .box.ok { background: #E8F4EC; border: 1.5px solid #9CCBAE; }
+  .box.warn { background: #FFF6E3; border: 1.5px solid #E8C97A; }
+  .box b.t { display: block; font-size: 12pt; margin-bottom: 1.5mm; color: var(--navy); }
+  h2 { color: var(--navy); font-size: 13pt; margin: 4.5mm 0 2.2mm; padding-bottom: 3px; border-bottom: 2px solid var(--gold); }
+  .law { border-left: 4px solid var(--gold); background: var(--bg); border-radius: 0 10px 10px 0; padding: 2.6mm 4.5mm; margin: 0 0 2.6mm; }
+  .law .ref { font-size: 8.6pt; font-weight: 700; color: var(--gold-d); text-transform: uppercase; letter-spacing: .04em; }
+  .law h3 { margin: 1mm 0 1mm; font-size: 11pt; color: var(--navy); }
+  .law p { margin: 0; color: var(--muted); }
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 1.8mm; font-size: 9.6pt; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 9mm 1fr; gap: 3mm; background: var(--bg); border-radius: 10px; padding: 2.2mm 3mm; align-items: center; }
+  .steps li::before { content: counter(s); width: 9mm; height: 9mm; border-radius: 50%; background: var(--navy); color: var(--gold); font-weight: 800; display: grid; place-items: center; font-family: "Inter Display"; }
+  .steps b { color: var(--navy); }
+  table { width: 100%; border-collapse: collapse; font-size: 9.4pt; }
+  th, td { border: 1px solid #e3ded4; padding: 1.6mm 2.4mm; text-align: left; vertical-align: top; }
+  th { background: var(--navy); color: #fff; font-weight: 600; }
+  td:first-child { font-weight: 600; color: var(--navy); width: 30%; }
+  .faq { margin: 0 0 2.6mm; }
+  .faq b { display: block; color: var(--navy); }
+  .faq span { color: var(--muted); }
+  .src { font-size: 8.2pt; color: #5b6575; }
+  .src li { margin-bottom: 1mm; }
+  .note { background: var(--navy); color: #d6dae2; border-radius: 12px; padding: 4mm 5mm; font-size: 9.4pt; }
+  .note b { color: var(--gold2); }
+  .foot { position: absolute; left: 15mm; right: 15mm; bottom: 7mm; font-size: 7.8pt; color: #6b7585; border-top: 1px solid #e3ded4; padding-top: 2.5mm; display: flex; justify-content: space-between; gap: 6mm; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<section class="page">
+  <div class="hero">
+    <div class="top"><div class="logo"><i>LLC</i>Facile<span>.com</span></div><span class="tag">Ce que dit la loi</span></div>
+    <h1>Avoir une LLC américaine quand on vit au Maroc : <em>est-ce permis ?</em></h1>
+    <p>La réponse courte, les textes marocains qui s'appliquent, et comment faire les choses dans les règles. Une LLC, c'est comme une SARL : ça s'appelle juste LLC aux États-Unis.</p>
+  </div>
+
+  <div class="answer">
+    <div class="box ok"><b class="t">✅ Ce n'est pas interdit</b>Aucune loi marocaine n'interdit à un Marocain d'être associé d'une LLC américaine. Côté américain, une LLC du Wyoming ou du Nouveau-Mexique peut appartenir à une personne de n'importe quelle nationalité, sans vivre aux États-Unis.</div>
+    <div class="box warn"><b class="t">⚠️ Mais c'est encadré</b>Si vous êtes <b>résident au Maroc</b>, détenir une société, un compte ou de l'argent à l'étranger relève de la <b>réglementation des changes</b> (Office des Changes) et de la <b>fiscalité marocaine</b>. Il faut donc faire les démarches et déclarations prévues. Bien faites, elles vous protègent.</div>
+  </div>
+
+  <h2>Qui est « résident au Maroc » ?</h2>
+  <div class="law"><span class="ref">Code général des impôts, article 23-II</span>
+    <h3>Un seul de ces trois critères suffit</h3>
+    <p>Vous avez au Maroc votre <b>foyer d'habitation permanent</b>, ou le <b>centre de vos intérêts économiques</b>, ou vous y séjournez <b>plus de 183 jours sur 365</b>. L'Office des Changes reprend cette même définition fiscale pour savoir qui est « résident ».</p></div>
+  <p style="margin:0 0 2mm;color:var(--muted)">👉 <b>Marocains résidant à l'étranger (MRE)</b> : si votre résidence fiscale est en France, en Belgique, au Canada…, ce sont surtout les règles de ce pays qui s'appliquent à votre LLC, pas la réglementation des changes marocaine. Ce document concerne d'abord les <b>résidents au Maroc</b>.</p>
+
+  <h2>Les 4 règles marocaines à connaître</h2>
+  <div class="law"><span class="ref">Dahir du 30 août 1949 · Instruction générale des opérations de change 2026 (en vigueur depuis le 1er janvier 2026)</span>
+    <h3>1. Une société ou un compte à l'étranger passe par l'Office des Changes</h3>
+    <p>Pour un Marocain résident, l'IGOC n'autorise librement que quelques investissements à l'étranger, listés dans le texte. Tout ce qui n'est pas prévu, comme créer une société ou ouvrir un compte à l'étranger, reste <b>soumis à l'autorisation de l'Office des Changes</b>. C'est la démarche à prévoir pour votre LLC et ses comptes.</p></div>
+  <div class="law"><span class="ref">IGOC 2026, article 18</span>
+    <h3>2. Déclarer ce que vous possédez à l'étranger dans les 3 mois</h3>
+    <p>Un Marocain résident qui entre en possession d'avoirs ou de liquidités à l'étranger doit les <b>déclarer à l'Office des Changes dans un délai de 3 mois</b>.</p></div>
+
+  <div class="foot"><span>Document d'information à jour au 9 décembre 2026. Il ne remplace pas l'avis d'un juriste ou d'un comptable sur votre situation.</span><span>1/3</span></div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page">
+  <div class="top" style="margin-bottom:3mm"><div class="logo" style="color:var(--navy)"><i>LLC</i>Facile<span>.com</span></div><span class="tag">Loi marocaine et LLC</span></div>
+
+  <div class="law"><span class="ref">Office des Changes · circulaire n° 3/2020 et IGOC 2026</span>
+    <h3>3. Rapatrier l'argent au Maroc dans les délais</h3>
+    <p>Les revenus de services rendus depuis le Maroc à des clients étrangers doivent être rapatriés : l'Office des Changes a rappelé un délai de <b>90 jours</b> pour les services rendus en ligne. En contrepartie, votre banque marocaine peut vous ouvrir un <b>compte en devises ou en dirhams convertibles</b> qui garde jusqu'à <b>70 % des revenus rapatriés</b>, pour payer vos dépenses à l'étranger.</p></div>
+  <div class="law"><span class="ref">Code général des impôts, article 23-I · convention fiscale Maroc–États-Unis du 1er août 1977</span>
+    <h3>4. Déclarer vos revenus au fisc marocain</h3>
+    <p>Un résident au Maroc est imposé au Maroc sur <b>l'ensemble de ses revenus</b>, y compris ceux de sa LLC. Le Wyoming ne prélève pas d'impôt d'État sur les sociétés, mais cela ne vous dispense pas de l'impôt marocain. La convention fiscale entre le Maroc et les États-Unis sert à éviter d'être imposé deux fois sur le même revenu.</p></div>
+
+  <h2>Ce que l'Office des Changes contrôle</h2>
+  <p style="margin:0 0 2mm;color:var(--muted)">Le directeur général de l'Office des Changes a indiqué en 2022 qu'un service dédié contrôle depuis 2018 les personnes qui encaissent des revenus en ligne. Les infractions relevées étaient notamment :</p>
+  <table>
+    <tr><th>Ce qui a été sanctionné</th><th>Ce qu'il faut faire à la place</th></tr>
+    <tr><td>Laisser l'argent à l'étranger</td><td>Rapatrier les revenus au Maroc dans les délais, par virement bancaire.</td></tr>
+    <tr><td>Créer une société ou ouvrir un compte à l'étranger sans autorisation (y compris PayPal ou Payoneer)</td><td>Faire la demande auprès de l'Office des Changes et déclarer vos avoirs dans les 3 mois.</td></tr>
+    <tr><td>Payer des dépenses à l'étranger directement avec ces revenus</td><td>Passer par le compte en devises de votre banque marocaine et les dotations prévues.</td></tr>
+  </table>
+
+  <h2>Comment faire les choses dans les règles</h2>
+  <ol class="steps">
+    <li><div><b>Créer votre LLC avec LLC Facile.</b> Société au Wyoming ou au Nouveau-Mexique, EIN, comptes bancaires, Stripe et PayPal : on s'occupe de la partie américaine.</div></li>
+    <li><div><b>Faire la démarche auprès de l'Office des Changes.</b> Demande d'autorisation pour la société et les comptes à l'étranger, puis déclaration de vos avoirs dans les 3 mois. Notre comptable au Maroc vous explique la marche à suivre (rendez-vous : 1 300 DH l'heure).</div></li>
+    <li><div><b>Rapatrier vos revenus au Maroc</b> dans les délais, sur votre compte marocain, et garder jusqu'à 70 % en devises si vous en avez besoin.</div></li>
+    <li><div><b>Déclarer vos revenus à la DGI</b> chaque année, déposer les déclarations américaines de la LLC, et <b>garder tous vos justificatifs</b> (l'application « Ma compta » les classe pour vous).</div></li>
+  </ol>
+
+  <div class="foot"><span>Document d'information à jour au 9 décembre 2026. Il ne remplace pas l'avis d'un juriste ou d'un comptable sur votre situation.</span><span>2/3</span></div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page">
+  <div class="top" style="margin-bottom:3mm"><div class="logo" style="color:var(--navy)"><i>LLC</i>Facile<span>.com</span></div><span class="tag">Vos questions</span></div>
+
+  <h2 style="margin-top:2mm">Les questions qu'on nous pose</h2>
+  <div class="faq"><b>« Est-ce que c'est interdit au Maroc d'avoir une LLC ? »</b><span>Non. Aucun texte ne l'interdit. Pour un résident, c'est une opération encadrée par l'Office des Changes : il faut l'autorisation et les déclarations prévues, et rapatrier les revenus.</span></div>
+  <div class="faq"><b>« Est-ce que la LLC est une vraie société ? »</b><span>Oui. C'est une société enregistrée officiellement par l'État du Wyoming (ou du Nouveau-Mexique), avec un numéro fiscal américain (EIN) délivré par l'administration fiscale américaine (IRS).</span></div>
+  <div class="faq"><b>« LLC anonyme, ça veut dire cachée du fisc ? »</b><span>Non. Anonyme veut dire que votre nom n'est pas dans le registre public. L'administration américaine, les banques et Stripe connaissent votre identité, et vous déclarez vos revenus au Maroc.</span></div>
+  <div class="faq"><b>« Je ne paie pas d'impôt grâce à la LLC ? »</b><span>Ce n'est pas le but. Le Wyoming ne prélève pas d'impôt d'État sur les sociétés, mais un résident au Maroc reste imposable au Maroc sur ses revenus. Nous ne promettons jamais « 0 impôt ».</span></div>
+  <div class="faq"><b>« Je suis MRE, je vis en France. Ça me concerne ? »</b><span>Vous n'êtes pas résident au Maroc au sens fiscal : ce sont surtout les règles de votre pays de résidence qui comptent. Nous vous orientons vers un comptable de votre pays si besoin.</span></div>
+  <div class="faq"><b>« Je suis étranger et je vis au Maroc ? »</b><span>Les règles des changes ne sont pas les mêmes pour les étrangers résidents. Parlez-en à notre comptable avant de vous lancer.</span></div>
+  <div class="faq"><b>« Et si j'ai déjà une LLC sans avoir fait les démarches ? »</b><span>Ne restez pas dans le flou : prenez rendez-vous avec un comptable ou un juriste au Maroc pour régulariser votre situation au plus vite.</span></div>
+
+  <div class="note" style="margin-top:4mm"><b>Notre engagement :</b> LLC Facile crée votre société américaine et vous accompagne pendant 6 mois. Nous vous disons toujours la vérité sur vos obligations, au Maroc comme aux États-Unis : c'est ce qui vous protège. Pour votre situation personnelle (impôts au Maroc, Office des Changes), notre comptable et notre juriste vous orientent, ou vous adressent à un expert-comptable ou un avocat. WhatsApp +212 6 63 28 51 19 · contact@llcfacile.com</div>
+
+  <h2>Les textes cités</h2>
+  <ul class="src">
+    <li><b>Dahir du 30 août 1949</b> relatif à la réglementation et au contrôle des changes (base de la réglementation des changes au Maroc).</li>
+    <li><b>Instruction générale des opérations de change 2026 (IGOC 2026)</b>, Office des Changes, en vigueur depuis le 1er janvier 2026 : principe d'autorisation pour les opérations non prévues, investissements à l'étranger des personnes physiques, article 18 (déclaration des avoirs à l'étranger sous 3 mois). Texte complet : oc.gov.ma.</li>
+    <li><b>Circulaire n° 3/2020</b> de l'Office des Changes (31 décembre 2019) : compte en devises ou en dirhams convertibles jusqu'à 70 % des revenus de source étrangère pour les personnes physiques résidentes.</li>
+    <li><b>Déclarations du directeur général de l'Office des Changes</b> (janvier 2022) : délai de 90 jours pour rapatrier les revenus de services rendus en ligne ; infractions relevées.</li>
+    <li><b>Code général des impôts</b>, article 23 : domicile fiscal (183 jours, foyer, centre des intérêts) et imposition des revenus mondiaux.</li>
+    <li><b>Convention fiscale entre le Maroc et les États-Unis</b>, signée à Rabat le 1er août 1977.</li>
+  </ul>
+
+  <div class="foot"><span>LLC Facile, marque de Sovereignlife immo SARL (RC 722751 Casablanca, ICE 003909399000075). Accompagnement administratif. Document d'information à jour au 9 décembre 2026.</span><span>3/3</span></div>
+</section>
+</body>
+</html>
