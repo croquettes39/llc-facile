@@ -84,7 +84,7 @@ SITES = {"BigBuy": "https://www.bigbuy.eu", "Syncee": "https://syncee.com", "CJ"
          "Supliful": "https://supliful.com", "Essential Pet Products": "https://www.essentialpetproducts.com"}
 # Liens « Voir le produit » qui ne vont pas vers AliExpress
 LIENS = {23: "https://www.selfnamed.com/en/private-label-products/face-care/vitamin-c-serum"}
-CONTAIN = {2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29}  # photos carrées montrées en entier
+CONTAIN = {2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30}  # photos carrées montrées en entier
 import re as _re
 
 
