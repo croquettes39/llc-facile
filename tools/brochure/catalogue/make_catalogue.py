@@ -70,21 +70,21 @@ P = [
  ("Chaussettes chauffantes", "Mode & hiver", "socks", "Pieds au chaud grâce à 2 boîtiers à piles, en gris ou en noir.", "Frileux, sports d'hiver, seniors", 10, 20, 35, 59, "Automne-hiver (maintenant)", "Saisonnier : arrêter les pubs au printemps.", (EU, US, CN)),
  ("Pyjama polaire", "Mode", "lounge", "Ensemble polaire tout doux pour la maison, plusieurs couleurs.", "Femmes 20–40 ans", 12, 25, 39, 69, "Toute l'année", "Guide des tailles précis pour limiter les retours.", ("BrandsGateway · Syncee", "Trendsi · Spocket", CN)),
  ("Bijoux acier inoxydable", "Mode & accessoires", "jewel", "Colliers dorés à pendentif, en acier qui ne noircit pas.", "Femmes et hommes, cadeaux", 2, 6, 19, 39, "Toute l'année, fêtes", "Préciser « acier inoxydable » et non « or ».", (EU, US, CN)),
- ("Gourde isotherme intelligente", "Sport", "bottle", "Affiche la température et rappelle de boire.", "Sportifs, étudiants, bureau", 6, 12, 25, 39, "Toute l'année", "Personnalisation (prénom) = marge plus haute.", (EU, US, CN)),
- ("Tapis d'acupression", "Bien-être", "mat", "Tapis à picots pour se détendre le dos.", "Stressés, sportifs, yoga", 8, 15, 29, 49, "Janvier (bonnes résolutions)", "Rester sur « détente », pas « soin ».", (EU, US, CN)),
+ ("Tasse chauffante pour la voiture", "Voyage & auto", "bottle", "Chauffe l'eau, le thé ou le café sur la prise de la voiture.", "Conducteurs, routiers, voyageurs", 10, 20, 35, 55, "Automne-hiver", "Préciser la prise (12 V ou 24 V) et les normes CE.", (EU, US, CN)),
+ ("Tapis d'acupression", "Bien-être", "mat", "Tapis et coussin à picots pour se détendre le dos et la nuque.", "Stressés, sportifs, yoga", 8, 15, 29, 49, "Janvier (bonnes résolutions)", "Rester sur « détente », pas « soin ».", (EU, US, CN)),
  ("Projecteur d'étoiles enfants", "Enfants & déco", "stars", "Veilleuse qui projette ciel étoilé et galaxie.", "Parents, chambres d'enfants et d'ados", 6, 12, 25, 39, "Toute l'année, Noël", "Jouets / enfants : normes CE obligatoires.", (EU, US, CN)),
 ]
 assert len(P) == 30
 # Prix relevés (à compléter au fur et à mesure) : numéro -> (AliExpress, fournisseur local)
 RELEVES = {1: ("12–34 €<small>129–364 DH, 8/12/2026</small>", None)}
-KW = ['smart ring', 'red light therapy mask', 'posture corrector brace', 'massage gun', 'sleep earbuds', 'waterproof bluetooth speaker', 'sunrise alarm clock', 'mini portable projector', 'portable blender', 'portable coffee press espresso', 'solar flood light remote', 'flame aroma diffuser', 'food storage container drain basket', 'wearable heated blanket', 'automatic pet feeder camera', 'pet tracker collar', 'stainless steel pet water fountain', 'cat cave bed', 'cat steam brush', 'hot air brush', 'under eye patches', 'gua sha facial tool', 'face serum', 'heated vest', 'heated socks battery', 'women fleece pajama set', 'stainless steel flower pendant necklace', 'smart water bottle temperature', 'acupressure mat', 'star projector night light']
+KW = ['smart ring', 'red light therapy mask', 'posture corrector brace', 'massage gun', 'sleep earbuds', 'waterproof bluetooth speaker', 'sunrise alarm clock', 'mini portable projector', 'portable blender', 'portable coffee press espresso', 'solar flood light remote', 'flame aroma diffuser', 'food storage container drain basket', 'wearable heated blanket', 'automatic pet feeder camera', 'pet tracker collar', 'stainless steel pet water fountain', 'cat cave bed', 'cat steam brush', 'hot air brush', 'under eye patches', 'gua sha facial tool', 'face serum', 'heated vest', 'heated socks battery', 'women fleece pajama set', 'stainless steel flower pendant necklace', 'car electric heating cup', 'acupressure mat', 'star projector night light']
 SITES = {"BigBuy": "https://www.bigbuy.eu", "Syncee": "https://syncee.com", "CJ": "https://cjdropshipping.com", "CJdropshipping": "https://cjdropshipping.com",
          "Spocket": "https://www.spocket.co", "Zendrop": "https://www.zendrop.com", "AliExpress": "https://www.aliexpress.com", "DSers": "https://www.dsers.com",
          "BrandsGateway": "https://brandsgateway.com", "SelfNamed": "https://selfnamed.com", "Trendsi": "https://www.trendsi.com", "Blanka": "https://blankabrand.com",
          "Supliful": "https://supliful.com", "Essential Pet Products": "https://www.essentialpetproducts.com"}
 # Liens « Voir le produit » qui ne vont pas vers AliExpress
 LIENS = {23: "https://www.selfnamed.com/en/private-label-products/face-care/vitamin-c-serum"}
-CONTAIN = {2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27}  # photos carrées montrées en entier
+CONTAIN = {2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29}  # photos carrées montrées en entier
 import re as _re
 
 
