@@ -446,3 +446,20 @@ T["compta_app"] = {
     "gift": "Free: the \"Ma compta\" app for 1 year (sign up before March 9, 2027)",
     "dl": "Download the presentation (PDF, in French)",
 }
+
+# Store preview (Ultimate Launch and Premium offer pages, 9 Dec 2026)
+T["shop_demo"] = {
+    "k": "Your store, ready to sell",
+    "t": "Sell online with no stock and no shipping",
+    "lead": "Dropshipping with Shopify: you choose the products and promote your store, and the supplier takes care of the rest. You sell, the supplier stocks and ships, you keep the difference.",
+    "pts": [("No stock to buy", "You sell first, the product is ordered afterwards."),
+            ("The supplier ships", "Packing and shipping done for you, straight to the customer."),
+            ("Shopify store ready", "Built, set up and connected to the suppliers."),
+            ("Payments collected", "Stripe and PayPal, on your US LLC.")],
+    "steps": [("The customer orders", "on your store and pays online."),
+              ("The supplier receives", "the order automatically."),
+              ("They ship to your customer", "and you keep the difference.")],
+    "badge": "30 trending products of late 2026, ready to be added to your store: photos, suggested prices and suppliers.",
+    "note": "Example preview (fictitious store). Sales depend on the products you choose and your advertising.",
+    "alt": "Example online store with trending products, on a laptop and a phone",
+}

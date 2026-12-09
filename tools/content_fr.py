@@ -617,3 +617,20 @@ T["compta_app"] = {
     "gift": "Offert : l'application « Ma compta » pendant 1 an (souscription avant le 9 mars 2027)",
     "dl": "Télécharger la présentation (PDF)",
 }
+
+# Aperçu boutique (pages des offres Ultimate Launch et Premium, 9 déc. 2026, demandé par Angélica)
+T["shop_demo"] = {
+    "k": "Votre boutique, prête à vendre",
+    "t": "Vendez en ligne, sans stock et sans livraison",
+    "lead": "Le dropshipping avec Shopify : vous choisissez les produits, vous faites connaître votre boutique, et le fournisseur s'occupe du reste. Vous vendez, le fournisseur stocke et livre, vous encaissez la différence.",
+    "pts": [("Aucun stock à acheter", "Vous vendez d'abord, le produit est commandé ensuite."),
+            ("Le fournisseur livre", "Emballage et envoi faits pour vous, directement chez le client."),
+            ("Boutique Shopify prête", "Créée, configurée et reliée aux fournisseurs."),
+            ("Paiements encaissés", "Stripe et PayPal, sur votre LLC américaine.")],
+    "steps": [("Le client commande", "sur votre boutique et paie en ligne."),
+              ("Le fournisseur reçoit", "la commande automatiquement."),
+              ("Il livre votre client", "et vous gardez la différence.")],
+    "badge": "30 produits tendance de fin 2026, prêts à être installés dans votre boutique : photos, prix conseillés et fournisseurs.",
+    "note": "Aperçu d'exemple (boutique fictive). Les ventes dépendent des produits choisis et de votre publicité.",
+    "alt": "Exemple de boutique en ligne avec des produits tendance, sur ordinateur portable et sur téléphone",
+}

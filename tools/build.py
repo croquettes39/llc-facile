@@ -173,7 +173,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=42">
+<link rel="stylesheet" href="/assets/site.css?v=43">
 {breadcrumb_ld(lang, key, title)}{extra_head}
 </head>
 <body>
@@ -1493,6 +1493,19 @@ def make_offer(pk):
 <div class="of-sis">{si}</div>
 <p class="note" style="color:var(--soft)">{e(sh["note"])}</p>
 </div></section>'''
+        demo = ""
+        if "shop" in d["blocks"]:
+            sd = t["shop_demo"]
+            pts = "".join(f'<div class="sd-pt"><b>✓ {e(a)}</b><span>{e(b)}</span></div>' for a, b in sd["pts"])
+            sst = "".join(f'<div class="sd-st"><i>{n}</i><b>{e(a)}</b><span>{e(b)}</span></div>' for n, (a, b) in enumerate(sd["steps"], 1))
+            demo = f'''<section class="band dark sd"><div class="wrap">
+<div class="head"><span class="kicker" style="color:var(--gold)">{e(sd["k"])}</span><h2>{e(sd["t"])}</h2><p class="lead" style="color:var(--soft)">{e(sd["lead"])}</p></div>
+<div class="sd-pts">{pts}</div>
+<img class="sd-img" src="/assets/img/boutique-apercu.webp?v=1" width="1453" height="900" loading="lazy" decoding="async" alt="{e(sd["alt"])}">
+<p class="sd-badge">★ {e(sd["badge"])}</p>
+<div class="sd-sts">{sst}</div>
+<p class="note" style="color:var(--soft);margin-top:14px">{e(sd["note"])}</p>
+</div></section>'''
         steps = "".join(f'<li><span>{n}</span><div><h3>{e(a)}</h3><p>{e(b)}</p></div></li>' for n, (a, b) in enumerate(d["steps"], 1))
         know = "".join(f'<li>{e(x.replace("{renew}", renew))}</li>' for x in d["know"])
         body = f'''<section class="band dark of-hero"><div class="wrap">
@@ -1510,6 +1523,7 @@ def make_offer(pk):
 <div class="head"><span class="kicker">{e(pl["name"])}</span><h2>{e(o["incl_t"])}</h2></div>
 <div class="grid of-blks">{blocks}</div>
 </div></section>
+{demo}
 {shop}
 <section class="band white"><div class="wrap">
 <div class="head"><h2>{e(o["steps_t"])}</h2></div>
