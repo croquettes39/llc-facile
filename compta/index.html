@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="/compta/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/compta/app.css?v=3">
+<link rel="stylesheet" href="/compta/app.css?v=4">
 </head>
 <body>
 <div id="app" data-endpoint="https://gbdjiczesmhhsrqhvrgj.supabase.co/functions/v1/llcfacile-compta">
@@ -43,6 +43,7 @@
           <a href="#bord" data-v="bord"><svg viewBox="0 0 24 24"><path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/></svg><span>Tableau de bord</span></a>
           <a href="#operations" data-v="operations"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Opérations</span></a>
           <a href="#factures" data-v="factures"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span>Factures</span></a>
+          <a href="#comptes" data-v="comptes"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>Mes comptes</span></a>
           <a href="#comptable" data-v="comptable"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><span>Comptable &amp; export</span></a>
         </nav>
         <div class="who">
@@ -90,6 +91,7 @@
             <button type="button" data-f="recette" aria-pressed="false">Recettes</button>
             <button type="button" data-f="depense" aria-pressed="false">Dépenses</button>
             <button type="button" data-f="sans" aria-pressed="false">Sans facture</button>
+            <button type="button" data-f="verif" aria-pressed="false">À vérifier</button>
           </div>
           <input type="search" id="q" placeholder="Rechercher (libellé, client, fournisseur…)" aria-label="Rechercher">
         </div>
@@ -99,6 +101,17 @@
       <!-- Factures -->
       <div id="p-factures" class="page" hidden>
         <div id="docs"></div>
+      </div>
+
+      <!-- Mes comptes (connexions directes) -->
+      <div id="p-comptes" class="page" hidden>
+        <div class="card cx-intro">
+          <p><b>Connectez vos comptes une seule fois</b> : vos paiements, frais et virements arrivent tout seuls dans Ma compta, déjà classés. Il vous reste seulement à vérifier les opérations marquées « À vérifier » et à ajouter vos factures.</p>
+          <p class="hint">🔒 Vous créez une <b>clé en lecture seule</b> : elle permet seulement de lire vos opérations. Personne ne peut payer, virer ou modifier quoi que ce soit avec. Elle est enregistrée chiffrée, et vous pouvez la supprimer à tout moment chez le service.</p>
+          <div class="cx-top"><button type="button" class="btn navy sm" id="sync-all">Tout synchroniser maintenant</button><span class="hint" id="cx-state" role="status"></span></div>
+        </div>
+        <div id="cx"></div>
+        <p class="hint">Les virements entre vos comptes (par exemple un versement Stripe vers Mercury) sont classés « Virement entre vos comptes » : ils ne comptent ni comme recette ni comme dépense, pour ne pas être comptés deux fois.</p>
       </div>
 
       <!-- Comptable & export -->
@@ -171,6 +184,21 @@
     </form>
   </dialog>
 
+  <!-- Connecter un compte -->
+  <dialog id="cnx" aria-labelledby="cnx-t">
+    <form id="cnx-form" method="dialog" novalidate>
+      <div class="dlg-head"><h2 id="cnx-t">Connecter</h2><button type="button" class="x" id="cnx-x" aria-label="Fermer">×</button></div>
+      <div class="dlg-body">
+        <ol class="cx-steps" id="cnx-steps"></ol>
+        <div id="cnx-fields"></div>
+        <div class="f"><label for="cnx-depuis">Importer les opérations depuis le</label><input id="cnx-depuis" type="date"></div>
+        <p class="hint">🔒 Clé en lecture seule, enregistrée chiffrée. Elle ne permet ni paiement ni virement.</p>
+        <div class="alert err" id="cnx-err" role="alert" hidden></div>
+      </div>
+      <div class="dlg-foot"><span></span><button type="button" class="btn ghost" id="cnx-cancel">Annuler</button><button type="submit" class="btn gold" id="cnx-go">Connecter</button></div>
+    </form>
+  </dialog>
+
   <!-- Aperçu d'une facture -->
   <dialog id="viewer" class="viewer" aria-label="Facture">
     <div class="dlg-head"><h2 id="viewer-t">Facture</h2><div><a class="btn ghost sm" id="viewer-dl" href="#" target="_blank" rel="noopener">Ouvrir / télécharger</a><button type="button" class="x" id="viewer-x" aria-label="Fermer">×</button></div></div>
@@ -179,6 +207,6 @@
 
   <div class="toast" id="toast" role="status" hidden></div>
 </div>
-<script src="/compta/app.js?v=2" defer></script>
+<script src="/compta/app.js?v=4" defer></script>
 </body>
 </html>

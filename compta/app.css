@@ -231,3 +231,27 @@ dialog form { display: flex; flex-direction: column; max-height: calc(100vh - 24
 @media print {
   .top, .bar-r, .filters, #add, .foot, .banner { display: none !important; }
 }
+
+/* Comptes connectés */
+.cx-intro p { margin: 0 0 8px; }
+.cx-top { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+.cx-card { display: grid; grid-template-columns: 48px 1fr auto; gap: 16px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px; margin-bottom: 12px; }
+.cx-logo { width: 48px; height: 48px; border-radius: 12px; color: #fff; font: 800 22px "Space Grotesk", sans-serif; display: grid; place-items: center; }
+.cx-body b { font-size: 16px; }
+.cx-body p { margin: 2px 0 6px; color: var(--soft); font-size: 14px; }
+.cx-st { display: inline-block; font-size: 13px; border-radius: 99px; padding: 3px 10px; }
+.cx-st.on { background: var(--in-bg); color: var(--in); }
+.cx-st.off { background: #F0EDE7; color: var(--muted); }
+.cx-st.err { background: var(--out-bg); color: #7d2a1a; border-radius: 10px; }
+.cx-btns { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.cx-steps { margin: 0 0 16px; padding-left: 20px; display: grid; gap: 6px; font-size: 14.5px; }
+.op .av { display: inline-block; font-style: normal; font-size: 11px; font-weight: 700; background: #FFF0D1; color: var(--gold-dk); border-radius: 6px; padding: 1px 6px; margin-right: 6px; vertical-align: 1px; }
+.op .src { font-style: normal; color: var(--soft); }
+.amt.int { color: var(--soft); }
+@media (max-width: 760px) {
+  .cx-card { grid-template-columns: 40px 1fr; }
+  .cx-logo { width: 40px; height: 40px; font-size: 18px; }
+  .cx-btns { grid-column: 1 / -1; justify-content: flex-start; }
+  .tabs a[data-v="comptes"] span { font-size: 0; }
+  .tabs a[data-v="comptes"] span::after { content: "Comptes"; font-size: 11px; }
+}

@@ -5,12 +5,16 @@
 // POST JSON { action, ... } (en-tête x-jeton après connexion) :
 //   connexion {code} · deconnexion · etat · supprimer {id} · retirer_piece {id} · piece_url {id}
 //   pieces {annee} · code_comptable · retirer_comptable
+//   connexions · connexion_ajouter {fournisseur, cle, client_id?, depuis?} · connexion_retirer {id} · synchroniser {id?}
+//   (Stripe, PayPal, Wise, Mercury : clés en lecture seule, chiffrées AES-GCM avec une clé dérivée de SUPABASE_SERVICE_ROLE_KEY ;
+//    si cette clé est un jour changée, les clients devront reconnecter leurs comptes)
 // POST multipart (x-jeton) : enregistrer (id facultatif, date_op, sens, montant, devise, categorie, libelle, tiers, note, piece)
 //
 // Tables : llcfacile.compta_comptes, compta_sessions, compta_operations, compta_echecs (schéma llcfacile uniquement).
 // Fichiers : bucket privé llcfacile-documents, dossier compta/<compte_id>/.
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import postgres from "npm:postgres@3.4.5";
+import { ErreurConnexion, FOURNISSEURS, synchroniser, tester } from "./sync.ts";
 
 const ORIGINS = ["https://llcfacile.com", "https://www.llcfacile.com", "https://llc-facile.vercel.app"];
 const URL_ = Deno.env.get("SUPABASE_URL")!;
@@ -53,10 +57,37 @@ async function signe(path: string, nom?: string) {
 const supprimerFichier = (path: string) =>
   store(`object/${BUCKET}`, { method: "DELETE", headers: { "content-type": "application/json" }, body: JSON.stringify({ prefixes: [path] }) });
 
+
+// --- Chiffrement des clés des services connectés
+let _aes: CryptoKey | null = null;
+async function cleAes() {
+  if (_aes) return _aes;
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(SRV), "HKDF", false, ["deriveKey"]);
+  _aes = await crypto.subtle.deriveKey({ name: "HKDF", hash: "SHA-256", salt: new TextEncoder().encode("llcfacile-compta-connexions"), info: new Uint8Array() },
+    base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+  return _aes;
+}
+const b64 = (u: Uint8Array) => btoa(String.fromCharCode(...u));
+const deb64 = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+async function chiffrer(txt: string) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const c = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await cleAes(), new TextEncoder().encode(txt));
+  return { cle_chiffree: b64(new Uint8Array(c)), iv: b64(iv) };
+}
+async function dechiffrer(c: string, iv: string) {
+  const d = await crypto.subtle.decrypt({ name: "AES-GCM", iv: deb64(iv) }, await cleAes(), deb64(c));
+  return new TextDecoder().decode(d);
+}
+const connPublic = (c: any) => ({
+  id: c.id, fournisseur: c.fournisseur, libelle: c.libelle, nb_importees: c.nb_importees, derniere_erreur: c.derniere_erreur,
+  derniere_synchro: c.derniere_synchro, synchro_depuis: c.synchro_depuis instanceof Date ? c.synchro_depuis.toISOString().slice(0, 10) : c.synchro_depuis,
+});
+
 const opPublic = (o: any) => ({
   id: o.id, date_op: o.date_op instanceof Date ? o.date_op.toISOString().slice(0, 10) : String(o.date_op).slice(0, 10),
   sens: o.sens, montant: Number(o.montant_centimes) / 100, devise: o.devise, categorie: o.categorie, libelle: o.libelle,
   tiers: o.tiers, note: o.note, piece: !!o.piece_path, piece_nom: o.piece_nom, piece_type: o.piece_type, maj_le: o.maj_le,
+  source: o.source, a_verifier: !!o.a_verifier,
 });
 
 Deno.serve(async (req) => {
@@ -124,6 +155,7 @@ Deno.serve(async (req) => {
         ok: true, role: se.role, ecriture, expire, acces_jusqua: acces,
         compte: { societe: se.societe, prenom: se.prenom, devise: se.devise, reference: se.reference, comptable: !!se.code_comptable_hash, comptable_indice: se.code_comptable_indice },
         operations: ops.map(opPublic),
+        connexions: (await sql`select * from llcfacile.compta_connexions where compte_id = ${cid} order by cree_le`).map(connPublic),
       });
     }
 
@@ -158,7 +190,7 @@ Deno.serve(async (req) => {
       let o: any;
       if (ancien) {
         [o] = await sql`update llcfacile.compta_operations set date_op = ${date_op}, sens = ${sens}, montant_centimes = ${montant}, devise = ${devise},
-          categorie = ${categorie}, libelle = ${libelle}, tiers = ${tiers}, note = ${note}, maj_le = now()
+          categorie = ${categorie}, libelle = ${libelle}, tiers = ${tiers}, note = ${note}, a_verifier = false, maj_le = now()
           ${piece ? sql`, piece_path = ${piece.path}, piece_nom = ${piece.nom}, piece_type = ${piece.type}` : sql``}
           where id = ${ancien.id} returning *`;
         if (piece && ancien.piece_path) await supprimerFichier(ancien.piece_path);
@@ -218,6 +250,82 @@ Deno.serve(async (req) => {
       await sql`update llcfacile.compta_comptes set code_comptable_hash = null, code_comptable_indice = null where id = ${cid}`;
       await sql`delete from llcfacile.compta_sessions where compte_id = ${cid} and role = 'comptable'`;
       return json({ ok: true });
+    }
+
+    // ------------------------------------------------ comptes connectés (Stripe, PayPal, Wise, Mercury)
+    case "connexions": {
+      const l = await sql`select * from llcfacile.compta_connexions where compte_id = ${cid} order by cree_le`;
+      return json({ ok: true, connexions: l.map(connPublic) });
+    }
+
+    case "connexion_ajouter": {
+      if (!ecriture) return json({ error: expire ? "expire" : "lecture" }, 403);
+      const f = s(b.fournisseur, 10);
+      if (!(FOURNISSEURS as readonly string[]).includes(f)) return json({ error: "fournisseur" }, 400);
+      const cle = s(b.cle, 400).replace(/\s+/g, "");
+      if (cle.length < 10) return json({ error: "message", message: "Collez la clé complète." }, 400);
+      const depuis = /^\d{4}-\d{2}-\d{2}$/.test(s(b.depuis, 10)) ? s(b.depuis, 10) : `${new Date().getFullYear()}-01-01`;
+      let info: { libelle: string; extra: Record<string, string> };
+      try {
+        info = await tester(f, cle, { client_id: s(b.client_id, 200).replace(/\s+/g, "") });
+      } catch (e) {
+        if (e instanceof ErreurConnexion) return json({ error: "message", message: e.message }, 400);
+        console.error("test", f, e); return json({ error: "message", message: "Le service ne répond pas pour le moment. Réessayez dans quelques minutes." }, 502);
+      }
+      const ch = await chiffrer(cle);
+      const [c] = await sql`insert into llcfacile.compta_connexions (compte_id, fournisseur, libelle, cle_chiffree, iv, extra, synchro_depuis)
+        values (${cid}, ${f}, ${info.libelle}, ${ch.cle_chiffree}, ${ch.iv}, ${sql.json(info.extra)}, ${depuis})
+        on conflict (compte_id, fournisseur) do update set libelle = excluded.libelle, cle_chiffree = excluded.cle_chiffree, iv = excluded.iv,
+          extra = excluded.extra, synchro_depuis = least(llcfacile.compta_connexions.synchro_depuis, excluded.synchro_depuis), derniere_erreur = null
+        returning *`;
+      return json({ ok: true, connexion: connPublic(c) });
+    }
+
+    case "connexion_retirer": {
+      if (se.role !== "client") return json({ error: "lecture" }, 403);
+      const id = s(b.id, 40);
+      if (!/^[0-9a-f-]{36}$/.test(id)) return json({ error: "introuvable" }, 404);
+      await sql`delete from llcfacile.compta_connexions where id = ${id} and compte_id = ${cid}`;
+      return json({ ok: true });
+    }
+
+    case "synchroniser": {
+      if (!ecriture) return json({ error: expire ? "expire" : "lecture" }, 403);
+      const id = s(b.id, 40);
+      const liste = await sql`select * from llcfacile.compta_connexions where compte_id = ${cid} ${/^[0-9a-f-]{36}$/.test(id) ? sql`and id = ${id}` : sql``} order by cree_le`;
+      const fin = Date.now() + 90_000;
+      const res: any[] = [];
+      for (const c of liste) {
+        const depuis = c.synchro_depuis instanceof Date ? c.synchro_depuis.toISOString().slice(0, 10) : String(c.synchro_depuis || `${new Date().getFullYear()}-01-01`);
+        try {
+          const cle = await dechiffrer(c.cle_chiffree, c.iv);
+          const r = await synchroniser(c.fournisseur, cle, c.extra ?? {}, depuis, Math.min(fin, Date.now() + 45_000));
+          let ajoutees = 0;
+          for (let i = 0; i < r.ops.length; i += 200) {
+            const lot = r.ops.slice(i, i + 200).filter((o) => o.montant > 0).map((o) => ({
+              compte_id: cid, date_op: o.date_op, sens: o.sens, montant_centimes: o.montant, devise: o.devise, categorie: o.categorie,
+              libelle: o.libelle || "Opération importée", tiers: o.tiers, note: null, source: c.fournisseur, source_id: o.source_id, a_verifier: o.a_verifier,
+            }));
+            if (!lot.length) continue;
+            const ins = await sql`insert into llcfacile.compta_operations ${sql(lot)}
+              on conflict (compte_id, source, source_id) where source_id is not null do nothing returning id`;
+            ajoutees += ins.length;
+          }
+          // Prochaine synchro : on relit les 5 derniers jours (paiements en attente qui changent)
+          const prochain = r.complet ? new Date(Date.now() - 5 * 86400e3).toISOString().slice(0, 10) : r.jusqua;
+          await sql`update llcfacile.compta_connexions set nb_importees = nb_importees + ${ajoutees}, derniere_erreur = null,
+            synchro_depuis = ${prochain}, derniere_synchro = ${r.complet ? sql`now()` : sql`derniere_synchro`} where id = ${c.id}`;
+          res.push({ id: c.id, fournisseur: c.fournisseur, ajoutees, complet: r.complet });
+        } catch (e) {
+          const m = e instanceof ErreurConnexion ? e.message : "Le service ne répond pas pour le moment. Nouvel essai à la prochaine ouverture.";
+          if (!(e instanceof ErreurConnexion)) console.error("sync", c.fournisseur, e);
+          await sql`update llcfacile.compta_connexions set derniere_erreur = ${m} where id = ${c.id}`;
+          res.push({ id: c.id, fournisseur: c.fournisseur, ajoutees: 0, complet: true, erreur: m });
+        }
+        if (Date.now() > fin) break;
+      }
+      const ln = await sql`select * from llcfacile.compta_connexions where compte_id = ${cid} order by cree_le`;
+      return json({ ok: true, resultats: res, connexions: ln.map(connPublic) });
     }
   }
   return json({ error: "action" }, 400);

@@ -21,6 +21,7 @@
       ['ventes', 'Ventes de produits'], ['services', 'Prestations de services'], ['commissions', 'Commissions / affiliation'],
       ['remboursement', 'Remboursement reçu'], ['autre_recette', 'Autre recette'],
       ['apport', 'Apport du propriétaire (argent personnel versé dans la LLC)', 1], ['pret_recu', 'Prêt reçu du propriétaire', 1],
+      ['transfert', 'Virement entre vos comptes (ni recette ni dépense)', 2],
     ],
     depense: [
       ['marchandises', 'Achats de marchandises / stock'], ['pub', 'Publicité et marketing'], ['logiciels', 'Logiciels et abonnements'],
@@ -28,10 +29,15 @@
       ['frais_societe', 'Frais de la société (agent, État, LLC Facile)'], ['livraison', 'Transport et livraison'], ['deplacements', 'Déplacements'],
       ['materiel', 'Matériel et équipement'], ['remboursements_clients', 'Remboursements aux clients'], ['autre_depense', 'Autre dépense'],
       ['retrait', 'Retrait du propriétaire (argent versé à vous-même)', 1], ['pret_rembourse', 'Remboursement de prêt au propriétaire', 1],
+      ['transfert', 'Virement entre vos comptes (ni recette ni dépense)', 2],
     ],
   };
-  const CAT = Object.fromEntries([...CATS.recette, ...CATS.depense].map(([k, l, o]) => [k, { l, o: !!o }]));
+  const CAT = Object.fromEntries([...CATS.recette, ...CATS.depense].map(([k, l, o]) => [k, { l, o: o || 0 }]));
   const catLabel = (k) => CAT[k]?.l ?? k;
+  const catCourt = (k) => catLabel(k).replace(/ \(.*\)$/, '');
+  // Pas de facture à demander pour les virements internes, les mouvements du propriétaire,
+  // ni pour les ventes / frais / remboursements importés de Stripe ou PayPal (le relevé du service sert de justificatif)
+  const needsPiece = (o) => !CAT[o.categorie]?.o && !(['stripe', 'paypal'].includes(o.source) && ['ventes', 'frais_paiement', 'remboursements_clients'].includes(o.categorie));
   const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   const MC = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
   const ML = ['jan', 'fév', 'mar', 'avr', 'mai', 'juin', 'juil', 'août', 'sep', 'oct', 'nov', 'déc'];
@@ -50,7 +56,7 @@
     const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json', 'x-jeton': store.get() || '' }, body: JSON.stringify({ action, ...data }) });
     const d = await r.json().catch(() => ({}));
     if (r.status === 401 && action !== 'connexion') { store.set(null); showLogin(); }
-    if (!r.ok) throw Object.assign(new Error(d.error || 'erreur'), { code: r.status, err: d.error });
+    if (!r.ok) throw Object.assign(new Error(d.error || 'erreur'), { code: r.status, err: d.error, msg: d.message });
     return d;
   }
   const toast = (m) => { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 2800); };
@@ -86,7 +92,7 @@
   // ---------------- Chargement ----------------
   async function loadApp() {
     const d = await api('etat');
-    S = { ...S, role: d.role, ecriture: d.ecriture, expire: d.expire, acces: d.acces_jusqua, compte: d.compte, ops: d.operations };
+    S = { ...S, role: d.role, ecriture: d.ecriture, expire: d.expire, acces: d.acces_jusqua, compte: d.compte, ops: d.operations, connexions: d.connexions || [] };
     $('#v-login').hidden = true; $('#v-app').hidden = false;
     $('#who-soc').textContent = d.compte.societe + (d.role === 'comptable' ? ' · comptable' : '');
     $('#add').hidden = !S.ecriture;
@@ -98,6 +104,7 @@
     $('#year').innerHTML = yl.map(y => `<option ${y === S.year ? 'selected' : ''}>${y}</option>`).join('');
     banners();
     route();
+    if (S.ecriture && S.connexions.some(c => !c.derniere_synchro || Date.now() - new Date(c.derniere_synchro) > 6 * 3600e3)) setTimeout(() => syncAll(), 800);
   }
   $('#year').addEventListener('change', (e) => { S.year = +e.target.value; route(); });
 
@@ -114,7 +121,7 @@
   // ---------------- Navigation ----------------
   const TITLES = {
     bord: ['Tableau de bord', ''], operations: ['Opérations', 'Chaque argent reçu ou dépensé par votre LLC, avec sa facture.'],
-    factures: ['Factures', 'Toutes les pièces justificatives de l’année, classées par mois.'], comptable: ['Comptable & export', 'Tout ce dont votre comptable a besoin, en un clic.'],
+    factures: ['Factures', 'Toutes les pièces justificatives de l’année, classées par mois.'], comptes: ['Mes comptes', 'Connectez Stripe, PayPal, Wise et Mercury : vos opérations arrivent toutes seules.'], comptable: ['Comptable & export', 'Tout ce dont votre comptable a besoin, en un clic.'],
   };
   function route() {
     if ($('#v-app').hidden) return;
@@ -123,7 +130,7 @@
     $$('.tabs a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     $('#v-title').textContent = TITLES[v][0];
     $('#v-sub').textContent = v === 'bord' ? `${S.compte.societe} · année ${S.year}` : TITLES[v][1];
-    ({ bord: renderBord, operations: renderOps, factures: renderDocs, comptable: renderCpt })[v]();
+    ({ bord: renderBord, operations: renderOps, factures: renderDocs, comptes: renderComptes, comptable: renderCpt })[v]();
   }
   window.addEventListener('hashchange', route);
 
@@ -134,7 +141,8 @@
     const t = {};
     for (const o of ops) {
       const x = t[o.devise] ??= { rec: 0, dep: 0, rec_h: 0, dep_h: 0, apport: 0, retrait: 0 };
-      const own = CAT[o.categorie]?.o;
+      const own = CAT[o.categorie]?.o === 1;
+      if (CAT[o.categorie]?.o === 2) continue;
       if (o.sens === 'recette') { x.rec += o.montant; if (!own) x.rec_h += o.montant; else x.apport += o.montant; }
       else { x.dep += o.montant; if (!own) x.dep_h += o.montant; else x.retrait += o.montant; }
     }
@@ -164,9 +172,11 @@
       <span class="lab">${ML[i]}</span></div>`).join('');
 
     // À faire
-    const sans = ops.filter(o => !o.piece && !CAT[o.categorie]?.o);
+    const sans = ops.filter(o => !o.piece && needsPiece(o));
     const todo = [];
     if (!S.ops.length) todo.push(['＋', `Ajoutez votre première opération : une vente, un abonnement, des frais Stripe… Avec la photo de la facture.`, 0]);
+    const averif = ops.filter(o => o.a_verifier).length;
+    if (averif) todo.push(['🔎', `<b>${averif} opération${averif > 1 ? 's' : ''} importée${averif > 1 ? 's' : ''} à vérifier</b> : choisissez la bonne catégorie. <a href="#operations" data-f="verif">Les vérifier</a>`, 0]);
     if (sans.length) todo.push(['📎', `<b>${sans.length} opération${sans.length > 1 ? 's' : ''} sans facture</b> en ${S.year}. <a href="#operations" data-f="sans">Les compléter</a>`, 0]);
     const now = new Date();
     if (S.year === now.getFullYear()) {
@@ -193,7 +203,7 @@
     $('#cat-in').innerHTML = byCat('recette', 'var(--in)');
     $('#owner').innerHTML = `<div class="ow"><div><span>Apports et prêts du propriétaire</span><b>${money(m.apport, dev)}</b></div>
       <div><span>Retraits et remboursements au propriétaire</span><b>${money(m.retrait, dev)}</b></div>
-      <div><span>Nombre d'opérations</span><b>${ops.filter(o => CAT[o.categorie]?.o).length}</b></div></div>`;
+      <div><span>Nombre d'opérations</span><b>${ops.filter(o => CAT[o.categorie]?.o === 1).length}</b></div></div>`;
   }
 
   // ---------------- Opérations ----------------
@@ -203,9 +213,9 @@
     const own = CAT[o.categorie]?.o;
     return `<div class="op" data-id="${o.id}" role="button" tabindex="0">
       <div class="d"><b>${+j}</b><span>${MC[+m - 1]}</span></div>
-      <div class="l"><b>${esc(o.libelle)}</b><span>${esc(catLabel(o.categorie))}${o.tiers ? ' · ' + esc(o.tiers) : ''}</span></div>
-      ${o.piece ? `<button type="button" class="pc ok" data-view="${o.id}">${ICON_CLIP}Facture</button>` : own ? '<span></span>' : `<span class="pc no">${ICON_CLIP}Sans facture</span>`}
-      <div class="amt ${o.sens === 'recette' ? 'in' : 'out'}">${o.sens === 'recette' ? '+' : '−'} ${money(o.montant, o.devise)}</div>
+      <div class="l"><b>${o.a_verifier ? '<em class="av">À vérifier</em>' : ''}${esc(o.libelle)}</b><span>${esc(catCourt(o.categorie))}${o.tiers ? ' · ' + esc(o.tiers) : ''}${o.source ? ` · <i class="src">via ${esc(SRC[o.source]?.n || o.source)}</i>` : ''}</span></div>
+      ${o.piece ? `<button type="button" class="pc ok" data-view="${o.id}">${ICON_CLIP}Facture</button>` : !needsPiece(o) ? '<span></span>' : `<span class="pc no">${ICON_CLIP}Sans facture</span>`}
+      <div class="amt ${own === 2 ? 'int' : o.sens === 'recette' ? 'in' : 'out'}">${o.sens === 'recette' ? '+' : '−'} ${money(o.montant, o.devise)}</div>
     </div>`;
   }
   function renderOps() {
@@ -213,7 +223,7 @@
     $('#q').value = S.q;
     const q = S.q.toLowerCase();
     const ops = yearOps().filter(o =>
-      (S.filter === 'tout' || (S.filter === 'sans' ? !o.piece && !CAT[o.categorie]?.o : o.sens === S.filter)) &&
+      (S.filter === 'tout' || (S.filter === 'sans' ? !o.piece && needsPiece(o) : S.filter === 'verif' ? o.a_verifier : o.sens === S.filter)) &&
       (!q || [o.libelle, o.tiers, o.note, catLabel(o.categorie), String(o.montant)].some(x => String(x || '').toLowerCase().includes(q))));
     if (!ops.length) {
       $('#ops').innerHTML = `<div class="card empty" style="text-align:center">${S.ops.length ? 'Aucune opération ne correspond.' : `Aucune opération pour le moment.${S.ecriture ? '<br><br><button type="button" class="btn gold" id="add2">+ Ajouter ma première opération</button>' : ''}`}</div>`;
@@ -380,6 +390,91 @@
     catch (e) { toast('Suppression impossible'); }
   });
 
+
+  // ---------------- Comptes connectés (Stripe, PayPal, Wise, Mercury) ----------------
+  const SRC = {
+    stripe: { n: 'Stripe', c: '#635BFF', d: 'Paiements par carte de vos clients, frais et versements.', champs: [['cle', 'Clé restreinte (commence par rk_live_)', 'rk_live_…']],
+      etapes: ['Ouvrez dashboard.stripe.com et connectez-vous.', 'Allez dans <b>Développeurs → Clés API</b>, puis <b>« Créer une clé restreinte »</b>.', 'Nom : <b>Ma compta LLC Facile</b>. Dans la liste, mettez <b>« Balance » (Solde) sur « Lecture »</b>, laissez tout le reste sur « Aucun ».', 'Cliquez sur <b>Créer la clé</b>, puis copiez-la et collez-la ci-dessous.'] },
+    paypal: { n: 'PayPal', c: '#003087', d: 'Paiements reçus, frais et retraits vers votre banque.', champs: [['client_id', 'Client ID', 'AY…'], ['cle', 'Secret', 'EL…']],
+      etapes: ['Ouvrez developer.paypal.com et connectez-vous avec votre compte PayPal Business.', 'Allez dans <b>Apps &amp; Credentials</b>, choisissez l\'onglet <b>Live</b>, puis <b>Create App</b> (nom : Ma compta).', 'Dans les options de l\'application, cochez <b>« Transaction search »</b> et enregistrez (l\'activation peut prendre quelques heures).', 'Copiez le <b>Client ID</b> et le <b>Secret</b> ci-dessous.'] },
+    wise: { n: 'Wise', c: '#163300', d: 'Virements reçus et envoyés, paiements par carte Wise.', champs: [['cle', 'Jeton d\'API', 'xxxxxxxx-xxxx-…']],
+      etapes: ['Ouvrez wise.com et connectez-vous à votre compte Business.', 'Allez dans <b>Paramètres → Intégrations et outils → Jetons d\'API</b>.', 'Cliquez sur <b>Ajouter un nouveau jeton</b>, nom : Ma compta, accès : <b>Lecture seule</b>.', 'Copiez le jeton et collez-le ci-dessous.'] },
+    mercury: { n: 'Mercury', c: '#5266EB', d: 'Votre compte bancaire américain : virements, carte, versements.', champs: [['cle', 'Jeton d\'API', 'secret-token:mercury_production_…']],
+      etapes: ['Ouvrez app.mercury.com et connectez-vous.', 'Allez dans <b>Settings → Developers → API Tokens</b> (ou « API Access »).', 'Cliquez sur <b>Generate API Token</b> et choisissez <b>« Read Only »</b> (lecture seule).', 'Copiez le jeton et collez-le ci-dessous.'] },
+  };
+  const ago = (iso) => { if (!iso) return 'jamais'; const m = Math.round((Date.now() - new Date(iso)) / 6e4); return m < 2 ? 'à l\'instant' : m < 60 ? `il y a ${m} min` : m < 1440 ? `il y a ${Math.round(m / 60)} h` : `le ${new Date(iso).toLocaleDateString('fr-FR')}`; };
+  function renderComptes() {
+    const conns = S.connexions || [];
+    $('#cx').innerHTML = Object.entries(SRC).map(([k, s]) => {
+      const c = conns.find(x => x.fournisseur === k);
+      const etat = !c ? '<span class="cx-st off">Non connecté</span>'
+        : c.derniere_erreur ? `<span class="cx-st err">⚠️ ${esc(c.derniere_erreur)}</span>`
+        : `<span class="cx-st on">✓ Connecté · synchronisé ${ago(c.derniere_synchro)} · ${c.nb_importees} opération${c.nb_importees > 1 ? 's' : ''} importée${c.nb_importees > 1 ? 's' : ''}</span>`;
+      const btns = !S.ecriture ? '' : c
+        ? `<button type="button" class="btn ghost sm" data-sync="${c.id}">Synchroniser</button><button type="button" class="btn ghost sm" data-cnx="${k}">Changer la clé</button><button type="button" class="link danger" data-off="${c.id}">Déconnecter</button>`
+        : `<button type="button" class="btn gold sm" data-cnx="${k}">Connecter ${s.n}</button>`;
+      return `<div class="cx-card"><div class="cx-logo" style="background:${s.c}">${s.n[0]}</div><div class="cx-body"><b>${c ? esc(c.libelle || s.n) : s.n}</b><p>${s.d}</p>${etat}</div><div class="cx-btns">${btns}</div></div>`;
+    }).join('');
+  }
+  $('#cx').addEventListener('click', async (e) => {
+    const t = e.target;
+    if (t.dataset.cnx) return openCnx(t.dataset.cnx);
+    if (t.dataset.sync) { t.disabled = true; t.textContent = 'Synchronisation…'; await syncAll(t.dataset.sync, true); return; }
+    if (t.dataset.off) {
+      if (!confirm('Déconnecter ce compte ? Les opérations déjà importées restent dans Ma compta.')) return;
+      try { await api('connexion_retirer', { id: t.dataset.off }); S.connexions = S.connexions.filter(c => c.id !== t.dataset.off); renderComptes(); toast('Compte déconnecté'); } catch (x) { toast('Action impossible'); }
+    }
+  });
+  let cnxK = null;
+  function openCnx(k) {
+    cnxK = k; const s = SRC[k];
+    $('#cnx-t').textContent = `Connecter ${s.n}`;
+    $('#cnx-steps').innerHTML = s.etapes.map(x => `<li>${x}</li>`).join('');
+    $('#cnx-fields').innerHTML = s.champs.map(([n, l, ph]) => `<div class="f"><label for="cnx-${n}">${l}</label><input id="cnx-${n}" autocomplete="off" spellcheck="false" dir="ltr" placeholder="${esc(ph)}"></div>`).join('');
+    $('#cnx-depuis').value = `${new Date().getFullYear()}-01-01`;
+    $('#cnx-err').hidden = true;
+    $('#cnx').showModal();
+  }
+  $('#cnx-x').addEventListener('click', () => $('#cnx').close());
+  $('#cnx-cancel').addEventListener('click', () => $('#cnx').close());
+  $('#cnx-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const err = $('#cnx-err'); err.hidden = true;
+    const btn = $('#cnx-go'); btn.disabled = true; btn.textContent = 'Vérification de la clé…';
+    try {
+      const d = await api('connexion_ajouter', { fournisseur: cnxK, cle: $('#cnx-cle').value, client_id: $('#cnx-client_id')?.value || '', depuis: $('#cnx-depuis').value });
+      S.connexions = [...(S.connexions || []).filter(c => c.fournisseur !== cnxK), d.connexion];
+      $('#cnx').close(); renderComptes();
+      toast(`${SRC[cnxK].n} connecté ✓ Import des opérations…`);
+      await syncAll(d.connexion.id, true);
+    } catch (x) {
+      err.textContent = x.msg || (x.err === 'expire' ? 'Votre accès est terminé : renouvelez-le pour connecter un compte.' : 'Connexion impossible. Vérifiez la clé et réessayez.');
+      err.hidden = false;
+    } finally { btn.disabled = false; btn.textContent = 'Connecter'; }
+  });
+  // Synchronisation : à l'ouverture (si plus de 6 h) ou à la demande. Relance tant que l'import n'est pas fini.
+  let syncing = false;
+  async function syncAll(id = '', bruit = false) {
+    if (syncing || !S.ecriture) return; syncing = true;
+    $('#cx-state').textContent = 'Synchronisation en cours…';
+    let total = 0, tours = 0, erreurs = [];
+    try {
+      for (;;) {
+        const d = await api('synchroniser', id ? { id } : {});
+        S.connexions = d.connexions;
+        total += d.resultats.reduce((a, r) => a + r.ajoutees, 0);
+        erreurs = d.resultats.filter(r => r.erreur);
+        if (d.resultats.every(r => r.complet) || ++tours > 8) break;
+        $('#cx-state').textContent = `Import en cours… ${total} opérations`;
+      }
+      if (total) { const e2 = await api('etat'); S.ops = e2.operations; }
+      $('#cx-state').textContent = '';
+      if (total || bruit) toast(total ? `${total} nouvelle${total > 1 ? 's' : ''} opération${total > 1 ? 's' : ''} importée${total > 1 ? 's' : ''}` : erreurs.length ? 'Synchronisation : un compte a un problème' : 'Tout est à jour ✓');
+    } catch (x) { $('#cx-state').textContent = ''; if (bruit) toast('Synchronisation impossible pour le moment'); }
+    finally { syncing = false; if (!$('#v-app').hidden) route(); }
+  }
+  $('#sync-all').addEventListener('click', () => syncAll('', true));
+
   // ---------------- Comptable & export ----------------
   function renderCpt() {
     const c = S.compte;
@@ -418,7 +513,7 @@
     const rows = [...ops].sort((a, b) => a.date_op.localeCompare(b.date_op)).map(o => [
       o.date_op, o.sens === 'recette' ? 'Recette' : 'Dépense', catLabel(o.categorie), o.libelle, o.tiers, o.montant.toFixed(2).replace('.', ','), o.devise,
       o.sens === 'recette' ? o.montant.toFixed(2).replace('.', ',') : '', o.sens === 'depense' ? o.montant.toFixed(2).replace('.', ',') : '',
-      CAT[o.categorie]?.o ? 'Oui' : '', o.piece ? (names[o.id] || 'Oui') : 'Non', o.note]);
+      CAT[o.categorie]?.o === 1 ? 'Oui' : CAT[o.categorie]?.o === 2 ? 'Virement interne' : '', o.piece ? (names[o.id] || 'Oui') : 'Non', o.note]);
     return '﻿' + [head, ...rows].map(r => r.map(q).join(';')).join('\r\n');
   }
   const download = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); };
@@ -472,7 +567,7 @@
     const pm = {};
     for (const o of ops) { const k = `${o.date_op.slice(0, 7)}|${o.devise}`; const x = pm[k] ??= { r: 0, d: 0 }; x[o.sens === 'recette' ? 'r' : 'd'] += o.montant; }
     const mRows = Object.entries(pm).sort().map(([k, x]) => { const [m, d] = k.split('|'); return `<tr><td>${MOIS[+m.slice(5) - 1]} ${m.slice(0, 4)}</td><td>${money(x.r, d)}</td><td>${money(x.d, d)}</td></tr>`; }).join('');
-    const sans = ops.filter(o => !o.piece && !CAT[o.categorie]?.o).length;
+    const sans = ops.filter(o => !o.piece && needsPiece(o)).length;
     return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Récapitulatif ${S.year} – ${esc(S.compte.societe)}</title>
 <style>body{font:14px/1.5 Arial,sans-serif;color:#0E1B2C;max-width:900px;margin:30px auto;padding:0 20px}h1{font-size:22px;margin:0}h2{font-size:16px;margin:26px 0 8px;border-bottom:2px solid #D4A63A;padding-bottom:4px}
 table{width:100%;border-collapse:collapse}th,td{border:1px solid #E2DED6;padding:7px 9px;text-align:left}th{background:#F4F2EE}.m{color:#6B7585;font-size:12.5px}</style></head><body>

@@ -1,7 +1,7 @@
 // Ma compta – service worker minimal : permet l'installation et garde l'interface disponible hors ligne.
 // Les données (API Supabase) ne sont jamais mises en cache.
-const CACHE = 'llcf-compta-v3';
-const SHELL = ['/compta/', '/compta/app.css?v=3', '/compta/app.js?v=2', '/compta/icon-192.png', '/favicon.svg'];
+const CACHE = 'llcf-compta-v5';
+const SHELL = ['/compta/', '/compta/app.css?v=4', '/compta/app.js?v=4', '/compta/icon-192.png', '/favicon.svg'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {
