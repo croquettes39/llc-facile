@@ -50,7 +50,7 @@ P = [
  ("Écouteurs pour dormir", "Tech", "earbuds", "Écouteurs plats et doux pour dormir ou méditer.", "Personnes qui dorment mal, voyageurs", 10, 20, 35, 59, "Toute l'année", "Viser un usage précis (sommeil), pas l'audio en général.", (EU, US, CN)),
  ("Enceinte de voyage étanche", "Tech", "speaker", "Petite enceinte robuste pour la plage, la douche ou la randonnée.", "Jeunes, voyageurs, sportifs", 10, 20, 35, 55, "Printemps-été", "Marché concurrentiel : soigner les vidéos.", (EU, US, CN)),
  ("Réveil lumineux", "Bien-être", "sunlamp", "Simule le lever du soleil pour se réveiller en douceur.", "Personnes fatiguées en hiver, étudiants", 12, 25, 39, 69, "Automne-hiver", "Pas d'allégation santé (dépression saisonnière).", (EU, US, CN)),
- ("Mini projecteur portable", "Tech", "projector", "Cinéma à la maison sur un mur ou au plafond.", "Familles, étudiants, couples", 35, 60, 99, 149, "Automne-hiver, Noël", "Annoncer la vraie luminosité, sinon retours.", (EU, US, CN)),
+ ("Mini projecteur portable", "Tech", "projector", "Projecteur orientable : cinéma sur un mur ou au plafond.", "Familles, étudiants, couples", 35, 60, 99, 149, "Automne-hiver, Noël", "Annoncer la vraie luminosité, sinon retours.", (EU, US, CN)),
  ("Blender portable", "Maison & cuisine", "blender", "Smoothies et shakes partout, rechargeable en USB.", "Sportifs, actifs, gens pressés", 8, 15, 29, 45, "Printemps-été", "Produit vite copié : miser sur la marque.", (EU, US, CN)),
  ("Machine à espresso portable", "Maison & cuisine", "espresso", "Un vrai espresso en voyage, au bureau ou en camping.", "Amateurs de café, voyageurs, télétravail", 20, 40, 59, 99, "Toute l'année", "Solidité et nettoyage : lire les avis du fournisseur.", (EU, US, CN)),
  ("Lampes solaires d'extérieur", "Maison & jardin", "solar", "Éclairage du jardin ou du balcon, sans câble ni facture.", "Propriétaires, jardins, terrasses", 5, 12, 25, 39, "Printemps-été", "Vendre en lot (4 ou 6) pour augmenter le panier.", (EU, US, CN)),
@@ -82,7 +82,7 @@ SITES = {"BigBuy": "https://www.bigbuy.eu", "Syncee": "https://syncee.com", "CJ"
          "Spocket": "https://www.spocket.co", "Zendrop": "https://www.zendrop.com", "AliExpress": "https://www.aliexpress.com", "DSers": "https://www.dsers.com",
          "BrandsGateway": "https://brandsgateway.com", "SelfNamed": "https://selfnamed.com", "Trendsi": "https://www.trendsi.com", "Blanka": "https://blankabrand.com",
          "Supliful": "https://supliful.com", "Essential Pet Products": "https://www.essentialpetproducts.com"}
-CONTAIN = {2, 4}  # photos carrées montrées en entier
+CONTAIN = {2, 4, 5, 6, 7, 8}  # photos carrées montrées en entier
 import re as _re
 
 
