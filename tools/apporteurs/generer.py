@@ -333,6 +333,18 @@ def boutique_block(cur="eur"):
 """
 
 
+def compta_block():
+    """Argument « Ma compta » : application offerte 1 an pour toute souscription jusqu'au 9 mars 2027 (COMPTA_UNTIL de tools/build.py)."""
+    return """<p><b>🎁 Nouveau : l'application « Ma compta » offerte pendant 1 an (toutes les formules, jusqu'au 9 mars 2027)</b></p>
+<div class="say">Et en ce moment, il y a un vrai plus : si vous vous inscrivez avant le 9 mars, vous recevez gratuitement pendant un an notre application « Ma compta ». Vous y notez vos ventes et vos dépenses, vous prenez vos factures en photo avec le téléphone, et en fin d'année votre comptable reçoit tout le dossier en un clic. Ça marche sur ordinateur et sur téléphone, et c'est réservé à nos clients.</div>
+<p class="note">Brochure à envoyer : « Application Ma compta offerte 1 an » (espace apporteur → Documents). Le client reçoit son code d'accès après le paiement. À ne jamais dire : « gratuite à vie » ou « elle remplace le comptable ». On dit : « offerte la première année » et « elle prépare tout pour votre comptable ».</p>
+"""
+
+
+COMPTA_QA = """<div class="qa"><b>« C'est quoi, l'application Ma compta ? »</b>L'application LLC Facile réservée aux clients : ventes, dépenses, factures en photo ou PDF, tableau de bord, et dossier complet (Excel + factures) pour le comptable en un clic. Sur ordinateur et téléphone. Offerte pendant 1 an pour toute souscription jusqu'au 9 mars 2027, avec toutes les formules. Ensuite, le client peut la renouveler ; ses données restent toujours consultables et téléchargeables.</div>
+"""
+
+
 BOUTIQUE_QA_T = """<div class="qa"><b>« Je peux payer en 2 fois ? »</b>Oui, pour Ultimate Launch et Premium, sur demande : Ultimate Launch {SP} ; Premium {SQ}. Le solde est payé avant la livraison de la boutique (au plus tard 30 jours après la commande). Ultimate se paie en une fois. Le client choisit « En 2 fois » au moment de payer (sur le site ou sur sa page de paiement) : il paie l'acompte par carte, LLC Facile lui envoie le lien du solde quand sa boutique est prête. Votre commission est créée une fois le solde payé.</div>
 <div class="qa"><b>« C'est quoi, la boutique en ligne ? »</b>Un site où ses clients voient ses produits ou ses services et paient par carte (Stripe, PayPal), adapté au téléphone. Elle est comprise dans Ultimate Launch et dans Premium, et LLC Facile la lance avec lui. Le client fournit ses produits : photos, prix, descriptions.</div>
 <div class="qa"><b>« Boutique sur mesure ou Shopify ? »</b>Au choix. Sur mesure : un site léger et rapide, sans abonnement Shopify ni extensions à mettre à jour. Shopify : un outil très connu, mais avec son abonnement mensuel à la charge du client.</div>
@@ -402,12 +414,14 @@ def kit_html(f):
 <div class="anon-say"><b>🔒 ARGUMENT FORT : LA LLC ANONYME</b><i>« Et en plus, au Wyoming, votre société est anonyme : votre nom n'apparaît pas dans le registre public. C'est l'adresse de votre agent enregistré qui figure à la place de la vôtre. Vos concurrents, vos clients ou les curieux ne voient pas qui est derrière la société. »</i><span>Si on vous pose la question : anonyme vis-à-vis du public. L'IRS (le fisc américain), la banque et Stripe connaissent l'identité du client, comme la loi l'exige.</span></div>
 <div class="say"><b>🇨🇭 La confiance suisse :</b> « LLC Facile est fondée et dirigée par des entrepreneurs suisses installés au Maroc. Vous avez l'expérience, la qualité de travail et la droiture suisses : des prix clairs, un vrai suivi, et on ne vous promet rien qu'on ne peut pas tenir. »</div>
 <p><b>4. Donner le prix</b></p><div class="say">Notre formule recommandée, c'est Ultimate Launch à 699 € : la création de la société, le numéro fiscal américain EIN, l'accompagnement pour le compte bancaire, Stripe et PayPal, et en plus votre boutique en ligne ou Shopify prête à vendre. Si vous n'avez pas besoin de boutique, la formule Ultimate est à 499 € (environ 5 390 dirhams). Et la formule Premium à 999 € ajoute la comptabilité de la première année : au lieu de 1 389 € si on prend tout séparément, le client économise 390 €. Ultimate Launch et Premium peuvent se payer en 2 fois.</div>
+{compta_block()}
 {boutique_block("eur")}
 <p><b>5. Conclure</b></p><div class="say">Si ça vous convient, je vous ouvre le dossier maintenant : ça prend deux minutes. Vous recevez ensuite un lien sur WhatsApp et par e-mail pour vérifier vos informations, ajouter votre passeport et payer en toute sécurité.</div>
 <p><b>6. Si la personne hésite</b></p><div class="say">Pas de souci. Je vous envoie le lien du site, et je peux vous rappeler quand vous voulez : quel jour vous arrange ?</div>
 
 <h2 style="font-size:15pt;margin:6mm 0 3mm">Réponses aux questions fréquentes</h2>
 <div class="qa"><b>« C'est quoi une LLC ? C'est légal ? »</b>Une LLC, c'est la SARL américaine : c'est exactement comme une SARL, ça s'appelle juste LLC aux États-Unis. Oui, c'est une vraie société, tout à fait légale, enregistrée officiellement par l'État du Wyoming, avec un numéro fiscal (EIN) de l'IRS. Pour les impôts et le change dans son pays, le client se renseigne auprès d'un comptable : on peut le mettre en relation.</div>
+{COMPTA_QA}
 {boutique_qa()}
 <div class="qa"><b>« Mon nom sera-t-il public ? »</b>Non : au Wyoming, la LLC est anonyme vis-à-vis du public. Le nom du propriétaire n'apparaît pas dans le registre, c'est l'agent enregistré qui figure. Depuis août 2026, il n'y a pas non plus de déclaration des bénéficiaires (BOI) à faire. En revanche, le fisc américain, la banque et Stripe connaissent son identité.</div>
 <div class="qa"><b>« Il faut payer une domiciliation ? »</b>Non : la société est <b>domiciliée au Wyoming pendant 12 mois, c'est inclus</b> dans toutes les formules. L'adresse de l'agent enregistré est l'adresse légale de la LLC et reçoit le courrier officiel. Au Maroc, la domiciliation se paie à part : ici, rien à payer en plus. Ensuite, elle est renouvelée avec la maintenance annuelle (et la 2e année est incluse dans Premium).</div>@@NMQA@@
@@ -587,6 +601,7 @@ def tunisie_html():
 <div class="say"><b>🇨🇭 La confiance suisse :</b> « LLC Facile est fondée et dirigée par des entrepreneurs suisses installés au Maroc. Vous avez l'expérience, la qualité de travail et la droiture suisses : des prix clairs, un vrai suivi, et on ne vous promet rien qu'on ne peut pas tenir. »</div>
 <p><b>4. Rassurer sur le retour de l'argent en Tunisie</b></p><div class="say">Et pour ramener l'argent en Tunisie, ça se fait proprement : par exemple, si vous avez déjà une société en Tunisie, votre LLC lui sous-traite le travail et lui paie ses factures par virement. Pour la Tunisie, c'est de l'export de services. On vous met en relation avec notre comptable partenaire en Tunisie, qui organise tout et s'occupe de vos déclarations pour que tout soit en règle.</div>
 <p><b>5. Donner le prix</b></p><div class="say">Notre formule recommandée, c'est Ultimate Launch à {p["ultimate_launch"]} € : la création de la société, le numéro fiscal américain EIN, l'accompagnement pour le compte bancaire, Stripe et PayPal, et en plus votre boutique en ligne ou Shopify prête à vendre. Si vous n'avez pas besoin de boutique, la formule Ultimate est à {p["ultimate"]} €. Et la formule Premium à {p["premium"]} € ajoute la comptabilité de la première année : au lieu de 1 389 € si on prend tout séparément, le client économise 390 €. Ultimate Launch et Premium peuvent se payer en 2 fois.</div>
+{compta_block()}
 {boutique_block("eur")}
 <p><b>6. Conclure</b></p><div class="say">Si ça vous convient, je vous ouvre le dossier maintenant, ça prend deux minutes. Vous recevez ensuite un lien sur WhatsApp et par e-mail pour vérifier vos informations, ajouter votre passeport et payer en ligne.</div>
 <p><b>7. Si la personne hésite</b></p><div class="say">Je comprends. Je vous envoie le lien du site sur WhatsApp, et si vous voulez, notre comptable en Tunisie peut d'abord répondre à vos questions. Je vous rappelle quel jour ?</div>
@@ -606,6 +621,7 @@ def tunisie_html():
 
 <h2 style="font-size:15pt;margin:4mm 0 2mm">Questions fréquentes en Tunisie</h2>
 <div class="qa"><b>« C'est quoi une LLC ? C'est légal ? »</b>Une LLC, c'est la SARL américaine : c'est exactement comme une SARL, ça s'appelle juste LLC aux États-Unis. Oui, c'est une vraie société, tout à fait légale, enregistrée officiellement par l'État du Wyoming, avec un numéro fiscal (EIN) de l'IRS. Pour les impôts et le change dans son pays, le client se renseigne auprès d'un comptable : on peut le mettre en relation.</div>
+{COMPTA_QA}
 {boutique_qa()}
 <div class="qa"><b>« Mon nom sera-t-il public ? »</b>Non : au Wyoming, la LLC est anonyme vis-à-vis du public. Le nom du propriétaire n'apparaît pas dans le registre, c'est l'agent enregistré qui figure. Depuis août 2026, il n'y a pas non plus de déclaration des bénéficiaires (BOI) à faire. En revanche, le fisc américain, la banque et Stripe connaissent son identité.</div>
 <div class="qa"><b>« Il faut payer une domiciliation ? »</b>Non : la société est <b>domiciliée au Wyoming pendant 12 mois, c'est inclus</b> dans toutes les formules. L'adresse de l'agent enregistré est l'adresse légale de la LLC et reçoit le courrier officiel. Au Maroc, la domiciliation se paie à part : ici, rien à payer en plus. Ensuite, elle est renouvelée avec la maintenance annuelle (et la 2e année est incluse dans Premium).</div>@@NMQA@@
@@ -644,6 +660,7 @@ def maroc_html():
 <div class="anon-say"><b>🔒 ARGUMENT FORT : LA LLC ANONYME</b><i>« Et en plus, au Wyoming, votre société est anonyme : votre nom n'apparaît pas dans le registre public. C'est l'adresse de votre agent enregistré qui figure à la place de la vôtre. Vos concurrents, vos clients ou les curieux ne voient pas qui est derrière la société. »</i><span>Si on vous pose la question : anonyme vis-à-vis du public. L'IRS (le fisc américain), la banque et Stripe connaissent l'identité du client, comme la loi l'exige.</span></div>
 <div class="say"><b>🇨🇭 La confiance suisse :</b> « LLC Facile est fondée et dirigée par des entrepreneurs suisses installés au Maroc. Vous avez l'expérience, la qualité de travail et la droiture suisses : des prix clairs, un vrai suivi, et on ne vous promet rien qu'on ne peut pas tenir. »</div>
 <p><b>4. Donner le prix</b></p><div class="say">Notre formule recommandée, c'est Ultimate Launch à {dh(p["ultimate_launch"][1])} (environ {p["ultimate_launch"][0]} €) : la création de la société, le numéro fiscal américain EIN, l'accompagnement pour le compte bancaire, Stripe et PayPal, et en plus votre boutique en ligne ou Shopify prête à vendre. Si vous n'avez pas besoin de boutique, la formule Ultimate est à {dh(p["ultimate"][1])}. Et la formule Premium à {dh(p["premium"][1])} ajoute la comptabilité de la première année : au lieu de 15 080 DH si on prend tout séparément, le client économise 4 230 DH. Ultimate Launch et Premium peuvent se payer en 2 fois.</div>
+{compta_block()}
 {boutique_block("mad")}
 <p><b>5. Conclure</b></p><div class="say">Si ça vous convient, je vous ouvre le dossier maintenant, ça prend deux minutes. Vous recevez ensuite un lien sur WhatsApp et par e-mail pour vérifier vos informations, ajouter votre passeport et payer en ligne.</div>
 <p><b>6. Si la personne hésite</b></p><div class="say">Pas de souci. Je vous envoie la brochure et le lien du site sur WhatsApp, et je vous rappelle quand vous voulez : quel jour vous arrange ?</div>
@@ -655,6 +672,7 @@ def maroc_html():
 
 <h2 style="font-size:15pt;margin:4mm 0 2mm">Questions fréquentes au Maroc</h2>
 <div class="qa"><b>« C'est quoi une LLC ? C'est légal ? »</b>Une LLC, c'est la SARL américaine : c'est exactement comme une SARL, ça s'appelle juste LLC aux États-Unis. Oui, c'est une vraie société, tout à fait légale, enregistrée officiellement par l'État du Wyoming, avec un numéro fiscal (EIN) de l'IRS. Pour les impôts et le change dans son pays, le client se renseigne auprès d'un comptable : on peut le mettre en relation.</div>
+{COMPTA_QA}
 {boutique_qa("mad")}
 <div class="qa"><b>« Mon nom sera-t-il public ? »</b>Non : au Wyoming, la LLC est anonyme vis-à-vis du public. Le nom du propriétaire n'apparaît pas dans le registre, c'est l'agent enregistré qui figure. Depuis août 2026, il n'y a pas non plus de déclaration des bénéficiaires (BOI) à faire. En revanche, le fisc américain, la banque et Stripe connaissent son identité.</div>
 <div class="qa"><b>« Il faut payer une domiciliation ? »</b>Non : la société est <b>domiciliée au Wyoming pendant 12 mois, c'est inclus</b> dans toutes les formules. L'adresse de l'agent enregistré est l'adresse légale de la LLC et reçoit le courrier officiel. Au Maroc, la domiciliation se paie à part : ici, rien à payer en plus. Ensuite, elle est renouvelée avec la maintenance annuelle (et la 2e année est incluse dans Premium).</div>@@NMQA@@
@@ -692,6 +710,7 @@ def europe_html():
 <div class="anon-say"><b>🔒 ARGUMENT FORT : LA LLC ANONYME</b><i>« Et en plus, au Wyoming, votre société est anonyme : votre nom n'apparaît pas dans le registre public. C'est l'adresse de votre agent enregistré qui figure à la place de la vôtre. Vos concurrents, vos clients ou les curieux ne voient pas qui est derrière la société. »</i><span>Si on vous pose la question : anonyme vis-à-vis du public. L'IRS (le fisc américain), la banque et Stripe connaissent l'identité du client, comme la loi l'exige.</span></div>
 <div class="say"><b>🇨🇭 La confiance suisse :</b> « LLC Facile est fondée et dirigée par des entrepreneurs suisses installés au Maroc. Vous avez l'expérience, la qualité de travail et la droiture suisses : des prix clairs, un vrai suivi, et on ne vous promet rien qu'on ne peut pas tenir. »</div>
 <p><b>4. Donner le prix</b></p><div class="say">Notre formule recommandée, c'est Ultimate Launch à {p["ultimate_launch"][0]} € : la création de la société, le numéro fiscal américain EIN, l'accompagnement pour le compte bancaire, Stripe et PayPal, et en plus votre boutique en ligne ou Shopify prête à vendre. Si vous n'avez pas besoin de boutique, la formule Ultimate est à {p["ultimate"][0]} €. Et la formule Premium à {p["premium"][0]} € ajoute la comptabilité de la première année : au lieu de 1 389 € si on prend tout séparément, le client économise 390 €. Ultimate Launch et Premium peuvent se payer en 2 fois. En Suisse : {p["ultimate_launch"][2]} CHF pour Ultimate Launch.</div>
+{compta_block()}
 {boutique_block("eur")}
 <p><b>5. Conclure</b></p><div class="say">Si ça vous convient, je vous ouvre le dossier maintenant, ça prend deux minutes. Vous recevez ensuite un lien par e-mail et sur WhatsApp pour vérifier vos informations, ajouter votre passeport et payer en ligne.</div>
 <p><b>6. Si la personne hésite</b></p><div class="say">Je comprends. Je vous envoie la brochure et le lien du site, et je vous rappelle quand vous voulez : quel jour vous arrange ?</div>
@@ -703,6 +722,7 @@ def europe_html():
 
 <h2 style="font-size:15pt;margin:4mm 0 2mm">Questions fréquentes en France et en Europe</h2>
 <div class="qa"><b>« C'est quoi une LLC ? C'est légal ? »</b>Une LLC, c'est la SARL américaine : c'est exactement comme une SARL, ça s'appelle juste LLC aux États-Unis. Oui, c'est une vraie société, tout à fait légale, enregistrée officiellement par l'État du Wyoming, avec un numéro fiscal (EIN) de l'IRS. Pour les impôts et le change dans son pays, le client se renseigne auprès d'un comptable : on peut le mettre en relation.</div>
+{COMPTA_QA}
 {boutique_qa()}
 <div class="qa"><b>« Mon nom sera-t-il public ? »</b>Non : au Wyoming, la LLC est anonyme vis-à-vis du public. Le nom du propriétaire n'apparaît pas dans le registre, c'est l'agent enregistré qui figure. Depuis août 2026, il n'y a pas non plus de déclaration des bénéficiaires (BOI) à faire. En revanche, le fisc américain, la banque et Stripe connaissent son identité.</div>
 <div class="qa"><b>« Il faut payer une domiciliation ? »</b>Non : la société est <b>domiciliée au Wyoming pendant 12 mois, c'est inclus</b> dans toutes les formules. L'adresse de l'agent enregistré est l'adresse légale de la LLC et reçoit le courrier officiel. Au Maroc, la domiciliation se paie à part : ici, rien à payer en plus. Ensuite, elle est renouvelée avec la maintenance annuelle (et la 2e année est incluse dans Premium).</div>@@NMQA@@

@@ -197,7 +197,8 @@ ${data.commissions.map(c => `<tr><td data-l="Client">${esc(c.prenom)} ${esc(c.no
   function renderDocs() {
     const box = $('#ap-docs');
     const clients = [
-      ['Comparatif des prix : SARL au Maroc / LLC Facile (en dirhams)', '/documents/comparatif-sarl-maroc-llc-facile.pdf', 'Nouveau', 'Le client voit qu’une SARL via un prestataire marocain coûte 18 700 à 65 000 DH la 1re année, contre 5 390 DH chez nous. Avec l’alerte des 25 000 $ d’amende si la déclaration annuelle américaine n’est pas déposée.'],
+      ['Application « Ma compta » offerte 1 an (brochure)', '/documents/ma-compta-llc-facile.pdf', 'Nouveau', 'À envoyer à chaque client : jusqu’au 9 mars 2027, toute souscription donne droit à l’application « Ma compta » gratuite pendant 1 an (ventes, dépenses, factures en photo, dossier complet pour le comptable). Un vrai argument pour conclure.'],
+      ['Comparatif des prix : SARL au Maroc / LLC Facile (en dirhams)', '/documents/comparatif-sarl-maroc-llc-facile.pdf', '', 'Le client voit qu’une SARL via un prestataire marocain coûte 18 700 à 65 000 DH la 1re année, contre 5 390 DH chez nous. Avec l’alerte des 25 000 $ d’amende si la déclaration annuelle américaine n’est pas déposée.'],
       ['Brochure LLC Facile – Maroc (en dirhams)', '/admin/documents/Brochure-LLC-Facile-Maroc-MAD.pdf'],
       ['Brochure LLC Facile – France / Europe (en euros)', '/admin/documents/Brochure-LLC-Facile-Europe-EUR.pdf'],
       ['Présentation de l’offre Ultimate (499 €)', '/documents/offre-ultimate-llc-facile.pdf'],

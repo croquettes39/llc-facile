@@ -444,4 +444,5 @@ T["compta_app"] = {
     "until": "Offer valid for any sign-up until March 9, 2027 included. The app is in French. It is a tracking tool and does not replace your accountant.",
     "alt": "Preview of the LLC Facile Ma compta app on computer and phone (sample figures)",
     "gift": "Free: the \"Ma compta\" app for 1 year (sign up before March 9, 2027)",
+    "dl": "Download the presentation (PDF, in French)",
 }

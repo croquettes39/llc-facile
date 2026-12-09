@@ -55,7 +55,8 @@ PLAN_NAMES = {"basic": "Basic", "ultimate": "Ultimate", "ultimate_launch": "Ulti
 # Mêmes montants dans llcfacile-commande / -apporteur / -stripe. Masquée côté navigateur après la date (data-until) et refusée par le serveur.
 PROMO_NM = (299, 3290, 289)
 PROMO_UNTIL = "2026-12-31"
-COMPTA_UNTIL = "2027-03-09"  # application « Ma compta » offerte 1 an pour les souscriptions jusqu'à cette date incluse
+COMPTA_UNTIL = "2027-03-09"
+COMPTA_PDF = "/documents/ma-compta-llc-facile.pdf"  # brochure « Ma compta » (tools/brochure/ma-compta/)  # application « Ma compta » offerte 1 an pour les souscriptions jusqu'à cette date incluse
 ITIN = (249, 2690, 239)
 # Paiement en 2 fois (sur demande, par WhatsApp) : (1re partie à la commande, solde avant la livraison de la boutique) — décidé le 5 déc. 2026
 SPLIT = {"ultimate_launch": ((350, 3800, 335), (349, 3790, 334)), "premium": ((500, 5430, 480), (499, 5420, 479))}
@@ -172,7 +173,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=41">
+<link rel="stylesheet" href="/assets/site.css?v=42">
 {breadcrumb_ld(lang, key, title)}{extra_head}
 </head>
 <body>
@@ -329,13 +330,13 @@ def promo_band(lang, compact=False):
 '''
 
 
-def compta_band(lang, compact=False):
+def compta_band(lang, compact=False, v=None):
     """Bandeau « Ma compta » : application offerte 1 an (souscriptions jusqu'à COMPTA_UNTIL)."""
-    w = LANGS[lang]["compta_app"]
+    w = v or LANGS[lang]["compta_app"]
     pts = "".join(f'<li>{CHECK.format(c="#D4A63A")}<span>{e(x)}</span></li>' for x in w["points"])
     return f'''<section class="ca-band{" ca-compact" if compact else ""}" data-until="{COMPTA_UNTIL}"><div class="wrap"><div class="ca-box">
 <div class="ca-txt"><span class="ca-tag">{e(w["tag"])}</span><h2>{e(w["title"])}</h2><p>{e(w["lead"])}</p><ul class="feat">{pts}</ul>
-<a class="btn" href="{href(lang, "order")}">{e(w["cta"])} {ARROW}</a><p class="ca-until">{e(w["until"])}</p></div>
+<div class="ca-btns"><a class="btn" href="{href(lang, "order")}">{e(w["cta"])} {ARROW}</a><a class="btn ca-dl" href="{COMPTA_PDF}" download>{e(w["dl"])}</a></div><p class="ca-until">{e(w["until"])}</p></div>
 <div class="ca-img"><span class="ca-badge">{e(w["badge"])}</span><img src="/assets/img/ma-compta-apercu.webp" width="1600" height="940" loading="lazy" decoding="async" alt="{e(w["alt"])}"></div>
 </div></div></section>
 '''
@@ -398,6 +399,13 @@ LOCK = '<svg width="{w}" height="{w}" viewBox="0 0 24 24" fill="none" stroke="#D
 PARTNER_SARL = {"k": "Ce que vous proposez", "title": "Une LLC, c'est une SARL américaine",
     "lead": "Vous proposez la création d'une LLC : c'est exactement comme une SARL, sauf qu'aux États-Unis ça s'appelle une LLC (Limited Liability Company = société à responsabilité limitée). Une vraie société, tout à fait légale, enregistrée officiellement par l'État du Wyoming. Dites-le dès le début de l'appel : vos contacts comprennent tout de suite et voient que c'est sérieux.",
     "points": ["Phrase clé : « Une LLC, c'est une SARL américaine »", "Société officielle, enregistrée par l'État du Wyoming", "Les clients comprennent en une seconde et vous font confiance"]}
+
+PARTNER_COMPTA = {**FR["compta_app"],
+    "tag": "Nouvel argument de vente",
+    "title": "L'application « Ma compta » offerte à vos clients pendant 1 an",
+    "lead": "Jusqu'au 9 mars 2027, chaque client qui souscrit reçoit gratuitement « Ma compta », l'application LLC Facile pour suivre sa comptabilité : ventes, dépenses, factures en photo, dossier complet pour le comptable en un clic. Dites-le pendant l'appel : c'est un vrai plus pour le client, et ça le rassure sur le suivi après la création.",
+    "cta": "Voir les formules",
+}
 
 def sarl_band(lang, compact=False, v=None):
     """Bandeau « LLC = SARL américaine » (pour que tout le monde comprenne ce qu'est une LLC)."""
@@ -873,6 +881,7 @@ def p_partners(lang):
 <p style="color:#B8C2D1;font-size:14px;margin-top:6px">Inscription gratuite · Formation offerte · Sans engagement de durée · Déjà apporteur ? <a href="/espace-apporteur" style="color:#E8A33D">Mon espace apporteur</a></p>
 </div></div></section>
 {sarl_band("fr", v=PARTNER_SARL)}
+{compta_band("fr", v=PARTNER_COMPTA)}
 <section class="band"><div class="wrap">
 <div class="head"><span class="kicker">Votre rôle</span><h2>Téléphoner, présenter, transmettre</h2>
 <p class="lead">Vous n'avez pas à chercher les clients : votre mission est de les appeler et de nous envoyer les personnes intéressées. Tout le reste, c'est nous.</p></div>
@@ -987,7 +996,7 @@ def p_partner_space(lang):
 <div class="ap-panel" data-panel="lien" hidden><div id="ap-lien"></div></div>
 </div>
 </div></section>'''
-    return body, '<meta name="robots" content="noindex, nofollow">\n<script src="/assets/apporteur.js?v=10" defer></script>'
+    return body, '<meta name="robots" content="noindex, nofollow">\n<script src="/assets/apporteur.js?v=11" defer></script>'
 
 
 # ---------------------------------------------------------------- page client « finaliser » (3 langues, privée)
@@ -1492,6 +1501,7 @@ def make_offer(pk):
 <div class="row" style="margin-top:12px">{order}{dl}</div></div>
 <div class="of-price"><div class="of-pn">{e(pl["name"])}</div><div class="amount">{money(eur, mad, chf, lang)}<span class="d">{e(t["pricing"]["once"])}</span></div>{was(pk, lang)}{split(pk, lang)}{cur_toggle(lang)}</div></div>
 </div></section>
+{compta_band(lang, compact=True)}
 <section class="band white of-whob"><div class="wrap of-who">
 <div><div class="head" style="margin-bottom:20px"><h2>{e(o["who_t"])}</h2></div><ul class="feat of-whol">{who}</ul></div>
 <img src="/assets/img/llcfacile-portrait.webp?v=1" width="700" height="666" loading="lazy" decoding="async" alt="{e(o["img_alt"])}">

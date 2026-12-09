@@ -615,4 +615,5 @@ T["compta_app"] = {
     "until": "Offre valable pour toute souscription jusqu'au 9 mars 2027 inclus. Application de suivi : elle ne remplace pas votre comptable.",
     "alt": "Aperçu de l'application Ma compta de LLC Facile sur ordinateur et sur téléphone (chiffres d'exemple)",
     "gift": "Offert : l'application « Ma compta » pendant 1 an (souscription avant le 9 mars 2027)",
+    "dl": "Télécharger la présentation (PDF)",
 }

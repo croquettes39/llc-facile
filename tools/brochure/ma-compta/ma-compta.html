@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- Brochure « Ma compta » (9 déc. 2026). PDF : python3 tools/brochure/ma-compta/make_pdf.py -> documents/ma-compta-llc-facile.pdf
+     Offre : application offerte 1 an pour toute souscription jusqu'au 9 mars 2027 (COMPTA_UNTIL de tools/build.py). Prix : PRICES de tools/build.py. -->
+<style>
+  @page { size: A4; margin: 0; }
+  :root { --navy:#0B1A33; --navy2:#13284a; --gold:#D4A63A; --gold2:#E9C46A; --gold-d:#8A6514; --bg:#F4F2EE; --txt:#1c2533; --muted:#3B4656; --green:#1F8A5B; }
+  * { box-sizing: border-box; }
+  body { font-family: "Inter", sans-serif; color: var(--txt); font-size: 10.5pt; line-height: 1.45; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h1, h2, h3, .logo, .big { font-family: "Inter Display", "Inter", sans-serif; }
+  .page { width: 210mm; height: 297mm; padding: 14mm 15mm 12mm; position: relative; overflow: hidden; break-after: page; }
+  .page:last-child { break-after: auto; }
+  .hero { background: radial-gradient(circle at 20% 0%, #1b2d4f, var(--navy) 60%); color: #fff; margin: -14mm -15mm 0; padding: 12mm 15mm 8mm; }
+  .top { display: flex; justify-content: space-between; align-items: center; }
+  .logo { font-size: 17pt; font-weight: 800; font-style: italic; }
+  .logo i { color: var(--gold); } .logo span { color: #9aa3b2; font-weight: 500; font-size: 12pt; }
+  .tag { background: var(--gold); color: var(--navy); font-weight: 800; font-size: 9pt; letter-spacing: .06em; text-transform: uppercase; padding: 5px 11px; border-radius: 99px; }
+  .hero h1 { font-size: 24pt; line-height: 1.08; margin: 12px 0 8px; }
+  .hero h1 em { color: var(--gold2); font-style: normal; }
+  .hero p { color: #d6dae2; margin: 0; font-size: 11.5pt; max-width: 165mm; }
+  .shot { margin: 5mm 12mm 0; position: relative; }
+  .shot img { width: 100%; display: block; border-radius: 10px; }
+  .badge { position: absolute; top: -10px; right: 6mm; background: #E8A33D; color: var(--navy); font-weight: 800; font-size: 13pt; padding: 8px 16px; border-radius: 99px; transform: rotate(4deg); box-shadow: 0 6px 14px rgba(0,0,0,.3); }
+  .offer { margin-top: 5mm; border: 2px solid var(--gold); background: #FFF8EA; border-radius: 14px; padding: 5mm 6mm; display: flex; gap: 6mm; align-items: center; }
+  .offer .gift { font-size: 30pt; line-height: 1; }
+  .offer b { color: var(--navy); font-size: 13.5pt; display: block; margin-bottom: 2px; }
+  .offer span { color: var(--muted); }
+  h2 { color: var(--navy); font-size: 14pt; margin: 5mm 0 3mm; padding-bottom: 4px; border-bottom: 2px solid var(--gold); }
+  .feats { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm 6mm; font-size: 10pt; margin: 0; padding: 0; list-style: none; }
+  .feats li { display: flex; gap: 8px; align-items: flex-start; }
+  .feats li::before { content: "✓"; color: var(--gold-d); font-weight: 800; }
+  .foot { position: absolute; left: 15mm; right: 15mm; bottom: 7mm; font-size: 8.3pt; color: #6b7585; border-top: 1px solid #e3ded4; padding-top: 3mm; display: flex; justify-content: space-between; gap: 6mm; }
+  /* page 2 */
+  .p2 { background: #fff; }
+  .row { display: grid; grid-template-columns: 1fr 50mm; gap: 8mm; align-items: start; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.5mm; }
+  .steps li { display: grid; grid-template-columns: 11mm 1fr; gap: 4mm; align-items: start; background: var(--bg); border-radius: 12px; padding: 3mm; }
+  .steps .n { width: 11mm; height: 11mm; border-radius: 50%; background: var(--navy); color: var(--gold); font-weight: 800; font-size: 14pt; display: grid; place-items: center; font-family: "Inter Display"; }
+  .steps h3 { margin: 0 0 1mm; font-size: 12pt; color: var(--navy); }
+  .steps p { margin: 0; color: var(--muted); font-size: 9.4pt; line-height: 1.38; }
+  .phone { background: #111; border-radius: 9mm; padding: 2.4mm; box-shadow: 0 8px 20px rgba(0,0,0,.25); }
+  .phone img { width: 100%; display: block; border-radius: 7mm; }
+  .why { background: var(--navy); color: #fff; border-radius: 14px; padding: 4mm 6mm; margin-top: 4mm; }
+  .why h3 { margin: 0 0 2mm; color: var(--gold2); font-size: 12.5pt; }
+  .why p { margin: 0; color: #d6dae2; font-size: 10pt; }
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .plan { border: 1.5px solid #e3ded4; border-radius: 12px; padding: 3mm 4mm; }
+  .plan.hi { border-color: var(--gold); background: #FFF8EA; }
+  .plan .nm { font-weight: 700; color: var(--navy); font-size: 11.5pt; }
+  .plan .pr { font-family: "Inter Display"; font-weight: 800; font-size: 18pt; color: var(--navy); margin: 1mm 0; }
+  .plan .pr small { font-size: 9pt; color: var(--muted); font-weight: 500; }
+  .plan .g { font-size: 9pt; color: var(--gold-d); font-weight: 700; }
+  .contact { margin-top: 4mm; gap: 6mm; display: flex; justify-content: space-between; align-items: center; background: var(--bg); border-radius: 12px; padding: 4mm 6mm; }
+  .contact b { color: var(--navy); font-size: 12pt; }
+  .contact .wa { text-align: right; font-weight: 700; color: var(--navy); font-size: 10pt; white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <div class="hero">
+    <div class="top"><div class="logo"><i>LLC</i>Facile<span>.com</span></div><span class="tag">Nouveau · offert</span></div>
+    <h1>« Ma compta » : votre comptabilité dans une application, <em>offerte pendant 1 an</em></h1>
+    <p>L'application LLC Facile réservée à nos clients. Vous notez vos ventes et vos dépenses, vous prenez la facture en photo, et votre comptable reçoit un dossier complet en un clic.</p>
+    <div class="shot"><span class="badge">1 an offert</span><img src="apercu.jpg" alt=""></div>
+  </div>
+
+  <div class="offer"><div class="gift">🎁</div><div><b>Offerte pendant 1 an pour toute souscription jusqu'au 9 mars 2027</b><span>Valable avec les formules Ultimate, Ultimate Launch et Premium. Vous recevez votre code d'accès personnel après votre paiement.</span></div></div>
+
+  <h2>Ce que vous pouvez faire</h2>
+  <ul class="feats">
+    <li><span><b>Voir où vous en êtes</b> : ventes, dépenses et résultat de votre LLC, mois par mois.</span></li>
+    <li><span><b>Garder toutes vos factures</b> : en photo ou en PDF, classées automatiquement.</span></li>
+    <li><span><b>Tout préparer pour le comptable</b> : tableau Excel + toutes les factures, en un clic.</span></li>
+    <li><span><b>Donner un accès à votre comptable</b> : il consulte, sans rien pouvoir modifier.</span></li>
+    <li><span><b>Suivre l'argent entre vous et votre LLC</b> : apports et retraits, utiles pour la déclaration annuelle.</span></li>
+    <li><span><b>L'utiliser partout</b> : ordinateur (Windows, Mac) et téléphone, comme une vraie application.</span></li>
+  </ul>
+
+  <div class="foot"><span>LLC Facile, marque de Sovereignlife immo SARL (RC 722751, Casablanca) · llcfacile.com</span><span>Chiffres d'exemple · 1/2</span></div>
+</section>
+
+<section class="page p2">
+  <div class="top" style="margin-bottom:2mm"><div class="logo" style="color:var(--navy)"><i>LLC</i>Facile<span>.com</span></div><span class="tag">Ma compta</span></div>
+
+  <h2 style="margin-top:4mm">Comment ça marche</h2>
+  <div class="row">
+    <ol class="steps">
+      <li><span class="n">1</span><div><h3>Vous recevez votre code</h3><p>Après votre paiement, LLC Facile vous envoie votre code d'accès personnel sur WhatsApp. L'application est réservée à nos clients.</p></div></li>
+      <li><span class="n">2</span><div><h3>Vous notez au fil de l'eau</h3><p>Une vente, un abonnement, une publicité, des frais Stripe : le montant, la catégorie, et la photo de la facture. Moins d'une minute.</p></div></li>
+      <li><span class="n">3</span><div><h3>Vous suivez votre activité</h3><p>Le tableau de bord montre vos recettes, vos dépenses et votre résultat, et vous signale les opérations sans facture.</p></div></li>
+      <li><span class="n">4</span><div><h3>Votre comptable a tout</h3><p>En fin d'année, un clic télécharge le dossier complet de l'année : le tableau Excel et toutes les factures classées par mois. Plus de papiers perdus, plus de relances.</p></div></li>
+    </ol>
+    <div class="phone"><img src="mobile-operations.jpg" alt=""></div>
+  </div>
+
+  <div class="why">
+    <h3>Pourquoi c'est important pour votre LLC</h3>
+    <p>Chaque année, votre LLC doit déposer une déclaration auprès de l'administration fiscale américaine, avec les mouvements d'argent entre vous et la société. Sans suivi, c'est des heures à retrouver les factures, et un oubli peut coûter <b style="color:#fff">25 000 $ d'amende</b>. Avec « Ma compta », tout est déjà prêt.</p>
+  </div>
+
+  <h2>Nos formules, avec l'application offerte</h2>
+  <div class="plans">
+    <div class="plan"><div class="nm">Ultimate</div><div class="pr">499 € <small>/ 5 390 DH</small></div><div class="g">🎁 Ma compta offerte 1 an</div></div>
+    <div class="plan hi"><div class="nm">Ultimate Launch <small style="color:var(--gold-d)">· recommandée</small></div><div class="pr">699 € <small>/ 7 590 DH</small></div><div class="g">🎁 Ma compta offerte 1 an</div></div>
+    <div class="plan"><div class="nm">Premium</div><div class="pr">999 € <small>/ 10 850 DH</small></div><div class="g">🎁 Ma compta offerte 1 an</div></div>
+  </div>
+
+  <div class="contact"><div><b>Créez votre LLC sur llcfacile.com</b><br><span style="color:var(--muted)">Paiement unique, sécurisé par carte · paiement en 2 fois possible pour Launch et Premium</span></div>
+    <div class="wa">WhatsApp Maroc +212 6 63 28 51 19<br>WhatsApp France +33 7 80 80 31 30</div></div>
+
+  <div class="foot"><span>Offre valable pour toute souscription jusqu'au 9 mars 2027 inclus. « Ma compta » est un outil de suivi : il ne remplace pas votre comptable, le résultat affiché est indicatif.</span><span>2/2</span></div>
+</section>
+</body>
+</html>

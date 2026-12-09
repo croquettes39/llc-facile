@@ -690,3 +690,4 @@ input[type=file]{font:inherit;font-size:15px;padding:12px;border:1px dashed #B9B
 .ca-gift{margin:12px 0 4px;padding:10px 12px;border-radius:12px;background:rgba(212,166,58,.14);border:1px dashed #D4A63A;font-size:14px;font-weight:600;line-height:1.4}
 .plan.hi .ca-gift{background:#FFF3D6}
 @media (max-width:900px){.ca-box{grid-template-columns:1fr;padding:24px 20px;gap:22px}.ca-img{order:-1}.ca-box .feat{grid-template-columns:1fr}.ca-badge{top:-10px;inset-inline-end:-4px;font-size:13px}}
+.ca-btns{display:flex;flex-wrap:wrap;gap:10px}.ca-box .btn.ca-dl{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45)}.ca-box .btn.ca-dl:hover{border-color:#D4A63A;color:#E9C46A}
