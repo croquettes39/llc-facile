@@ -686,3 +686,7 @@ T["uk"] = {
             ("Est-ce que je paierai moins d'impôts ?", "Pas forcément. La Ltd paie l'impôt britannique sur ses bénéfices, et votre pays de résidence a ses propres règles. Son intérêt, ce sont l'accès aux outils de paiement et l'image auprès des clients européens.")],
     "back": "Toutes nos formules",
 }
+T["uk"]["band"] = {"tag": "Nouveau", "title": "Créez aussi votre société au Royaume-Uni",
+    "lead": "Une Ltd britannique 100 % en ligne, pour vendre en Europe et au Royaume-Uni.",
+    "points": ["Adresse à Londres 12 mois et courrier officiel", "Frais Companies House inclus", "Suivi en français et en darija"],
+    "cta": "Découvrir l'offre"}

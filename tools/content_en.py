@@ -515,3 +515,7 @@ T["uk"] = {
             ("Will I pay less tax?", "Not necessarily. A Ltd pays UK tax on its profits and your country of residence has its own rules. Its value is access to payment tools and credibility with European customers.")],
     "back": "All our plans",
 }
+T["uk"]["band"] = {"tag": "New", "title": "Set up a UK company too",
+    "lead": "A British Ltd 100% online, to sell in Europe and the UK.",
+    "points": ["London address for 12 months and official mail", "Companies House fee included", "Support in French, Darija and English"],
+    "cta": "See the offer"}

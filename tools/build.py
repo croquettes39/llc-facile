@@ -180,7 +180,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=44">
+<link rel="stylesheet" href="/assets/site.css?v=45">
 {breadcrumb_ld(lang, key, title)}{extra_head}
 </head>
 <body>
@@ -339,6 +339,19 @@ def promo_band(lang, compact=False):
 '''
 
 
+def uk_band(lang, compact=False):
+    """Encart « Nouveau : société au Royaume-Uni » (accueil + tarifs), lien vers la page de l'offre (10 déc. 2026)."""
+    u = LANGS[lang]["uk"]
+    b = u["band"]
+    pts = "".join(f'<li>{CHECK.format(c="#D4A63A")}<span>{e(x)}</span></li>' for x in b["points"])
+    return f'''<section class="uk-band{" uk-compact" if compact else ""}"><div class="wrap"><div class="uk-box">
+<div class="uk-l"><span class="uk-tag">{e(b["tag"])}</span><h2>{e(b["title"])}</h2><p>{e(b["lead"])}</p><ul class="feat">{pts}</ul></div>
+<div class="uk-r"><div class="uk-price"><b>{money(*UK_PRICE, lang)}</b><small>{e(u["all_in"])}</small></div>
+<a class="btn btn-gold" href="{href(lang, "uk")}">{e(b["cta"])} {ARROW}</a></div>
+</div></div></section>
+'''
+
+
 def compta_band(lang, compact=False, v=None):
     """Bandeau « Ma compta » : application offerte 1 an (souscriptions jusqu'à COMPTA_UNTIL)."""
     w = v or LANGS[lang]["compta_app"]
@@ -476,7 +489,7 @@ def p_home(lang):
 </div>
 <div class="pic"><img src="/hero.jpg?v=2" width="1200" height="800" fetchpriority="high" alt="{e(h["img_alt"])}"></div>
 </div></section>
-{promo_band(lang)}{swiss_band(lang)}{included_band(lang)}{compta_band(lang)}{privacy_band(lang)}
+{promo_band(lang)}{swiss_band(lang)}{included_band(lang)}{uk_band(lang)}{compta_band(lang)}{privacy_band(lang)}
 {home_countries() if lang == "fr" else f"""<section class="band white" style="border-top:0"><div class="wrap">
 <div class="head"><span class="kicker">{e(h["who_k"])}</span><h2>{e(h["who_t"])}</h2></div>
 <div class="grid grid-2">{who}</div>
@@ -635,7 +648,7 @@ def p_pricing(lang):
 <div class="toolbar"><div class="head" style="margin:0"><span class="kicker">{e(p["k"])}</span><h1>{e(p["title"])}</h1><p class="lead">{e(p["lead"])}</p></div>{cur_toggle(lang)}</div>
 {plans(lang)}
 </div></section>
-{promo_band(lang, compact=True)}{compta_band(lang, compact=True)}{cmp_section(lang)}{privacy_band(lang)}
+{promo_band(lang, compact=True)}{uk_band(lang, compact=True)}{compta_band(lang, compact=True)}{cmp_section(lang)}{privacy_band(lang)}
 <section class="band" style="padding-top:36px;padding-bottom:0"><div class="wrap"><div class="card soft"><h2 style="font-size:24px">{e(p["excluded_t"])}</h2><ul>{excl}</ul></div></div></section>
 {cta_band(lang).replace('<section class="band">', '<section class="band" style="padding-top:28px">', 1)}'''
     ld = {"@context": "https://schema.org", "@type": "Service", "name": p["title"], "serviceType": "Création de LLC au Wyoming",

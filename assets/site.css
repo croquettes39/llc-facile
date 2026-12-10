@@ -711,3 +711,13 @@ input[type=file]{font:inherit;font-size:15px;padding:12px;border:1px dashed #B9B
 @media (max-width:960px){.menu a.app{justify-content:center;margin-top:8px;border:1.5px solid rgba(232,163,61,.7)}}
 .ca-open{margin-top:10px;font-size:15px}.ca-open a{color:var(--gold);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .ca-compact .ca-open{font-size:14px}
+/* Encart offre Royaume-Uni (accueil, tarifs) — 10 déc. 2026 */
+.uk-band{padding:28px 0}
+.uk-box{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;background:#0B1A33;color:#fff;border:1px solid rgba(212,166,58,.45);border-radius:22px;padding:28px 32px}
+.uk-l{flex:1 1 420px}.uk-l h2{color:#fff;font-size:clamp(24px,3vw,32px);margin:8px 0}.uk-l p{color:#C9D1DC;margin-bottom:12px}
+.uk-l .feat li{color:#E6EAF0}
+.uk-tag{display:inline-block;background:#D4A63A;color:#0B1A33;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:5px 12px}
+.uk-r{flex:0 1 280px;display:flex;flex-direction:column;gap:12px}
+.uk-price b{display:block;font-size:40px;color:#E8A33D;font-family:'Space Grotesk',sans-serif}.uk-price small{color:#C9D1DC}
+.uk-compact .uk-box{padding:22px 26px}.uk-compact .uk-l h2{font-size:24px}
+@media(max-width:620px){.uk-box{padding:22px}.uk-r,.uk-r .btn{width:100%}}
