@@ -59,7 +59,7 @@ def p1(i, t):
     ])
     return f'''<section class="page">{head("Pourquoi aller chercher des clients à l'étranger")}
 <div class="in"><div class="kicker">Le message à faire passer</div><h2 class="t">La France frôle la récession. L'argent, lui, est ailleurs.</h2>
-<p class="lead">Le PIB recule, la consommation est à l'arrêt, les faillites n'ont jamais été aussi nombreuses depuis plus de dix ans. Les indépendants du numérique, de la vidéo, du coaching ou du bien-être le vivent tous : moins de devis signés, des budgets qui fondent. Votre rôle : leur montrer qu'il y a toujours de l'argent à gagner, mais plus seulement en France, et que la LLC (ou la Ltd britannique) est l'outil pour aller le chercher.</p></div>
+<p class="lead">Le PIB recule, la consommation est à l'arrêt, les faillites dépassent de 20 % leur niveau d'avant le Covid. Les indépendants du numérique, de la vidéo, du coaching ou du bien-être le vivent tous : moins de devis signés, des budgets qui fondent. Votre rôle : leur montrer qu'il y a toujours de l'argent à gagner, mais plus seulement en France, et que la LLC (ou la Ltd britannique) est l'outil pour aller le chercher.</p></div>
 <div class="in"><h3 style="font-size:15px">La France en 2026</h3></div>
 <div class="in g2" style="padding-top:8px;grid-template-columns:1fr 1fr 1fr 1fr">{fr}</div>
 <div class="in"><h3 style="font-size:15px">Pendant ce temps, ailleurs</h3></div>
@@ -88,7 +88,7 @@ def p2(i, t):
 
 def p3(i, t):
     ideas = [
-        ("Agences web, développeurs, community managers", "Sites, apps et réseaux sociaux pour des PME américaines et canadiennes, souvent payés 2 à 3 fois plus qu'en France. Plateformes : Upwork, Fiverr, LinkedIn."),
+        ("Agences web, développeurs, community managers", "Sites, apps et réseaux sociaux pour des PME américaines et canadiennes, avec des budgets en dollars. Plateformes : Upwork, Fiverr, LinkedIn."),
         ("Vidéastes, monteurs, motion designers", "Montage pour créateurs YouTube et marques étrangères, entièrement à distance, payé en dollars."),
         ("Coachs et formateurs", "Programmes en ligne vendus aux francophones du monde entier (Québec, Suisse, Belgique, expatriés) et formations en anglais."),
         ("Thérapeutes, sophrologues, naturopathes", "Séances en visio pour les Français et francophones expatriés, qui cherchent un praticien dans leur langue. Paiement en ligne avec Stripe."),
@@ -96,7 +96,7 @@ def p3(i, t):
     idx = "".join(f'<div class="card"><h3>{e(a)}</h3><p class="small" style="margin-top:4px">{e(b)}</p></div>' for a, b in ideas)
     obj = [
         ("« Je n'ai pas de clients à l'étranger. »", "Justement : sans outils pour encaisser en dollars et une société que les clients étrangers reconnaissent, c'est difficile d'en trouver. La LLC, c'est la porte d'entrée. On vous montre aussi où les chercher."),
-        ("« Je ne parle pas anglais. »", "Vous pouvez commencer par les francophones : Québec, Suisse, Belgique, Afrique francophone et les millions de Français expatriés. Et les outils de traduction par l'IA font le reste."),
+        ("« Je ne parle pas anglais. »", "Vous pouvez commencer par les francophones : Québec, Suisse, Belgique, Afrique francophone et les Français expatriés. Et les outils de traduction par l'IA font le reste."),
         ("« Je vais payer moins d'impôts ? »", "Non, et on ne vous le promet pas : vous restez imposé en France. L'intérêt, c'est de trouver plus de clients et d'encaisser facilement partout dans le monde. Un expert-comptable déclare la LLC en France."),
         ("« C'est cher. »", f"{UL} € en 2 fois, c'est souvent moins qu'un seul client étranger. Et jusqu'au 31 décembre, l'offre Nouveau-Mexique est à {NM} €."),
     ]

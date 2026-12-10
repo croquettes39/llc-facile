@@ -211,6 +211,7 @@ ${data.commissions.map(c => `<tr><td data-l="Client">${esc(c.prenom)} ${esc(c.no
       ['Fiche de renseignements à remplir', '/admin/documents/Fiche-renseignements-LLC-Facile.pdf'],
     ];
     const vous = [
+      ['Script France : trouver des clients à l’étranger', '/admin/documents/Script-France-clients-etranger.pdf', 'Nouveau', 'Pour vos appels en France : la France frôle la récession, l’argent est à l’étranger, et la LLC est l’outil pour aller le chercher. Chiffres officiels vérifiés, appel en 6 étapes, idées par métier (web, vidéo, coaching, thérapeutes), objections et message WhatsApp.'],
       ['Script « Offres du moment » – Maroc (Nouveau-Mexique + Ma compta)', '/admin/documents/Script-offres-du-moment-Maroc.pdf', 'Nouveau', 'À utiliser en priorité jusqu’au 31 décembre : l’offre Nouveau-Mexique et l’application Ma compta offerte, en dirhams et en darija, avec le message WhatsApp à envoyer après l’appel.'],
       ['Script « Offres du moment » – France / Europe', '/admin/documents/Script-offres-du-moment-France-Europe.pdf', 'Nouveau', 'Le même script en euros pour la France et l’Europe.'],
       ['Script d’appel – Maroc', '/admin/documents/Script-appel-Maroc.pdf'],

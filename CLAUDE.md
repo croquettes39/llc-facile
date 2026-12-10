@@ -193,3 +193,8 @@ Déployé par Vercel à chaque push sur `main`. Pour toute modification, suivre 
 - Offre UK : 6 mois d'accompagnement inclus (carte de `incl`, prix « tout compris ») + bandeau `compta_band()` compact sous le hero (Ma compta offerte jusqu'au 9 mars 2027).
 - **Brochure PDF 8 pages** (`UK_PDF` = `documents/societe-royaume-uni-llc-facile.pdf`) : `python3 tools/brochure/royaume-uni/make_pdf.py [--shots]` (textes `T["uk"]` de `content_fr.py`, photos de Sarah `../offres/portrait.png` et `tenue.png`, contrôle des débordements) ; boutons sur la page UK, admin → Documents, espace apporteur (« À donner aux clients », 1er, badge Nouveau). **À relancer après tout changement de prix, de texte ou de chiffres d'impôts.**
 - Ne jamais écrire « Ltd anonyme » (nom du dirigeant public) ni promettre moins d'impôts (IS UK 19 % à 25 %).
+
+## Script France « clients à l'étranger » (10 déc. 2026, demandé par Angélica)
+- `python3 tools/brochure/script-international/make_pdf.py [--shots]` -> `admin/documents/Script-France-clients-etranger.pdf` (3 pages : chiffres France / monde sourcés, appel en 6 étapes, idées par métier, objections, phrases interdites, message WhatsApp). Admin → Documents et espace apporteur (« Pour vos appels », 1er, badge Nouveau).
+- Ton demandé : « la France frôle la récession, l'argent est à l'étranger ». Ne jamais écrire « la France est en récession » tant que l'Insee ne l'annonce pas ; « 0 % d'impôt d'État au Wyoming » toujours avec « impôts dus dans le pays de résidence ». **Chiffres à mettre à jour chaque trimestre** (Insee, Banque de France, FMI).
+- Prospects France : lot `2026-12-10 France grandes villes #1` (250 contacts, 10 grandes villes hors Paris : web, vidéo, coaching, thérapeutes, marketing) dans `llcfacile.prospects`.
