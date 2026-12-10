@@ -184,7 +184,7 @@ Déployé par Vercel à chaque push sur `main`. Pour toute modification, suivre 
 - Classement : ventes / frais / remboursements Stripe et PayPal classés seuls (pas de facture demandée) ; versements et retraits entre comptes = catégorie `transfert` (« Virement entre vos comptes », ni recette ni dépense, `o: 2` dans `CATS`) ; le reste en « À vérifier » (filtre et tâche dans le tableau de bord), sauf fournisseurs reconnus (`devineDepense()` : pub, logiciels, livraison…).
 - Testé le 9 déc. 2026 : réponses d'erreur réelles des 4 services avec de fausses clés. **Import réel pas encore testé faute de vraie clé : tester avec les comptes d'Angélica.**
 
-## Offre « Société au Royaume-Uni » (Ltd) (10 déc. 2026, branche `offre-royaume-uni`, pas encore sur `main`)
+## Offre « Société au Royaume-Uni » (Ltd) (10 déc. 2026, en ligne)
 - Page fr `/societe-royaume-uni`, darija `/ar/societe-royaume-uni`, en `/en/uk-company` : `p_uk()` + `UK_PRICE` (349 € / 3 790 MAD / 335 CHF, tout compris, frais Companies House 100 £ inclus) dans `tools/build.py`, textes `T["uk"]`, `T["seo"]["uk"]`, `T["nav"]["uk"]` en fin des 3 `tools/content_*.py`. Lien dans le menu Offres.
 - Commande sur WhatsApp seulement (pas de lien Stripe, pas dans `/commander` ni Supabase). Prix à confirmer par Angélica ; maintenance des années suivantes pas encore fixée.
 - Coût ≈ 235–260 € par société (prestataire ACSP ≈ 100 £ + 100 £ Companies House + Stripe) → marge ≈ 80–105 €. Faits, prestataires et règles : skill `offre-societe-uk`.
