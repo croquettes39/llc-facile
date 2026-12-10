@@ -180,7 +180,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=45">
+<link rel="stylesheet" href="/assets/site.css?v=46">
 {breadcrumb_ld(lang, key, title)}{extra_head}
 </head>
 <body>
@@ -1569,6 +1569,28 @@ def make_offer(pk):
     return p_offer
 
 
+def uk_tax(lang):
+    """Page Royaume-Uni : « Les impôts, simplement » (2 niveaux, exemple, salaire / dividendes, rapatriement, risque, étrangers résidents)."""
+    x = LANGS[lang]["uk"]["tax"]
+    num = (lambda v: re.sub(r"[≈\d][\d  ,.%–≈-]*[\d%]|\d", lambda m: f'<bdi dir="ltr">{m.group(0)}</bdi>', e(v))) if lang == "ar" else e
+    lv = "".join(f'<article class="card ukt-lv"><span class="ukt-n">{e(n)}</span><h3>{e(a)}</h3><p class="ukt-big">{num(b)}</p><p>{e(c)}</p></article>' for n, a, b, c in x["levels"])
+    ex = "".join(f'<article class="card ukt-ex"><h3>{e(t)}</h3>' + "".join(f'<div class="ukt-r{" ukt-tot" if i == len(rows) - 1 else ""}"><span>{e(a)}</span><b>{num(b)}</b></div>' for i, (a, b) in enumerate(rows)) + '</article>' for t, rows in x["ex"])
+    h = x["cmp_h"]
+    rows = "".join(f'<div class="cmp-row"><div class="cmp-s">{num(a)}</div><div class="cmp-ma"><span class="cmp-l">{e(h[1])}</span><b style="color:#0E1B2C;font-weight:600">{num(b)}</b></div><div class="cmp-us"><span class="cmp-l">{e(h[2])}</span><b style="color:#0E1B2C;font-weight:600">{num(c)}</b></div></div>' for a, b, c in x["cmp"])
+    cards = "".join(f'<article class="card"><h3>{e(a)}</h3><p>{e(b)}</p></article>' for a, b in x["cards"])
+    return f'''<section class="band" id="impots"><div class="wrap">
+<div class="head"><span class="kicker">{e(x["k"])}</span><h2>{e(x["t"])}</h2><p class="lead">{e(x["lead"])}</p></div>
+<div class="grid ukt-lvs">{lv}</div>
+<div class="head" style="margin-top:44px"><h2 style="font-size:26px">{e(x["ex_t"])}</h2></div>
+<div class="grid grid-2">{ex}</div>
+<div class="head" style="margin-top:44px"><h2 style="font-size:26px">{e(x["cmp_t"])}</h2></div>
+<div class="cmp"><div class="cmp-row cmp-h"><div>{e(h[0])}</div><div>{e(h[1])}</div><div>{e(h[2])}</div></div>{rows}</div>
+<div class="card soft ukt-mix"><h3>{e(x["mix_t"])}</h3><p>{e(x["mix"])}</p></div>
+<div class="ukt-cards" style="margin-top:20px">{cards}</div>
+<p class="note">{e(x["note"])}</p>
+</div></section>'''
+
+
 def p_uk(lang):
     """Offre « Société au Royaume-Uni » (Ltd) : page de présentation, commande sur WhatsApp (pas encore de lien Stripe)."""
     t = LANGS[lang]
@@ -1599,7 +1621,8 @@ def p_uk(lang):
 <div class="head"><h2>{e(u["steps_t"])}</h2></div>
 <ol class="of-steps">{steps}</ol>
 </div></section>
-<section class="band white" style="padding-top:0"><div class="wrap">
+{uk_tax(lang)}
+<section class="band white"><div class="wrap">
 <div class="head"><h2>{e(u["cmp_t"])}</h2></div>
 <div class="cmp"><div class="cmp-row cmp-h"><div>{e(h[0])}</div><div>{e(h[1])}</div><div>{e(h[2])}</div></div>{rows}</div>
 <p class="note"><a href="{href(lang, "pricing")}">{e(u["cmp_link"])}</a></p>

@@ -519,3 +519,38 @@ T["uk"]["band"] = {"tag": "New", "title": "Set up a UK company too",
     "lead": "A British Ltd 100% online, to sell in Europe and the UK.",
     "points": ["London address for 12 months and official mail", "Companies House fee included", "Support in French, Darija and English"],
     "cta": "See the offer"}
+
+# UK page: "Tax, simply" section (10 Dec 2026)
+T["uk"]["tax"] = {
+    "k": "Tax, simply",
+    "t": "How much tax if you live in Morocco?",
+    "lead": "There are two steps: the company pays its tax in the UK, then you pay in Morocco on the money you take out. You never pay twice on the same money.",
+    "levels": [
+        ("1", "The company pays in the UK", "19%", "On the Ltd's profit (sales minus expenses), up to £50,000 of profit a year. Money left in the company is not taxed in Morocco."),
+        ("2a", "You take dividends", "15%", "Paid in Morocco on the dividends you receive. The UK takes nothing on these dividends."),
+        ("2b", "Or you take a salary", "0 to 37%", "A salary is a company expense: no 19% on that part. It is taxed in Morocco on the progressive scale: nothing up to MAD 40,000 a year, then by bands."),
+    ],
+    "ex_t": "Example: MAD 100,000 profit in the year",
+    "ex": [
+        ("You take it all as dividends", [("UK tax (19%)", "MAD 19,000"), ("Left in the company", "MAD 81,000"), ("Moroccan tax on dividends (15%)", "MAD 12,150"), ("What you keep", "MAD 68,850"), ("Total tax", "≈ 31%")]),
+        ("You take it all as salary", [("UK tax", "MAD 0"), ("Salary paid", "MAD 100,000"), ("Moroccan tax (scale)", "MAD 12,000"), ("What you keep", "MAD 88,000"), ("Total tax", "≈ 12%")]),
+    ],
+    "cmp_t": "Salary or dividends: which costs less?",
+    "cmp_h": ("Amount taken in the year", "As salary (tax in Morocco)", "As dividends (UK + Morocco)"),
+    "cmp": [("MAD 60,000", "≈ MAD 2,000 (3%)", "≈ MAD 18,690 (31%)"),
+            ("MAD 120,000", "≈ MAD 18,800 (16%)", "≈ MAD 37,380 (31%)"),
+            ("MAD 200,000", "≈ MAD 46,600 (23%)", "≈ MAD 62,300 (31%)"),
+            ("MAD 500,000", "≈ MAD 157,600 (32%)", "≈ MAD 155,750 (31%)")],
+    "mix_t": "Often the best approach: a mix",
+    "mix": "A salary up to about MAD 100,000 a year (lightly taxed), then dividends for the rest (31% instead of 34% or 37% on the top part of a salary). The accountant sets the right balance with you.",
+    "cards": [
+        ("Bringing money back to Morocco costs nothing extra", "The Office des Changes may require you to repatriate your income. It does not change your tax: the company still pays in the UK, and you pay in Morocco only on what you take out."),
+        ("The point to watch", "If everything is decided from Morocco, the Moroccan tax office may consider the company is managed from Morocco and claim Moroccan corporate tax (20%) instead of UK tax. A well-run company with an accountant protects you."),
+        ("Foreigner living in Morocco?", "The tax is the same: where you live counts, not your passport. Exchange-control rules are generally more flexible for foreign residents (check with your bank). Your home country may also have its own rules."),
+        ("Compared with a Moroccan SARL", "A SARL pays 20% on its profit, then 11.25% withholding on dividends in 2026: about 29% in total. So a Ltd is not about paying less tax, but about selling in Europe and using Stripe, Wise or Payoneer."),
+    ],
+    "note": "Indicative figures for someone living in Morocco, 2026 Moroccan tax scale, excluding social contributions and deductions (professional expenses, family allowances). A salary paid by a UK company may also require UK filings. Every situation is different: have yours checked by our accountant or a chartered accountant. We do not give personal tax advice.",
+}
+T["uk"]["know"][0] = "A Ltd pays UK corporation tax (19% up to £50,000 of profit), then you pay in Morocco on what you take out: see \"Tax, simply\" above."
+T["uk"]["faq"].append(("I live in Morocco: what do I pay in Morocco?", "Only on what you take out: 15% on dividends, or the Moroccan scale (0 to 37%) on a salary. Profit left in the company is taxed in the UK (19%). You must also declare this income and follow the Office des Changes rules."))
+T["uk"]["faq"].append(("If I bring the money back to Morocco, do I pay more?", "No. Repatriating money does not change the tax: the company pays in the UK and you pay in Morocco on what you receive, exactly as if you did not bring it back."))

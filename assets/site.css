@@ -721,3 +721,10 @@ input[type=file]{font:inherit;font-size:15px;padding:12px;border:1px dashed #B9B
 .uk-price b{display:block;font-size:40px;color:#E8A33D;font-family:'Space Grotesk',sans-serif}.uk-price small{color:#C9D1DC}
 .uk-compact .uk-box{padding:22px 26px}.uk-compact .uk-l h2{font-size:24px}
 @media(max-width:620px){.uk-box{padding:22px}.uk-r,.uk-r .btn{width:100%}}
+/* Page Royaume-Uni : section impôts */
+.ukt-lv{position:relative}.card .ukt-n{align-self:flex-start;width:auto;display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 8px;border-radius:999px;background:var(--navy);color:var(--gold);font-weight:700;font-size:14px;margin-bottom:10px}
+.card .ukt-big{font-family:'Space Grotesk',sans-serif;font-size:38px;font-weight:700;color:#8A6514;line-height:1.1;margin:4px 0 8px}
+.ukt-ex h3{margin-bottom:12px}.ukt-r{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15.5px}.ukt-r b{white-space:nowrap}
+.ukt-tot{border-top:2px solid var(--navy)}.ukt-tot b{color:#8A6514;font-size:18px}
+.ukt-mix{margin-top:20px;border-left:4px solid #D4A63A}
+.ukt-cards{display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:760px){.ukt-cards{grid-template-columns:1fr}}
