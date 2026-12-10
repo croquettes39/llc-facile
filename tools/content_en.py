@@ -528,12 +528,12 @@ T["uk"]["tax"] = {
     "levels": [
         ("1", "The company pays in the UK", "19%", "On the Ltd's profit (sales minus expenses), up to £50,000 of profit a year. Money left in the company is not taxed in Morocco."),
         ("2a", "You take dividends", "15%", "Paid in Morocco on the dividends you receive. The UK takes nothing on these dividends."),
-        ("2b", "Or you take a salary", "0 to 37%", "A salary is a company expense: no 19% on that part. It is taxed in Morocco on the progressive scale: nothing up to MAD 40,000 a year, then by bands."),
+        ("2b", "Or you take a salary", "0 to 37%", "A salary is a company expense: no 19% on that part. It is taxed in Morocco on the progressive scale (nothing up to MAD 40,000 a year, then by bands). Note: as a director, the UK may also tax this salary; Morocco then deducts it from its own tax."),
     ],
     "ex_t": "Example: MAD 100,000 profit in the year",
     "ex": [
         ("You take it all as dividends", [("UK tax (19%)", "MAD 19,000"), ("Left in the company", "MAD 81,000"), ("Moroccan tax on dividends (15%)", "MAD 12,150"), ("What you keep", "MAD 68,850"), ("Total tax", "≈ 31%")]),
-        ("You take it all as salary", [("UK tax", "MAD 0"), ("Salary paid", "MAD 100,000"), ("Moroccan tax (scale)", "MAD 12,000"), ("What you keep", "MAD 88,000"), ("Total tax", "≈ 12%")]),
+        ("You take it all as salary (best case)", [("UK tax (if nothing is withheld on the salary)", "MAD 0"), ("Salary paid", "MAD 100,000"), ("Moroccan tax (scale)", "MAD 12,000"), ("What you keep", "MAD 88,000"), ("Total tax", "≈ 12%")]),
     ],
     "cmp_t": "Salary or dividends: which costs less?",
     "cmp_h": ("Amount taken in the year", "As salary (tax in Morocco)", "As dividends (UK + Morocco)"),
@@ -549,7 +549,7 @@ T["uk"]["tax"] = {
         ("Foreigner living in Morocco?", "The tax is the same: where you live counts, not your passport. Exchange-control rules are generally more flexible for foreign residents (check with your bank). Your home country may also have its own rules."),
         ("Compared with a Moroccan SARL", "A SARL pays 20% on its profit, then 11.25% withholding on dividends in 2026: about 29% in total. So a Ltd is not about paying less tax, but about selling in Europe and using Stripe, Wise or Payoneer."),
     ],
-    "note": "Indicative figures for someone living in Morocco, 2026 Moroccan tax scale, excluding social contributions and deductions (professional expenses, family allowances). A salary paid by a UK company may also require UK filings. Every situation is different: have yours checked by our accountant or a chartered accountant. We do not give personal tax advice.",
+    "note": "Indicative figures for someone living in Morocco, 2026 Moroccan tax scale, excluding social contributions and deductions (professional expenses, family allowances). A director's salary paid by a UK company may also be taxed in the UK (withholding), with filings in both countries: the 12% in the example is the best case. Every situation is different: have yours checked by our accountant or a chartered accountant. We do not give personal tax advice.",
 }
 T["uk"]["know"][0] = "A Ltd pays UK corporation tax (19% up to £50,000 of profit), then you pay in Morocco on what you take out: see \"Tax, simply\" above."
 T["uk"]["faq"].append(("I live in Morocco: what do I pay in Morocco?", "Only on what you take out: 15% on dividends, or the Moroccan scale (0 to 37%) on a salary. Profit left in the company is taxed in the UK (19%). You must also declare this income and follow the Office des Changes rules."))

@@ -699,12 +699,12 @@ T["uk"]["tax"] = {
     "levels": [
         ("1", "La société paie au Royaume-Uni", "19 %", "Sur le bénéfice de la Ltd (ventes moins dépenses), jusqu'à 50 000 £ de bénéfice par an. L'argent qui reste dans la société n'est pas imposé au Maroc."),
         ("2a", "Vous vous versez des dividendes", "15 %", "Payés au Maroc sur les dividendes que vous recevez. Le Royaume-Uni ne prélève rien sur ces dividendes."),
-        ("2b", "Ou vous vous versez un salaire", "0 à 37 %", "Le salaire est une dépense de la société : pas de 19 % sur cette partie. Il est imposé au Maroc au barème : rien jusqu'à 40 000 DH par an, puis par tranches."),
+        ("2b", "Ou vous vous versez un salaire", "0 à 37 %", "Le salaire est une dépense de la société : pas de 19 % sur cette partie. Il est imposé au Maroc au barème (rien jusqu'à 40 000 DH par an, puis par tranches). Attention : comme vous êtes dirigeant, le Royaume-Uni peut aussi prélever un impôt sur ce salaire ; le Maroc le déduit alors du sien."),
     ],
     "ex_t": "Exemple : 100 000 DH de bénéfice dans l'année",
     "ex": [
         ("Vous prenez tout en dividendes", [("Impôt au Royaume-Uni (19 %)", "19 000 DH"), ("Il reste dans la société", "81 000 DH"), ("Impôt au Maroc sur les dividendes (15 %)", "12 150 DH"), ("Ce qui vous reste", "68 850 DH"), ("Total des impôts", "≈ 31 %")]),
-        ("Vous prenez tout en salaire", [("Impôt au Royaume-Uni", "0 DH"), ("Salaire versé", "100 000 DH"), ("Impôt au Maroc (barème)", "12 000 DH"), ("Ce qui vous reste", "88 000 DH"), ("Total des impôts", "≈ 12 %")]),
+        ("Vous prenez tout en salaire (meilleur cas)", [("Impôt au Royaume-Uni (si aucun prélèvement sur le salaire)", "0 DH"), ("Salaire versé", "100 000 DH"), ("Impôt au Maroc (barème)", "12 000 DH"), ("Ce qui vous reste", "88 000 DH"), ("Total des impôts", "≈ 12 %")]),
     ],
     "cmp_t": "Salaire ou dividendes : lequel coûte le moins ?",
     "cmp_h": ("Montant pris dans l'année", "En salaire (impôt au Maroc)", "En dividendes (Royaume-Uni + Maroc)"),
@@ -720,7 +720,7 @@ T["uk"]["tax"] = {
         ("Vous êtes étranger et vous vivez au Maroc ?", "Les impôts sont les mêmes : c'est votre lieu de vie qui compte, pas votre passeport. Les règles de l'Office des Changes sont en général plus souples pour les étrangers résidents (à confirmer avec votre banque). Votre pays d'origine peut aussi avoir ses propres règles."),
         ("Comparé à une SARL au Maroc", "Une SARL paie 20 % sur son bénéfice, puis 11,25 % de retenue sur les dividendes en 2026 : environ 29 % au total. La Ltd ne sert donc pas à payer moins d'impôts, mais à vendre en Europe et à utiliser Stripe, Wise ou Payoneer."),
     ],
-    "note": "Chiffres indicatifs pour une personne qui vit au Maroc, barème marocain 2026, sans les cotisations sociales ni les déductions (frais professionnels, charges de famille). Un salaire versé par une société britannique peut aussi demander des déclarations au Royaume-Uni. Chaque situation est différente : faites valider la vôtre par notre comptable ou un expert-comptable. Nous ne donnons pas de conseil fiscal personnalisé.",
+    "note": "Chiffres indicatifs pour une personne qui vit au Maroc, barème marocain 2026, sans les cotisations sociales ni les déductions (frais professionnels, charges de famille). Le salaire d'un dirigeant versé par une société britannique peut aussi être imposé au Royaume-Uni (retenue à la source), avec des déclarations dans les deux pays : le taux de 12 % de l'exemple est le meilleur cas. Chaque situation est différente : faites valider la vôtre par notre comptable ou un expert-comptable. Nous ne donnons pas de conseil fiscal personnalisé.",
 }
 T["uk"]["know"][0] = "Une Ltd paie l'impôt sur les sociétés au Royaume-Uni (19 % jusqu'à 50 000 £ de bénéfice), puis vous payez au Maroc sur ce que vous vous versez : voir « Les impôts, simplement » plus haut."
 T["uk"]["faq"].append(("Je vis au Maroc : qu'est-ce que je paie au Maroc ?", "Seulement sur ce que vous vous versez : 15 % sur les dividendes, ou le barème marocain (0 à 37 %) sur un salaire. Le bénéfice laissé dans la société est imposé au Royaume-Uni (19 %). Vous devez aussi déclarer ces revenus et respecter les règles de l'Office des Changes."))
