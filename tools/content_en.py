@@ -581,3 +581,9 @@ T["uk"]["tax_fr"] = {
     "note": "Indicative 2026 figures for a single person living in France, without reductions or the option to tax dividends on the scale. Every situation is different: have yours checked by an accountant before setting up your company. We do not give personal tax advice.",
 }
 T["uk"]["faq"].append(("I live in France: is it worth it?", "Only if your business is genuinely international and managed from the UK. Dividends are subject to the 31.4% flat tax in France, and a Ltd run from France can be taxed as a French company, with penalties. Talk to an accountant before you start."))
+
+# UK offer: 6 months of support + Ma compta (10 Dec 2026)
+T["uk"]["incl"].insert(5, ("6 months of support", "After setup, one contact person on WhatsApp for 6 months: banking and payments, first invoices, official mail, deadlines and good habits."))
+T["uk"]["band"]["points"] = ["London address for 12 months and official mail", "Companies House fee included", "6 months of support in French, Darija and English"]
+T["uk"]["all_in"] = "all-inclusive, Companies House fee and 6 months of support included"
+T["uk"]["pdf"] = ("Download the brochure", "PDF, in French")

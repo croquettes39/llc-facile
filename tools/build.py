@@ -60,6 +60,7 @@ COMPTA_PDF = "/documents/ma-compta-llc-facile.pdf"  # brochure « Ma compta » (
 ITIN = (249, 2690, 239)
 # Offre « Société au Royaume-Uni » (Ltd), 10 déc. 2026 : tout compris (frais Companies House 100 £ inclus), commande sur WhatsApp
 UK_PRICE = (349, 3790, 335)
+UK_PDF = "/documents/societe-royaume-uni-llc-facile.pdf"  # brochure (tools/brochure/royaume-uni/make_pdf.py)
 # Paiement en 2 fois (sur demande, par WhatsApp) : (1re partie à la commande, solde avant la livraison de la boutique) — décidé le 5 déc. 2026
 SPLIT = {"ultimate_launch": ((350, 3800, 335), (349, 3790, 334)), "premium": ((500, 5430, 480), (499, 5420, 479))}
 RENEW = (290, 3150, 279)
@@ -1018,7 +1019,7 @@ def p_partner_space(lang):
 <div class="ap-panel" data-panel="lien" hidden><div id="ap-lien"></div></div>
 </div>
 </div></section>'''
-    return body, '<meta name="robots" content="noindex, nofollow">\n<script src="/assets/apporteur.js?v=13" defer></script>'
+    return body, '<meta name="robots" content="noindex, nofollow">\n<script src="/assets/apporteur.js?v=14" defer></script>'
 
 
 # ---------------------------------------------------------------- page client « finaliser » (3 langues, privée)
@@ -1604,6 +1605,7 @@ def p_uk(lang):
     order = f'<a class="btn btn-gold" href="{wa_link(WA_MA, u["wa_text"])}" target="_blank" rel="noopener">{CHAT} {e(u["order"])}</a>'
     order_fr = f'<a class="btn btn-navy" href="{wa_link(WA_FR, u["wa_text"])}" target="_blank" rel="noopener">{CHAT}<span class="wa">{e(t["cta"]["wa_fr"])}<small>+33 7 80 80 31 30</small></span></a>'
     who = "".join(f'<li>{CHECK.format(c="#8A6514")}<span>{e(x)}</span></li>' for x in u["who"])
+    dl = f'<a class="btn btn-gold" href="{UK_PDF}" download>{e(u["pdf"][0])} <small>({e(u["pdf"][1])})</small></a>'
     incl = "".join(f'<article class="card"><h3>{CHECK.format(c="#8A6514")} {e(a)}</h3><p>{e(b)}</p></article>' for a, b in u["incl"])
     steps = "".join(f'<li><span>{n}</span><div><h3>{e(a)}</h3><p>{e(b)}</p></div></li>' for n, (a, b) in enumerate(u["steps"], 1))
     know = "".join(f'<li>{e(x)}</li>' for x in u["know"])
@@ -1612,9 +1614,10 @@ def p_uk(lang):
     body = f'''<section class="band dark of-hero"><div class="wrap">
 <p class="of-back"><a href="{href(lang, "pricing")}">{e(u["back"])}</a></p>
 <div class="of-top"><div class="head" style="margin:0"><span class="kicker" style="color:var(--gold)">{e(u["k"])}</span><h1>{e(u["title"])}</h1><p class="lead">{e(u["lead"])}</p>
-<div class="row" style="margin-top:12px">{order}</div></div>
+<div class="row" style="margin-top:12px">{order}{dl.replace("btn-gold", "btn-line")}</div></div>
 <div class="of-price"><div class="of-pn">{e(u["name"])}</div><div class="amount">{money(eur, mad, chf, lang)}<span class="d">{e(u["all_in"])}</span></div>{cur_toggle(lang)}</div></div>
 </div></section>
+{compta_band(lang, compact=True)}
 <section class="band white"><div class="wrap">
 <div class="head" style="margin-bottom:20px"><h2>{e(u["who_t"])}</h2></div><ul class="feat of-whol">{who}</ul>
 </div></section>
@@ -1638,7 +1641,7 @@ def p_uk(lang):
 <article class="card soft"><h2 style="font-size:24px">{e(u["know_t"])}</h2><ul>{know}</ul></article>
 <div><h2 style="font-size:24px;margin-bottom:16px">{e(u["faq_t"])}</h2>{faq_list(lang, u["faq"])}</div>
 </div>
-<div class="row" style="margin-top:28px">{order}{order_fr}</div>
+<div class="row" style="margin-top:28px">{order}{order_fr}{dl}</div>
 </div></section>'''
     ld = {"@context": "https://schema.org", "@type": "Product", "name": "LLC Facile – " + u["name"], "description": u["lead"],
           "brand": {"@type": "Brand", "name": "LLC Facile"},

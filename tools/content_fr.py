@@ -752,3 +752,9 @@ T["uk"]["tax_fr"] = {
     "note": "Chiffres indicatifs 2026 pour une personne seule qui vit en France, sans réductions ni option pour le barème sur les dividendes. Chaque situation est différente : faites valider la vôtre par un expert-comptable avant de créer votre société. Nous ne donnons pas de conseil fiscal personnalisé.",
 }
 T["uk"]["faq"].append(("Je vis en France : est-ce intéressant ?", "Seulement si votre activité est vraiment tournée vers l'international et gérée depuis le Royaume-Uni. Les dividendes sont soumis à la flat tax de 31,4 % en France, et une Ltd dirigée depuis la France peut être imposée comme une société française, avec des pénalités. Parlez-en à un expert-comptable avant de vous lancer."))
+
+# Offre UK : 6 mois d'accompagnement + Ma compta (10 déc. 2026)
+T["uk"]["incl"].insert(5, ("6 mois d'accompagnement", "Après la création, un interlocuteur sur WhatsApp pendant 6 mois : banque et encaissements, premières factures, courrier officiel, échéances et bons réflexes."))
+T["uk"]["band"]["points"] = ["Adresse à Londres 12 mois et courrier officiel", "Frais Companies House inclus", "6 mois d'accompagnement en français et en darija"]
+T["uk"]["all_in"] = "tout compris, frais Companies House inclus, 6 mois d'accompagnement"
+T["uk"]["pdf"] = ("Télécharger la brochure", "PDF, en français")
