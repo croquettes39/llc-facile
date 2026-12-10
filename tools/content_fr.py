@@ -637,3 +637,52 @@ T["shop_demo"] = {
 
 # Bouton d'accès à l'application « Ma compta » (en-tête, pied de page, bandeau)
 T["compta_app"].update({"app_title": 'Espace client : Ma compta', "already": 'Déjà client ?', "open": 'Ouvrir Ma compta'})
+
+# Offre « Société au Royaume-Uni » (Ltd) — 10 déc. 2026, demandée par Angélica (en prévisualisation)
+T["nav"]["uk"] = "Société au Royaume-Uni"
+T["seo"]["uk"] = ("Créer une société au Royaume-Uni (Ltd) 100 % en ligne – LLC Facile",
+                  "Votre société britannique (Ltd) créée en ligne, frais Companies House inclus : adresse à Londres 12 mois, courrier, documents officiels et suivi en français et en darija.")
+T["uk"] = {
+    "k": "Nouvelle offre · Royaume-Uni",
+    "title": "Votre société au Royaume-Uni, 100 % en ligne",
+    "lead": "Une Ltd britannique créée sans vous déplacer, avec une adresse à Londres et un suivi en français et en darija. Les frais officiels de Companies House sont déjà compris dans le prix.",
+    "name": "Société UK (Ltd)",
+    "all_in": "tout compris, frais Companies House inclus",
+    "order": "Commander sur WhatsApp",
+    "wa_text": "Bonjour, je suis intéressé(e) par l'offre Société au Royaume-Uni (Ltd) de LLC Facile.",
+    "who_t": "Pour qui ?",
+    "who": ["Vous vendez en ligne en Europe ou au Royaume-Uni et voulez une société européenne reconnue",
+            "Vous voulez utiliser Stripe, Wise ou Payoneer avec une société britannique",
+            "Vous préférez une société au Royaume-Uni plutôt qu'aux États-Unis",
+            "Vous voulez tout faire à distance, sans aller à Londres"],
+    "incl_t": "Ce qui est inclus",
+    "incl": [("Création de la Ltd", "Dépôt auprès de Companies House, frais officiels de 100 £ compris. Certificat d'immatriculation, statuts et registre des associés."),
+             ("Vérification d'identité", "La vérification d'identité obligatoire du dirigeant auprès de Companies House, faite à distance."),
+             ("Adresse à Londres 12 mois", "Adresse officielle de la société et adresse du dirigeant à Londres : votre adresse personnelle n'apparaît pas sur le registre public."),
+             ("Courrier officiel", "Les lettres officielles (Companies House, impôts britanniques) sont scannées et envoyées par e-mail."),
+             ("Banque et encaissements", "Accompagnement pour ouvrir un compte pro (Wise, Payoneer, Airwallex) et brancher Stripe ou PayPal, sous réserve d'acceptation."),
+             ("Suivi sur WhatsApp", "Un interlocuteur en français et en darija du début à la fin, avec le suivi de votre dossier en ligne.")],
+    "steps_t": "Comment ça se passe",
+    "steps": [("Vous nous écrivez sur WhatsApp", "On vérifie avec vous le nom de la société et l'activité, puis on vous envoie le lien de paiement."),
+              ("Vous envoyez vos documents", "Passeport ou carte d'identité et justificatif de domicile, par WhatsApp ou par e-mail."),
+              ("Nous créons la société", "Dépôt à Companies House et vérification d'identité : en général quelques jours ouvrés."),
+              ("Vous recevez tout", "Certificat, statuts, adresse à Londres active, puis accompagnement pour la banque et les encaissements.")],
+    "know_t": "Bon à savoir",
+    "know": ["Une Ltd paie l'impôt sur les sociétés au Royaume-Uni : 19 % jusqu'à 50 000 £ de bénéfice. Ce n'est pas une société sans impôt.",
+             "Chaque année, il faut déposer les comptes, une déclaration fiscale et une déclaration annuelle à Companies House (50 £). Le tarif de la maintenance annuelle vous est donné avant la fin de la 1re année.",
+             "Si vous vivez au Maroc, les règles de l'Office des Changes et du fisc marocain s'appliquent : faites valider votre situation par un expert-comptable.",
+             "L'ouverture d'un compte bancaire ou d'un compte Stripe dépend de chaque établissement : elle ne peut pas être garantie."],
+    "cmp_t": "LLC américaine ou Ltd britannique ?",
+    "cmp_h": ("", "LLC (États-Unis)", "Ltd (Royaume-Uni)"),
+    "cmp": [("Impôt de la société", "Pas d'impôt d'État sur les sociétés au Wyoming ; impôts selon votre pays de résidence", "19 % à 25 % au Royaume-Uni"),
+            ("Nom du dirigeant", "Absent du registre public (LLC anonyme)", "Public sur le registre de Companies House"),
+            ("Idéale pour", "Vendre aux États-Unis et dans le monde, Amazon US, Shopify", "Vendre en Europe et au Royaume-Uni"),
+            ("Obligations annuelles", "Rapport annuel + déclarations IRS", "Comptes annuels + déclaration fiscale UK")],
+    "cmp_link": "Voir nos formules LLC",
+    "faq_t": "Questions fréquentes",
+    "faq": [("Dois-je aller au Royaume-Uni ?", "Non. Tout se fait à distance : documents, vérification d'identité et signature."),
+            ("Le prix comprend-il les frais officiels ?", "Oui. Les 100 £ de Companies House sont compris dans le prix affiché, il n'y a pas de frais cachés à la création."),
+            ("Combien de temps faut-il ?", "En général quelques jours ouvrés après réception de vos documents complets, selon les délais de Companies House."),
+            ("Est-ce que je paierai moins d'impôts ?", "Pas forcément. La Ltd paie l'impôt britannique sur ses bénéfices, et votre pays de résidence a ses propres règles. Son intérêt, ce sont l'accès aux outils de paiement et l'image auprès des clients européens.")],
+    "back": "Toutes nos formules",
+}

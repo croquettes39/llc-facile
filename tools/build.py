@@ -19,9 +19,9 @@ LANGS = {"fr": FR, "ar": AR, "en": EN}
 PREFIX = {"fr": "", "ar": "/ar", "en": "/en"}
 # clé de page -> chemin (sans préfixe de langue)
 SLUGS = {
-    "fr": {"home": "/", "c_fr": "/creer-llc-depuis-la-france", "c_tn": "/creer-llc-depuis-la-tunisie", "notfound": "/404", "c_be": "/creer-llc-depuis-la-belgique", "c_ch": "/creer-llc-depuis-la-suisse", "c_ma": "/creer-llc-depuis-le-maroc", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "partners": "/apporteurs", "partner_space": "/espace-apporteur", "finalize": "/finaliser", "services": "/paiements", "apply": "/devenir-apporteur", "paid": "/paiement-confirme", "track": "/suivi", "of_ultimate": "/offre-ultimate", "of_ultimate_launch": "/offre-ultimate-launch", "of_premium": "/offre-premium"},
-    "ar": {"home": "/", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "finalize": "/finaliser", "services": "/paiements", "paid": "/paiement-confirme", "track": "/suivi", "of_ultimate": "/offre-ultimate", "of_ultimate_launch": "/offre-ultimate-launch", "of_premium": "/offre-premium"},
-    "en": {"home": "/", "benefits": "/benefits", "how": "/how-it-works", "pricing": "/pricing", "faq": "/faq", "order": "/order", "contact": "/contact", "finalize": "/finalize", "services": "/payments", "paid": "/payment-confirmed", "track": "/tracking", "of_ultimate": "/offer-ultimate", "of_ultimate_launch": "/offer-ultimate-launch", "of_premium": "/offer-premium"},
+    "fr": {"home": "/", "c_fr": "/creer-llc-depuis-la-france", "c_tn": "/creer-llc-depuis-la-tunisie", "notfound": "/404", "c_be": "/creer-llc-depuis-la-belgique", "c_ch": "/creer-llc-depuis-la-suisse", "c_ma": "/creer-llc-depuis-le-maroc", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "partners": "/apporteurs", "partner_space": "/espace-apporteur", "finalize": "/finaliser", "services": "/paiements", "apply": "/devenir-apporteur", "paid": "/paiement-confirme", "track": "/suivi", "of_ultimate": "/offre-ultimate", "of_ultimate_launch": "/offre-ultimate-launch", "of_premium": "/offre-premium", "uk": "/societe-royaume-uni"},
+    "ar": {"home": "/", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "finalize": "/finaliser", "services": "/paiements", "paid": "/paiement-confirme", "track": "/suivi", "of_ultimate": "/offre-ultimate", "of_ultimate_launch": "/offre-ultimate-launch", "of_premium": "/offre-premium", "uk": "/societe-royaume-uni"},
+    "en": {"home": "/", "benefits": "/benefits", "how": "/how-it-works", "pricing": "/pricing", "faq": "/faq", "order": "/order", "contact": "/contact", "finalize": "/finalize", "services": "/payments", "paid": "/payment-confirmed", "track": "/tracking", "of_ultimate": "/offer-ultimate", "of_ultimate_launch": "/offer-ultimate-launch", "of_premium": "/offer-premium", "uk": "/uk-company"},
 }
 NAV = ["benefits", "how", "pricing", "faq", "contact"]
 # Pages « détail de l'offre » (8 déc. 2026) : une par formule, avec sa présentation PDF (sources : tools/brochure/offres/)
@@ -58,6 +58,8 @@ PROMO_UNTIL = "2026-12-31"
 COMPTA_UNTIL = "2027-03-09"
 COMPTA_PDF = "/documents/ma-compta-llc-facile.pdf"  # brochure « Ma compta » (tools/brochure/ma-compta/)  # application « Ma compta » offerte 1 an pour les souscriptions jusqu'à cette date incluse
 ITIN = (249, 2690, 239)
+# Offre « Société au Royaume-Uni » (Ltd), 10 déc. 2026 : tout compris (frais Companies House 100 £ inclus), commande sur WhatsApp
+UK_PRICE = (349, 3790, 335)
 # Paiement en 2 fois (sur demande, par WhatsApp) : (1re partie à la commande, solde avant la livraison de la boutique) — décidé le 5 déc. 2026
 SPLIT = {"ultimate_launch": ((350, 3800, 335), (349, 3790, 334)), "premium": ((500, 5430, 480), (499, 5420, 479))}
 RENEW = (290, 3150, 279)
@@ -244,9 +246,9 @@ def menu_html(lang, key):
         return (f'<div class="dd"><button type="button" class="dd-b{on}" aria-expanded="false" aria-controls="dd-{gid}">{e(label)} {CHEVRON}</button>'
                 f'<div class="dd-p" id="dd-{gid}">{inner}</div></div>')
 
-    offers = link("pricing", t["nav"]["plans"]) + "".join(f'<a class="dd-sub" href="{href(lang, ok)}"{cur(ok)}>{e(t["pricing"]["plans"][pk]["name"])}</a>' for ok, pk in OFFERS.items()) + f'<span class="dd-h">{e(t["nav"]["countries"])}</span>' + "".join(link(k, country_name(lang, k)) for k in COUNTRIES)
+    offers = link("pricing", t["nav"]["plans"]) + "".join(f'<a class="dd-sub" href="{href(lang, ok)}"{cur(ok)}>{e(t["pricing"]["plans"][pk]["name"])}</a>' for ok, pk in OFFERS.items()) + f'<a class="dd-sub" href="{href(lang, "uk")}"{cur("uk")}>{e(t["nav"]["uk"])}</a>' + f'<span class="dd-h">{e(t["nav"]["countries"])}</span>' + "".join(link(k, country_name(lang, k)) for k in COUNTRIES)
     info = "".join(link(k) for k in MENU_INFO)
-    return (link("benefits") + group("offres", t["nav"]["offers"], ["pricing"] + COUNTRIES + list(OFFERS), offers)
+    return (link("benefits") + group("offres", t["nav"]["offers"], ["pricing", "uk"] + COUNTRIES + list(OFFERS), offers)
             + group("infos", t["nav"]["info"], MENU_INFO, info) + (link("partners") if lang == "fr" else ""))
 
 
@@ -255,7 +257,7 @@ def breadcrumb_ld(lang, key, title):
         return ""
     t = LANGS[lang]
     items = [{"@type": "ListItem", "position": 1, "name": t["crumb_home"], "item": SITE + href(lang, "home")}]
-    if key in COUNTRIES or key in OFFERS:
+    if key in COUNTRIES or key in OFFERS or key == "uk":
         items.append({"@type": "ListItem", "position": 2, "name": t["nav"]["plans"], "item": SITE + href(lang, "pricing")})
     items.append({"@type": "ListItem", "position": len(items) + 1, "name": title.split(" – ")[0], "item": SITE + href(lang, key)})
     return f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}, ensure_ascii=False)}</script>\n'
@@ -1554,6 +1556,56 @@ def make_offer(pk):
     return p_offer
 
 
+def p_uk(lang):
+    """Offre « Société au Royaume-Uni » (Ltd) : page de présentation, commande sur WhatsApp (pas encore de lien Stripe)."""
+    t = LANGS[lang]
+    u = t["uk"]
+    eur, mad, chf = UK_PRICE
+    order = f'<a class="btn btn-gold" href="{wa_link(WA_MA, u["wa_text"])}" target="_blank" rel="noopener">{CHAT} {e(u["order"])}</a>'
+    order_fr = f'<a class="btn btn-navy" href="{wa_link(WA_FR, u["wa_text"])}" target="_blank" rel="noopener">{CHAT}<span class="wa">{e(t["cta"]["wa_fr"])}<small>+33 7 80 80 31 30</small></span></a>'
+    who = "".join(f'<li>{CHECK.format(c="#8A6514")}<span>{e(x)}</span></li>' for x in u["who"])
+    incl = "".join(f'<article class="card"><h3>{CHECK.format(c="#8A6514")} {e(a)}</h3><p>{e(b)}</p></article>' for a, b in u["incl"])
+    steps = "".join(f'<li><span>{n}</span><div><h3>{e(a)}</h3><p>{e(b)}</p></div></li>' for n, (a, b) in enumerate(u["steps"], 1))
+    know = "".join(f'<li>{e(x)}</li>' for x in u["know"])
+    h = u["cmp_h"]
+    rows = "".join(f'<div class="cmp-row"><div class="cmp-s">{e(s)}</div><div class="cmp-ma"><span class="cmp-l">{e(h[1])}</span><b style="color:#0E1B2C;font-weight:600">{e(a)}</b></div><div class="cmp-us"><span class="cmp-l">{e(h[2])}</span><b style="color:#0E1B2C;font-weight:600">{e(b)}</b></div></div>' for s, a, b in u["cmp"])
+    body = f'''<section class="band dark of-hero"><div class="wrap">
+<p class="of-back"><a href="{href(lang, "pricing")}">{e(u["back"])}</a></p>
+<div class="of-top"><div class="head" style="margin:0"><span class="kicker" style="color:var(--gold)">{e(u["k"])}</span><h1>{e(u["title"])}</h1><p class="lead">{e(u["lead"])}</p>
+<div class="row" style="margin-top:12px">{order}</div></div>
+<div class="of-price"><div class="of-pn">{e(u["name"])}</div><div class="amount">{money(eur, mad, chf, lang)}<span class="d">{e(u["all_in"])}</span></div>{cur_toggle(lang)}</div></div>
+</div></section>
+<section class="band white"><div class="wrap">
+<div class="head" style="margin-bottom:20px"><h2>{e(u["who_t"])}</h2></div><ul class="feat of-whol">{who}</ul>
+</div></section>
+<section class="band of-b"><div class="wrap">
+<div class="head"><span class="kicker">{e(u["name"])}</span><h2>{e(u["incl_t"])}</h2></div>
+<div class="grid">{incl}</div>
+</div></section>
+<section class="band white"><div class="wrap">
+<div class="head"><h2>{e(u["steps_t"])}</h2></div>
+<ol class="of-steps">{steps}</ol>
+</div></section>
+<section class="band white" style="padding-top:0"><div class="wrap">
+<div class="head"><h2>{e(u["cmp_t"])}</h2></div>
+<div class="cmp"><div class="cmp-row cmp-h"><div>{e(h[0])}</div><div>{e(h[1])}</div><div>{e(h[2])}</div></div>{rows}</div>
+<p class="note"><a href="{href(lang, "pricing")}">{e(u["cmp_link"])}</a></p>
+</div></section>
+<section class="band of-b"><div class="wrap">
+<div class="grid grid-2" style="align-items:start">
+<article class="card soft"><h2 style="font-size:24px">{e(u["know_t"])}</h2><ul>{know}</ul></article>
+<div><h2 style="font-size:24px;margin-bottom:16px">{e(u["faq_t"])}</h2>{faq_list(lang, u["faq"])}</div>
+</div>
+<div class="row" style="margin-top:28px">{order}{order_fr}</div>
+</div></section>'''
+    ld = {"@context": "https://schema.org", "@type": "Product", "name": "LLC Facile – " + u["name"], "description": u["lead"],
+          "brand": {"@type": "Brand", "name": "LLC Facile"},
+          "offers": {"@type": "Offer", "price": eur, "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": SITE + href(lang, "uk")}}
+    faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in u["faq"]]}
+    return body, "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in (ld, faq))
+
+
 def llms_txt():
     """Fichier /llms.txt : résumé du site pour les assistants IA (ChatGPT, Claude, Perplexity…)."""
     t = LANGS["fr"]
@@ -1592,6 +1644,7 @@ def p_notfound(lang):
 PAGES = {"notfound": p_notfound, "home": p_home, "benefits": p_benefits, "how": p_how, "pricing": p_pricing, "faq": p_faq, "order": p_order, "contact": p_contact, "partners": p_partners, "partner_space": p_partner_space, "finalize": p_finalize, "services": p_services, "apply": p_apply, "paid": p_paid, "track": p_track}
 PAGES.update({k: make_country(k) for k in COUNTRIES})
 PAGES.update({k: make_offer(v) for k, v in OFFERS.items()})
+PAGES["uk"] = p_uk
 
 
 def out_path(lang, key):

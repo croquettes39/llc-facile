@@ -466,3 +466,52 @@ T["shop_demo"] = {
 
 # Bouton d'accès à l'application « Ma compta » (en-tête, pied de page, bandeau)
 T["compta_app"].update({"app_title": 'Client area: Ma compta', "already": 'Already a client?', "open": 'Open Ma compta'})
+
+# "UK company" offer (Ltd) — 10 Dec 2026
+T["nav"]["uk"] = "UK company"
+T["seo"]["uk"] = ("Set up a UK company (Ltd) 100% online – LLC Facile",
+                  "Your UK limited company set up online, Companies House fee included: London address for 12 months, mail, official documents and support in French, Darija and English.")
+T["uk"] = {
+    "k": "New offer · United Kingdom",
+    "title": "Your UK company, 100% online",
+    "lead": "A British Ltd set up without travelling, with a London address and support in French, Darija and English. The official Companies House fee is already included in the price.",
+    "name": "UK company (Ltd)",
+    "all_in": "all-inclusive, Companies House fee included",
+    "order": "Order on WhatsApp",
+    "wa_text": "Hello, I'm interested in LLC Facile's UK company (Ltd) offer.",
+    "who_t": "Who is it for?",
+    "who": ["You sell online in Europe or the UK and want a recognised European company",
+            "You want to use Stripe, Wise or Payoneer with a UK company",
+            "You prefer a UK company to a US one",
+            "You want to do everything remotely, without going to London"],
+    "incl_t": "What's included",
+    "incl": [("Ltd incorporation", "Filing with Companies House, £100 official fee included. Certificate of incorporation, articles and register of members."),
+             ("Identity verification", "The director's mandatory Companies House identity verification, done remotely."),
+             ("London address for 12 months", "Registered office and director's service address in London: your home address stays off the public register."),
+             ("Official mail", "Official letters (Companies House, HMRC) are scanned and emailed to you."),
+             ("Banking and payments", "Help opening a business account (Wise, Payoneer, Airwallex) and connecting Stripe or PayPal, subject to approval."),
+             ("WhatsApp support", "One contact person in French, Darija or English from start to finish, with online file tracking.")],
+    "steps_t": "How it works",
+    "steps": [("Message us on WhatsApp", "We check the company name and activity with you, then send you the payment link."),
+              ("Send your documents", "Passport or ID card and proof of address, by WhatsApp or email."),
+              ("We set up the company", "Companies House filing and identity verification: usually a few working days."),
+              ("You receive everything", "Certificate, articles, active London address, then help with banking and payments.")],
+    "know_t": "Good to know",
+    "know": ["A Ltd pays UK corporation tax: 19% on profits up to £50,000. It is not a tax-free company.",
+             "Every year you must file accounts, a tax return and a confirmation statement at Companies House (£50). The annual maintenance price is given to you before the end of the first year.",
+             "If you live in Morocco, foreign exchange (Office des Changes) and Moroccan tax rules apply: have your situation checked by an accountant.",
+             "Opening a bank or Stripe account depends on each provider and cannot be guaranteed."],
+    "cmp_t": "US LLC or UK Ltd?",
+    "cmp_h": ("", "LLC (United States)", "Ltd (United Kingdom)"),
+    "cmp": [("Company tax", "No Wyoming state corporate tax; taxes depend on your country of residence", "19% to 25% in the UK"),
+            ("Owner's name", "Not on the public register (anonymous LLC)", "Public on the Companies House register"),
+            ("Best for", "Selling in the US and worldwide, Amazon US, Shopify", "Selling in Europe and the UK"),
+            ("Yearly obligations", "Annual report + IRS filings", "Annual accounts + UK tax return")],
+    "cmp_link": "See our LLC plans",
+    "faq_t": "Frequently asked questions",
+    "faq": [("Do I need to go to the UK?", "No. Everything is done remotely: documents, identity verification and signature."),
+            ("Does the price include the official fees?", "Yes. The £100 Companies House fee is included in the price shown; there are no hidden setup fees."),
+            ("How long does it take?", "Usually a few working days after we receive your complete documents, depending on Companies House."),
+            ("Will I pay less tax?", "Not necessarily. A Ltd pays UK tax on its profits and your country of residence has its own rules. Its value is access to payment tools and credibility with European customers.")],
+    "back": "All our plans",
+}
