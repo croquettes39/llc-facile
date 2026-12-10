@@ -114,6 +114,7 @@ Déployé par Vercel à chaque push sur `main`. Pour toute modification, suivre 
 ## Prospection (listes de contacts pour les apporteurs : France, Maroc, Tunisie)
 - Registre des contacts déjà donnés : table `llcfacile.prospects` (`telephone_norm` et `place_id` uniques, `lot`, `categorie`, `email`, `statut`). **Toujours l'interroger avant de fournir une nouvelle liste** et y insérer chaque lot livré, pour ne jamais redonner les mêmes contacts.
 - `tools/prospection/trouver_emails.mjs` : retrouve site officiel + e-mail (à lancer dans un sandbox Vercel, Supabase et le web étant injoignables depuis le terminal).
+- Lot `2026-12-10 Agadir visites #1` (55 adresses Agadir + Inezgane, pour des visites sur place de Mehdi ; classées par quartier, colonne « Itinéraire » = lien Google Maps ; Technopark Souss Massa = 10 agences dans le même bâtiment).
 - `tools/prospection/excel.py lot.json sortie.xlsx "Ville"` : fichier Excel au format standard (téléphone, type de numéro, lien WhatsApp, e-mail, suivi d'appel, résumé, mode d'emploi).
 
 ## Visibilité Google et assistants IA (ajouté le 5 déc. 2026)
