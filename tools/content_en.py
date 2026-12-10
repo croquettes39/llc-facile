@@ -554,3 +554,30 @@ T["uk"]["tax"] = {
 T["uk"]["know"][0] = "A Ltd pays UK corporation tax (19% up to £50,000 of profit), then you pay in Morocco on what you take out: see \"Tax, simply\" above."
 T["uk"]["faq"].append(("I live in Morocco: what do I pay in Morocco?", "Only on what you take out: 15% on dividends, or the Moroccan scale (0 to 37%) on a salary. Profit left in the company is taxed in the UK (19%). You must also declare this income and follow the Office des Changes rules."))
 T["uk"]["faq"].append(("If I bring the money back to Morocco, do I pay more?", "No. Repatriating money does not change the tax: the company pays in the UK and you pay in Morocco on what you receive, exactly as if you did not bring it back."))
+
+# UK page: tax for people living in France (10 Dec 2026)
+T["uk"]["tax_nav"] = ("You live in Morocco", "You live in France")
+T["uk"]["tax_fr"] = {
+    "k": "Tax, simply · France",
+    "t": "How much tax if you live in France?",
+    "lead": "Same two-step principle: the company pays in the UK, then you pay in France on what you take out. But in France the most important rule is elsewhere: the company must really be managed from the UK.",
+    "levels": [
+        ("1", "The company pays in the UK", "19%", "On the Ltd's profit, up to £50,000 a year. This only holds if the company is not considered managed from France (see below)."),
+        ("2a", "You take dividends", "31.4%", "France's 2026 \"flat tax\": 12.8% income tax + 18.6% social charges. The UK takes nothing on these dividends."),
+        ("2b", "Or you take a salary", "0 to 45%", "French income tax on the progressive scale, plus French social contributions. As a director, the UK may also tax this salary; France takes it into account so you do not pay twice."),
+    ],
+    "ex_t": "Example: €50,000 profit, all taken as dividends",
+    "ex": [
+        ("With a UK Ltd", [("UK tax (19%)", "€9,500"), ("Left in the company", "€40,500"), ("French flat tax (31.4%)", "€12,717"), ("What you keep", "€27,783"), ("Total tax", "≈ 44%")]),
+        ("With a French SAS", [("Corporate tax (15% then 25%)", "€8,250"), ("Left in the company", "€41,750"), ("Flat tax (31.4%)", "€13,110"), ("What you keep", "€28,640"), ("Total tax", "≈ 43%")]),
+    ],
+    "ex_note": "For someone living in France, a Ltd does not mean paying less tax. Its value: a company that is easy to set up and run online, recognised internationally, to sell in Europe and the UK with Stripe, Wise or Payoneer.",
+    "cards": [
+        ("Rule no. 1: where decisions are made", "If you run the Ltd from your home in France, with customers in France, the French tax office may treat it as French. It then claims French corporate tax, VAT and penalties of up to 80% for undeclared activity. Courts have already done this for UK companies."),
+        ("Who it suits", "A business genuinely focused on the UK or abroad (foreign customers, online sales outside France), with management and decisions in the UK. For a mainly French business, a company in France is often simpler and safer."),
+        ("Declare your foreign accounts", "Every account opened outside France (Wise, Payoneer, Revolut, a UK bank…) must be declared each year with your tax return (form 3916). Forgetting costs €1,500 per account."),
+        ("Salary", "A salary from the Ltd is taxed in France on the scale (0 to 45%) and triggers social contributions. The UK may also tax it. Rarely the simplest option: check with an accountant."),
+    ],
+    "note": "Indicative 2026 figures for a single person living in France, without reductions or the option to tax dividends on the scale. Every situation is different: have yours checked by an accountant before setting up your company. We do not give personal tax advice.",
+}
+T["uk"]["faq"].append(("I live in France: is it worth it?", "Only if your business is genuinely international and managed from the UK. Dividends are subject to the 31.4% flat tax in France, and a Ltd run from France can be taxed as a French company, with penalties. Talk to an accountant before you start."))

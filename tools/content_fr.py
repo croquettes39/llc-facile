@@ -725,3 +725,30 @@ T["uk"]["tax"] = {
 T["uk"]["know"][0] = "Une Ltd paie l'impôt sur les sociétés au Royaume-Uni (19 % jusqu'à 50 000 £ de bénéfice), puis vous payez au Maroc sur ce que vous vous versez : voir « Les impôts, simplement » plus haut."
 T["uk"]["faq"].append(("Je vis au Maroc : qu'est-ce que je paie au Maroc ?", "Seulement sur ce que vous vous versez : 15 % sur les dividendes, ou le barème marocain (0 à 37 %) sur un salaire. Le bénéfice laissé dans la société est imposé au Royaume-Uni (19 %). Vous devez aussi déclarer ces revenus et respecter les règles de l'Office des Changes."))
 T["uk"]["faq"].append(("Si je ramène l'argent au Maroc, je paie plus ?", "Non. Rapatrier l'argent ne change pas les impôts : la société paie au Royaume-Uni, vous payez au Maroc sur ce que vous recevez, comme si vous ne le rameniez pas."))
+
+# Page Royaume-Uni : impôts pour les personnes qui vivent en France (10 déc. 2026, demandé par Angélica pour les représentants France)
+T["uk"]["tax_nav"] = ("Vous vivez au Maroc", "Vous vivez en France")
+T["uk"]["tax_fr"] = {
+    "k": "Les impôts, simplement · France",
+    "t": "Combien d'impôts si vous vivez en France ?",
+    "lead": "Même principe en deux étapes : la société paie au Royaume-Uni, puis vous payez en France sur ce que vous vous versez. Mais en France, la règle la plus importante est ailleurs : la société doit vraiment être gérée depuis le Royaume-Uni.",
+    "levels": [
+        ("1", "La société paie au Royaume-Uni", "19 %", "Sur le bénéfice de la Ltd, jusqu'à 50 000 £ par an. C'est valable seulement si la société n'est pas considérée comme dirigée depuis la France (voir plus bas)."),
+        ("2a", "Vous vous versez des dividendes", "31,4 %", "La « flat tax » française en 2026 : 12,8 % d'impôt sur le revenu + 18,6 % de prélèvements sociaux. Le Royaume-Uni ne prélève rien sur ces dividendes."),
+        ("2b", "Ou vous vous versez un salaire", "0 à 45 %", "Impôt sur le revenu au barème français, plus des cotisations sociales en France. Comme vous êtes dirigeant, le Royaume-Uni peut aussi prélever un impôt sur ce salaire ; la France en tient compte pour éviter de payer deux fois."),
+    ],
+    "ex_t": "Exemple : 50 000 € de bénéfice, tout pris en dividendes",
+    "ex": [
+        ("Avec une Ltd au Royaume-Uni", [("Impôt au Royaume-Uni (19 %)", "9 500 €"), ("Il reste dans la société", "40 500 €"), ("Flat tax en France (31,4 %)", "12 717 €"), ("Ce qui vous reste", "27 783 €"), ("Total des impôts", "≈ 44 %")]),
+        ("Avec une SAS en France", [("Impôt sur les sociétés (15 % puis 25 %)", "8 250 €"), ("Il reste dans la société", "41 750 €"), ("Flat tax (31,4 %)", "13 110 €"), ("Ce qui vous reste", "28 640 €"), ("Total des impôts", "≈ 43 %")]),
+    ],
+    "ex_note": "Pour une personne qui vit en France, la Ltd ne fait donc pas payer moins d'impôts. Son intérêt : une société simple à créer et à gérer en ligne, reconnue à l'international, pour vendre en Europe et au Royaume-Uni avec Stripe, Wise ou Payoneer.",
+    "cards": [
+        ("La règle n° 1 : où sont prises les décisions", "Si vous dirigez la Ltd depuis chez vous en France, avec vos clients en France, le fisc français peut considérer qu'elle est en réalité française. Il réclame alors l'impôt sur les sociétés français, la TVA, et des pénalités pouvant aller jusqu'à 80 % pour activité cachée. Des tribunaux l'ont déjà fait pour des sociétés britanniques."),
+        ("Pour qui c'est adapté", "Une activité réellement tournée vers le Royaume-Uni ou l'international (clients étrangers, vente en ligne hors de France), avec une gestion et des décisions prises au Royaume-Uni. Pour une activité surtout française, une société en France est souvent plus simple et plus sûre."),
+        ("Déclarer vos comptes à l'étranger", "Chaque compte ouvert hors de France (Wise, Payoneer, Revolut, banque britannique…) doit être déclaré chaque année avec votre déclaration de revenus (formulaire 3916). Un oubli coûte 1 500 € par compte."),
+        ("Le salaire", "Un salaire versé par la Ltd est imposé en France au barème (0 à 45 %) et entraîne des cotisations sociales. Le Royaume-Uni peut aussi le taxer. C'est rarement la solution la plus simple : à voir avec un expert-comptable."),
+    ],
+    "note": "Chiffres indicatifs 2026 pour une personne seule qui vit en France, sans réductions ni option pour le barème sur les dividendes. Chaque situation est différente : faites valider la vôtre par un expert-comptable avant de créer votre société. Nous ne donnons pas de conseil fiscal personnalisé.",
+}
+T["uk"]["faq"].append(("Je vis en France : est-ce intéressant ?", "Seulement si votre activité est vraiment tournée vers l'international et gérée depuis le Royaume-Uni. Les dividendes sont soumis à la flat tax de 31,4 % en France, et une Ltd dirigée depuis la France peut être imposée comme une société française, avec des pénalités. Parlez-en à un expert-comptable avant de vous lancer."))
