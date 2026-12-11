@@ -35,8 +35,8 @@ SOC = {
 ESPACE = "llcfacile.com/espace-apporteur"
 BAREME_DEFAUT = {"ultimate": 1700, "ultimate_launch": 2600, "premium": 3800, "ultimate_nm": 1350, "itin": 0}
 NOMS = {"basic": "Basic", "ultimate": "Ultimate", "ultimate_launch": "Ultimate Launch", "premium": "Premium", "ultimate_nm": "Ultimate Nouveau-Mexique", "itin": "Option ITIN"}
-# Offre spéciale fin d'année (7 déc. 2026) : Ultimate au Nouveau-Mexique 299 € (≈ 3 290 DH, prix exceptionnel depuis le 9 déc. 2026), commission 1 350 DH, jusqu'au 31/12/2026.
-PROMO_NM = (299, 3290)
+# Offre spéciale fin d'année (7 déc. 2026) : Ultimate au Nouveau-Mexique 399 € (≈ 4 310 DH, remis à 399 € le 11 déc. 2026), commission 1 350 DH, jusqu'au 31/12/2026.
+PROMO_NM = (399, 4310)
 PROMO_FIN = dt.date(2026, 12, 31)
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
@@ -741,7 +741,7 @@ def europe_html():
 
 
 def offres_html(maroc=True):
-    """Script d'appel « Offres du moment » (9 déc. 2026, demandé par Angélica) : Nouveau-Mexique 299 € jusqu'au 31/12/2026
+    """Script d'appel « Offres du moment » (9 déc. 2026, demandé par Angélica) : Nouveau-Mexique 399 € jusqu'au 31/12/2026
     + application « Ma compta » offerte 1 an jusqu'au 9 mars 2027 (COMPTA_UNTIL de tools/build.py). Maroc (dirhams, phrases en darija) ou France / Europe (euros)."""
     P = PRICES
     px = (lambda k: f"{dh(P[k][1])} (environ {P[k][0]} €)") if maroc else (lambda k: f"{P[k][0]} €")
@@ -755,13 +755,13 @@ def offres_html(maroc=True):
               if maroc else "En France, on entend souvent : « je vends surtout à l'international », « je veux une structure simple pour mon activité en ligne », « Stripe et PayPal me compliquent la vie ». Écoutez, puis présentez la LLC comme un outil pour vendre en ligne et à l'international, jamais comme un moyen d'éviter l'impôt.")
     darija = ""
     if maroc:
-        darija = """<div class="say" dir="rtl" style="text-align:right"><b>بالدارجة :</b> « دابا عندنا جوج عروض مزيانين : حتى لـ 31 دجنبر، LLC فنيو مكسيكو بـ 3 290 درهم عوض 5 390، وكلشي داخل. وزيد على هادشي، أي واحد تسجل قبل 9 مارس كياخد فابور لمدة عام التطبيق ديالنا « Ma compta » باش يتبع المبيعات والمصاريف والفواتير، والمحاسب ديالو كياخد الملف كامل بكليك وحدة. »</div>"""
+        darija = """<div class="say" dir="rtl" style="text-align:right"><b>بالدارجة :</b> « دابا عندنا جوج عروض مزيانين : حتى لـ 31 دجنبر، LLC فنيو مكسيكو بـ 4 310 درهم عوض 5 390، وكلشي داخل. وزيد على هادشي، أي واحد تسجل قبل 9 مارس كياخد فابور لمدة عام التطبيق ديالنا « Ma compta » باش يتبع المبيعات والمصاريف والفواتير، والمحاسب ديالو كياخد الملف كامل بكليك وحدة. »</div>"""
     wa = ("Bonjour [prénom], c'est [votre prénom] de LLC Facile, merci pour notre échange 🙏<br>Comme promis :<br>🔥 Jusqu'au 31 décembre : votre LLC au Nouveau-Mexique à " + nm + " au lieu de " + nm_old
           + ", tout compris (numéro américain, EIN, comptes bancaires US, Stripe, PayPal, 6 mois de suivi).<br>🎁 Jusqu'au 9 mars 2027 : l'application « Ma compta » offerte pendant 1 an avec toutes les formules.<br>"
           + "La brochure : llcfacile.com/documents/ma-compta-llc-facile.pdf<br>Pour commander : llcfacile.com/commander?code=VOTRECODE<br>Je reste disponible pour toute question.")
     wa_ar = ""
     if maroc:
-        wa_ar = """<div class="say" dir="rtl" style="text-align:right">السلام [الاسم]، معاك [سميتك] من LLC Facile، شكرا على المكالمة 🙏<br>بحال ما قلت ليك :<br>🔥 حتى لـ 31 دجنبر : LLC ديالك فنيو مكسيكو بـ 3 290 درهم عوض 5 390، كلشي داخل.<br>🎁 حتى لـ 9 مارس 2027 : التطبيق « Ma compta » فابور لمدة عام مع جميع العروض.<br>باش تسجل : llcfacile.com/ar/commander?code=VOTRECODE<br>إلى عندك شي سؤال، أنا هنا.</div>"""
+        wa_ar = """<div class="say" dir="rtl" style="text-align:right">السلام [الاسم]، معاك [سميتك] من LLC Facile، شكرا على المكالمة 🙏<br>بحال ما قلت ليك :<br>🔥 حتى لـ 31 دجنبر : LLC ديالك فنيو مكسيكو بـ 4 310 درهم عوض 5 390، كلشي داخل.<br>🎁 حتى لـ 9 مارس 2027 : التطبيق « Ma compta » فابور لمدة عام مع جميع العروض.<br>باش تسجل : llcfacile.com/ar/commander?code=VOTRECODE<br>إلى عندك شي سؤال، أنا هنا.</div>"""
     body = head(f"Script d'appel<br>Offres du moment · {zone}", f"Décembre 2026 à mars 2027 · <b>{villes}</b>", kick="LLC Facile · Document interne apporteurs") + f"""
 <div class="pre"><b>Pourquoi appeler maintenant :</b> deux offres limitées dans le temps donnent une vraie raison de se décider vite. <b>1.</b> Jusqu'au <b>31 décembre 2026</b>, la LLC au Nouveau-Mexique à <b>{nm}</b> au lieu de {nm_old}. <b>2.</b> Jusqu'au <b>9 mars 2027</b>, l'application <b>« Ma compta »</b> est offerte pendant 1 an avec <b>toutes les formules</b>. Utilisez ces dates : c'est le meilleur argument pour conclure pendant l'appel.</div>
 

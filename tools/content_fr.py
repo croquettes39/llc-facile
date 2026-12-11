@@ -289,7 +289,7 @@ T["included"] = {"k": "Inclus dans toutes les formules", "t": "Tout ce qu'il fau
                  "items": [("bank", "2 ou 3 comptes bancaires pro US", "Au choix : Mercury, Wise, Airwallex"), ("card", "Encaissements", "Stripe, PayPal, Payoneer"), ("mail", "Domiciliation 12 mois", "Adresse légale au Wyoming"), ("doc", "Numéro EIN", "Délivré par l'IRS")],
                  "note": "L'ouverture des comptes reste soumise à l'acceptation de chaque banque ou plateforme."}
 T["promo_nm"] = {"tag": "Offre spéciale fin d'année", "name": "Ultimate Nouveau-Mexique",
-                 "title": "Prix exceptionnel : votre LLC au Nouveau-Mexique à 299 € au lieu de 499 €",
+                 "title": "Prix exceptionnel : votre LLC au Nouveau-Mexique à 399 € au lieu de 499 €",
                  "lead": "Jusqu'au 31 décembre 2026 : la formule Ultimate, créée au Nouveau-Mexique, l'autre grand État des LLC anonymes. Tout est inclus, avec le même accompagnement complet.",
                  "points": ["Création de votre LLC anonyme au Nouveau-Mexique, frais d'État inclus", "Votre numéro de téléphone américain", "Domiciliation aux États-Unis pendant 12 mois", "Votre numéro fiscal américain (EIN)", "Ouverture de 2 ou 3 comptes bancaires pro US, au choix (Mercury, Wise, Airwallex)", "Stripe, PayPal, Payoneer : encaissez du monde entier", "6 mois de suivi après la création : nous restons à vos côtés", "Aucun rapport annuel à déposer auprès de l'État"],
                  "cta": "J'en profite", "until": "Offre valable jusqu'au 31 décembre 2026 inclus, formule Ultimate uniquement. Vous préférez le Wyoming ? Nos formules habituelles restent disponibles.",

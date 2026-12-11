@@ -51,9 +51,9 @@ PRICES = {"ultimate": (499, 5390, 479), "ultimate_launch": (699, 7590, 669), "pr
 # Valeur si achetée séparément : Premium = Ultimate Launch (699) + maintenance et comptabilité (690)
 PLAN_VALUE = {"premium": tuple(a + b for a, b in zip((699, 7590, 669), (690, 7490, 659)))}
 PLAN_NAMES = {"basic": "Basic", "ultimate": "Ultimate", "ultimate_launch": "Ultimate Launch", "premium": "Premium", "ultimate_nm": "Ultimate Nouveau-Mexique"}
-# Offre spéciale fin d'année (7 déc. 2026) : Ultimate créée au Nouveau-Mexique, 299 € au lieu de 499 € (prix exceptionnel décidé le 9 déc. 2026, avant : 399 €), jusqu'au 31/12/2026.
+# Offre spéciale fin d'année (7 déc. 2026) : Ultimate créée au Nouveau-Mexique, 399 € au lieu de 499 € (remis à 399 € le 11 déc. 2026 ; 299 € du 9 au 11 déc.), jusqu'au 31/12/2026.
 # Mêmes montants dans llcfacile-commande / -apporteur / -stripe. Masquée côté navigateur après la date (data-until) et refusée par le serveur.
-PROMO_NM = (299, 3290, 289)
+PROMO_NM = (399, 4310, 385)
 PROMO_UNTIL = "2026-12-31"
 COMPTA_UNTIL = "2027-03-09"
 COMPTA_PDF = "/documents/ma-compta-llc-facile.pdf"  # brochure « Ma compta » (tools/brochure/ma-compta/)  # application « Ma compta » offerte 1 an pour les souscriptions jusqu'à cette date incluse
