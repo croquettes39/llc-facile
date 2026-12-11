@@ -220,7 +220,7 @@ T["included"] = {"k": "Included in every package", "t": "Everything you need to 
 T["promo_nm"] = {"tag": "Special year-end offer", "name": "Ultimate New Mexico",
                  "title": "Exceptional price: your LLC in New Mexico for €399 instead of €499",
                  "lead": "Until 31 December 2026: the Ultimate package, formed in New Mexico, the other leading state for anonymous LLCs. Everything included, with the same full support.",
-                 "points": ["Formation of your anonymous LLC in New Mexico, state fees included", "Your US phone number", "US registered address for 12 months", "Your US tax ID (EIN)", "Opening of 2 or 3 US business bank accounts of your choice (Mercury, Wise, Airwallex)", "Stripe, PayPal, Payoneer: get paid from all over the world", "6 months of follow-up after formation: we stay by your side", "No annual report to file with the state"],
+                 "points": ["Formation of your anonymous LLC in New Mexico, state fees included", "Your US phone number", "US registered address for 12 months", "Your US tax ID (EIN)", "Opening of 2 or 3 US business bank accounts of your choice (Mercury, Wise, Airwallex)", "Stripe, PayPal, Payoneer: get paid from all over the world", "6 months of follow-up after formation: we stay by your side", "No annual report to file with the state", "\"Ma compta\" accounting app included: your accountant up to 3 times cheaper"],
                  "cta": "Claim the offer", "until": "Offer valid until 31 December 2026 inclusive, Ultimate package only. Prefer Wyoming? Our usual packages remain available.",
                  "desc": "Year-end offer: the Ultimate package in New Mexico, until 31/12."}
 
