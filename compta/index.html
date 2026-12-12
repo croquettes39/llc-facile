@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="/compta/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/compta/app.css?v=4">
+<link rel="stylesheet" href="/compta/app.css?v=5">
 </head>
 <body>
 <div id="app" data-endpoint="https://gbdjiczesmhhsrqhvrgj.supabase.co/functions/v1/llcfacile-compta">
@@ -119,10 +119,11 @@
         <div class="grid2">
           <div class="card">
             <h2>Dossier pour votre comptable</h2>
-            <p>Un seul fichier avec tout ce dont il a besoin pour l'année choisie : le tableau des opérations (ouvrable dans Excel) et toutes vos factures, classées par mois.</p>
+            <p>Un seul fichier avec tout ce dont il a besoin pour l'année choisie : un fichier Excel présenté comme aux États-Unis (en dollars, compte de résultat, mouvements avec le propriétaire) et toutes vos factures, classées par mois.</p>
+            <div id="rates" class="rates"></div>
             <button type="button" class="btn gold block" id="zip">Télécharger le dossier complet (.zip)</button>
             <div class="row2">
-              <button type="button" class="btn ghost" id="csv">Tableau seul (Excel)</button>
+              <button type="button" class="btn ghost" id="csv">Fichier Excel seul</button>
               <button type="button" class="btn ghost" id="print">Récapitulatif imprimable</button>
             </div>
             <p class="hint" id="zip-state" role="status"></p>
@@ -207,6 +208,6 @@
 
   <div class="toast" id="toast" role="status" hidden></div>
 </div>
-<script src="/compta/app.js?v=6" defer></script>
+<script src="/compta/app.js?v=7" defer></script>
 </body>
 </html>

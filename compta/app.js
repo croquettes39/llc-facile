@@ -33,6 +33,28 @@
     ],
   };
   const CAT = Object.fromEntries([...CATS.recette, ...CATS.depense].map(([k, l, o]) => [k, { l, o: o || 0 }]));
+  // Équivalent américain de chaque catégorie (12 déc. 2026, demandé par Angélica : export au plus près des usages américains).
+  // g = groupe du compte de résultat : inc (ventes), ret (retours), oth (autres produits), cogs (coût des marchandises), exp (charges),
+  // own_in / own_out / loan_in / loan_out (mouvements du propriétaire, à part du résultat), trf (virement interne).
+  const US = {
+    ventes: ['Gross receipts – product sales', 'inc'], services: ['Gross receipts – services', 'inc'], commissions: ['Gross receipts – commissions / affiliate', 'inc'],
+    remboursement: ['Other income – refunds received', 'oth'], autre_recette: ['Other income', 'oth'],
+    apport: ['Owner contribution (capital)', 'own_in'], pret_recu: ['Loan from owner', 'loan_in'],
+    marchandises: ['Cost of goods sold – purchases', 'cogs'], pub: ['Advertising & marketing', 'exp'], logiciels: ['Software & subscriptions', 'exp'],
+    frais_paiement: ['Bank & merchant fees', 'exp'], sous_traitance: ['Contract labor', 'exp'], honoraires: ['Legal & professional fees', 'exp'],
+    frais_societe: ['Taxes, licenses & registered agent', 'exp'], livraison: ['Shipping & delivery', 'exp'], deplacements: ['Travel', 'exp'],
+    materiel: ['Equipment (review: expense or asset)', 'exp'], remboursements_clients: ['Returns & refunds to customers', 'ret'], autre_depense: ['Other expenses', 'exp'],
+    retrait: ['Owner distribution (draw)', 'own_out'], pret_rembourse: ['Loan repayment to owner', 'loan_out'], transfert: ['Transfer between own accounts', 'trf'],
+  };
+  const usCat = (k) => US[k]?.[0] ?? k;
+  const usGrp = (k) => US[k]?.[1] ?? 'exp';
+  const OWN = { own_in: 'Apports du propriétaire / Owner contributions', own_out: 'Retraits du propriétaire / Owner distributions', loan_in: 'Prêts reçus du propriétaire / Loans from owner', loan_out: 'Prêts remboursés au propriétaire / Loan repayments to owner' };
+  // Taux de conversion vers le dollar (par année, gardés sur cet appareil) : les montants américains se déclarent en USD.
+  const RKEY = () => `llcf-taux-${S.year}`;
+  const rates = () => { try { return JSON.parse(localStorage.getItem(RKEY()) || '{}'); } catch (e) { return {}; } };
+  const setRate = (d, v) => { const r = rates(); if (v > 0) r[d] = v; else delete r[d]; try { localStorage.setItem(RKEY(), JSON.stringify(r)); } catch (e) { } };
+  const rateOf = (d) => d === 'USD' ? 1 : (rates()[d] || null);
+  const toUsd = (o) => { const r = rateOf(o.devise); return r ? Math.round(o.montant * r * 100) / 100 : null; };
   const catLabel = (k) => CAT[k]?.l ?? k;
   const catCourt = (k) => catLabel(k).replace(/ \(.*\)$/, '');
   // Pas de facture à demander pour les virements internes, les mouvements du propriétaire,
@@ -477,6 +499,7 @@
 
   // ---------------- Comptable & export ----------------
   function renderCpt() {
+    renderRates();
     const c = S.compte;
     if (S.role !== 'client') return;
     $('#acc').innerHTML = c.comptable
@@ -516,21 +539,105 @@
       CAT[o.categorie]?.o === 1 ? 'Oui' : CAT[o.categorie]?.o === 2 ? 'Virement interne' : '', o.piece ? (names[o.id] || 'Oui') : 'Non', o.note]);
     return '﻿' + [head, ...rows].map(r => r.map(q).join(';')).join('\r\n');
   }
+  // ---------- Rapport « à l'américaine » (USD) ----------
+  function usReport(ops) {
+    const R = { inc: {}, ret: {}, oth: {}, cogs: {}, exp: {}, own: { own_in: 0, own_out: 0, loan_in: 0, loan_out: 0 }, missing: new Set(), months: {} };
+    for (const o of ops) {
+      const g = usGrp(o.categorie), v = toUsd(o);
+      if (g === 'trf') continue;
+      if (v === null) { R.missing.add(o.devise); continue; }
+      if (g in R.own) R.own[g] += v;
+      else R[g][o.categorie] = (R[g][o.categorie] || 0) + v;
+      if (!(g in R.own)) { const m = R.months[o.date_op.slice(0, 7)] ??= { i: 0, e: 0 }; if (['inc', 'oth'].includes(g)) m.i += v; else m.e += v; }
+    }
+    const sum = (x) => Object.values(x).reduce((a, b) => a + b, 0);
+    R.gross = sum(R.inc); R.returns = sum(R.ret); R.net_sales = R.gross - R.returns; R.cogs_t = sum(R.cogs);
+    R.gross_profit = R.net_sales - R.cogs_t; R.other = sum(R.oth); R.exp_t = sum(R.exp); R.net = R.gross_profit + R.other - R.exp_t;
+    R.review = ops.filter(o => o.a_verifier).length; R.noPiece = ops.filter(o => !o.piece && needsPiece(o)).length;
+    return R;
+  }
+  // Petit générateur .xlsx (plusieurs feuilles, en-têtes en gras, nombres au format 0,00), sans bibliothèque en plus de fflate.
+  function xlsx(sheets) {
+    const X = (v) => String(v ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '');
+    const col = (i) => { let n = '', x = i + 1; while (x) { const m = (x - 1) % 26; n = String.fromCharCode(65 + m) + n; x = (x - m - 1) / 26; } return n; };
+    const files = {};
+    const sheetXml = ({ rows, widths = [] }) => {
+      const cols = widths.length ? `<cols>${widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('')}</cols>` : '';
+      const data = rows.map((r, ri) => `<row r="${ri + 1}">${(r.cells || r).map((v, ci) => {
+        if (v === null || v === undefined || v === '') return '';
+        const ref = col(ci) + (ri + 1), bold = r.b ? 1 : 0;
+        return typeof v === 'number' ? `<c r="${ref}" s="${bold ? 3 : 2}"><v>${v}</v></c>` : `<c r="${ref}" t="inlineStr"${bold ? ' s="1"' : ''}><is><t xml:space="preserve">${X(v)}</t></is></c>`;
+      }).join('')}</row>`).join('');
+      return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>${cols}<sheetData>${data}</sheetData></worksheet>`;
+    };
+    sheets.forEach((sh, i) => { files[`xl/worksheets/sheet${i + 1}.xml`] = fflate.strToU8(sheetXml(sh)); });
+    files['[Content_Types].xml'] = fflate.strToU8(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`);
+    files['_rels/.rels'] = fflate.strToU8(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`);
+    files['xl/workbook.xml'] = fflate.strToU8(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((sh, i) => `<sheet name="${X(sh.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>`);
+    files['xl/_rels/workbook.xml.rels'] = fflate.strToU8(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`);
+    files['xl/styles.xml'] = fflate.strToU8(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.00"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="164" fontId="1" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`);
+    return fflate.zipSync(files);
+  }
+  function workbook(ops, names = {}) {
+    const R = usReport(ops), rs = rates(), H = (...c) => ({ b: 1, cells: c }), r2 = (n) => Math.round(n * 100) / 100;
+    const devs = [...new Set(ops.map(o => o.devise))].filter(d => d !== 'USD');
+    const sorted = [...ops].sort((a, b) => a.date_op.localeCompare(b.date_op));
+    const own = (k) => ({ own_in: 'Apport / Contribution', own_out: 'Retrait / Distribution', loan_in: 'Prêt reçu / Loan from owner', loan_out: 'Prêt remboursé / Loan repayment' }[usGrp(k)] || (usGrp(k) === 'trf' ? 'Virement interne / Internal transfer' : ''));
+    const block = (title, obj) => Object.entries(obj).sort((a, b) => b[1] - a[1]).map(([k, v]) => ['', `${usCat(k)} — ${catCourt(k)}`, r2(v)]);
+    const summary = [
+      H(`${S.compte.societe} — Exercice / Fiscal year ${S.year}`), [`Exporté le / Exported on ${new Date().toISOString().slice(0, 10)} — Ma compta (LLC Facile)`], [],
+      H('Taux vers le dollar / Exchange rates to USD'), ...(devs.length ? devs.map(d => [`1 ${d} =`, rs[d] ? rs[d] : 'à compléter / missing', 'USD']) : [['Toutes les opérations sont en USD / All transactions in USD']]), [],
+      H('Compte de résultat (USD) / Profit & Loss (USD)'),
+      H('Ventes / Gross receipts', '', r2(R.gross)), ...block('', R.inc),
+      ['Retours / Returns & allowances', '', r2(-R.returns)], H('Ventes nettes / Net sales', '', r2(R.net_sales)),
+      ['Coût des marchandises / Cost of goods sold', '', r2(-R.cogs_t)], H('Marge brute / Gross profit', '', r2(R.gross_profit)),
+      ['Autres produits / Other income', '', r2(R.other)], ...block('', R.oth),
+      H('Charges / Expenses', '', r2(-R.exp_t)), ...block('', R.exp),
+      H('Résultat net / Net income', '', r2(R.net)), [],
+      H('Mouvements avec le propriétaire (USD) / Transactions with the owner (USD)'),
+      ...Object.entries(OWN).map(([k, l]) => [l, '', r2(R.own[k])]),
+      ['(Utiles pour la déclaration fédérale / Needed for the federal filing)'], [],
+      H('Contrôles / Checks'), ['Opérations / Transactions', '', ops.length], ['À vérifier / To review', '', R.review], ['Sans facture / Missing receipt', '', R.noPiece],
+      ...(R.missing.size ? [[`Taux manquant pour : ${[...R.missing].join(', ')} — montants USD incomplets / Missing rate: USD totals incomplete`]] : []),
+    ];
+    const tx = [H('Date', 'Type', 'Category (US)', 'Catégorie', 'Description', 'Client / fournisseur — Payee', 'Montant / Amount', 'Devise / Currency', 'Taux / Rate', 'Montant USD / Amount USD', 'Propriétaire ou virement / Owner or transfer', 'À vérifier / To review', 'Facture / Receipt', 'Source', 'Note'),
+      ...sorted.map(o => [o.date_op, o.sens === 'recette' ? 'Recette / Income' : 'Dépense / Expense', usCat(o.categorie), catCourt(o.categorie), o.libelle, o.tiers, r2(o.montant), o.devise, rateOf(o.devise) ?? '', toUsd(o) ?? '', own(o.categorie), o.a_verifier ? 'Oui / Yes' : '', o.piece ? (names[o.id] || 'Oui / Yes') : (needsPiece(o) ? 'Non / No' : ''), o.source || 'manuel', o.note])];
+    const ownOps = sorted.filter(o => usGrp(o.categorie) in R.own);
+    const ow = [H('Date', 'Type', 'Description', 'Montant / Amount', 'Devise / Currency', 'Montant USD / Amount USD'),
+      ...ownOps.map(o => [o.date_op, own(o.categorie), o.libelle, r2(o.montant), o.devise, toUsd(o) ?? '']), [],
+      ...Object.entries(OWN).map(([k, l]) => ({ b: 1, cells: [l, '', '', '', 'USD', r2(R.own[k])] }))];
+    const mo = [H('Mois / Month', 'Recettes USD / Income USD', 'Dépenses USD / Expenses USD', 'Résultat USD / Net USD'),
+      ...Object.entries(R.months).sort().map(([m, x]) => [m, r2(x.i), r2(x.e), r2(x.i - x.e)])];
+    return xlsx([{ name: 'Résumé - Summary', rows: summary, widths: [58, 26, 16] }, { name: 'Opérations - Transactions', rows: tx, widths: [11, 16, 34, 26, 34, 24, 13, 9, 8, 15, 30, 12, 40, 10, 24] },
+      { name: 'Propriétaire - Owner', rows: ow, widths: [11, 30, 34, 13, 9, 15] }, { name: 'Par mois - Monthly', rows: mo, widths: [12, 22, 22, 20] }]);
+  }
+  const XLSX_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+  const loadFflate = async () => (fflate ??= await import('https://cdn.jsdelivr.net/npm/fflate@0.8.2/esm/browser.js'));
+  // Taux de conversion : un champ par devise utilisée dans l'année
+  function renderRates() {
+    const box = $('#rates'); if (!box) return;
+    const devs = [...new Set(yearOps().map(o => o.devise))].filter(d => d !== 'USD').sort();
+    if (!devs.length) { box.innerHTML = `<p class="hint">Toutes vos opérations de ${S.year} sont en dollars : rien à convertir.</p>`; return; }
+    const rs = rates();
+    box.innerHTML = `<p class="hint">Aux États-Unis, les comptes se font en dollars. Indiquez le taux moyen de l'année pour chaque devise (LLC Facile peut le remplir pour vous).</p>` +
+      devs.map(d => `<label class="rate"><span>1 ${esc(d)} =</span><input type="number" step="0.0001" min="0" inputmode="decimal" data-dev="${esc(d)}" value="${rs[d] ?? ''}" placeholder="0,0000"><span>USD</span></label>`).join('');
+    $$('#rates input').forEach(i => i.addEventListener('change', () => { setRate(i.dataset.dev, parseFloat(String(i.value).replace(',', '.'))); toast('Taux enregistré'); }));
+  }
   const download = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); };
   const base = () => `${slug(S.compte.societe)}_compta_${S.year}`;
 
-  $('#csv').addEventListener('click', () => {
-    const ops = yearOps(); if (!ops.length) return toast(`Aucune opération en ${S.year}`);
-    download(new Blob([csv(ops)], { type: 'text/csv;charset=utf-8' }), base() + '.csv');
-  });
-
   let fflate = null;
+  $('#csv').addEventListener('click', async () => {
+    const ops = yearOps(); if (!ops.length) return toast(`Aucune opération en ${S.year}`);
+    try { await loadFflate(); download(new Blob([workbook(ops)], { type: XLSX_TYPE }), base() + '.xlsx'); }
+    catch (e) { download(new Blob([csv(ops)], { type: 'text/csv;charset=utf-8' }), base() + '.csv'); }
+  });
   $('#zip').addEventListener('click', async () => {
     const ops = yearOps(); if (!ops.length) return toast(`Aucune opération en ${S.year}`);
     const st = $('#zip-state'), btn = $('#zip'); btn.disabled = true;
     try {
       st.textContent = 'Préparation…';
-      fflate ??= await import('https://cdn.jsdelivr.net/npm/fflate@0.8.2/esm/browser.js');
+      await loadFflate();
       const { pieces } = await api('pieces', { annee: S.year });
       const files = {}, names = {};
       const withP = ops.filter(o => o.piece).sort((a, b) => a.date_op.localeCompare(b.date_op));
@@ -547,9 +654,10 @@
           names[o.id] = `${dir}/${nm}`;
         } catch (e) { fail++; }
       }
+      files[`Comptabilite_${S.year}.xlsx`] = [workbook(ops, names), { level: 0 }];
       files[`Tableau_operations_${S.year}.csv`] = fflate.strToU8(csv(ops, names));
       files['Recapitulatif.html'] = fflate.strToU8(recapHtml());
-      files['LISEZ-MOI.txt'] = fflate.strToU8(`Dossier comptable ${S.year} – ${S.compte.societe}\r\nExporté le ${new Date().toLocaleString('fr-FR')} depuis Ma compta (LLC Facile).\r\n\r\n- Tableau_operations_${S.year}.csv : toutes les opérations (s'ouvre avec Excel). La colonne « Facture » donne le fichier correspondant.\r\n- Factures/ : les pièces justificatives classées par mois.\r\n- Recapitulatif.html : totaux par catégorie et par mois.\r\n\r\nLes opérations « Mouvement propriétaire » sont les apports, prêts et retraits entre le propriétaire et la LLC (utiles pour la déclaration fédérale).\r\n`);
+      files['LISEZ-MOI.txt'] = fflate.strToU8(`Dossier comptable ${S.year} – ${S.compte.societe}\r\nExporté le ${new Date().toLocaleString('fr-FR')} depuis Ma compta (LLC Facile).\r\n\r\n- Comptabilite_${S.year}.xlsx : le fichier Excel complet, présenté à l'américaine (en dollars) : résumé avec le compte de résultat, toutes les opérations, les mouvements avec le propriétaire et les totaux par mois.\r\n- Tableau_operations_${S.year}.csv : la même liste d'opérations au format simple. La colonne « Facture » donne le fichier correspondant.\r\n- Factures/ : les pièces justificatives classées par mois.\r\n- Recapitulatif.html : totaux par catégorie et par mois.\r\n\r\nLes opérations « Mouvement propriétaire » sont les apports, prêts et retraits entre le propriétaire et la LLC (utiles pour la déclaration fédérale).\r\n`);
       st.textContent = 'Création du fichier…';
       const zip = fflate.zipSync(files);
       download(new Blob([zip], { type: 'application/zip' }), base() + '.zip');
@@ -558,6 +666,21 @@
     finally { btn.disabled = false; }
   });
 
+  function usHtml(ops) {
+    const R = usReport(ops), $u = (n) => money(n, 'USD'), rs = rates();
+    const devs = [...new Set(ops.map(o => o.devise))].filter(d => d !== 'USD');
+    const lines = (obj) => Object.entries(obj).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td style="padding-left:22px">${esc(catCourt(k))} <span class="m">· ${esc(usCat(k))}</span></td><td class="r">${$u(v)}</td></tr>`).join('');
+    const T = (l, v, b) => `<tr${b ? ' class="t"' : ''}><td>${l}</td><td class="r">${$u(v)}</td></tr>`;
+    return `<h2>Compte de résultat en dollars <span class="m">· Profit &amp; Loss (USD)</span></h2>
+${devs.length ? `<p class="m">Taux utilisés : ${devs.map(d => rs[d] ? `1 ${d} = ${rs[d]} USD` : `${d} : taux à compléter`).join(' · ')}</p>` : ''}
+${R.missing.size ? `<p class="warn">Taux manquant pour ${[...R.missing].join(', ')} : ces opérations ne sont pas dans les totaux en dollars. Indiquez le taux dans l'onglet Comptable.</p>` : ''}
+<table>${T('Ventes <span class="m">· Gross receipts</span>', R.gross, 1)}${lines(R.inc)}${T('Retours et remboursements clients <span class="m">· Returns</span>', -R.returns)}${T('Ventes nettes <span class="m">· Net sales</span>', R.net_sales, 1)}
+${T('Coût des marchandises <span class="m">· Cost of goods sold</span>', -R.cogs_t)}${T('Marge brute <span class="m">· Gross profit</span>', R.gross_profit, 1)}${T('Autres produits <span class="m">· Other income</span>', R.other)}${lines(R.oth)}
+${T('Charges <span class="m">· Expenses</span>', -R.exp_t, 1)}${lines(R.exp)}${T('Résultat net <span class="m">· Net income</span>', R.net, 1)}</table>
+<h2>Mouvements avec le propriétaire <span class="m">· Transactions with the owner (USD)</span></h2>
+<table>${Object.entries(OWN).map(([k, l]) => T(esc(l), R.own[k])).join('')}</table>
+<p class="m">Ces montants servent à la déclaration fédérale de la LLC. Contrôles : ${R.review} opération(s) à vérifier · ${R.noPiece} sans facture.</p>`;
+  }
   function recapHtml() {
     const ops = yearOps(), T = totals(ops);
     const rows = Object.entries(T).map(([d, t]) => `<tr><td>${d}</td><td>${money(t.rec_h, d)}</td><td>${money(t.dep_h, d)}</td><td><b>${money(t.rec_h - t.dep_h, d)}</b></td><td>${money(t.apport, d)}</td><td>${money(t.retrait, d)}</td></tr>`).join('');
@@ -570,9 +693,10 @@
     const sans = ops.filter(o => !o.piece && needsPiece(o)).length;
     return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Récapitulatif ${S.year} – ${esc(S.compte.societe)}</title>
 <style>body{font:14px/1.5 Arial,sans-serif;color:#0E1B2C;max-width:900px;margin:30px auto;padding:0 20px}h1{font-size:22px;margin:0}h2{font-size:16px;margin:26px 0 8px;border-bottom:2px solid #D4A63A;padding-bottom:4px}
-table{width:100%;border-collapse:collapse}th,td{border:1px solid #E2DED6;padding:7px 9px;text-align:left}th{background:#F4F2EE}.m{color:#6B7585;font-size:12.5px}</style></head><body>
+table{width:100%;border-collapse:collapse}th,td{border:1px solid #E2DED6;padding:7px 9px;text-align:left}th{background:#F4F2EE}.m{color:#6B7585;font-size:12.5px}.r{text-align:right;white-space:nowrap}tr.t td{font-weight:bold;background:#FBF8EF}.warn{background:#FDECEA;border-left:3px solid #9B2C22;padding:6px 10px}</style></head><body>
 <h1>${esc(S.compte.societe)} – récapitulatif ${S.year}</h1><p class="m">Établi le ${new Date().toLocaleDateString('fr-FR')} depuis Ma compta (LLC Facile) · ${ops.length} opérations · ${ops.filter(o => o.piece).length} factures jointes${sans ? ` · ${sans} opération(s) sans facture` : ''}. Document de suivi, à vérifier par le comptable.</p>
-<h2>Totaux</h2><table><tr><th>Devise</th><th>Recettes</th><th>Dépenses</th><th>Résultat indicatif</th><th>Apports / prêts du propriétaire</th><th>Retraits / remboursements au propriétaire</th></tr>${rows}</table>
+${usHtml(ops)}
+<h2>Totaux par devise d'origine</h2><table><tr><th>Devise</th><th>Recettes</th><th>Dépenses</th><th>Résultat indicatif</th><th>Apports / prêts du propriétaire</th><th>Retraits / remboursements au propriétaire</th></tr>${rows}</table>
 <h2>Par catégorie</h2><table><tr><th>Type</th><th>Catégorie</th><th>Montant</th></tr>${catRows}</table>
 <h2>Par mois</h2><table><tr><th>Mois</th><th>Recettes (tout compris)</th><th>Dépenses (tout compris)</th></tr>${mRows}</table>
 </body></html>`;

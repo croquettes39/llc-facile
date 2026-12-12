@@ -255,3 +255,8 @@ dialog form { display: flex; flex-direction: column; max-height: calc(100vh - 24
   .tabs a[data-v="comptes"] span { font-size: 0; }
   .tabs a[data-v="comptes"] span::after { content: "Comptes"; font-size: 11px; }
 }
+
+/* Taux vers le dollar (export à l'américaine, 12 déc. 2026) */
+.rates { margin: 10px 0 12px; }
+.rate { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-weight: 600; }
+.rate input { width: 120px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
