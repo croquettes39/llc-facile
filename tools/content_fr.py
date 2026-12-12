@@ -879,3 +879,47 @@ T["roles"] = {
 }
 T["faq"]["items"].append(("Maintenance, comptabilité, application Ma compta : quelle différence ?",
     "La maintenance annuelle garde votre société en règle aux États-Unis : nous renouvelons votre adresse officielle et l'agent qui reçoit votre courrier, nous faisons la déclaration annuelle au Wyoming et la déclaration fédérale. L'option « maintenance + comptabilité » ajoute un comptable qui tient vos comptes toute l'année et vous remet un bilan simple. L'application Ma compta est un outil que vous utilisez vous-même pour noter vos ventes et vos dépenses et garder vos factures : elle ne fait aucune démarche officielle et ne remplace pas un comptable, mais elle lui fait gagner beaucoup de temps."))
+
+# Page « Offres Nouveau-Mexique » (12 déc. 2026, demandée par Sandra : le détail des 3 formules comme pour le Wyoming)
+T["nav"]["nm"] = "Offres Nouveau-Mexique"
+T["seo"]["nm"] = ("LLC au Nouveau-Mexique dès 399 € : offre de fin d'année – LLC Facile", "Jusqu'au 31 décembre 2026 : Ultimate 399 €, Ultimate Launch 549 €, Premium 799 €. Votre LLC anonyme au Nouveau-Mexique, sans déclaration annuelle à l'État, avec Ma compta offerte et 6 mois de suivi.")
+T["nm_page"] = {
+    "k": "Offre spéciale fin d'année · jusqu'au 31/12",
+    "title": "Votre LLC au Nouveau-Mexique, jusqu'à 200 € moins chère",
+    "lead": "Nos 3 formules, créées au Nouveau-Mexique : le même contenu et le même accompagnement qu'au Wyoming, à prix réduit jusqu'au 31 décembre 2026. Une LLC, c'est comme une SARL, ça s'appelle juste LLC aux États-Unis.",
+    "cta": "Voir les 3 formules",
+    "until": "Offre valable jusqu'au 31 décembre 2026 inclus, paiement en une fois.",
+    "plans_t": "Les 3 formules au Nouveau-Mexique",
+    "plans_lead": "Tout est inclus, comme pour nos formules au Wyoming. Seul l'État de création change.",
+    "save": "Vous économisez",
+    "once": "paiement unique",
+    "details": "Tout le détail de cette formule",
+    "choose": "Choisir",
+    "features": {
+        "ultimate_nm": ["Création de votre LLC anonyme au Nouveau-Mexique (frais d'État inclus)", "Domiciliation aux États-Unis incluse 12 mois (adresse légale et agent enregistré)", "Numéro de téléphone américain inclus", "Numéro EIN (identification fiscale)", "Solutions de paiement (Stripe, PayPal, Payoneer…)", "Ouverture de 2 ou 3 comptes bancaires pro US, au choix (Mercury, Wise, Airwallex)", "Accompagnement complet et suivi pendant 6 mois", "Aucune déclaration annuelle à faire auprès de l'État"],
+        "launch_nm": ["Tous les services Ultimate Nouveau-Mexique", "Création de votre boutique en ligne ou de votre boutique Shopify, au choix", "Paiements par carte via Stripe et PayPal", "Lancement accompagné de votre boutique", "Vendez sans stock et sans livraison : 30 produits tendance prêts à être installés"],
+        "premium_nm": ["Tous les services Ultimate Launch Nouveau-Mexique", "Comptabilité de la 1re année (ventes, dépenses, relevés bancaires et Stripe, bilan simple)", "Déclaration fédérale de la 1re année, déposée pour vous", "Agent enregistré et domiciliation de la 2e année inclus", "Rappel de toutes les échéances : vous ne vous occupez de rien la 1re année"],
+    },
+    "diff_t": "Wyoming ou Nouveau-Mexique : ce qui change",
+    "diff_lead": "Les deux sont de grands États des LLC anonymes, reconnus par les banques et par Stripe. La différence se voit surtout sur les frais de chaque année.",
+    "diff_h": ["", "Wyoming", "Nouveau-Mexique"],
+    "diff": [
+        ["LLC anonyme (votre nom n'est pas dans le registre public)", "Oui", "Oui"],
+        ["Pas d'impôt de l'État sur la LLC", "Oui", "Oui"],
+        ["Déclaration annuelle à l'État", "Oui, chaque année (environ 60 $ minimum)", "Non, aucune"],
+        ["Déclaration fédérale aux États-Unis", "Oui, chaque année", "Oui, chaque année"],
+        ["Compte bancaire, Stripe, PayPal", "Oui", "Oui"],
+        ["Prix de nos formules", "499 € / 699 € / 999 €", "399 € / 549 € / 799 € jusqu'au 31/12"],
+    ],
+    "diff_note": "Impôts : en général, pas d'impôt américain si vous ne travaillez pas sur place aux États-Unis, mais vous déclarez vos revenus dans votre pays de résidence.",
+    "faq_t": "Questions fréquentes",
+    "faq": [
+        ("Qu'est-ce qui est différent par rapport au Wyoming ?", "Le contenu des formules est le même : numéro américain, EIN, 2 ou 3 comptes bancaires pro, Stripe, PayPal, domiciliation 12 mois, 6 mois de suivi et l'application Ma compta. Seul l'État de création change. Au Nouveau-Mexique, il n'y a pas de déclaration annuelle à faire auprès de l'État, ce qui fait une démarche et des frais en moins chaque année."),
+        ("Ma LLC sera-t-elle anonyme ?", "Oui, vis-à-vis du public : votre nom n'apparaît pas dans le registre public, c'est l'agent enregistré qui y figure. L'administration fiscale américaine, la banque et Stripe connaissent votre identité."),
+        ("Est-ce que je pourrai ouvrir mes comptes et Stripe ?", "Oui, exactement comme avec une LLC au Wyoming : nous ouvrons avec vous 2 ou 3 comptes bancaires pro US au choix (Mercury, Wise, Airwallex) et nous branchons Stripe, PayPal et Payoneer. L'ouverture reste soumise à l'acceptation de chaque banque."),
+        ("Y a-t-il quand même une déclaration chaque année ?", "Oui : la déclaration fédérale aux États-Unis, obligatoire pour toutes les LLC, au Wyoming comme au Nouveau-Mexique. Avec Premium, celle de la 1re année est faite pour vous. Les années suivantes, elle est comprise dans la maintenance annuelle."),
+        ("Puis-je payer en 2 fois ?", "Non, ces prix de fin d'année se paient en une fois. Le paiement en 2 fois reste possible sur nos formules au Wyoming (Ultimate Launch et Premium)."),
+        ("Jusqu'à quand ?", "Jusqu'au 31 décembre 2026 inclus. Ensuite, nos formules habituelles au Wyoming restent disponibles."),
+    ],
+    "band_more": "Voir le détail des 3 offres",
+}

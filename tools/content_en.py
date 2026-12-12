@@ -617,3 +617,47 @@ T["roles"] = {
 }
 T["faq"]["items"].append(("Maintenance, bookkeeping, Ma compta app: what's the difference?",
     "Annual maintenance keeps your company in good standing in the US: we renew your official address and the agent who receives your mail, and make the annual Wyoming filing and the federal filing. The \"maintenance + bookkeeping\" option adds an accountant who keeps your books all year and gives you a simple year-end summary. The Ma compta app is a tool you use yourself to record your sales and expenses and keep your invoices: it makes no official filing and does not replace an accountant, but it saves them a lot of time."))
+
+# "New Mexico offers" page (12 Dec 2026)
+T["nav"]["nm"] = "New Mexico offers"
+T["seo"]["nm"] = ("New Mexico LLC from €399: year-end offer – LLC Facile", "Until 31 December 2026: Ultimate €399, Ultimate Launch €549, Premium €799. Your anonymous LLC in New Mexico, no annual state report, with the Ma compta app free and 6 months of follow-up.")
+T["nm_page"] = {
+    "k": "Special year-end offer · until 31/12",
+    "title": "Your LLC in New Mexico, up to €200 cheaper",
+    "lead": "Our 3 packages, formed in New Mexico: the same content and the same support as in Wyoming, at a reduced price until 31 December 2026. An LLC is like a limited company, it's simply called an LLC in the United States.",
+    "cta": "See the 3 packages",
+    "until": "Offer valid until 31 December 2026 inclusive, single payment.",
+    "plans_t": "The 3 packages in New Mexico",
+    "plans_lead": "Everything is included, just like our Wyoming packages. Only the state of formation changes.",
+    "save": "You save",
+    "once": "one-time payment",
+    "details": "Full details of this package",
+    "choose": "Choose",
+    "features": {
+        "ultimate_nm": ["Formation of your anonymous LLC in New Mexico (state fees included)", "US registered address included for 12 months (legal address and registered agent)", "US phone number included", "EIN (tax ID number)", "Payment solutions (Stripe, PayPal, Payoneer…)", "Opening of 2 or 3 US business bank accounts of your choice (Mercury, Wise, Airwallex)", "Full support and 6 months of follow-up", "No annual report to file with the state"],
+        "launch_nm": ["All Ultimate New Mexico services", "Your own online store or Shopify store, your choice", "Card payments via Stripe and PayPal", "Guided launch of your store", "Sell without stock or shipping: 30 trending products ready to install"],
+        "premium_nm": ["All Ultimate Launch New Mexico services", "First-year bookkeeping (sales, expenses, bank and Stripe statements, simple balance sheet)", "First-year federal filing, filed for you", "Year-two registered agent and address included", "Reminders for every deadline: nothing to worry about in year one"],
+    },
+    "diff_t": "Wyoming or New Mexico: what changes",
+    "diff_lead": "Both are leading states for anonymous LLCs, recognised by banks and by Stripe. The difference is mainly in the yearly costs.",
+    "diff_h": ["", "Wyoming", "New Mexico"],
+    "diff": [
+        ["Anonymous LLC (your name is not in the public register)", "Yes", "Yes"],
+        ["No state tax on the LLC", "Yes", "Yes"],
+        ["Annual report to the state", "Yes, every year (about $60 minimum)", "No, none"],
+        ["US federal filing", "Yes, every year", "Yes, every year"],
+        ["Bank account, Stripe, PayPal", "Yes", "Yes"],
+        ["Price of our packages", "€499 / €699 / €999", "€399 / €549 / €799 until 31/12"],
+    ],
+    "diff_note": "Taxes: generally no US tax if you don't work on site in the United States, but you declare your income in your country of residence.",
+    "faq_t": "Frequently asked questions",
+    "faq": [
+        ("What is different compared with Wyoming?", "The packages contain the same things: US phone number, EIN, 2 or 3 US business bank accounts, Stripe, PayPal, 12-month registered address, 6 months of follow-up and the Ma compta app. Only the state of formation changes. New Mexico has no annual report to file with the state, so there is one formality and one fee less every year."),
+        ("Will my LLC be anonymous?", "Yes, towards the public: your name does not appear in the public register, the registered agent does. The US tax authority, the bank and Stripe know your identity."),
+        ("Will I be able to open my accounts and Stripe?", "Yes, exactly as with a Wyoming LLC: we open 2 or 3 US business bank accounts of your choice with you (Mercury, Wise, Airwallex) and set up Stripe, PayPal and Payoneer. Opening remains subject to each bank's approval."),
+        ("Is there still a filing every year?", "Yes: the US federal filing, required for every LLC, in Wyoming as in New Mexico. With Premium, the first year's filing is done for you. In the following years it is included in the annual maintenance."),
+        ("Can I pay in 2 instalments?", "No, these year-end prices are paid in one go. Paying in 2 instalments remains possible on our Wyoming packages (Ultimate Launch and Premium)."),
+        ("Until when?", "Until 31 December 2026 inclusive. After that, our usual Wyoming packages remain available."),
+    ],
+    "band_more": "See the 3 offers in detail",
+}
