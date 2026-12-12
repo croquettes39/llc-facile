@@ -163,7 +163,7 @@
     renderDossier(d);
   }
   // ---------------- Paiement en 2 fois : envoi du lien du solde ----------------
-  const SOLDE = { ultimate_launch: ['https://buy.stripe.com/9B6fZj2odbuY8YccHE5J60G', '349 €'], premium: ['https://buy.stripe.com/eVqfZj5Apcz26Q48ro5J60I', '499 €'] };
+  const SOLDE = { ultimate_launch: ['https://buy.stripe.com/9B6fZj2odbuY8YccHE5J60G', '349 €'], premium: ['https://buy.stripe.com/eVqfZj5Apcz26Q48ro5J60I', '499 €'], premium_nm: ['https://buy.stripe.com/3cI8wRfaZ6aE6Q4gXU5J60L', '399 €'] };
   const soldeLink = (c) => SOLDE[c.formule] ? `${SOLDE[c.formule][0]}?client_reference_id=${encodeURIComponent(c.reference)}&prefilled_email=${encodeURIComponent(c.email || '')}` : '';
   const soldeMsg = (c) => {
     const [, m] = SOLDE[c.formule] || [];

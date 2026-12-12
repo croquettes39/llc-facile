@@ -65,7 +65,10 @@ ITIN = (249, 2690, 239)
 UK_PRICE = (349, 3790, 335)
 UK_PDF = "/documents/societe-royaume-uni-llc-facile.pdf"  # brochure (tools/brochure/royaume-uni/make_pdf.py)
 # Paiement en 2 fois (sur demande, par WhatsApp) : (1re partie à la commande, solde avant la livraison de la boutique) — décidé le 5 déc. 2026
-SPLIT = {"ultimate_launch": ((350, 3800, 335), (349, 3790, 334)), "premium": ((500, 5430, 480), (499, 5420, 479))}
+SPLIT = {"ultimate_launch": ((350, 3800, 335), (349, 3790, 334)), "premium": ((500, 5430, 480), (499, 5420, 479)), "premium_nm": ((400, 4320, 383), (399, 4310, 382))}
+# 12 déc. 2026 (demandé par Sandra) : -10 % si la formule est payée en une fois (formules de plus de 600 € qui peuvent se payer en 2 fois)
+# Mêmes montants dans llcfacile-commande / -apporteur / -stripe (REMISE). Liens Stripe STRIPE_LINK_<FORMULE>_REMISE.
+REMISE_ONCE = {"ultimate_launch": (629, 6830, 602), "premium": (899, 9770, 863), "premium_nm": (719, 7770, 689)}
 RENEW = (290, 3150, 279)
 # Liens Stripe de la page « paiements » (services hors formulaire : années suivantes, options)
 LINK_RENEW = "https://buy.stripe.com/4gMeVf3sh2Ys4HWePM5J60t"
@@ -184,7 +187,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=51">
+<link rel="stylesheet" href="/assets/site.css?v=53">
 {breadcrumb_ld(lang, key, title)}{extra_head}
 </head>
 <body>
@@ -220,8 +223,8 @@ def layout(lang, key, title, desc, body, extra_head=""):
 </div>
 </footer>
 {chat_widget(lang)}
-<script src="/assets/lea.js?v=23" defer></script>
-<script src="/assets/site.js?v=16" defer></script>
+<script src="/assets/lea.js?v=24" defer></script>
+<script src="/assets/site.js?v=17" defer></script>
 </body>
 </html>
 '''
@@ -327,7 +330,8 @@ def split(k, lang):
         return ""
     p = LANGS[lang]["pricing"]
     a, b = SPLIT[k]
-    return f'<div class="split"><b>{e(p["split_t"])}</b>{money(*a, lang)} {e(p["split_m"])} {money(*b, lang)} {e(p["split_e"])}</div>'
+    once = f'<div class="once">💳 <b>{e(p["once_t"])}</b> {money(*REMISE_ONCE[k], lang)} <span>{e(p["once_e"])}</span></div>' if k in REMISE_ONCE else ""
+    return once + f'<div class="split"><b>{e(p["split_t"])}</b>{money(*a, lang)} {e(p["split_m"])} {money(*b, lang)} {e(p["split_e"])}</div>'
 
 
 def promo_band(lang, compact=False):
@@ -339,6 +343,26 @@ def promo_band(lang, compact=False):
 <div class="nm-r"><div class="nm-rows">{rows}</div>
 <a class="btn" href="{href(lang, "nm")}">{e(LANGS[lang]["nm_page"]["band_more"])} {ARROW}</a><p class="nm-until">{e(w["until"])}</p></div>
 </div></div></section>
+'''
+
+
+def pay_band(lang, compact=False):
+    """Paiement en une fois (-10 %) ou en 2 fois : bandeau mis en avant (12 déc. 2026, demandé par Sandra)."""
+    w = LANGS[lang]["paybox"]
+    t = LANGS[lang]
+    nm = LANGS[lang]["promo_nm"]["names"]
+    name = lambda k: nm[k] if k.endswith("_nm") else t["pricing"]["plans"][k]["name"]
+    base = {"ultimate_launch": PRICES["ultimate_launch"], "premium": PRICES["premium"], "premium_nm": PROMO_NM_ALL["premium_nm"][0]}
+    once = "".join(f'''<li data-until="{PROMO_UNTIL if k.endswith("_nm") else "2099-12-31"}"><span class="pb-n">{e(name(k))}</span><span class="pb-p"><del>{money(*base[k], lang)}</del><b>{money(*REMISE_ONCE[k], lang)}</b></span></li>''' for k in REMISE_ONCE)
+    two = "".join(f'''<li data-until="{PROMO_UNTIL if k.endswith("_nm") else "2099-12-31"}"><span class="pb-n">{e(name(k))}</span><span class="pb-p"><b>{money(*SPLIT[k][0], lang)}</b><small>+ {money(*SPLIT[k][1], lang)}</small></span></li>''' for k in SPLIT)
+    return f'''<section class="pay-band{" pb-compact" if compact else ""}"><div class="wrap">
+<div class="head" style="margin-bottom:18px"><span class="kicker">{e(w["k"])}</span><h2>{e(w["title"])}</h2><p class="lead">{e(w["lead"])}</p></div>
+<div class="pb-grid">
+<article class="pb-card pb-gold"><span class="pb-tag">-10 %</span><h3>{e(w["once_t"])}</h3><p>{e(w["once_d"])}</p><ul>{once}</ul></article>
+<article class="pb-card"><span class="pb-tag pb-navy">2×</span><h3>{e(w["two_t"])}</h3><p>{e(w["two_d"])}</p><ul>{two}</ul></article>
+</div>
+<p class="pb-note">{e(w["note"])} <a href="{href(lang, "order")}">{e(w["cta"])} {ARROW}</a></p>
+</div></section>
 '''
 
 
@@ -380,7 +404,7 @@ def plans(lang, dark=True):
         out += f'''<article class="plan{" hi" if hi else ""}">
 <div class="top-l"><h3 style="font-size:24px">{e(pl["name"])}</h3>{badge}</div>
 <p class="d">{e(pl["desc"])}</p>
-<div class="amount">{money(eur, mad, chf, lang)}<span class="d">{e(p["once"])}</span></div>{was(k, lang)}{split(k, lang)}
+<div class="amount">{money(eur, mad, chf, lang)}<span class="d">{e(p["normal"] if k in REMISE_ONCE else p["once"])}</span></div>{was(k, lang)}{split(k, lang)}
 <p class="ca-gift" data-until="{COMPTA_UNTIL}">🎁 {e(t["compta_app"]["gift"])}</p>
 <ul class="feat">{feats}</ul>
 <a class="more" href="{href(lang, OFFER_OF[k])}">{e(t["offer"]["more"])} {ARROW}</a>
@@ -492,7 +516,7 @@ def p_home(lang):
 </div>
 <div class="pic"><img src="/hero.jpg?v=2" width="1200" height="800" fetchpriority="high" alt="{e(h["img_alt"])}"></div>
 </div></section>
-{promo_band(lang)}{swiss_band(lang)}{included_band(lang)}{uk_band(lang)}{compta_band(lang)}{privacy_band(lang)}
+{promo_band(lang)}{pay_band(lang)}{swiss_band(lang)}{included_band(lang)}{uk_band(lang)}{compta_band(lang)}{privacy_band(lang)}
 {home_countries() if lang == "fr" else f"""<section class="band white" style="border-top:0"><div class="wrap">
 <div class="head"><span class="kicker">{e(h["who_k"])}</span><h2>{e(h["who_t"])}</h2></div>
 <div class="grid grid-2">{who}</div>
@@ -765,7 +789,7 @@ def p_pricing(lang):
 <div class="toolbar"><div class="head" style="margin:0"><span class="kicker">{e(p["k"])}</span><h1>{e(p["title"])}</h1><p class="lead">{e(p["lead"])}</p></div>{cur_toggle(lang)}</div>
 {plans(lang)}
 </div></section>
-{promo_band(lang, compact=True)}{uk_band(lang, compact=True)}{compta_band(lang, compact=True)}{roles_section(lang)}{cmp_section(lang)}{privacy_band(lang)}
+{promo_band(lang, compact=True)}{pay_band(lang, compact=True)}{uk_band(lang, compact=True)}{compta_band(lang, compact=True)}{roles_section(lang)}{cmp_section(lang)}{privacy_band(lang)}
 <section class="band" style="padding-top:36px;padding-bottom:0"><div class="wrap"><div class="card soft"><h2 style="font-size:24px">{e(p["excluded_t"])}</h2><ul>{excl}</ul></div></div></section>
 {cta_band(lang).replace('<section class="band">', '<section class="band" style="padding-top:28px">', 1)}'''
     ld = {"@context": "https://schema.org", "@type": "Service", "name": p["title"], "serviceType": "Création de LLC au Wyoming",
@@ -884,7 +908,7 @@ def p_order(lang):
 <fieldset class="paymode" id="paymode" hidden><legend>{e(o["pm_t"])}</legend>
 <label class="check pm"><input type="radio" name="paiement_mode" value="unique" checked><span><b>{e(o["pm_1"])}</b> <span id="pm-1-d" dir="ltr"></span></span></label>
 <label class="check pm"><input type="radio" name="paiement_mode" value="deux_fois"><span><b>{e(o["pm_2"])}</b> <span id="pm-2-d"></span></span></label>
-<script type="application/json" id="split-data">{json.dumps({k: {"a": dict(zip(("EUR", "MAD", "CHF"), v[0])), "b": dict(zip(("EUR", "MAD", "CHF"), v[1]))} for k, v in SPLIT.items()})}</script>
+<script type="application/json" id="split-data">{json.dumps({k: {"a": dict(zip(("EUR", "MAD", "CHF"), v[0])), "b": dict(zip(("EUR", "MAD", "CHF"), v[1])), **({"o": dict(zip(("EUR", "MAD", "CHF"), REMISE_ONCE[k]))} if k in REMISE_ONCE else {})} for k, v in SPLIT.items()})}</script>
 </fieldset>
 <div class="alert err" id="form-err" role="alert" hidden></div>
 <div class="total"><div><span class="hint" style="color:#B8C2D1" id="total-label" data-full="{e(o["total"])}" data-today="{e(o["pm_today"])}">{e(o["total"])}</span><br><strong id="total" dir="ltr">—</strong></div>
@@ -1651,9 +1675,9 @@ def make_offer(pk):
 <p class="of-back"><a href="{href(lang, "pricing")}">{e(o["back"])}</a></p>
 <div class="of-top"><div class="head" style="margin:0"><span class="kicker" style="color:var(--gold)">{e(o["k"])}</span><h1>{e(d["title"])}</h1><p class="lead">{e(d["lead"])}</p>
 <div class="row" style="margin-top:12px">{order}{dl}</div></div>
-<div class="of-price"><div class="of-pn">{e(pl["name"])}</div><div class="amount">{money(eur, mad, chf, lang)}<span class="d">{e(t["pricing"]["once"])}</span></div>{was(pk, lang)}{split(pk, lang)}{cur_toggle(lang)}</div></div>
+<div class="of-price"><div class="of-pn">{e(pl["name"])}</div><div class="amount">{money(eur, mad, chf, lang)}<span class="d">{e(t["pricing"]["normal"] if pk in REMISE_ONCE else t["pricing"]["once"])}</span></div>{was(pk, lang)}{split(pk, lang)}{cur_toggle(lang)}</div></div>
 </div></section>
-{compta_band(lang, compact=True)}
+{pay_band(lang, compact=True) if pk in REMISE_ONCE else ""}{compta_band(lang, compact=True)}
 <section class="band white of-whob"><div class="wrap of-who">
 <div><div class="head" style="margin-bottom:20px"><h2>{e(o["who_t"])}</h2></div><ul class="feat of-whol">{who}</ul></div>
 <img src="/assets/img/llcfacile-portrait.webp?v=1" width="700" height="666" loading="lazy" decoding="async" alt="{e(o["img_alt"])}">
@@ -1782,8 +1806,9 @@ def p_nm(lang):
         cards += f'''<article class="plan{" hi" if hi else ""}">
 <div class="top-l"><h3 style="font-size:22px">{e(w["names"][k])}</h3>{badge}</div>
 <p class="d">{e(t["pricing"]["plans"][base]["desc"])}</p>
-<div class="amount">{money(*pr, lang)}<span class="d">{e(n["once"])}</span></div>
+<div class="amount">{money(*pr, lang)}<span class="d">{e(n["once"]) if k not in SPLIT else ""}</span></div>
 <div class="was"><del>{money(*old, lang)}</del><span class="save">{e(n["save"])} {money(*save, lang)}</span></div>
+{split(k, lang)}
 <p class="ca-gift" data-until="{COMPTA_UNTIL}">🎁 {e(t["compta_app"]["gift"])}</p>
 <ul class="feat">{feats}</ul>
 <a class="more" href="{href(lang, OFFER_OF[base])}">{e(n["details"])} {ARROW}</a>

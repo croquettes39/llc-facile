@@ -221,10 +221,10 @@ T["promo_nm"] = {"tag": "Special year-end offer", "name": "Ultimate New Mexico",
                  "title": "Exceptional prices: your LLC in New Mexico from €399, up to €200 off",
                  "lead": "Until 31 December 2026: our 3 packages formed in New Mexico, the other leading state for anonymous LLCs. Ultimate at €399 instead of €499, Ultimate Launch (with your online store) at €549 instead of €699, Premium (the most complete) at €799 instead of €999. Everything included, with the same full support.",
                  "points": ["Formation of your anonymous LLC in New Mexico, state fees included", "Your US phone number", "US registered address for 12 months", "Your US tax ID (EIN)", "Opening of 2 or 3 US business bank accounts of your choice (Mercury, Wise, Airwallex)", "Stripe, PayPal, Payoneer: get paid from all over the world", "6 months of follow-up after formation: we stay by your side", "No annual report to file with the state", "\"Ma compta\" accounting app included: your accountant up to 3 times cheaper"],
-                 "cta": "Claim the offer", "until": "Offer valid until 31 December 2026 inclusive, single payment. Prefer Wyoming? Our usual packages remain available.",
+                 "cta": "Claim the offer", "until": "Offer valid until 31 December 2026 inclusive. Premium: -10% in one go, or in 2 payments. Prefer Wyoming? Our usual packages remain available.",
                  "desc": "Year-end offer: the Ultimate package in New Mexico, until 31/12.",
         "names": {"ultimate_nm": "Ultimate New Mexico", "launch_nm": "Ultimate Launch New Mexico", "premium_nm": "Premium New Mexico"},
-        "descs": {"ultimate_nm": "Year-end offer: the Ultimate package in New Mexico, until 31/12.", "launch_nm": "Year-end offer: all of Ultimate Launch (online store or Shopify) in New Mexico, until 31/12. Single payment.", "premium_nm": "Year-end offer: the most complete package (Launch + first-year bookkeeping and federal filing, year-two agent) in New Mexico, until 31/12. Single payment."}}
+        "descs": {"ultimate_nm": "Year-end offer: the Ultimate package in New Mexico, until 31/12.", "launch_nm": "Year-end offer: all of Ultimate Launch (online store or Shopify) in New Mexico, until 31/12. Single payment.", "premium_nm": "Year-end offer: the most complete package (Launch + first-year bookkeeping and federal filing, year-two agent) in New Mexico, until 31/12. In one go (-10%, €719) or in 2 payments."}}
 
 # Benefits page: "6 months of support" block (7 Dec 2026), from the PDF brochure (French only)
 T["acc6"] = {
@@ -626,7 +626,7 @@ T["nm_page"] = {
     "title": "Your LLC in New Mexico, up to €200 cheaper",
     "lead": "Our 3 packages, formed in New Mexico: the same content and the same support as in Wyoming, at a reduced price until 31 December 2026. An LLC is like a limited company, it's simply called an LLC in the United States.",
     "cta": "See the 3 packages",
-    "until": "Offer valid until 31 December 2026 inclusive, single payment.",
+    "until": "Offer valid until 31 December 2026 inclusive. Ultimate and Ultimate Launch: single payment. Premium: -10% in one go (€719), or in 2 payments.",
     "plans_t": "The 3 packages in New Mexico",
     "plans_lead": "Everything is included, just like our Wyoming packages. Only the state of formation changes.",
     "save": "You save",
@@ -656,8 +656,19 @@ T["nm_page"] = {
         ("Will my LLC be anonymous?", "Yes, towards the public: your name does not appear in the public register, the registered agent does. The US tax authority, the bank and Stripe know your identity."),
         ("Will I be able to open my accounts and Stripe?", "Yes, exactly as with a Wyoming LLC: we open 2 or 3 US business bank accounts of your choice with you (Mercury, Wise, Airwallex) and set up Stripe, PayPal and Payoneer. Opening remains subject to each bank's approval."),
         ("Is there still a filing every year?", "Yes: the US federal filing, required for every LLC, in Wyoming as in New Mexico. With Premium, the first year's filing is done for you. In the following years it is included in the annual maintenance."),
-        ("Can I pay in 2 instalments?", "No, these year-end prices are paid in one go. Paying in 2 instalments remains possible on our Wyoming packages (Ultimate Launch and Premium)."),
+        ("Can I pay in 2 instalments?", "Yes for Premium New Mexico: €400 when you order and €399 before your store is delivered. If you pay it in one go, you get 10% off: €719. Ultimate and Ultimate Launch New Mexico are paid in one go."),
         ("Until when?", "Until 31 December 2026 inclusive. After that, our usual Wyoming packages remain available."),
     ],
     "band_more": "See the 3 offers in detail",
 }
+
+# -10 % si paiement en une fois (12 déc. 2026, demandé par Sandra)
+T["pricing"].update({"once_t": "Paid in one go: -10%, i.e.", "once_e": "or in 2 payments at the normal price"})
+T["order"]["js"]["pm_once"] = "(-10%)"
+
+# Bandeau paiement (12 déc. 2026)
+T["pricing"]["normal"] = "normal price, or in 2 payments"
+T["paybox"] = {"k": "Payment", "title": "Pay your way: 10% off in one go, or in 2 payments", "lead": "For Ultimate Launch and Premium, you choose when you order. Payment is by card on Stripe's secure page.",
+  "once_t": "In one go: 10% off", "once_d": "Pay everything when you order and save 10%.",
+  "two_t": "In 2 payments, no fees", "two_d": "A first payment when you order, the balance before your store is delivered.",
+  "note": "Ultimate (€499) and the Ultimate and Ultimate Launch New Mexico offers are paid in one go.", "cta": "Order now"}

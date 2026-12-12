@@ -292,10 +292,10 @@ T["promo_nm"] = {"tag": "Offre spéciale fin d'année", "name": "Ultimate Nouvea
                  "title": "Prix exceptionnels : votre LLC au Nouveau-Mexique dès 399 €, jusqu'à 200 € de remise",
                  "lead": "Jusqu'au 31 décembre 2026 : nos 3 formules créées au Nouveau-Mexique, l'autre grand État des LLC anonymes. Ultimate à 399 € au lieu de 499 €, Ultimate Launch (avec votre boutique en ligne) à 549 € au lieu de 699 €, Premium (la plus complète) à 799 € au lieu de 999 €. Tout est inclus, avec le même accompagnement complet.",
                  "points": ["Création de votre LLC anonyme au Nouveau-Mexique, frais d'État inclus", "Votre numéro de téléphone américain", "Domiciliation aux États-Unis pendant 12 mois", "Votre numéro fiscal américain (EIN)", "Ouverture de 2 ou 3 comptes bancaires pro US, au choix (Mercury, Wise, Airwallex)", "Stripe, PayPal, Payoneer : encaissez du monde entier", "6 mois de suivi après la création : nous restons à vos côtés", "Aucun rapport annuel à déposer auprès de l'État", "Application comptable « Ma compta » incluse : votre comptable jusqu'à 3 fois moins cher"],
-                 "cta": "J'en profite", "until": "Offre valable jusqu'au 31 décembre 2026 inclus, paiement en une fois. Vous préférez le Wyoming ? Nos formules habituelles restent disponibles.",
+                 "cta": "J'en profite", "until": "Offre valable jusqu'au 31 décembre 2026 inclus. Premium : -10 % en une fois, ou en 2 fois. Vous préférez le Wyoming ? Nos formules habituelles restent disponibles.",
                  "desc": "Offre fin d'année : la formule Ultimate, au Nouveau-Mexique, jusqu'au 31/12.",
         "names": {"ultimate_nm": "Ultimate Nouveau-Mexique", "launch_nm": "Ultimate Launch Nouveau-Mexique", "premium_nm": "Premium Nouveau-Mexique"},
-        "descs": {"ultimate_nm": "Offre fin d'année : la formule Ultimate, au Nouveau-Mexique, jusqu'au 31/12.", "launch_nm": "Offre fin d'année : tout l'Ultimate Launch (boutique en ligne ou Shopify), au Nouveau-Mexique, jusqu'au 31/12. Paiement en une fois.", "premium_nm": "Offre fin d'année : la formule la plus complète (Launch + comptabilité et déclaration fédérale de la 1re année, agent de la 2e année), au Nouveau-Mexique, jusqu'au 31/12. Paiement en une fois."}}
+        "descs": {"ultimate_nm": "Offre fin d'année : la formule Ultimate, au Nouveau-Mexique, jusqu'au 31/12.", "launch_nm": "Offre fin d'année : tout l'Ultimate Launch (boutique en ligne ou Shopify), au Nouveau-Mexique, jusqu'au 31/12. Paiement en une fois.", "premium_nm": "Offre fin d'année : la formule la plus complète (Launch + comptabilité et déclaration fédérale de la 1re année, agent de la 2e année), au Nouveau-Mexique, jusqu'au 31/12. En une fois (-10 %, 719 €) ou en 2 fois."}}
 
 # Page Avantages : bloc « 6 mois d'accompagnement » (7 déc. 2026), repris de la brochure PDF documents/brochure-llc-facile-accompagnement.pdf
 T["acc6"] = {
@@ -888,7 +888,7 @@ T["nm_page"] = {
     "title": "Votre LLC au Nouveau-Mexique, jusqu'à 200 € moins chère",
     "lead": "Nos 3 formules, créées au Nouveau-Mexique : le même contenu et le même accompagnement qu'au Wyoming, à prix réduit jusqu'au 31 décembre 2026. Une LLC, c'est comme une SARL, ça s'appelle juste LLC aux États-Unis.",
     "cta": "Voir les 3 formules",
-    "until": "Offre valable jusqu'au 31 décembre 2026 inclus, paiement en une fois.",
+    "until": "Offre valable jusqu'au 31 décembre 2026 inclus. Ultimate et Ultimate Launch : paiement en une fois. Premium : -10 % en une fois (719 €), ou en 2 fois.",
     "plans_t": "Les 3 formules au Nouveau-Mexique",
     "plans_lead": "Tout est inclus, comme pour nos formules au Wyoming. Seul l'État de création change.",
     "save": "Vous économisez",
@@ -918,8 +918,19 @@ T["nm_page"] = {
         ("Ma LLC sera-t-elle anonyme ?", "Oui, vis-à-vis du public : votre nom n'apparaît pas dans le registre public, c'est l'agent enregistré qui y figure. L'administration fiscale américaine, la banque et Stripe connaissent votre identité."),
         ("Est-ce que je pourrai ouvrir mes comptes et Stripe ?", "Oui, exactement comme avec une LLC au Wyoming : nous ouvrons avec vous 2 ou 3 comptes bancaires pro US au choix (Mercury, Wise, Airwallex) et nous branchons Stripe, PayPal et Payoneer. L'ouverture reste soumise à l'acceptation de chaque banque."),
         ("Y a-t-il quand même une déclaration chaque année ?", "Oui : la déclaration fédérale aux États-Unis, obligatoire pour toutes les LLC, au Wyoming comme au Nouveau-Mexique. Avec Premium, celle de la 1re année est faite pour vous. Les années suivantes, elle est comprise dans la maintenance annuelle."),
-        ("Puis-je payer en 2 fois ?", "Non, ces prix de fin d'année se paient en une fois. Le paiement en 2 fois reste possible sur nos formules au Wyoming (Ultimate Launch et Premium)."),
+        ("Puis-je payer en 2 fois ?", "Oui pour la Premium Nouveau-Mexique : 400 € à la commande et 399 € avant la livraison de la boutique. Si vous la payez en une fois, vous avez 10 % de remise : 719 €. L'Ultimate et l'Ultimate Launch Nouveau-Mexique se paient en une fois."),
         ("Jusqu'à quand ?", "Jusqu'au 31 décembre 2026 inclus. Ensuite, nos formules habituelles au Wyoming restent disponibles."),
     ],
     "band_more": "Voir le détail des 3 offres",
 }
+
+# -10 % si paiement en une fois (12 déc. 2026, demandé par Sandra)
+T["pricing"].update({"once_t": "Payé en une fois : -10 %, soit", "once_e": "ou en 2 fois au prix normal"})
+T["order"]["js"]["pm_once"] = "(-10 %)"
+
+# Bandeau paiement (12 déc. 2026)
+T["pricing"]["normal"] = "prix normal, ou en 2 fois"
+T["paybox"] = {"k": "Paiement", "title": "Payez comme vous voulez : -10 % en une fois, ou en 2 fois", "lead": "Pour Ultimate Launch et Premium, vous choisissez au moment de la commande. Le paiement se fait par carte, sur la page sécurisée Stripe.",
+  "once_t": "En une fois : 10 % de remise", "once_d": "Vous réglez tout à la commande et vous économisez 10 %.",
+  "two_t": "En 2 fois, sans frais", "two_d": "Un premier paiement à la commande, le solde avant la livraison de votre boutique.",
+  "note": "L'Ultimate (499 €) et les offres Ultimate et Ultimate Launch Nouveau-Mexique se paient en une fois.", "cta": "Commander"}

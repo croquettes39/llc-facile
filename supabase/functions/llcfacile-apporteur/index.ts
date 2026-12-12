@@ -17,6 +17,8 @@ const ORIGINS = ["https://llcfacile.com", "https://www.llcfacile.com", "https://
 // basic = ancienne formule Basic (retirée le 4 déc. 2026) : gardée pour les anciens dossiers, plus proposée (OFFRES).
 const PRIX = { basic: [299, 3290, 289], ultimate: [499, 5390, 479], ultimate_launch: [699, 7590, 669], premium: [999, 10850, 959] } as const;
 const OFFRES = ["ultimate", "ultimate_launch", "premium"];
+// -10 % si payé en une fois (12 déc. 2026) : lien STRIPE_LINK_<FORMULE>_REMISE ; montant affiché = prix remisé
+const REMISE: Record<string, readonly number[]> = { ultimate_launch: [629, 6830, 602], premium: [899, 9770, 863] };
 const ITIN = [249, 2690, 239];
 const NOMS: Record<string, string> = { basic: "Basic", ultimate: "Ultimate", ultimate_launch: "Ultimate Launch", premium: "Premium" };
 const LINKS: Record<string, string> = {
@@ -27,6 +29,9 @@ const LINKS: Record<string, string> = {
   STRIPE_LINK_ITIN: "https://buy.stripe.com/00w00l1k96aEb6kazw5J60s",
   STRIPE_LINK_ULTIMATE_LAUNCH_ACOMPTE: "https://buy.stripe.com/14AcN78MB0Qk0rG4b85J60E",
   STRIPE_LINK_PREMIUM_ACOMPTE: "https://buy.stripe.com/dRmcN75Ap8iMeiwgXU5J60H",
+  // -10 % en une fois (12 déc. 2026)
+  STRIPE_LINK_ULTIMATE_LAUNCH_REMISE: "https://buy.stripe.com/3cIfZj6Et2YsgqE6jg5J60N",
+  STRIPE_LINK_PREMIUM_REMISE: "https://buy.stripe.com/5kQ9AVd2R0Qk5M0bDA5J60O",
 };
 const TYPES = ["image/jpeg", "image/png", "image/webp", "image/heic", "application/pdf"];
 const EXT: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/heic": "heic", "application/pdf": "pdf" };
@@ -80,8 +85,9 @@ function lienPaiement(cle: string, ref: string, email: string) {
 const PAGE_FIN: Record<string, string> = { fr: "/finaliser", ar: "/ar/finaliser", en: "/en/finalize" };
 const lienFinaliser = (ref: string, jeton: string, langue = "fr") => `${SITE}${PAGE_FIN[langue] ?? PAGE_FIN.fr}?r=${ref}&t=${jeton}`;
 const montantTxt = (c: any) => {
-  const eur = PRIX[c.formule as keyof typeof PRIX][0] + (c.option_itin ? ITIN[0] : 0);
-  const mad = PRIX[c.formule as keyof typeof PRIX][1] + (c.option_itin ? ITIN[1] : 0);
+  const p = REMISE[c.formule] ?? PRIX[c.formule as keyof typeof PRIX];
+  const eur = p[0] + (c.option_itin ? ITIN[0] : 0);
+  const mad = p[1] + (c.option_itin ? ITIN[1] : 0);
   return { eur, mad, txt: c.langue === "ar" ? `${mad.toLocaleString("fr-FR")} DH (${eur} €)` : `${eur} €` };
 };
 
@@ -173,7 +179,7 @@ Deno.serve(async (req) => {
       nom_societe_1: c.nom_societe_1, suffixe: c.suffixe, activite: c.activite,
       piece_ok: !!c.piece_identite_path, finalise: !!c.finalise_le, paye: !!c.paye_le, itin_paye: !!c.itin_paye_le,
       annulee: c.statut === "annulee", conseiller: ap?.prenom ?? null,
-      paiement: c.finalise_le && !c.paye_le && !c.acompte_paye_le ? lienPaiement(`STRIPE_LINK_${c.formule.toUpperCase()}`, c.reference, c.email) : null,
+      paiement: c.finalise_le && !c.paye_le && !c.acompte_paye_le ? lienPaiement(`STRIPE_LINK_${c.formule.toUpperCase()}${REMISE[c.formule] ? "_REMISE" : ""}`, c.reference, c.email) : null,
       paiement_itin: c.finalise_le && c.option_itin && !c.itin_paye_le ? lienPaiement("STRIPE_LINK_ITIN", c.reference, c.email) : null,
       paiement_acompte: c.finalise_le && !c.paye_le && !c.acompte_paye_le && ["ultimate_launch", "premium"].includes(c.formule) ? lienPaiement(`STRIPE_LINK_${c.formule.toUpperCase()}_ACOMPTE`, c.reference, c.email) : null,
       acompte_paye: !!c.acompte_paye_le,
@@ -406,7 +412,7 @@ async function finaliser(f: FormData, json: (b: unknown, s?: number) => Response
   })} where reference = ${c.reference}`;
   return json({
     ok: true,
-    paiement: lienPaiement(`STRIPE_LINK_${c.formule.toUpperCase()}`, c.reference, c.email),
+    paiement: lienPaiement(`STRIPE_LINK_${c.formule.toUpperCase()}${REMISE[c.formule] ? "_REMISE" : ""}`, c.reference, c.email),
     paiement_itin: c.option_itin && !c.itin_paye_le ? lienPaiement("STRIPE_LINK_ITIN", c.reference, c.email) : null,
     paiement_acompte: ["ultimate_launch", "premium"].includes(c.formule) && !c.acompte_paye_le ? lienPaiement(`STRIPE_LINK_${c.formule.toUpperCase()}_ACOMPTE`, c.reference, c.email) : null,
     piece_ok: !!piecePath,

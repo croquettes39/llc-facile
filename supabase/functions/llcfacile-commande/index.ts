@@ -21,13 +21,22 @@ const LINKS: Record<string, string> = {
   STRIPE_LINK_ITIN: "https://buy.stripe.com/00w00l1k96aEb6kazw5J60s",
   // Offre Nouveau-Mexique 399 € (lien donné par Angélica, remis à 399 € le 11 déc. 2026)
   STRIPE_LINK_ULTIMATE_NM: "https://buy.stripe.com/6oUaEZe6V7eI4HWazw5J60J",
-  // Launch NM 549 € et Premium NM 799 € : liens Stripe à créer par Sandra (secrets STRIPE_LINK_LAUNCH_NM / STRIPE_LINK_PREMIUM_NM ou ici).
+  // Launch NM 549 € : lien donné par Sandra le 12 déc. 2026. Premium NM : 719 € en une fois (REMISE) ou 400 € + 399 € (ACOMPTE / solde).
+  STRIPE_LINK_LAUNCH_NM: "https://buy.stripe.com/00weVfe6VbuYgqEgXU5J60K",
   // Sans lien, le client est invité à attendre le lien sur WhatsApp.
   // Paiement en 2 fois (5 déc. 2026) : acompte payé à la commande ; le solde est envoyé depuis l'admin.
   STRIPE_LINK_ULTIMATE_LAUNCH_ACOMPTE: "https://buy.stripe.com/14AcN78MB0Qk0rG4b85J60E",
   STRIPE_LINK_PREMIUM_ACOMPTE: "https://buy.stripe.com/dRmcN75Ap8iMeiwgXU5J60H",
+  // -10 % en une fois (12 déc. 2026)
+  STRIPE_LINK_ULTIMATE_LAUNCH_REMISE: "https://buy.stripe.com/3cIfZj6Et2YsgqE6jg5J60N",
+  STRIPE_LINK_PREMIUM_REMISE: "https://buy.stripe.com/5kQ9AVd2R0Qk5M0bDA5J60O",
+  STRIPE_LINK_PREMIUM_NM_REMISE: "https://buy.stripe.com/4gMaEZ6EtaqUeiwgXU5J60P",
+  // Premium Nouveau-Mexique en 2 fois (12 déc. 2026) : 400 € puis 399 € (solde dans admin.js / llcfacile-suivi)
+  STRIPE_LINK_PREMIUM_NM_ACOMPTE: "https://buy.stripe.com/00w6oJ5ApfLeeiwePM5J60M",
 };
-const DEUX_FOIS = ["ultimate_launch", "premium"];
+const DEUX_FOIS = ["ultimate_launch", "premium", "premium_nm"];
+// -10 % si la formule est payée en une fois (12 déc. 2026, demandé par Sandra) ; lien Stripe STRIPE_LINK_<FORMULE>_REMISE
+const REMISE: Record<string, readonly number[]> = { ultimate_launch: [629, 6830, 602], premium: [899, 9770, 863], premium_nm: [719, 7770, 689] };
 const TYPES = ["image/jpeg", "image/png", "image/webp", "image/heic", "application/pdf"];
 const EXT: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/heic": "heic", "application/pdf": "pdf" };
 
@@ -63,7 +72,7 @@ Deno.serve(async (req) => {
   const itin = txt(f.get("option_itin")) === "1";
   const deuxFois = txt(f.get("paiement_mode")) === "deux_fois" && DEUX_FOIS.includes(formule);
   const i = devise === "MAD" ? 1 : devise === "CHF" ? 2 : 0;
-  const montant = PRIX[formule][i] + (itin ? ITIN[i] : 0);
+  const montant = (!deuxFois && REMISE[formule] ? REMISE[formule][i] : PRIX[formule][i]) + (itin ? ITIN[i] : 0);
 
   const requis = ["prenom", "nom", "email", "telephone", "pays_residence", "adresse", "ville", "nom_societe_1", "activite"];
   const manquants = requis.filter((k) => !txt(f.get(k)));
@@ -142,7 +151,7 @@ Deno.serve(async (req) => {
     const l = Deno.env.get(cle) ?? LINKS[cle] ?? null;
     return l ? `${l}${l.includes("?") ? "&" : "?"}client_reference_id=${ref}&prefilled_email=${encodeURIComponent(email)}` : null;
   };
-  const paiement = lienDe(`STRIPE_LINK_${formule.toUpperCase()}${deuxFois ? "_ACOMPTE" : ""}`);
+  const paiement = lienDe(`STRIPE_LINK_${formule.toUpperCase()}${deuxFois ? "_ACOMPTE" : REMISE[formule] ? "_REMISE" : ""}`);
   const paiement_itin = itin ? lienDe("STRIPE_LINK_ITIN") : null;
 
   return json({ ok: true, reference: ref, montant, devise, paiement, paiement_itin, paiement_mode: deuxFois ? "deux_fois" : "unique" });

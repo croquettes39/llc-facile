@@ -15,6 +15,7 @@ const sql = postgres(Deno.env.get("SUPABASE_DB_URL")!, { max: 1, prepare: false 
 const SOLDE: Record<string, [string, number]> = {
   ultimate_launch: ["https://buy.stripe.com/9B6fZj2odbuY8YccHE5J60G", 349],
   premium: ["https://buy.stripe.com/eVqfZj5Apcz26Q48ro5J60I", 499],
+  premium_nm: ["https://buy.stripe.com/3cI8wRfaZ6aE6Q4gXU5J60L", 399],
 };
 
 function cors(origin: string | null) {

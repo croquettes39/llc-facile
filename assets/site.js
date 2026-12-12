@@ -68,16 +68,18 @@
     if (pm) pm.hidden = !sp;
     if (!sp) { const u = $('[name=paiement_mode][value=unique]', form); if (u) u.checked = true; }
     const deux = !!sp && $('[name=paiement_mode][value=deux_fois]', form).checked;
+    // -10 % si la formule est payée en une fois (Ultimate Launch, Premium, Premium Nouveau-Mexique)
+    const once = sp && sp.o ? sp.o[cur] : base;
     if (sp) {
-      $('#pm-1-d').textContent = fmt(base + add);
+      $('#pm-1-d').textContent = fmt(once + add) + (sp.o ? ' ' + (i18n.pm_once || '(-10 %)') : '');
       $('#pm-2-d').textContent = String(i18n.pm_2d || '{a} + {b}').replace('{a}', fmt(sp.a[cur] + add)).replace('{b}', fmt(sp.b[cur]));
     }
     const lab = $('#total-label');
     if (lab) lab.textContent = deux ? lab.dataset.today : lab.dataset.full;
-    $('#total').textContent = fmt(deux ? sp.a[cur] + add : base + add);
+    $('#total').textContent = fmt(deux ? sp.a[cur] + add : once + add);
     // Stripe encaisse en euros : on affiche aussi le montant réellement débité
     if (cur !== 'EUR') {
-      const eur = (deux ? sp.a.EUR : Number(f.dataset.eur)) + (itin ? (itinP.EUR || 0) : 0);
+      const eur = (deux ? sp.a.EUR : (sp && sp.o ? sp.o.EUR : Number(f.dataset.eur))) + (itin ? (itinP.EUR || 0) : 0);
       $('#total').textContent += ` (${eur} € ${i18n.eur_card || 'par carte'})`;
     }
   }
