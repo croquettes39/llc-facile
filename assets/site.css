@@ -754,3 +754,13 @@ input[type=file]{font:inherit;font-size:15px;padding:12px;border:1px dashed #B9B
 .cp-honest{margin-top:14px;background:var(--ground);border-radius:14px;padding:14px 18px;color:var(--muted)}.cp-honest b{color:var(--ink)}
 @media(max-width:760px){.cp-kpis,.cp-cah,.cp-vss,.cp-feats{grid-template-columns:1fr}.cp-cah .ca-img{order:-1;margin-top:8px}}
 .cp-cah .ca-tag{align-self:flex-start}
+/* Page comparatif : prix juste + documents (12 déc. 2026) */
+.cp-flex{margin-top:28px;border-left:4px solid var(--gold);background:#FBF8EF;border-radius:12px;padding:18px 22px}
+.cp-flex h3{margin:0 0 6px;font-size:20px}.cp-flex p{margin:0;color:var(--muted)}
+.cp-docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.cp-doc{display:flex;gap:16px;align-items:flex-start;border:1px solid #E6E0D2;border-radius:16px;padding:20px;background:#fff}
+.cp-doc svg{flex:none}
+.cp-dt h3{margin:0 0 6px;font-size:18px}.cp-dt p{margin:0 0 6px;color:var(--muted);font-size:15px}.cp-dt small{color:var(--muted)}
+.cp-db{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.cp-db .btn{padding:9px 16px;font-size:14px}
+.cp-new{display:inline-block;margin-left:8px;background:#C8102E;color:#fff;font-size:11px;font-weight:700;letter-spacing:.5px;padding:2px 8px;border-radius:20px;vertical-align:middle;text-transform:uppercase}
+@media(max-width:560px){.cp-docs{grid-template-columns:1fr}.cp-doc{padding:16px}}

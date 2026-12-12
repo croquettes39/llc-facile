@@ -823,3 +823,33 @@ T["cmp_page"] = {
     "prices_fine": "Les montants en dirhams sont indicatifs, le paiement est encaissé en euros (Ultimate 499 €, Ultimate Launch 699 €, Premium 999 €, maintenance 290 €/an).",
 }
 T["cmp"]["page"] = "Voir le comparatif complet"
+
+# Page comparatif : « Pourquoi notre prix ne se négocie pas » + documents à télécharger (12 déc. 2026, demandé par Angélica)
+T["cmp_page"].update({
+    "nego_k": "Un prix juste",
+    "nego_t": "Pourquoi notre prix ne se négocie pas",
+    "nego_lead": "Nos prix sont déjà calculés au plus juste, pour tout ce qui est fait pour vous. Ils sont les mêmes pour tous nos clients : personne ne paie plus cher que son voisin.",
+    "nego": [
+        ("Tout est déjà compris", "Création, frais de l'État, numéro fiscal EIN, domiciliation 12 mois, numéro de téléphone américain, ouverture de 2 ou 3 comptes bancaires au choix, Stripe, PayPal, Payoneer."),
+        ("Ce qu'une SARL ne vous donne pas", "Au Maroc, la domiciliation, la ligne téléphonique et la comptabilité se paient à part, et Stripe n'est pas accessible à une société marocaine."),
+        ("Pas de frais cachés", "Le prix affiché est le prix payé. Pas de supplément en cours de route, pas d'abonnement caché."),
+        ("Une vraie équipe derrière", "Fondée et dirigée par des entrepreneurs suisses, avec un juriste et un comptable salariés, et des conseillers qui parlent français et darija."),
+        ("6 mois d'accompagnement inclus", "Après la création, on reste à vos côtés sur WhatsApp : banque, Stripe, premières factures, courrier officiel, vos questions."),
+        ("Le même prix pour tout le monde", "Pas de remise au cas par cas : c'est ce qui garantit à chaque client le même sérieux et le même suivi."),
+    ],
+    "flex_t": "Besoin de souplesse ?",
+    "flex": "Pas de remise, mais le paiement en 2 fois est possible pour Ultimate Launch et Premium : une partie à la commande, le reste avant la livraison. Le paiement se fait toujours par le lien sécurisé officiel (Stripe), jamais en espèces.",
+    "docs_k": "Documents",
+    "docs_t": "Les documents à télécharger",
+    "docs_lead": "Gardez-les, imprimez-les ou partagez-les sur WhatsApp. Tous les documents sont en PDF.",
+    "open": "Ouvrir", "get": "Télécharger", "pages": "pages",
+    "docs": [
+        ("cmp", "Le comparatif SARL au Maroc / LLC Facile", "Le tableau complet, poste par poste, nos formules en dirhams et l'application Ma compta.", "Nouveau"),
+        ("loi", "LLC et loi marocaine", "Est-ce autorisé quand on vit au Maroc ? Ce que dit la loi et les démarches à connaître."),
+        ("acc", "6 mois d'accompagnement", "Ce qui change entre le Maroc et les États-Unis, et comment on vous suit après la création."),
+        ("ultimate", "Formule Ultimate", "Tout ce qui est inclus dans la formule Ultimate."),
+        ("ultimate_launch", "Formule Ultimate Launch (recommandée)", "La LLC complète avec votre boutique en ligne ou Shopify."),
+        ("premium", "Formule Premium", "Tout Launch, plus la comptabilité et les déclarations de la 1re année."),
+        ("compta", "Application Ma compta", "Votre comptabilité dans une application, offerte 1 an."),
+    ],
+})

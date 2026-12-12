@@ -181,7 +181,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=48">
+<link rel="stylesheet" href="/assets/site.css?v=49">
 {breadcrumb_ld(lang, key, title)}{extra_head}
 </head>
 <body>
@@ -688,10 +688,45 @@ def p_cmp(lang):
 <div class="head" style="margin-top:44px"><h2>{e(c["how_t"])}</h2></div><ol class="of-steps">{how}</ol>
 <div class="cp-fine"><b>{e(c["fine_t"])}</b> {e(c["fine_d"])}</div>
 <div class="cp-honest"><b>{e(c["honest_t"])}</b> {e(c["honest"])}</div>
-<div class="a6-dl cmp-dl"><div><h3>{e(c["dl_t"])}</h3><p>{e(c["dl_d"])}</p></div><a class="btn btn-gold" href="{CMP_PDF}" download>{e(c["dl"])}</a></div>
 </div></section>
+{cmp_nego(c)}
+{swiss_band(lang)}
+{cmp_docs(c)}
 {cta_band(lang)}'''
     return body, ""
+
+
+DOC_FILES = {"cmp": CMP_PDF, "loi": "/documents/llc-et-loi-marocaine.pdf", "acc": BROCHURE, "compta": COMPTA_PDF, **OFFER_PDF}
+DOC_PAGES = {"cmp": 3, "loi": 3, "acc": 8, "compta": 2, "ultimate": 3, "ultimate_launch": 5, "premium": 5}  # à changer si un PDF change
+PDF_ICON = '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#8A6514" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>'
+
+
+def cmp_nego(c):
+    """Page comparatif : « Pourquoi notre prix ne se négocie pas » (6 cartes + paiement en 2 fois, jamais en espèces)."""
+    cards = "".join(f'<article class="card"><h3>{CHECK.format(c="#8A6514")} {e(a)}</h3><p>{e(b)}</p></article>' for a, b in c["nego"])
+    return f'''<section class="band" id="prix-juste"><div class="wrap">
+<div class="head"><span class="kicker">{e(c["nego_k"])}</span><h2>{e(c["nego_t"])}</h2><p class="lead">{e(c["nego_lead"])}</p></div>
+<div class="grid">{cards}</div>
+<div class="cp-flex"><h3>{e(c["flex_t"])}</h3><p>{e(c["flex"])}</p></div>
+</div></section>'''
+
+
+def cmp_docs(c):
+    """Page comparatif : grille des PDF à télécharger (Télécharger / Ouvrir) ; Ma compta disparaît après COMPTA_UNTIL."""
+    out = ""
+    for d in c["docs"]:
+        k, title, desc = d[:3]
+        badge = f'<span class="cp-new">{e(d[3])}</span>' if len(d) > 3 else ""
+        until = f' data-until="{COMPTA_UNTIL}"' if k == "compta" else ""
+        url = DOC_FILES[k]
+        out += (f'<article class="cp-doc"{until}>{PDF_ICON}<div class="cp-dt"><h3>{e(title)}{badge}</h3><p>{e(desc)}</p>'
+                f'<small>PDF · {DOC_PAGES[k]} {e(c["pages"])}</small><div class="cp-db">'
+                f'<a class="btn btn-gold" href="{url}" download>{e(c["get"])}</a>'
+                f'<a class="btn btn-line" href="{url}" target="_blank" rel="noopener">{e(c["open"])}</a></div></div></article>')
+    return f'''<section class="band white" id="documents"><div class="wrap">
+<div class="head"><span class="kicker">{e(c["docs_k"])}</span><h2>{e(c["docs_t"])}</h2><p class="lead">{e(c["docs_lead"])}</p></div>
+<div class="cp-docs">{out}</div>
+</div></section>'''
 
 
 def p_pricing(lang):
