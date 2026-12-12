@@ -758,3 +758,68 @@ T["uk"]["incl"].insert(5, ("6 mois d'accompagnement", "Après la création, un i
 T["uk"]["band"]["points"] = ["Adresse à Londres 12 mois et courrier officiel", "Frais Companies House inclus", "6 mois d'accompagnement en français et en darija"]
 T["uk"]["all_in"] = "tout compris, frais Companies House inclus, 6 mois d'accompagnement"
 T["uk"]["pdf"] = ("Télécharger la brochure", "PDF, en français")
+
+# Page « SARL au Maroc ou LLC : le comparatif » (12 déc. 2026, demandé par Angélica) = contenu de la brochure
+# tools/brochure/comparatif-sarl-maroc.html (3 pages) en page web, français seulement. À mettre à jour avec la brochure.
+T["nav"]["cmp"] = "Comparatif SARL au Maroc / LLC"
+T["seo"]["cmp"] = ("SARL au Maroc ou LLC américaine : le comparatif des prix – LLC Facile",
+                   "Créer une SARL au Maroc ou une LLC au Wyoming : comparaison poste par poste (création, domiciliation, Stripe, accompagnement, frais annuels), l'application Ma compta et nos formules en dirhams.")
+T["cmp_page"] = {
+    "k": "Le comparatif",
+    "title": "Créer sa société au Maroc ou une LLC américaine : combien ça coûte vraiment ?",
+    "lead": "Une LLC, c'est comme une SARL : ça s'appelle juste LLC aux États-Unis. Vous vendez à l'étranger ? Comparez les prix d'une SARL créée par un prestataire marocain et d'une LLC au Wyoming avec LLC Facile, ligne par ligne.",
+    "kpi": [("SARL via un prestataire au Maroc · 1re année", "18 700 à 65 000 DH", "création + frais annuels (comptable, CNSS, patente, domiciliation)"),
+            ("LLC Facile · 1re année", "dès 5 390 DH", "tout compris : domiciliation, ligne téléphonique US, Stripe, PayPal, 6 mois d'accompagnement + application « Ma compta » offerte, puis 3 150 DH/an")],
+    "table_t": "La comparaison, poste par poste",
+    "h": ["", "SARL via un prestataire marocain", "LLC Facile (Wyoming)"],
+    "rows": [
+        ("Création de la société", "3 700 – 15 000 DH", "statuts, certificat négatif, RC, publications légales", "5 390 DH", "Ultimate : frais de l'État du Wyoming inclus, 100 % en ligne", False),
+        ("Numéro fiscal", "Inclus", "dans le pack de création", "Inclus", "EIN américain obtenu pour vous", True),
+        ("Domiciliation (adresse officielle)", "1 800 – 24 000 DH/an", "comprise dans la ligne « chaque année »", "Incluse", "domiciliation au Wyoming 12 mois (adresse légale et agent enregistré), puis comprise dans la maintenance", False),
+        ("Ligne téléphonique", "Non incluse", "à prendre à part chez un opérateur", "Incluse", "numéro de téléphone américain pour votre société", False),
+        ("Encaisser des clients étrangers par carte (Stripe)", "Pas de Stripe", "Stripe n'est pas disponible pour une société marocaine", "Inclus", "Stripe, PayPal, Payoneer + ouverture de 2 ou 3 comptes bancaires pro US", False),
+        ("Accompagnement après la création", "Non prévu", "un pack de création classique s'arrête aux formalités", "6 mois inclus", "suivi sur WhatsApp pendant 6 mois : banque, Stripe, PayPal, vos questions", False),
+        ("Application de comptabilité", "Non incluse", "factures papier à porter au comptable", "Offerte 1 an", "« Ma compta » : factures en photo, dossier du comptable en un clic", False),
+        ("Obligations chaque année", "15 000 – 50 000 DH/an", "comptabilité, CNSS, patente, domiciliation", "3 150 DH/an", "dès la 2e année : domiciliation, rapport annuel, déclaration obligatoire au fisc américain déposée pour vous (sinon 25 000 $ d'amende)", False),
+    ],
+    "total": ("Total de la 1re année", "≈ 18 700 – 65 000 DH", "5 390 DH (Ultimate) · 7 590 DH (Launch) · 10 850 DH (Premium)"),
+    "src": "Sources des prix marocains (estimations publiques, décembre 2026) : ClicPaie, « Créer une SARL au Maroc 2026 » (prestataire 3 660–6 110 DH) · Upsilon Consulting, « Coût création SARL Maroc 2026 » (5 000–15 000 DH hors capital ; frais récurrents 15 000–50 000 DH/an ; domiciliation dès 150 DH HT/mois) · LesMRE, domiciliation agréée 500–2 000 DH/mois. Les prix réels varient selon la ville, l'activité et le prestataire. Les totaux de la 1re année additionnent création + frais annuels.",
+    "ca": {
+        "tag": "Inclus · offert 1 an",
+        "title": "En plus de la société : votre comptabilité dans une application",
+        "lead": "Avec une SARL classique, vous gardez vos factures dans un classeur et vous les portez au comptable. Avec LLC Facile, vous recevez « Ma compta », l'application réservée à nos clients, sur ordinateur et sur téléphone.",
+        "vs_t": "Fini le classeur de factures",
+        "vs": [("Avec une SARL classique", ["Factures papier à garder et à retrouver", "Vous ne savez où vous en êtes qu'au bilan", "Des allers-retours et des relances avec le comptable"]),
+               ("Avec LLC Facile et « Ma compta »", ["La facture prise en photo, classée tout de suite", "Vos ventes, dépenses et résultat à jour, mois par mois", "Le dossier du comptable prêt en un clic"])],
+        "feats_t": "Ce que fait l'application",
+        "new": ("Vos comptes connectés", "reliez Stripe, PayPal, Wise et Mercury, et vos ventes, frais et remboursements arrivent dans l'application, déjà classés. Vous n'avez plus qu'à vérifier."),
+        "feats": [("Tableau de bord", "recettes, dépenses et résultat de votre LLC, mois par mois."),
+                  ("Factures en photo ou en PDF", "classées par mois ; l'application vous signale celles qui manquent."),
+                  ("Dossier complet pour le comptable", "tableau Excel + toutes les factures, en un clic."),
+                  ("Accès pour votre comptable", "il consulte tout, sans rien pouvoir modifier."),
+                  ("L'argent entre vous et votre LLC", "suivi à part, prêt pour la déclaration annuelle au fisc américain."),
+                  ("Partout", "s'installe comme une vraie application sur Windows, Mac et téléphone.")],
+        "gift_t": "Offerte pendant 1 an pour toute souscription jusqu'au 9 mars 2027",
+        "gift": "Avec les formules Ultimate, Ultimate Launch et Premium. Votre code d'accès personnel vous est envoyé après le paiement.",
+        "fine": "« Ma compta » est un outil de suivi : il ne remplace pas votre comptable, et le résultat affiché est indicatif. Aperçu avec des chiffres d'exemple. La connexion des comptes se fait avec une clé en lecture seule que vous créez vous-même : l'application ne peut faire aucun paiement.",
+    },
+    "plans_t": "Nos formules, tout compris",
+    "plans_note": "Option ITIN : + 2 690 DH (sans garantie d'obtention). Maintenance les années suivantes : 3 150 DH/an (domiciliation, rapport annuel, déclaration fédérale), paiement une fois par an, sans abonnement.",
+    "why_t": "Pourquoi les entrepreneurs marocains choisissent la LLC",
+    "why": [("Encaisser par carte", "Vos clients étrangers paient avec Stripe ou PayPal, en dollars ou en euros."),
+            ("100 % à distance", "Aucun voyage aux États-Unis. Tout se fait en ligne, en français ou en darija."),
+            ("Peu de frais fixes", "Pas de loyer ni de domiciliation à payer chaque mois au Maroc pour la LLC."),
+            ("6 mois d'accompagnement", "Une équipe au Maroc vous suit sur WhatsApp pendant 6 mois après la création.")],
+    "how_t": "Comment ça marche",
+    "how": [("Formulaire", "10 minutes en ligne."), ("Création", "Dépôt au Wyoming en quelques jours ouvrés."),
+            ("EIN", "De quelques jours à quelques semaines."), ("Banque et Stripe", "On vous accompagne pour l'ouverture.")],
+    "fine_t": "Attention : 25 000 $ d'amende si la déclaration n'est pas déposée.",
+    "fine_d": "Chaque année, votre LLC doit envoyer une déclaration obligatoire au fisc américain (l'IRS). Si elle n'est pas déposée à temps, l'amende est de 25 000 $. Avec LLC Facile, vous êtes tranquille : nous la déposons pour vous chaque année, elle est comprise dans la maintenance (et dans Premium pour la 1re année).",
+    "honest_t": "Pour être clair avec vous :",
+    "honest": "la LLC sert à vendre à des clients à l'étranger. Si vous travaillez surtout au Maroc avec des clients marocains, une SARL reste la bonne solution. Le Wyoming ne prélève pas d'impôt sur les sociétés, mais vos impôts dépendent de votre pays de résidence : au Maroc, renseignez-vous auprès d'un fiscaliste et sur les règles de l'Office des Changes. L'ouverture des comptes bancaires, de Stripe, de PayPal et l'obtention de l'ITIN sont soumises à l'acceptation de chaque organisme. Pour votre fiscalité personnelle, notre équipe vous oriente vers un expert-comptable.",
+    "dl_t": "Le comparatif en PDF",
+    "dl_d": "3 pages à garder ou à partager : le tableau complet, l'application « Ma compta » et nos formules en dirhams.",
+    "dl": "Télécharger la brochure",
+    "prices_fine": "Les montants en dirhams sont indicatifs, le paiement est encaissé en euros (Ultimate 499 €, Ultimate Launch 699 €, Premium 999 €, maintenance 290 €/an).",
+}
+T["cmp"]["page"] = "Voir le comparatif complet"

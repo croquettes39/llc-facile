@@ -19,7 +19,7 @@ LANGS = {"fr": FR, "ar": AR, "en": EN}
 PREFIX = {"fr": "", "ar": "/ar", "en": "/en"}
 # clé de page -> chemin (sans préfixe de langue)
 SLUGS = {
-    "fr": {"home": "/", "c_fr": "/creer-llc-depuis-la-france", "c_tn": "/creer-llc-depuis-la-tunisie", "notfound": "/404", "c_be": "/creer-llc-depuis-la-belgique", "c_ch": "/creer-llc-depuis-la-suisse", "c_ma": "/creer-llc-depuis-le-maroc", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "partners": "/apporteurs", "partner_space": "/espace-apporteur", "finalize": "/finaliser", "services": "/paiements", "apply": "/devenir-apporteur", "paid": "/paiement-confirme", "track": "/suivi", "of_ultimate": "/offre-ultimate", "of_ultimate_launch": "/offre-ultimate-launch", "of_premium": "/offre-premium", "uk": "/societe-royaume-uni"},
+    "fr": {"home": "/", "c_fr": "/creer-llc-depuis-la-france", "c_tn": "/creer-llc-depuis-la-tunisie", "notfound": "/404", "c_be": "/creer-llc-depuis-la-belgique", "c_ch": "/creer-llc-depuis-la-suisse", "c_ma": "/creer-llc-depuis-le-maroc", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "partners": "/apporteurs", "partner_space": "/espace-apporteur", "finalize": "/finaliser", "services": "/paiements", "apply": "/devenir-apporteur", "paid": "/paiement-confirme", "track": "/suivi", "of_ultimate": "/offre-ultimate", "of_ultimate_launch": "/offre-ultimate-launch", "of_premium": "/offre-premium", "uk": "/societe-royaume-uni", "cmp": "/comparatif-sarl-maroc-llc"},
     "ar": {"home": "/", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "finalize": "/finaliser", "services": "/paiements", "paid": "/paiement-confirme", "track": "/suivi", "of_ultimate": "/offre-ultimate", "of_ultimate_launch": "/offre-ultimate-launch", "of_premium": "/offre-premium", "uk": "/societe-royaume-uni"},
     "en": {"home": "/", "benefits": "/benefits", "how": "/how-it-works", "pricing": "/pricing", "faq": "/faq", "order": "/order", "contact": "/contact", "finalize": "/finalize", "services": "/payments", "paid": "/payment-confirmed", "track": "/tracking", "of_ultimate": "/offer-ultimate", "of_ultimate_launch": "/offer-ultimate-launch", "of_premium": "/offer-premium", "uk": "/uk-company"},
 }
@@ -35,7 +35,7 @@ COUNTRY_NAMES = {"en": {"c_ma": "Morocco", "c_tn": "Tunisia", "c_fr": "France", 
                  "ar": {"c_ma": "المغرب", "c_tn": "تونس", "c_fr": "فرنسا", "c_be": "بلجيكا", "c_ch": "سويسرا"}}
 # menu : groupes déroulants
 MENU_INFO = ["how", "faq", "contact"]
-FR_ONLY = {"partners", "partner_space", "apply", "notfound"} | set(COUNTRIES)
+FR_ONLY = {"partners", "partner_space", "apply", "notfound", "cmp"} | set(COUNTRIES)
 # pages privées : pas dans le sitemap, balise noindex
 NOINDEX = {"partner_space", "finalize", "services", "paid", "track", "notfound"}
 APPORTEUR_URL = "https://gbdjiczesmhhsrqhvrgj.supabase.co/functions/v1/llcfacile-apporteur"
@@ -181,7 +181,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=47">
+<link rel="stylesheet" href="/assets/site.css?v=48">
 {breadcrumb_ld(lang, key, title)}{extra_head}
 </head>
 <body>
@@ -218,7 +218,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 </footer>
 {chat_widget(lang)}
 <script src="/assets/lea.js?v=21" defer></script>
-<script src="/assets/site.js?v=15" defer></script>
+<script src="/assets/site.js?v=16" defer></script>
 </body>
 </html>
 '''
@@ -247,9 +247,9 @@ def menu_html(lang, key):
         return (f'<div class="dd"><button type="button" class="dd-b{on}" aria-expanded="false" aria-controls="dd-{gid}">{e(label)} {CHEVRON}</button>'
                 f'<div class="dd-p" id="dd-{gid}">{inner}</div></div>')
 
-    offers = link("pricing", t["nav"]["plans"]) + "".join(f'<a class="dd-sub" href="{href(lang, ok)}"{cur(ok)}>{e(t["pricing"]["plans"][pk]["name"])}</a>' for ok, pk in OFFERS.items()) + f'<a class="dd-sub" href="{href(lang, "uk")}"{cur("uk")}>{e(t["nav"]["uk"])}</a>' + f'<span class="dd-h">{e(t["nav"]["countries"])}</span>' + "".join(link(k, country_name(lang, k)) for k in COUNTRIES)
+    offers = link("pricing", t["nav"]["plans"]) + "".join(f'<a class="dd-sub" href="{href(lang, ok)}"{cur(ok)}>{e(t["pricing"]["plans"][pk]["name"])}</a>' for ok, pk in OFFERS.items()) + f'<a class="dd-sub" href="{href(lang, "uk")}"{cur("uk")}>{e(t["nav"]["uk"])}</a>' + f'<a class="dd-sub" href="{href("fr", "cmp")}"{' hreflang="fr"' if lang != "fr" else ""}{cur("cmp")}>{e(t["nav"]["cmp"])}</a>' + f'<span class="dd-h">{e(t["nav"]["countries"])}</span>' + "".join(link(k, country_name(lang, k)) for k in COUNTRIES)
     info = "".join(link(k) for k in MENU_INFO)
-    return (link("benefits") + group("offres", t["nav"]["offers"], ["pricing", "uk"] + COUNTRIES + list(OFFERS), offers)
+    return (link("benefits") + group("offres", t["nav"]["offers"], ["pricing", "uk", "cmp"] + COUNTRIES + list(OFFERS), offers)
             + group("infos", t["nav"]["info"], MENU_INFO, info) + (link("partners") if lang == "fr" else ""))
 
 
@@ -258,7 +258,7 @@ def breadcrumb_ld(lang, key, title):
         return ""
     t = LANGS[lang]
     items = [{"@type": "ListItem", "position": 1, "name": t["crumb_home"], "item": SITE + href(lang, "home")}]
-    if key in COUNTRIES or key in OFFERS or key == "uk":
+    if key in COUNTRIES or key in OFFERS or key in ("uk", "cmp"):
         items.append({"@type": "ListItem", "position": 2, "name": t["nav"]["plans"], "item": SITE + href(lang, "pricing")})
     items.append({"@type": "ListItem", "position": len(items) + 1, "name": title.split(" – ")[0], "item": SITE + href(lang, key)})
     return f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}, ensure_ascii=False)}</script>\n'
@@ -637,8 +637,61 @@ def cmp_section(lang):
 <div class="cmp"><div class="cmp-row cmp-h"><div>{e(h[0])}</div><div>{e(h[1])}</div><div>{e(h[2])}</div></div>{rows}
 <div class="cmp-row cmp-t"><div class="cmp-s">{e(t[0])}</div><div class="cmp-ma"><span class="cmp-l">{e(h[1])}</span>{amt(t[1])}</div><div class="cmp-us"><span class="cmp-l">{e(h[2])}</span>{amt(t[2])}</div></div></div>
 <p class="note">{e(c["note"])}</p>
+<p style="margin-top:14px"><a class="btn btn-line" href="{href("fr", "cmp")}"{' hreflang="fr"' if lang != "fr" else ""}>{e(c["page"])} {ARROW}</a></p>
 <div class="a6-dl cmp-dl"><div><h3>{e(c["dl_t"])}</h3><p>{e(c["dl_d"])}</p></div><a class="btn btn-gold" href="{CMP_PDF}" download>{e(c["dl"])}{note}</a></div>
 </div></section>'''
+
+
+def p_cmp(lang):
+    """Page « SARL au Maroc ou LLC » (12 déc. 2026, demandé par Angélica) : la brochure comparatif-sarl-maroc.html en page web (FR)."""
+    t = LANGS["fr"]
+    c = t["cmp_page"]
+    h = c["h"]
+    kpi = "".join(f'<div class="cp-kpi{" llc" if i else ""}"><span>{e(a)}</span><b>{e(b)}</b><small>{e(d)}</small></div>' for i, (a, b, d) in enumerate(c["kpi"]))
+    rows = "".join(
+        f'<div class="cmp-row"><div class="cmp-s">{e(s_)}</div>'
+        f'<div class="cmp-ma{" same" if same else ""}"><span class="cmp-l">{e(h[1])}</span><b>{e(a)}</b><small>{e(ad)}</small></div>'
+        f'<div class="cmp-us"><span class="cmp-l">{e(h[2])}</span><b>{e(b)}</b><small>{e(bd)}</small></div></div>'
+        for s_, a, ad, b, bd, same in c["rows"])
+    tt = c["total"]
+    ca = c["ca"]
+    vs = "".join(f'<div class="cp-vs{" b" if i else ""}"><h3>{e(a)}</h3><ul>{"".join(f"<li>{e(x)}</li>" for x in li)}</ul></div>' for i, (a, li) in enumerate(ca["vs"]))
+    feats = f'<li class="new">{CHECK.format(c="#8A6514")}<span><b>{e(ca["new"][0])}</b> : {e(ca["new"][1])}</span></li>' + "".join(
+        f'<li>{CHECK.format(c="#8A6514")}<span><b>{e(a)}</b> : {e(b)}</span></li>' for a, b in ca["feats"])
+    why = "".join(f'<article class="card"><h3>{e(a)}</h3><p>{e(b)}</p></article>' for a, b in c["why"])
+    how = "".join(f'<li><span>{n}</span><div><h3>{e(a)}</h3><p>{e(b)}</p></div></li>' for n, (a, b) in enumerate(c["how"], 1))
+    body = f'''<section class="band dark cp-hero" data-cur-default="MAD"><div class="wrap">
+<div class="head" style="margin-bottom:26px"><span class="kicker" style="color:var(--gold)">{e(c["k"])}</span><h1>{e(c["title"])}</h1><p class="lead">{e(c["lead"])}</p></div>
+<div class="cp-kpis">{kpi}</div>
+</div></section>
+<section class="band white" id="comparatif"><div class="wrap">
+<div class="head"><h2>{e(c["table_t"])}</h2></div>
+<div class="cmp"><div class="cmp-row cmp-h"><div>{e(h[0])}</div><div>{e(h[1])}</div><div>{e(h[2])}</div></div>{rows}
+<div class="cmp-row cmp-t"><div class="cmp-s">{e(tt[0])}</div><div class="cmp-ma"><span class="cmp-l">{e(h[1])}</span><b>{e(tt[1])}</b></div><div class="cmp-us"><span class="cmp-l">{e(h[2])}</span><b>{e(tt[2])}</b></div></div></div>
+<p class="note">{e(c["src"])}</p>
+</div></section>
+<section class="band cp-ca" data-until="{COMPTA_UNTIL}"><div class="wrap">
+<div class="cp-cah"><div class="head" style="margin:0"><span class="ca-tag">{e(ca["tag"])}</span><h2>{e(ca["title"])}</h2><p class="lead">{e(ca["lead"])}</p></div>
+<div class="ca-img"><span class="ca-badge">1 an offert</span><img src="/assets/img/ma-compta-apercu.webp" width="1600" height="940" loading="lazy" decoding="async" alt="{e(t["compta_app"]["alt"])}"></div></div>
+<h2 class="cp-h2">{e(ca["vs_t"])}</h2><div class="cp-vss">{vs}</div>
+<h2 class="cp-h2">{e(ca["feats_t"])}</h2><ul class="cp-feats">{feats}</ul>
+<div class="cp-gift"><span aria-hidden="true">🎁</span><div><b>{e(ca["gift_t"])}</b>{e(ca["gift"])}</div></div>
+<p class="note">{e(ca["fine"])}</p>
+</div></section>
+<section class="band dark"><div class="wrap">
+<div class="toolbar"><div class="head" style="margin:0"><h2>{e(c["plans_t"])}</h2></div>{cur_toggle(lang)}</div>
+{plans(lang)}
+<p class="note" style="color:#c9cfd9">{e(c["plans_note"])} {e(c["prices_fine"])}</p>
+</div></section>
+<section class="band white"><div class="wrap">
+<div class="head"><h2>{e(c["why_t"])}</h2></div><div class="grid">{why}</div>
+<div class="head" style="margin-top:44px"><h2>{e(c["how_t"])}</h2></div><ol class="of-steps">{how}</ol>
+<div class="cp-fine"><b>{e(c["fine_t"])}</b> {e(c["fine_d"])}</div>
+<div class="cp-honest"><b>{e(c["honest_t"])}</b> {e(c["honest"])}</div>
+<div class="a6-dl cmp-dl"><div><h3>{e(c["dl_t"])}</h3><p>{e(c["dl_d"])}</p></div><a class="btn btn-gold" href="{CMP_PDF}" download>{e(c["dl"])}</a></div>
+</div></section>
+{cta_band(lang)}'''
+    return body, ""
 
 
 def p_pricing(lang):
@@ -1671,6 +1724,7 @@ def llms_txt():
     lines += ["", "## Pages", f"- [Accueil]({SITE}/)", f"- [Tarifs]({SITE}/tarifs)", ] + [f"- [Formule {pl[k]['name']} en détail]({SITE}{href('fr', OFFER_OF[k])})" for k in PRICES] + [f"- [Comment ça marche]({SITE}/comment-ca-marche)",
               f"- [Avantages]({SITE}/avantages)", f"- [FAQ]({SITE}/faq)", f"- [Commander]({SITE}/commander)", f"- [Contact]({SITE}/contact)"]
     lines += [f"- [{t['countries'][k]['title']}]({SITE}{href('fr', k)})" for k in COUNTRIES]
+    lines.append(f"- [SARL au Maroc ou LLC : le comparatif des prix]({SITE}{href('fr', 'cmp')})")
     lines += [f"- [English version]({SITE}/en/)", f"- [Version darija]({SITE}/ar/)", "",
               "## Contact", "- WhatsApp Maroc : +212 6 63 28 51 19", "- WhatsApp France / Europe : +33 7 80 80 31 30", "- E-mail : contact@llcfacile.com", ""]
     return "\n".join(lines)
@@ -1690,6 +1744,7 @@ PAGES = {"notfound": p_notfound, "home": p_home, "benefits": p_benefits, "how": 
 PAGES.update({k: make_country(k) for k in COUNTRIES})
 PAGES.update({k: make_offer(v) for k, v in OFFERS.items()})
 PAGES["uk"] = p_uk
+PAGES["cmp"] = p_cmp
 
 
 def out_path(lang, key):

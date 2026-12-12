@@ -30,7 +30,7 @@
   // Devise (EUR / MAD / CHF), mémorisée pour le visiteur
   // Darija : toujours en dirhams à l'arrivée. Le choix du visiteur est retenu par langue.
   const CUR_KEY = 'llcf-cur-' + lang;
-  let cur = lang === 'ar' ? 'MAD' : 'EUR';
+  let cur = (lang === 'ar' || document.querySelector('[data-cur-default="MAD"]')) ? 'MAD' : 'EUR';
   try { const sv = localStorage.getItem(CUR_KEY); if (['EUR', 'MAD', 'CHF'].includes(sv)) cur = sv; } catch (e) { /* stockage indisponible */ }
   const setCur = (c) => {
     cur = c;

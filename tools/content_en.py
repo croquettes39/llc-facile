@@ -587,3 +587,7 @@ T["uk"]["incl"].insert(5, ("6 months of support", "After setup, one contact pers
 T["uk"]["band"]["points"] = ["London address for 12 months and official mail", "Companies House fee included", "6 months of support in French, Darija and English"]
 T["uk"]["all_in"] = "all-inclusive, Companies House fee and 6 months of support included"
 T["uk"]["pdf"] = ("Download the brochure", "PDF, in French")
+
+# SARL / LLC comparison page (French only, 12 Dec 2026)
+T["nav"]["cmp"] = "Moroccan SARL vs LLC"
+T["cmp"]["page"] = "See the full comparison (in French)"

@@ -730,3 +730,27 @@ input[type=file]{font:inherit;font-size:15px;padding:12px;border:1px dashed #B9B
 .ukt-cards{display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:760px){.ukt-cards{grid-template-columns:1fr}}
 .ukt-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}.ukt-tab{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}.ukt-tab.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .ukt-exn{margin-top:16px;padding:14px 18px;border-radius:14px;background:#FBF3DF;color:#3B4656;font-size:15.5px}
+/* Page « SARL au Maroc ou LLC : le comparatif » (12 déc. 2026) */
+.cp-kpis{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cp-kpi{border-radius:16px;padding:18px 20px;background:#FBECEB;border:1px solid #EFCDC9;color:var(--ink)}
+.cp-kpi span{display:block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#9B2C22}
+.cp-kpi b{display:block;font-family:"Space Grotesk",sans-serif;font-size:clamp(26px,4vw,36px);line-height:1.1;margin:6px 0 4px;color:#9B2C22}
+.cp-kpi small{color:var(--muted);font-size:14px}
+.cp-kpi.llc{background:#13284A;border-color:#D4A63A}.cp-kpi.llc span,.cp-kpi.llc b{color:#D4A63A}.cp-kpi.llc small{color:#cfd5df}
+.cp-ca{background:#FBF8EF}
+.cp-cah{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center}
+.cp-cah h2{margin-top:12px}
+.cp-h2{font-size:24px;margin:38px 0 14px}
+.cp-vss{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cp-vs{border-radius:16px;padding:18px 20px;background:#FBECEB;border:1px solid #EFCDC9}
+.cp-vs h3{font-size:18px;color:#9B2C22;margin-bottom:8px}.cp-vs ul{margin:0;padding-inline-start:18px}.cp-vs li{margin-bottom:4px}
+.cp-vs.b{background:var(--navy);border-color:var(--navy);color:#fff}.cp-vs.b h3{color:var(--gold)}
+.cp-feats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+.cp-feats li{display:flex;gap:10px;align-items:flex-start;line-height:1.45}.cp-feats li svg{flex:none;margin-top:3px}
+.cp-feats li.new{grid-column:1/-1;background:#FFF8EA;border:1.5px solid var(--gold);border-radius:14px;padding:12px 14px}
+.cp-gift{margin-top:22px;display:flex;gap:14px;align-items:center;border:2px solid var(--gold);background:#FFF8EA;border-radius:16px;padding:14px 18px;color:var(--muted)}
+.cp-gift>span{font-size:34px;line-height:1}.cp-gift b{display:block;color:var(--ink);font-size:17px}
+.cp-fine{margin-top:34px;border:2px solid #9B2C22;background:#FBECEB;border-radius:14px;padding:14px 18px}.cp-fine b{color:#9B2C22}
+.cp-honest{margin-top:14px;background:var(--ground);border-radius:14px;padding:14px 18px;color:var(--muted)}.cp-honest b{color:var(--ink)}
+@media(max-width:760px){.cp-kpis,.cp-cah,.cp-vss,.cp-feats{grid-template-columns:1fr}.cp-cah .ca-img{order:-1;margin-top:8px}}
+.cp-cah .ca-tag{align-self:flex-start}
