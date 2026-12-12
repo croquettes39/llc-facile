@@ -377,7 +377,7 @@ def kit_html(f):
     prix = "".join(f'<tr><td><b>{NOMS[k]}</b></td><td>{x}</td><td class="n">{PRICES[k][0]} €<br><span class="muted">≈ {dh(PRICES[k][1])}</span></td></tr>' for k, x in (
         ("ultimate", "Création de la LLC au Wyoming (frais d'État inclus), <b>domiciliation au Wyoming incluse 12 mois</b>, <b>numéro de téléphone américain</b>, EIN, aide pour Stripe, PayPal et Payoneer, ouverture de 2 ou 3 comptes bancaires pro US au choix (Mercury, Wise, Airwallex), accompagnement complet."),
         ("ultimate_launch", "Tout Ultimate + boutique en ligne ou boutique Shopify au choix, paiements Stripe/PayPal branchés, lancement accompagné. <b>Notre formule recommandée</b> (paiement en 2 fois possible)."),
-        ("premium", "Tout Ultimate Launch + comptabilité de la 1re année, déclaration Form 5472 de la 1re année, 1er rapport annuel du Wyoming et domiciliation de la 2e année. <b>L'offre complète : 999 € au lieu de 1 389 € (valeur réelle).</b>")))
+        ("premium", "Tout Ultimate Launch + comptabilité de la 1re année, déclaration fédérale de la 1re année, 1er rapport annuel du Wyoming et domiciliation de la 2e année. <b>L'offre complète : 999 € au lieu de 1 389 € (valeur réelle).</b>")))
     body = head(f"Kit de démarrage<br>{e(nom)}", f"Apporteur d'affaires LLC Facile · Code <b>{code}</b>", kick="LLC Facile · Document personnel et confidentiel") + f'''
 <div class="card"><h3>Vos accès</h3><dl class="acc">
 <dt>Votre espace</dt><dd class="mono">{ESPACE}</dd>

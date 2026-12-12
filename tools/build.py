@@ -181,7 +181,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=49">
+<link rel="stylesheet" href="/assets/site.css?v=50">
 {breadcrumb_ld(lang, key, title)}{extra_head}
 </head>
 <body>
@@ -217,7 +217,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 </div>
 </footer>
 {chat_widget(lang)}
-<script src="/assets/lea.js?v=21" defer></script>
+<script src="/assets/lea.js?v=22" defer></script>
 <script src="/assets/site.js?v=16" defer></script>
 </body>
 </html>
@@ -729,6 +729,32 @@ def cmp_docs(c):
 </div></section>'''
 
 
+def roles_section(lang):
+    """Tarifs : maintenance / maintenance + comptabilité / Ma compta, qui fait quoi (12 déc. 2026, demandé par Angélica).
+    Ne jamais y nommer de formulaires (déclaration fédérale, déclaration annuelle au Wyoming)."""
+    r = LANGS[lang]["roles"]
+    def price(k):
+        if k == "renew":
+            return f'<b>{money(*RENEW, lang, per=LANGS[lang]["pricing"]["per_year"])}</b>'
+        if k == "compta":
+            return f'<b>{money(*COMPTA["compta"], lang, per=LANGS[lang]["pricing"]["per_year"])}</b>'
+        return f'<b>{e(r["app_price"])}</b><small>{e(r["app_note"])}</small>'
+    cards = ""
+    for i, c in enumerate(r["cards"]):
+        li = "".join(f'<li>{CHECK.format(c="#8A6514")}<span>{e(x)}</span></li>' for x in c["do"])
+        nt = f'<p class="rl-not"><b>{e(r["not_t"])}</b> {e(c["not"])}</p>' if c["not"] else ""
+        cards += (f'<article class="rl-card rl-{c["price"]}"><span class="rl-tag">{e(c["tag"])}</span><h3>{e(c["name"])}</h3>'
+                  f'<div class="rl-price">{price(c["price"])}</div><p class="rl-role">{e(c["role"])}</p><ul class="feat">{li}</ul>{nt}'
+                  f'<p class="rl-when"><b>{e(r["when_t"])}</b> {e(c["when"])}</p></article>')
+    sm = "".join(f'<div><b>{e(a)}</b> {e(b)}</div>' for a, b in r["sum"])
+    return f'''<section class="band white" id="apres-creation"><div class="wrap">
+<div class="head"><span class="kicker">{e(r["k"])}</span><h2>{e(r["title"])}</h2><p class="lead">{e(r["lead"])}</p></div>
+<div class="rl-grid">{cards}</div>
+<div class="rl-sum">{sm}</div>
+<p class="note">{e(r["premium"])}</p>
+</div></section>'''
+
+
 def p_pricing(lang):
     t = LANGS[lang]
     p = t["pricing"]
@@ -737,7 +763,7 @@ def p_pricing(lang):
 <div class="toolbar"><div class="head" style="margin:0"><span class="kicker">{e(p["k"])}</span><h1>{e(p["title"])}</h1><p class="lead">{e(p["lead"])}</p></div>{cur_toggle(lang)}</div>
 {plans(lang)}
 </div></section>
-{promo_band(lang, compact=True)}{uk_band(lang, compact=True)}{compta_band(lang, compact=True)}{cmp_section(lang)}{privacy_band(lang)}
+{promo_band(lang, compact=True)}{uk_band(lang, compact=True)}{compta_band(lang, compact=True)}{roles_section(lang)}{cmp_section(lang)}{privacy_band(lang)}
 <section class="band" style="padding-top:36px;padding-bottom:0"><div class="wrap"><div class="card soft"><h2 style="font-size:24px">{e(p["excluded_t"])}</h2><ul>{excl}</ul></div></div></section>
 {cta_band(lang).replace('<section class="band">', '<section class="band" style="padding-top:28px">', 1)}'''
     ld = {"@context": "https://schema.org", "@type": "Service", "name": p["title"], "serviceType": "Création de LLC au Wyoming",
@@ -1420,7 +1446,7 @@ TRACK = {
                      "banque": "Compte bancaire pro US", "stripe": "Stripe activé", "paypal": "PayPal Business ouvert",
                      "shopify": "Boutique en ligne créée", "shop_pay": "Paiements branchés sur la boutique", "lancement": "Boutique lancée",
                      "itin_dossier": "Dossier ITIN (W-7) préparé", "itin_envoi": "Dossier ITIN envoyé à l'IRS", "itin_recu": "ITIN reçu",
-                     "compta": "Comptabilité de la 1re année", "f5472": "Form 5472 + 1120 de la 1re année envoyés",
+                     "compta": "Comptabilité de la 1re année", "f5472": "Déclaration fédérale de la 1re année déposée",
                      "rapport1": "1er rapport annuel du Wyoming + agent de la 2e année", "livraison": "Dossier complet remis"}},
     "ar": {"k": "تتبع الملف ديالك", "title": "فين وصلات LLC ديالك؟", "loading": "كنحملو الملف ديالك…",
            "bad": "هاد الرابط ديال التتبع ماشي صحيح. تأكد بلي كامل (نسخو من الإيمايل ديال الترحيب) ولا كتب لينا فالواتساب.",
@@ -1443,7 +1469,7 @@ TRACK = {
                      "banque": "الحساب البنكي المهني فأمريكا", "stripe": "Stripe تفعل", "paypal": "PayPal Business تحل",
                      "shopify": "المتجر الإلكتروني توجد", "shop_pay": "الخلاص تربط بالمتجر", "lancement": "المتجر خدام",
                      "itin_dossier": "ملف ITIN (W-7) واجد", "itin_envoi": "ملف ITIN تصيفط لـIRS", "itin_recu": "ITIN وصل",
-                     "compta": "المحاسبة ديال العام الأول", "f5472": "Form 5472 + 1120 ديال العام الأول تصيفطو",
+                     "compta": "المحاسبة ديال العام الأول", "f5472": "التصريح الفيدرالي ديال العام الأول تصيفط",
                      "rapport1": "أول تقرير سنوي فوايومينغ + الوكيل ديال العام الثاني", "livraison": "الملف كامل تسلم"}},
     "en": {"k": "Your file tracking", "title": "Where is your LLC at?", "loading": "Loading your file…",
            "bad": "This tracking link is not valid. Make sure it is complete (copy it from your welcome e-mail) or message us on WhatsApp.",
@@ -1466,7 +1492,7 @@ TRACK = {
                      "banque": "US business bank account", "stripe": "Stripe activated", "paypal": "PayPal Business opened",
                      "shopify": "Online store created", "shop_pay": "Payments connected to the store", "lancement": "Store launched",
                      "itin_dossier": "ITIN file (W-7) prepared", "itin_envoi": "ITIN file sent to the IRS", "itin_recu": "ITIN received",
-                     "compta": "First-year bookkeeping", "f5472": "First-year Form 5472 + 1120 filed",
+                     "compta": "First-year bookkeeping", "f5472": "First-year federal filing done",
                      "rapport1": "First Wyoming annual report + agent for year 2", "livraison": "Complete file delivered"}},
 }
 

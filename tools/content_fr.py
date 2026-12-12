@@ -87,15 +87,15 @@ T = {
             "ultimate_launch": {"name": "Ultimate Launch", "desc": "Lancez votre boutique en ligne et commencez à vendre.",
                                 "features": ["Tous les services Ultimate", "Création de votre boutique en ligne ou de votre boutique Shopify, au choix", "Paiements par carte via Stripe et PayPal", "Lancement accompagné de votre boutique"]},
             "premium": {"name": "Premium", "desc": "L'offre complète : vous ne vous occupez de rien la 1re année.",
-                        "features": ["Tous les services Ultimate Launch", "Comptabilité de la 1re année (ventes, dépenses, relevés bancaires et Stripe, bilan simple)", "Déclaration fédérale Form 5472 / 1120 pro forma de la 1re année", "1er rapport annuel du Wyoming et domiciliation de la 2e année incluse", "Rappel de toutes les échéances"]},
+                        "features": ["Tous les services Ultimate Launch", "Comptabilité de la 1re année (ventes, dépenses, relevés bancaires et Stripe, bilan simple)", "Déclaration fédérale de la 1re année, déposée pour vous", "1er rapport annuel du Wyoming et domiciliation de la 2e année incluse", "Rappel de toutes les échéances"]},
         },
         "itin_t": "Option : aide à la demande d'ITIN,",
         "itin_d": "L'ITIN est un numéro fiscal américain personnel. Certains services, comme Shopify Payments, l'exigent. Nous préparons et suivons votre demande auprès de l'IRS. L'acceptation par l'IRS et par les plateformes n'est pas garantie.",
         "renew_t": "Maintenance annuelle à partir de la 2e année :",
-        "renew_d": "Domiciliation au Wyoming (agent enregistré), rapport annuel du Wyoming, rappel des échéances et déclaration fédérale Form 5472 / 1120 pro forma.",
+        "renew_d": "Nous gardons votre société en règle chaque année : renouvellement de votre adresse officielle au Wyoming et de l'agent qui reçoit votre courrier officiel, déclaration annuelle à l'État du Wyoming, déclaration fédérale et rappel de toutes les échéances. La tenue de vos comptes n'est pas comprise.",
         "compta": {"t": "Options comptabilité, par notre comptable partenaire", "lead": "La maintenance couvre les obligations américaines, pas la tenue des comptes. Si vous le souhaitez, notre comptable partenaire s'en occupe.", "note": "Sur demande, par WhatsApp. Ces services sont réalisés par un comptable partenaire habilité, et non par LLC Facile.",
           "items": [{"k": "compta", "name": "Maintenance + comptabilité :", "from": "", "d": "Tout ce que comprend la maintenance, plus la tenue des comptes de l'année (ventes, dépenses, relevés bancaires et Stripe) et un bilan simple.", "per": " / an"},
-            {"k": "assoc", "name": "LLC à plusieurs associés :", "from": "dès ", "d": "Tenue des comptes et déclaration fédérale Form 1065, obligatoire pour une LLC à plusieurs associés. Prix exact sur devis.", "per": " / an"},
+            {"k": "assoc", "name": "LLC à plusieurs associés :", "from": "dès ", "d": "Tenue des comptes et déclaration propre aux LLC à plusieurs associés, obligatoire pour une LLC à plusieurs associés. Prix exact sur devis.", "per": " / an"},
             {"k": "rdv", "name": "Rendez-vous fiscal Maroc ou France :", "from": "", "d": "Une heure avec un comptable habilité dans votre pays, pour vos impôts et vos déclarations sur place.", "per": " / heure"}]},
         "excluded_t": "Ce qui n'est pas inclus",
         "excluded": ["Les frais facturés par les banques, Stripe, PayPal ou Shopify", "Les taxes annuelles de l'État à partir de la 2e année (sauf maintenance ou formule Premium)", "Les impôts éventuels dans votre pays de résidence", "Les services d'un avocat, et la comptabilité ou le conseil fiscal (sauf options comptables)"],
@@ -108,7 +108,7 @@ T = {
             ('Qui est derrière LLC Facile ?', "LLC Facile est fondée et dirigée par des entrepreneurs suisses installés au Maroc. Nous travaillons avec l'expérience, la qualité de travail et la droiture suisses : des prix clairs, un vrai suivi personnel sur WhatsApp, et aucune promesse que nous ne pouvons pas tenir. LLC Facile est une marque de Sovereignlife immo, une SARL marocaine immatriculée à Casablanca."),
             ("Pendant combien de temps suis-je suivi ?", "Pendant 6 mois à partir de la création de votre LLC, quelle que soit la formule. Pendant cette période, vous nous écrivez sur WhatsApp ou par e-mail dès que vous avez une question sur votre société, votre EIN, votre banque ou vos paiements."),
             ("Faut-il être résident américain ou avoir un visa ?", "Non. Une LLC peut être créée par une personne qui n'habite pas aux États-Unis, sans visa et sans déplacement. Tout se fait en ligne."),
-            ("Proposez-vous la comptabilité de la LLC ?", "Oui, en option, avec notre comptable partenaire. La maintenance annuelle (290 €) couvre les obligations américaines : agent enregistré, rapport annuel et Form 5472 / 1120. Elle ne comprend pas la tenue des comptes. La formule Premium (999 €) comprend déjà la comptabilité et les déclarations de la 1re année. Sinon, vous pouvez ajouter la comptabilité de l'année (690 € par an au total), la déclaration 1065 pour une LLC à plusieurs associés (dès 990 € par an) ou un rendez-vous fiscal Maroc ou France (120 € l'heure). Demandez-nous sur WhatsApp."),
+            ("Proposez-vous la comptabilité de la LLC ?", "Oui, en option, avec notre comptable partenaire. La maintenance annuelle (290 €) garde votre société en règle aux États-Unis : adresse officielle, agent qui reçoit le courrier, déclaration annuelle au Wyoming et déclaration fédérale. Elle ne comprend pas la tenue des comptes. La formule Premium (999 €) comprend déjà la comptabilité et les déclarations de la 1re année. Sinon, vous pouvez ajouter la comptabilité de l'année (690 € par an au total), la déclaration propre aux LLC à plusieurs associés (dès 990 € par an) ou un rendez-vous fiscal Maroc ou France (120 € l'heure). Demandez-nous sur WhatsApp."),
             ("Combien de temps ça prend ?", "La société est généralement enregistrée en quelques jours ouvrés. L'obtention de l'EIN auprès de l'IRS peut prendre de quelques jours à plusieurs semaines pour les non-résidents."),
             ("Pourquoi le Wyoming ?", "C'est un État simple et peu coûteux à maintenir pour une petite LLC, sans impôt sur le revenu au niveau de l'État et avec un rapport annuel très léger."),
             ('Ma LLC sera-t-elle anonyme ? Mon nom sera-t-il public ?', "Oui, vis-à-vis du public : votre nom n'est pas publié. Au Wyoming, le nom des propriétaires n'a pas à figurer dans les statuts : le registre public affiche le nom de la société et son agent enregistré. Depuis août 2026, une LLC américaine n'a pas non plus de déclaration des bénéficiaires (BOI) à faire au FinCEN. Vous restez anonyme vis-à-vis du public ; l'IRS, votre banque et Stripe connaissent votre identité, comme la loi l'exige."),
@@ -116,7 +116,7 @@ T = {
             ("Et Shopify Payments ?", "Shopify Payments exige un numéro américain personnel (SSN ou ITIN), même avec une LLC et un EIN. C'est pourquoi nous configurons votre boutique avec Stripe et PayPal. Si vous voulez tenter Shopify Payments, nous pouvons vous aider à demander un ITIN (option payante, sans garantie d'acceptation)."),
             ("Est-ce que je paierai moins d'impôts ?", "Pas automatiquement. Selon votre pays de résidence (France, Maroc…), vous pouvez rester imposable chez vous et avoir des obligations de déclaration, y compris en matière de change. Nous vous recommandons de consulter un fiscaliste ; nous pouvons vous mettre en relation."),
             ("Quels documents dois-je fournir ?", "Un passeport en cours de validité (ou une carte d'identité), votre adresse complète, une description de votre activité et, s'il y a plusieurs associés, le nom et la part de chacun."),
-            ("Qu'est-ce que la maintenance annuelle ?", "Chaque année, une LLC doit garder un agent enregistré, payer le rapport annuel de son État et déposer certaines déclarations fédérales (dont le Form 5472 pour les propriétaires étrangers). Les oublis peuvent entraîner de lourdes pénalités : on s'en occupe pour vous."),
+            ("Qu'est-ce que la maintenance annuelle ?", "C'est ce qui garde votre société en règle aux États-Unis, à partir de la 2e année. Nous renouvelons votre adresse officielle et l'agent qui reçoit votre courrier officiel, nous faisons la déclaration annuelle à l'État du Wyoming et nous déposons la déclaration fédérale, dont l'oubli peut coûter 25 000 $. Nous vous rappelons aussi toutes les échéances. La maintenance ne comprend pas la tenue de vos comptes : c'est l'option « maintenance + comptabilité »."),
         ],
     },
     "order": {
@@ -304,7 +304,7 @@ T["acc6"] = {
     "bad": ["Vous recevez des documents en anglais, sans explication", "Vous facturez « comme au Maroc », avec les mauvaises mentions", "Vous mélangez l'argent de la société et le vôtre", "Un compte bancaire ou Stripe est bloqué, sans savoir pourquoi", "Une échéance est oubliée, et la pénalité arrive"],
     "good_t": "Avec LLC Facile",
     "good": ["Chaque document vous est expliqué en français", "Vos premières factures sont vérifiées avec vous", "Vous apprenez les bons réflexes dès le premier jour", "Nous vous aidons à répondre à la banque ou à Stripe", "Vous connaissez chaque échéance avant qu'elle arrive"],
-    "fine_t": "Un exemple concret.", "fine_d": "L'oubli de la déclaration fédérale d'une LLC détenue par un non-résident (Form 5472) peut entraîner une pénalité de 25 000 $ aux États-Unis. Beaucoup de créateurs ne connaissent même pas son existence.",
+    "fine_t": "Un exemple concret.", "fine_d": "L'oubli de la déclaration fédérale d'une LLC détenue par un non-résident peut entraîner une pénalité de 25 000 $ aux États-Unis. Beaucoup de créateurs ne connaissent même pas son existence.",
     "goal_b": "Notre objectif est simple : que vous n'ayez jamais d'ennuis parce que les choses ont été mal faites.", "goal_d": "Pendant 6 mois, avant d'agir, vous nous posez la question. Nous sommes là pour ça. Beaucoup d'offres livrent une société et vous laissent vous débrouiller : nous sommes les seuls à vous prendre en main de cette façon.",
     "mx_k": "À savoir", "mx_t": "Maroc et États-Unis : ce qui change pour votre entreprise",
     "mx_lead": "Les réflexes d'une SARL marocaine ne s'appliquent pas à une LLC américaine. Voici les différences principales.",
@@ -316,7 +316,7 @@ T["acc6"] = {
         ("Factures", "Mentions obligatoires : ICE, IF, RC, TVA", "Pas de modèle imposé, mais nom exact de la LLC, devise, détail clair, en anglais. La banque et Stripe peuvent les demander"),
         ("Taxe sur les ventes", "TVA (taux normal 20 %), déclarée à la DGI", "Pas de TVA. Une « sales tax » propre à chaque État, due seulement dans certains cas (par exemple au-delà de seuils de ventes dans un État)"),
         ("Impôt sur les bénéfices", "IS de la société au Maroc", "Pas d'impôt d'État au Wyoming. Le traitement fédéral dépend de votre situation. Vos revenus se déclarent là où vous êtes résident fiscal"),
-        ("Obligations annuelles", "Liasse fiscale, assemblée, dépôt des comptes", "Rapport annuel du Wyoming chaque année. Form 5472 / 1120 avant le 15 avril"),
+        ("Obligations annuelles", "Liasse fiscale, assemblée, dépôt des comptes", "Déclaration annuelle au Wyoming chaque année. Déclaration fédérale avant le 15 avril"),
         ("Argent de la société", "Compte courant d'associé encadré", "Mélanger argent personnel et argent de la LLC peut faire perdre la protection de la responsabilité limitée"),
         ("Banque et paiements", "Banque marocaine, réglementation des changes", "Mercury, Wise, Airwallex, Stripe, PayPal : contrôles stricts, justificatifs demandés, comptes bloqués en cas de doute"),
         ("Vente en ligne", "Loi 31-08 sur la protection du consommateur", "Conditions de vente, politique de remboursement et confidentialité exigées par Stripe et Shopify. Litiges clients (« chargebacks ») à gérer"),
@@ -330,7 +330,7 @@ T["acc6"] = {
         ("Facturer", ["Que doit contenir ma facture ?", "En dollars, en euros ou en dirhams ?", "Un client conteste un paiement Stripe : que faire ?"]),
         ("L'argent", ["Comment me verser de l'argent de la LLC ?", "Comment ramener l'argent au Maroc ?", "Puis-je payer mes dépenses personnelles avec le compte de la LLC ?"]),
         ("La banque", ["La banque me demande des justificatifs : que répondre ?", "Mon compte est bloqué : pourquoi ?", "Quel compte utiliser pour quoi ?"]),
-        ("Les obligations", ["Quand faire le rapport annuel du Wyoming ?", "C'est quoi le Form 5472 ?", "J'ai reçu un courrier en anglais : c'est grave ?"]),
+        ("Les obligations", ["Quand faire le rapport annuel du Wyoming ?", "C'est quoi la déclaration fédérale ?", "J'ai reçu un courrier en anglais : c'est grave ?"]),
         ("Ma SARL au Maroc", ["Je garde ma SARL ou je travaille avec la LLC ?", "Les deux sociétés peuvent-elles travailler ensemble ?", "Que dois-je déclarer au Maroc ?"]),
     ],
     "q_goal_b": "Une seule règle pendant 6 mois : un doute, un message.", "q_goal_d": "Nous vous répondons, nous vous expliquons, et quand une question demande un expert (fiscalité marocaine, avocat), nous vous orientons vers le bon interlocuteur.",
@@ -351,7 +351,7 @@ T["acc6"] = {
 }
 
 # Équipe complète (7 déc. 2026, demandé par Angélica : juriste et comptable dans l'équipe)
-T["acc6"].update({'team_k': 'Une équipe complète', 'team_t': 'Toute une équipe pour répondre à vos questions', 'team_lead': "Pendant 6 mois, vous n'avez pas un simple contact : vous avez une équipe complète, qui connaît le droit et le fonctionnement des entreprises au Maroc et aux États-Unis.", 'team': [('Direction', "Des entrepreneurs suisses, avec plus de 30 ans d'expérience dans la création d'entreprises, qui suivent chaque dossier."), ('Service juridique', 'Notre juriste répond à vos questions : droit des sociétés, règles de vente, conditions de vente, contrats, courrier officiel.'), ('Comptabilité', 'Notre comptable vous guide pour vos factures, votre comptabilité et vos déclarations, dont le Form 5472.'), ('Conseillers', 'Une équipe qui vous répond sur WhatsApp, en français ou en darija, et vous explique chaque étape.')], 'q_goal_d': 'Notre juriste et notre comptable vous répondent et vous expliquent. Pour votre fiscalité personnelle au Maroc ou une procédure devant un tribunal, nous vous orientons vers le bon professionnel.', 's_note': "Ouverture des comptes soumise à l'acceptation de chaque banque. Pour votre fiscalité personnelle au Maroc ou une procédure judiciaire, nous vous orientons vers un expert-comptable ou un avocat."})
+T["acc6"].update({'team_k': 'Une équipe complète', 'team_t': 'Toute une équipe pour répondre à vos questions', 'team_lead': "Pendant 6 mois, vous n'avez pas un simple contact : vous avez une équipe complète, qui connaît le droit et le fonctionnement des entreprises au Maroc et aux États-Unis.", 'team': [('Direction', "Des entrepreneurs suisses, avec plus de 30 ans d'expérience dans la création d'entreprises, qui suivent chaque dossier."), ('Service juridique', 'Notre juriste répond à vos questions : droit des sociétés, règles de vente, conditions de vente, contrats, courrier officiel.'), ('Comptabilité', 'Notre comptable vous guide pour vos factures, votre comptabilité et vos déclarations, dont la déclaration fédérale.'), ('Conseillers', 'Une équipe qui vous répond sur WhatsApp, en français ou en darija, et vous explique chaque étape.')], 'q_goal_d': 'Notre juriste et notre comptable vous répondent et vous expliquent. Pour votre fiscalité personnelle au Maroc ou une procédure devant un tribunal, nous vous orientons vers le bon professionnel.', 's_note': "Ouverture des comptes soumise à l'acceptation de chaque banque. Pour votre fiscalité personnelle au Maroc ou une procédure judiciaire, nous vous orientons vers un expert-comptable ou un avocat."})
 
 # ---------------------------------------------------------------- menu + pages pays enrichies (7 déc. 2026)
 # Menu : Avantages · Offres ▾ (formules + pays) · Infos ▾ (comment ça marche, FAQ, contact, apporteurs) · Créer ma LLC
@@ -466,7 +466,7 @@ T["faq"]["items"].insert(4, ("Est-ce facile de créer une LLC depuis l'étranger
 T["seo"].update({
     "of_ultimate": ("Formule Ultimate 499 € : LLC américaine, banque, Stripe – LLC Facile", "Le détail de la formule Ultimate : LLC au Wyoming frais d'État inclus, EIN, numéro américain, domiciliation 12 mois, 2 ou 3 comptes bancaires pro US, Stripe et PayPal, 6 mois d'accompagnement."),
     "of_ultimate_launch": ("Formule Ultimate Launch 699 € : LLC + boutique Shopify clé en main – LLC Facile", "Le détail de la formule Ultimate Launch : votre LLC américaine et votre boutique en ligne clé en main (Shopify ou sur mesure), produits et fournisseurs choisis avec vous, vente sans stock, 6 mois d'accompagnement."),
-    "of_premium": ("Formule Premium 999 € : LLC, boutique et 1re année gérée – LLC Facile", "Le détail de la formule Premium : tout Ultimate Launch + comptabilité, Form 5472 / 1120 et rapport annuel de la 1re année, domiciliation de la 2e année incluse."),
+    "of_premium": ("Formule Premium 999 € : LLC, boutique et 1re année gérée – LLC Facile", "Le détail de la formule Premium : tout Ultimate Launch + comptabilité et déclarations de la 1re année, domiciliation de la 2e année incluse."),
 })
 T["offer"] = {
     "k": "Détail de l'offre", "back": "Toutes les formules", "more": "En savoir plus sur cette offre",
@@ -496,7 +496,7 @@ T["offer"] = {
             "Lancement accompagné, puis mise en place d'influenceurs payés à la commission"]),
         "compta": ("Votre 1re année gérée", "Vous ne vous occupez de rien la première année : on tient la comptabilité et on fait les déclarations.", [
             "Comptabilité de la 1re année (ventes, dépenses, relevés bancaires et Stripe, bilan simple)",
-            "Déclaration fédérale Form 5472 / 1120 pro forma de la 1re année",
+            "Déclaration fédérale de la 1re année, déposée pour vous",
             "1er rapport annuel du Wyoming",
             "Domiciliation et agent enregistré de la 2e année inclus",
             "Rappel de toutes les échéances"]),
@@ -532,7 +532,7 @@ T["offer"] = {
                       ("EIN et numéro américain", "On obtient le numéro fiscal de la société et on active votre numéro US."), ("Banques et encaissements", "Ouverture de vos comptes pro, mise en place de Stripe, PayPal, Payoneer."),
                       ("6 mois avec vous", "Vos questions sur WhatsApp et le suivi de votre dossier en ligne.")],
             "know": ["Les frais des banques, de Stripe ou de PayPal ne sont pas compris.", "L'ouverture des comptes est soumise à l'acceptation de chaque banque et plateforme.",
-                     "À partir de la 2e année : maintenance de la LLC à {renew} (domiciliation, rapport annuel, Form 5472).", "Vos impôts dépendent de votre pays de résidence (et de l'Office des Changes au Maroc)."],
+                     "À partir de la 2e année : maintenance de la LLC à {renew} (domiciliation, déclaration annuelle au Wyoming, déclaration fédérale).", "Vos impôts dépendent de votre pays de résidence (et de l'Office des Changes au Maroc)."],
             "faq": [("Dois-je aller aux États-Unis ?", "Non. Tout se fait en ligne, sans visa ni voyage."),
                     ("Mon nom sera-t-il public ?", "Non : la LLC est anonyme vis-à-vis du public. Votre nom n'apparaît pas dans le registre public du Wyoming. L'IRS, la banque et Stripe connaissent votre identité."),
                     ("Et si je veux une boutique plus tard ?", "Écrivez-nous sur WhatsApp : on vous propose la mise en place de votre boutique en ligne.")]},
@@ -562,7 +562,7 @@ T["offer"] = {
             "steps": [("Vous commandez", "En une fois ou en 2 fois, avec un formulaire de 10 minutes."), ("On crée votre LLC", "LLC au Wyoming, EIN, numéro américain, domiciliation."),
                       ("Banques et paiements", "Comptes pro US, Stripe et PayPal."), ("On installe votre boutique", "Shopify ou sur mesure, produits et fournisseurs choisis avec vous."),
                       ("Lancement et 6 mois de suivi", "Formation, lancement, influenceurs et réponses à vos questions."),
-                      ("Votre 1re année gérée", "Comptabilité, Form 5472 / 1120, rapport annuel du Wyoming et rappels.")],
+                      ("Votre 1re année gérée", "Comptabilité, déclaration fédérale, déclaration annuelle au Wyoming et rappels.")],
             "know": ["L'abonnement Shopify (si vous choisissez Shopify), la publicité et les commissions des influenceurs restent à votre charge.",
                      "Shopify Payments n'est pas inclus (il demande un SSN ou un ITIN) : votre boutique encaisse avec Stripe et PayPal.",
                      "Les ventes dépendent de vos produits et de votre publicité : aucun revenu n'est garanti.",
@@ -780,7 +780,7 @@ T["cmp_page"] = {
         ("Encaisser des clients étrangers par carte (Stripe)", "Pas de Stripe", "Stripe n'est pas disponible pour une société marocaine", "Inclus", "Stripe, PayPal, Payoneer + ouverture de 2 ou 3 comptes bancaires pro US", False),
         ("Accompagnement après la création", "Non prévu", "un pack de création classique s'arrête aux formalités", "6 mois inclus", "suivi sur WhatsApp pendant 6 mois : banque, Stripe, PayPal, vos questions", False),
         ("Application de comptabilité", "Non incluse", "factures papier à porter au comptable", "Offerte 1 an", "« Ma compta » : factures en photo, dossier du comptable en un clic", False),
-        ("Obligations chaque année", "15 000 – 50 000 DH/an", "comptabilité, CNSS, patente, domiciliation", "3 150 DH/an", "dès la 2e année : domiciliation, rapport annuel, déclaration obligatoire au fisc américain déposée pour vous (sinon 25 000 $ d'amende)", False),
+        ("Obligations chaque année", "15 000 – 50 000 DH/an", "comptabilité, CNSS, patente, domiciliation", "3 150 DH/an", "dès la 2e année : domiciliation, rapport annuel, déclaration fédérale déposée pour vous (sinon 25 000 $ d'amende)", False),
     ],
     "total": ("Total de la 1re année", "≈ 18 700 – 65 000 DH", "5 390 DH (Ultimate) · 7 590 DH (Launch) · 10 850 DH (Premium)"),
     "src": "Sources des prix marocains (estimations publiques, décembre 2026) : ClicPaie, « Créer une SARL au Maroc 2026 » (prestataire 3 660–6 110 DH) · Upsilon Consulting, « Coût création SARL Maroc 2026 » (5 000–15 000 DH hors capital ; frais récurrents 15 000–50 000 DH/an ; domiciliation dès 150 DH HT/mois) · LesMRE, domiciliation agréée 500–2 000 DH/mois. Les prix réels varient selon la ville, l'activité et le prestataire. Les totaux de la 1re année additionnent création + frais annuels.",
@@ -797,7 +797,7 @@ T["cmp_page"] = {
                   ("Factures en photo ou en PDF", "classées par mois ; l'application vous signale celles qui manquent."),
                   ("Dossier complet pour le comptable", "tableau Excel + toutes les factures, en un clic."),
                   ("Accès pour votre comptable", "il consulte tout, sans rien pouvoir modifier."),
-                  ("L'argent entre vous et votre LLC", "suivi à part, prêt pour la déclaration annuelle au fisc américain."),
+                  ("L'argent entre vous et votre LLC", "suivi à part, prêt pour la déclaration fédérale."),
                   ("Partout", "s'installe comme une vraie application sur Windows, Mac et téléphone.")],
         "gift_t": "Offerte pendant 1 an pour toute souscription jusqu'au 9 mars 2027",
         "gift": "Avec les formules Ultimate, Ultimate Launch et Premium. Votre code d'accès personnel vous est envoyé après le paiement.",
@@ -814,7 +814,7 @@ T["cmp_page"] = {
     "how": [("Formulaire", "10 minutes en ligne."), ("Création", "Dépôt au Wyoming en quelques jours ouvrés."),
             ("EIN", "De quelques jours à quelques semaines."), ("Banque et Stripe", "On vous accompagne pour l'ouverture.")],
     "fine_t": "Attention : 25 000 $ d'amende si la déclaration n'est pas déposée.",
-    "fine_d": "Chaque année, votre LLC doit envoyer une déclaration obligatoire au fisc américain (l'IRS). Si elle n'est pas déposée à temps, l'amende est de 25 000 $. Avec LLC Facile, vous êtes tranquille : nous la déposons pour vous chaque année, elle est comprise dans la maintenance (et dans Premium pour la 1re année).",
+    "fine_d": "Chaque année, votre LLC doit envoyer une déclaration fédérale (auprès de l'IRS, le fisc américain). Si elle n'est pas déposée à temps, l'amende est de 25 000 $. Avec LLC Facile, vous êtes tranquille : nous la déposons pour vous chaque année, elle est comprise dans la maintenance (et dans Premium pour la 1re année).",
     "honest_t": "Pour être clair avec vous :",
     "honest": "la LLC sert à vendre à des clients à l'étranger. Si vous travaillez surtout au Maroc avec des clients marocains, une SARL reste la bonne solution. Le Wyoming ne prélève pas d'impôt sur les sociétés, mais vos impôts dépendent de votre pays de résidence : au Maroc, renseignez-vous auprès d'un fiscaliste et sur les règles de l'Office des Changes. L'ouverture des comptes bancaires, de Stripe, de PayPal et l'obtention de l'ITIN sont soumises à l'acceptation de chaque organisme. Pour votre fiscalité personnelle, notre équipe vous oriente vers un expert-comptable.",
     "dl_t": "Le comparatif en PDF",
@@ -853,3 +853,27 @@ T["cmp_page"].update({
         ("compta", "Application Ma compta", "Votre comptabilité dans une application, offerte 1 an."),
     ],
 })
+
+# Maintenance, comptabilité, Ma compta : qui fait quoi ? (12 déc. 2026, demandé par Angélica) — jamais de noms de formulaires
+T["roles"] = {
+    "k": "Après la création",
+    "title": "Maintenance, comptabilité, application Ma compta : qui fait quoi ?",
+    "lead": "Ce sont trois choses différentes, qui se complètent. Voici, simplement, ce que fait chacune.",
+    "cards": [
+        {"tag": "Obligatoire", "name": "Maintenance annuelle", "price": "renew", "role": "Nous gardons votre société en règle aux États-Unis.",
+         "do": ["Renouvellement de votre adresse officielle au Wyoming", "Renouvellement de l'agent qui reçoit votre courrier officiel", "Déclaration annuelle à l'État du Wyoming", "Déclaration fédérale (son oubli peut coûter 25 000 $)", "Rappel de toutes les échéances"],
+         "not": "Ne comprend pas la tenue de vos comptes.", "when": "Chaque année, à partir de la 2e année."},
+        {"tag": "Option", "name": "Maintenance + comptabilité", "price": "compta", "role": "Un comptable s'occupe de tout pour vous.",
+         "do": ["Tout ce que comprend la maintenance", "Vos ventes et vos dépenses classées toute l'année", "Vos relevés bancaires et Stripe rapprochés", "Un bilan simple de l'année", "Vous n'avez qu'à envoyer vos relevés et vos factures"],
+         "not": "", "when": "Pour ceux qui ne veulent rien gérer eux-mêmes."},
+        {"tag": "Outil", "name": "Application Ma compta", "price": "app", "role": "Vous gardez vos papiers en ordre, vous-même.",
+         "do": ["Vous notez vos ventes et vos dépenses", "Vos factures en photo, classées par mois", "Vos comptes Stripe, PayPal, Wise et Mercury connectés", "Vous voyez où en est votre société", "Un dossier complet pour votre comptable en un clic"],
+         "not": "Ne fait aucune démarche officielle et ne remplace pas un comptable.", "when": "Pour ceux qui gèrent eux-mêmes, et pour payer moins cher leur comptable."},
+    ],
+    "app_price": "Offerte 1 an", "app_note": "pour toute souscription jusqu'au 9 mars 2027",
+    "not_t": "Ce qu'elle ne fait pas :", "when_t": "Pour qui :",
+    "sum": [("La maintenance", "garde votre société en règle."), ("Ma compta", "garde vos papiers en ordre."), ("La comptabilité", "c'est un comptable qui fait tout.")],
+    "premium": "Avec la formule Premium, la 1re année est déjà prise en charge : comptabilité, déclaration fédérale, déclaration annuelle au Wyoming et domiciliation de la 2e année.",
+}
+T["faq"]["items"].append(("Maintenance, comptabilité, application Ma compta : quelle différence ?",
+    "La maintenance annuelle garde votre société en règle aux États-Unis : nous renouvelons votre adresse officielle et l'agent qui reçoit votre courrier, nous faisons la déclaration annuelle au Wyoming et la déclaration fédérale. L'option « maintenance + comptabilité » ajoute un comptable qui tient vos comptes toute l'année et vous remet un bilan simple. L'application Ma compta est un outil que vous utilisez vous-même pour noter vos ventes et vos dépenses et garder vos factures : elle ne fait aucune démarche officielle et ne remplace pas un comptable, mais elle lui fait gagner beaucoup de temps."))

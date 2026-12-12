@@ -764,3 +764,17 @@ input[type=file]{font:inherit;font-size:15px;padding:12px;border:1px dashed #B9B
 .cp-db{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.cp-db .btn{padding:9px 16px;font-size:14px}
 .cp-new{display:inline-block;margin-left:8px;background:#C8102E;color:#fff;font-size:11px;font-weight:700;letter-spacing:.5px;padding:2px 8px;border-radius:20px;vertical-align:middle;text-transform:uppercase}
 @media(max-width:560px){.cp-docs{grid-template-columns:1fr}.cp-doc{padding:16px}}
+/* Tarifs : maintenance / comptabilité / Ma compta, qui fait quoi (12 déc. 2026) */
+.rl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rl-card{position:relative;border:1px solid #E6E0D2;border-radius:18px;padding:24px 22px;background:#fff;display:flex;flex-direction:column}
+.rl-card.rl-compta{border:2px solid var(--gold);background:#FBF8EF}
+.rl-tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:3px 10px;border-radius:20px;background:#0E1B2C;color:#fff}
+.rl-compta .rl-tag{background:var(--gold);color:#0E1B2C}.rl-app .rl-tag{background:#E8F1EA;color:#1E6B3A}
+.rl-card h3{margin:12px 0 4px;font-size:21px}
+.rl-price b{font-size:22px;color:#0E1B2C}.rl-price small{display:block;color:var(--muted);font-size:13px}
+.rl-role{font-weight:600;margin:10px 0 8px}
+.rl-card .feat{margin:0 0 10px}.rl-card .feat li{font-size:15px}
+.rl-not,.rl-when{margin:6px 0 0;font-size:14px;color:var(--muted)}.rl-when{margin-top:auto;padding-top:8px}
+.rl-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px;background:#0E1B2C;color:#fff;border-radius:14px;padding:16px 20px}
+.rl-sum b{color:var(--gold)}
+@media(max-width:900px){.rl-grid,.rl-sum{grid-template-columns:1fr}}

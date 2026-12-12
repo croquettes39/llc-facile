@@ -15,7 +15,7 @@
   };
   let mem = null;
 
-  // Catégories (owner = argent entre le propriétaire et la LLC, utile pour le Form 5472)
+  // Catégories (owner = argent entre le propriétaire et la LLC, utile pour la déclaration fédérale)
   const CATS = {
     recette: [
       ['ventes', 'Ventes de produits'], ['services', 'Prestations de services'], ['commissions', 'Commissions / affiliation'],
@@ -185,7 +185,7 @@
       if (!ops.some(o => +o.date_op.slice(5, 7) === now.getMonth() + 1)) todo.push(['🗓️', `Rien encore pour ${mois}. Pensez à saisir vos opérations au fil de l'eau (ou une fois par semaine).`, 0]);
       else if (last) todo.push(['✓', `Dernière opération saisie : ${fdate(last)}.`, 1]);
     }
-    todo.push(['📄', `Avant le 15 avril ${S.year + 1}, votre comptable prépare la déclaration annuelle de la LLC (Form 5472 + 1120). <a href="#comptable">Préparer son dossier</a>`, 0]);
+    todo.push(['📄', `Avant le 15 avril ${S.year + 1}, votre comptable prépare la déclaration fédérale de la LLC. <a href="#comptable">Préparer son dossier</a>`, 0]);
     if (!sans.length && ops.length) todo.unshift(['✓', `Toutes les opérations de ${S.year} ont leur facture. Bravo !`, 1]);
     $('#todo').innerHTML = todo.map(([i, t, ok]) => `<div class="todo"><span class="ic ${ok ? 'ok' : ''}">${i}</span><p>${t}</p></div>`).join('');
     $$('#todo a[data-f]').forEach(a => a.addEventListener('click', () => { S.filter = a.dataset.f; }));
@@ -509,7 +509,7 @@
   };
   function csv(ops, names = {}) {
     const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-    const head = ['Date', 'Type', 'Catégorie', 'Description', 'Client / fournisseur', 'Montant', 'Devise', 'Recette', 'Dépense', 'Mouvement propriétaire (5472)', 'Facture', 'Note'];
+    const head = ['Date', 'Type', 'Catégorie', 'Description', 'Client / fournisseur', 'Montant', 'Devise', 'Recette', 'Dépense', 'Mouvement propriétaire (déclaration fédérale)', 'Facture', 'Note'];
     const rows = [...ops].sort((a, b) => a.date_op.localeCompare(b.date_op)).map(o => [
       o.date_op, o.sens === 'recette' ? 'Recette' : 'Dépense', catLabel(o.categorie), o.libelle, o.tiers, o.montant.toFixed(2).replace('.', ','), o.devise,
       o.sens === 'recette' ? o.montant.toFixed(2).replace('.', ',') : '', o.sens === 'depense' ? o.montant.toFixed(2).replace('.', ',') : '',
@@ -549,7 +549,7 @@
       }
       files[`Tableau_operations_${S.year}.csv`] = fflate.strToU8(csv(ops, names));
       files['Recapitulatif.html'] = fflate.strToU8(recapHtml());
-      files['LISEZ-MOI.txt'] = fflate.strToU8(`Dossier comptable ${S.year} – ${S.compte.societe}\r\nExporté le ${new Date().toLocaleString('fr-FR')} depuis Ma compta (LLC Facile).\r\n\r\n- Tableau_operations_${S.year}.csv : toutes les opérations (s'ouvre avec Excel). La colonne « Facture » donne le fichier correspondant.\r\n- Factures/ : les pièces justificatives classées par mois.\r\n- Recapitulatif.html : totaux par catégorie et par mois.\r\n\r\nLes opérations « Mouvement propriétaire » sont les apports, prêts et retraits entre le propriétaire et la LLC (utiles pour le Form 5472).\r\n`);
+      files['LISEZ-MOI.txt'] = fflate.strToU8(`Dossier comptable ${S.year} – ${S.compte.societe}\r\nExporté le ${new Date().toLocaleString('fr-FR')} depuis Ma compta (LLC Facile).\r\n\r\n- Tableau_operations_${S.year}.csv : toutes les opérations (s'ouvre avec Excel). La colonne « Facture » donne le fichier correspondant.\r\n- Factures/ : les pièces justificatives classées par mois.\r\n- Recapitulatif.html : totaux par catégorie et par mois.\r\n\r\nLes opérations « Mouvement propriétaire » sont les apports, prêts et retraits entre le propriétaire et la LLC (utiles pour la déclaration fédérale).\r\n`);
       st.textContent = 'Création du fichier…';
       const zip = fflate.zipSync(files);
       download(new Blob([zip], { type: 'application/zip' }), base() + '.zip');

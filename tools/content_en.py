@@ -87,15 +87,15 @@ T = {
             "ultimate_launch": {"name": "Ultimate Launch", "desc": "Launch your online store and start selling.",
                                 "features": ["Everything in Ultimate", "Your online store or Shopify store built for you, your choice", "Card payments via Stripe and PayPal", "Guided store launch"]},
             "premium": {"name": "Premium", "desc": "The all-in-one package: nothing to worry about in year one.",
-                        "features": ["Everything in Ultimate Launch", "First-year bookkeeping (sales, expenses, bank and Stripe statements, simple year-end summary)", "First-year federal Form 5472 / pro forma 1120 filing", "First Wyoming annual report and year-two registered address included", "Reminders for every deadline"]},
+                        "features": ["Everything in Ultimate Launch", "First-year bookkeeping (sales, expenses, bank and Stripe statements, simple year-end summary)", "First-year federal filing, done for you", "First Wyoming annual report and year-two registered address included", "Reminders for every deadline"]},
         },
         "itin_t": "Option: ITIN application support,",
         "itin_d": "An ITIN is a personal US tax number. Some services, such as Shopify Payments, require it. We prepare and follow up your application with the IRS. Approval by the IRS and by platforms is not guaranteed.",
         "renew_t": "Annual compliance from year 2:",
-        "renew_d": "Wyoming registered address (registered agent), Wyoming annual report, deadline reminders and federal Form 5472 / pro forma 1120 filing.",
+        "renew_d": "We keep your company in good standing every year: renewal of your official Wyoming address and of the agent who receives your official mail, the annual filing with the State of Wyoming, the federal filing and reminders for every deadline. Bookkeeping is not included.",
         "compta": {"t": "Accounting options, by our partner accountant", "lead": "Maintenance covers your US filings, not your bookkeeping. If you wish, our partner accountant takes care of it.", "note": "On request, via WhatsApp. These services are provided by a licensed partner accountant, not by LLC Facile.",
           "items": [{"k": "compta", "name": "Maintenance + bookkeeping:", "from": "", "d": "Everything in maintenance, plus the year's bookkeeping (sales, expenses, bank and Stripe statements) and a simple year-end summary.", "per": " / year"},
-            {"k": "assoc", "name": "Multi-member LLC:", "from": "from ", "d": "Bookkeeping and federal Form 1065, required for an LLC with several members. Exact price on quote.", "per": " / year"},
+            {"k": "assoc", "name": "Multi-member LLC:", "from": "from ", "d": "Bookkeeping and the specific US filing required for an LLC with several members. Exact price on quote.", "per": " / year"},
             {"k": "rdv", "name": "Tax meeting for Morocco or France:", "from": "", "d": "One hour with an accountant licensed in your country, for your taxes and filings there.", "per": " / hour"}]},
         "excluded_t": "What is not included",
         "excluded": ["Fees charged by banks, Stripe, PayPal or Shopify", "State annual fees from year 2 (unless you take annual compliance or the Premium package)", "Any taxes in your country of residence", "Services of a lawyer, and bookkeeping or tax advice (unless you take an accounting option)"],
@@ -108,7 +108,7 @@ T = {
             ('Who is behind LLC Facile?', "LLC Facile is founded and run by Swiss entrepreneurs based in Morocco. We work with Swiss experience, quality of work and integrity: clear prices, real personal follow-up on WhatsApp, and no promises we can't keep. LLC Facile is a brand of Sovereignlife immo, a Moroccan SARL registered in Casablanca."),
             ("How long do you follow up with me?", "For 6 months from the formation of your LLC, whatever the package. During that time, message us on WhatsApp or by email whenever you have a question about your company, your EIN, your bank or your payments."),
             ("Do I need to live in the US or have a visa?", "No. An LLC can be formed by someone who does not live in the United States, with no visa and no travel. Everything is done online."),
-            ("Do you offer bookkeeping for the LLC?", "Yes, as an option, with our partner accountant. Annual maintenance (€290) covers your US filings: registered agent, annual report and Form 5472 / 1120. It does not include bookkeeping. The Premium package (€999) already includes first-year bookkeeping and filings. Otherwise, you can add the year's bookkeeping (€690 per year in total), Form 1065 for a multi-member LLC (from €990 per year) or a tax meeting for Morocco or France (€120 per hour). Ask us on WhatsApp."),
+            ("Do you offer bookkeeping for the LLC?", "Yes, as an option, with our partner accountant. Annual maintenance (€290) keeps your company in good standing in the US: official address, agent who receives your mail, annual filing with Wyoming and the federal filing. It does not include bookkeeping. The Premium package (€999) already includes first-year bookkeeping and filings. Otherwise, you can add the year's bookkeeping (€690 per year in total), the specific filing for a multi-member LLC (from €990 per year) or a tax meeting for Morocco or France (€120 per hour). Ask us on WhatsApp."),
             ("How long does it take?", "The company is usually registered within a few business days. Getting the EIN from the IRS can take from a few days to several weeks for non-residents."),
             ("Why Wyoming?", "It is a simple, low-cost state to maintain a small LLC, with no state income tax and a very light annual report."),
             ('Will my LLC be anonymous? Will my name be public?', "Yes, to the public: your name is not published. In Wyoming, owners' names don't have to appear in the Articles of Organization: the public register shows the company name and its registered agent. Since August 2026, a US LLC also has no beneficial ownership (BOI) report to file with FinCEN. Anonymous to the public: the IRS, your bank and Stripe know who you are, as the law requires."),
@@ -116,7 +116,7 @@ T = {
             ("What about Shopify Payments?", "Shopify Payments requires a personal US number (SSN or ITIN), even with an LLC and an EIN. That is why we set up your store with Stripe and PayPal. If you want to try Shopify Payments, we can help you apply for an ITIN (paid option, approval not guaranteed)."),
             ("Will I pay less tax?", "Not automatically. Depending on your country of residence (France, Morocco…), you may remain taxable at home and have reporting obligations, including currency-exchange rules. We recommend consulting a tax adviser; we can put you in touch."),
             ("Which documents do I need?", "A valid passport (or ID card), your full address, a description of your business and, if there are several owners, the name and share of each."),
-            ("What is annual compliance?", "Every year an LLC must keep a registered agent, pay its state annual report and file certain federal returns (including Form 5472 for foreign owners). Missing them can lead to heavy penalties: we handle it for you."),
+            ("What is annual compliance?", "It keeps your company in good standing in the US from year two. We renew your official address and the agent who receives your official mail, make the annual filing with the State of Wyoming and file the federal return, which can cost $25,000 if forgotten. We also remind you of every deadline. Maintenance does not include bookkeeping: that is the “maintenance + bookkeeping” option."),
         ],
     },
     "order": {
@@ -233,7 +233,7 @@ T["acc6"] = {
     "bad": ["You receive documents in English, with no explanation", "You invoice \"like in Morocco\", with the wrong details", "You mix the company's money with your own", "A bank or Stripe account gets frozen and you don't know why", "A deadline is missed and the penalty arrives"],
     "good_t": "With LLC Facile",
     "good": ["Every document is explained to you in French", "Your first invoices are checked with you", "You learn the right habits from day one", "We help you answer the bank or Stripe", "You know every deadline before it comes"],
-    "fine_t": "A concrete example.", "fine_d": "Forgetting the federal filing of an LLC owned by a non-resident (Form 5472) can lead to a $25,000 penalty in the United States. Many founders don't even know it exists.",
+    "fine_t": "A concrete example.", "fine_d": "Forgetting the federal filing of an LLC owned by a non-resident can lead to a $25,000 penalty in the United States. Many founders don't even know it exists.",
     "goal_b": "Our goal is simple: that you never get into trouble because things were done wrong.", "goal_d": "For 6 months, before you act, you ask us. That's what we are here for. Many offers deliver a company and leave you on your own: we are the only ones to take care of you this way.",
     "mx_k": "Good to know", "mx_t": "Morocco and the United States: what changes for your business",
     "mx_lead": "The habits of a Moroccan SARL don't apply to an American LLC. Here are the main differences.",
@@ -245,7 +245,7 @@ T["acc6"] = {
         ("Invoices", "Mandatory details: ICE, IF, RC, VAT", "No required template, but exact LLC name, currency, clear details, in English. The bank and Stripe may ask for them"),
         ("Sales tax", "VAT (standard rate 20%), filed with the DGI", "No VAT. A \"sales tax\" set by each State, due only in some cases (for example above sales thresholds in a State)"),
         ("Income tax", "Corporate tax (IS) in Morocco", "No state income tax in Wyoming. Federal treatment depends on your situation. Your income is declared where you are tax resident"),
-        ("Annual obligations", "Tax return, general meeting, filing of accounts", "Wyoming annual report every year. Form 5472 / 1120 before April 15"),
+        ("Annual obligations", "Tax return, general meeting, filing of accounts", "Annual filing with Wyoming every year. Federal filing before April 15"),
         ("Company money", "Regulated partner current account", "Mixing personal and LLC money can cost you the protection of limited liability"),
         ("Banking and payments", "Moroccan bank, exchange control rules", "Mercury, Wise, Airwallex, Stripe, PayPal: strict checks, documents requested, accounts frozen when in doubt"),
         ("Selling online", "Law 31-08 on consumer protection", "Terms of sale, refund and privacy policies required by Stripe and Shopify. Customer disputes (chargebacks) to handle"),
@@ -259,7 +259,7 @@ T["acc6"] = {
         ("Invoicing", ["What must my invoice include?", "In dollars, euros or dirhams?", "A customer disputes a Stripe payment: what do I do?"]),
         ("Money", ["How do I pay myself from the LLC?", "How do I bring money back to Morocco?", "Can I pay personal expenses with the LLC account?"]),
         ("The bank", ["The bank asks for documents: what do I answer?", "My account is frozen: why?", "Which account for what?"]),
-        ("Obligations", ["When is the Wyoming annual report due?", "What is Form 5472?", "I received a letter in English: is it serious?"]),
+        ("Obligations", ["When is the Wyoming annual report due?", "What is the federal filing?", "I received a letter in English: is it serious?"]),
         ("My SARL in Morocco", ["Do I keep my SARL or work through the LLC?", "Can both companies work together?", "What must I declare in Morocco?"]),
     ],
     "q_goal_b": "One rule for 6 months: a doubt, a message.", "q_goal_d": "We answer, we explain, and when a question needs an expert (Moroccan tax, lawyer), we refer you to the right person.",
@@ -280,7 +280,7 @@ T["acc6"] = {
 }
 
 # Équipe complète (7 déc. 2026, demandé par Angélica : juriste et comptable dans l'équipe)
-T["acc6"].update({'team_k': 'A complete team', 'team_t': 'A whole team to answer your questions', 'team_lead': "For 6 months, you don't just have one contact: you have a complete team that knows business law and how companies work in Morocco and in the United States.", 'team': [('Management', 'Swiss entrepreneurs with more than 30 years of experience in creating companies, following every file.'), ('Legal department', 'Our legal expert answers your questions: company law, sales rules, terms of sale, contracts, official mail.'), ('Accounting', 'Our accountant guides you with your invoices, your bookkeeping and your filings, including Form 5472.'), ('Advisors', 'A team that answers you on WhatsApp, in French, darija or English, and explains every step.')], 'q_goal_d': 'Our legal expert and our accountant answer and explain. For your personal taxes in Morocco or a court case, we refer you to the right professional.', 's_note': "Account opening subject to each bank's approval. For your personal taxes in Morocco or a court case, we refer you to a chartered accountant or a lawyer."})
+T["acc6"].update({'team_k': 'A complete team', 'team_t': 'A whole team to answer your questions', 'team_lead': "For 6 months, you don't just have one contact: you have a complete team that knows business law and how companies work in Morocco and in the United States.", 'team': [('Management', 'Swiss entrepreneurs with more than 30 years of experience in creating companies, following every file.'), ('Legal department', 'Our legal expert answers your questions: company law, sales rules, terms of sale, contracts, official mail.'), ('Accounting', 'Our accountant guides you with your invoices, your bookkeeping and your filings, including the federal filing.'), ('Advisors', 'A team that answers you on WhatsApp, in French, darija or English, and explains every step.')], 'q_goal_d': 'Our legal expert and our accountant answer and explain. For your personal taxes in Morocco or a court case, we refer you to the right professional.', 's_note': "Account opening subject to each bank's approval. For your personal taxes in Morocco or a court case, we refer you to a chartered accountant or a lawyer."})
 
 # menu (7 Dec 2026)
 T["nav"].update({"offers": "Offers", "info": "Info", "plans": "Packages and pricing", "countries": "By country (in French)"})
@@ -295,7 +295,7 @@ T["faq"]["items"].insert(4, ("Is it easy to set up an LLC from abroad?", "Yes, w
 T["seo"].update({
     "of_ultimate": ("Ultimate plan €499: US LLC, banking, Stripe – LLC Facile", "The Ultimate plan in detail: Wyoming LLC with state fees included, EIN, US phone number, 12 months of registered address, 2 or 3 US business bank accounts, Stripe and PayPal, 6 months of support."),
     "of_ultimate_launch": ("Ultimate Launch plan €699: LLC + turnkey Shopify store – LLC Facile", "The Ultimate Launch plan in detail: your US LLC and a turnkey online store (Shopify or custom), products and suppliers chosen with you, selling without stock, 6 months of support."),
-    "of_premium": ("Premium plan €999: LLC, store and first year handled – LLC Facile", "The Premium plan in detail: everything in Ultimate Launch + first-year bookkeeping, Form 5472 / 1120 and Wyoming annual report, second-year registered address included."),
+    "of_premium": ("Premium plan €999: LLC, store and first year handled – LLC Facile", "The Premium plan in detail: everything in Ultimate Launch + first-year bookkeeping and filings, second-year registered address included."),
 })
 T["offer"] = {
     "k": "Plan details", "back": "All plans", "more": "Learn more about this plan",
@@ -325,7 +325,7 @@ T["offer"] = {
             "Guided launch, then influencers paid on commission"]),
         "compta": ("Your first year handled", "Nothing to worry about in year one: we keep the books and file the returns.", [
             "First-year bookkeeping (sales, expenses, bank and Stripe statements, simple balance sheet)",
-            "First-year federal Form 5472 / 1120 pro forma",
+            "First-year federal filing, done for you",
             "First Wyoming annual report",
             "Second-year registered address and agent included",
             "Reminders for every deadline"]),
@@ -361,7 +361,7 @@ T["offer"] = {
                       ("EIN and US number", "We get the company's tax ID and activate your US number."), ("Banking and payments", "Your business accounts opened, Stripe, PayPal, Payoneer set up."),
                       ("6 months with you", "Your questions on WhatsApp and online tracking of your file.")],
             "know": ["Bank, Stripe or PayPal fees are not included.", "Account opening is subject to each bank's and platform's approval.",
-                     "From year two: LLC maintenance at {renew} (registered address, annual report, Form 5472).", "Your taxes depend on your country of residence."],
+                     "From year two: LLC maintenance at {renew} (registered address, annual Wyoming filing, federal filing).", "Your taxes depend on your country of residence."],
             "faq": [("Do I need to travel to the US?", "No. Everything is done online, no visa or travel needed."),
                     ("Will my name be public?", "No: the LLC is anonymous to the public. Your name does not appear in Wyoming's public register. The IRS, the bank and Stripe know who you are."),
                     ("What if I want a store later?", "Message us on WhatsApp: we'll offer to set up your online store.")]},
@@ -391,7 +391,7 @@ T["offer"] = {
             "steps": [("You order", "Pay in full or in 2 instalments, with a 10-minute form."), ("We form your LLC", "Wyoming LLC, EIN, US number, registered address."),
                       ("Banking and payments", "US business accounts, Stripe and PayPal."), ("We set up your store", "Shopify or custom, products and suppliers chosen with you."),
                       ("Launch and 6 months of support", "Training, launch, influencers and answers to your questions."),
-                      ("Your first year handled", "Bookkeeping, Form 5472 / 1120, Wyoming annual report and reminders.")],
+                      ("Your first year handled", "Bookkeeping, federal filing, annual Wyoming filing and reminders.")],
             "know": ["The Shopify subscription (if you choose Shopify), advertising and influencer commissions are paid by you.",
                      "Shopify Payments is not included (it requires an SSN or ITIN): your store takes payments with Stripe and PayPal.",
                      "Sales depend on your products and advertising: no income is guaranteed.",
@@ -591,3 +591,27 @@ T["uk"]["pdf"] = ("Download the brochure", "PDF, in French")
 # SARL / LLC comparison page (French only, 12 Dec 2026)
 T["nav"]["cmp"] = "Moroccan SARL vs LLC"
 T["cmp"]["page"] = "See the full comparison (in French)"
+
+# Maintenance, bookkeeping, Ma compta app: who does what? (12 Dec 2026)
+T["roles"] = {
+    "k": "After formation",
+    "title": "Maintenance, bookkeeping, Ma compta app: who does what?",
+    "lead": "These are three different things that work together. Here is, simply, what each one does.",
+    "cards": [
+        {"tag": "Required", "name": "Annual maintenance", "price": "renew", "role": "We keep your company in good standing in the US.",
+         "do": ["Renewal of your official Wyoming address", "Renewal of the agent who receives your official mail", "Annual filing with the State of Wyoming", "Federal filing (forgetting it can cost $25,000)", "Reminders for every deadline"],
+         "not": "Does not include your bookkeeping.", "when": "Every year, from year two."},
+        {"tag": "Option", "name": "Maintenance + bookkeeping", "price": "compta", "role": "An accountant takes care of everything for you.",
+         "do": ["Everything in maintenance", "Your sales and expenses organised all year", "Your bank and Stripe statements reconciled", "A simple year-end summary", "You just send your statements and invoices"],
+         "not": "", "when": "For those who don't want to handle anything themselves."},
+        {"tag": "Tool", "name": "Ma compta app", "price": "app", "role": "You keep your paperwork in order yourself.",
+         "do": ["You record your sales and expenses", "Invoices as photos, sorted by month", "Your Stripe, PayPal, Wise and Mercury accounts connected", "You see where your company stands", "A complete file for your accountant in one click"],
+         "not": "Makes no official filing and does not replace an accountant.", "when": "For those who manage themselves, and to pay their accountant less."},
+    ],
+    "app_price": "Free for 1 year", "app_note": "for any sign-up until 9 March 2027",
+    "not_t": "What it doesn't do:", "when_t": "For whom:",
+    "sum": [("Maintenance", "keeps your company in good standing."), ("Ma compta", "keeps your paperwork in order."), ("Bookkeeping", "an accountant does it all.")],
+    "premium": "With the Premium plan, the first year is already handled: bookkeeping, federal filing, annual Wyoming filing and second-year registered address.",
+}
+T["faq"]["items"].append(("Maintenance, bookkeeping, Ma compta app: what's the difference?",
+    "Annual maintenance keeps your company in good standing in the US: we renew your official address and the agent who receives your mail, and make the annual Wyoming filing and the federal filing. The \"maintenance + bookkeeping\" option adds an accountant who keeps your books all year and gives you a simple year-end summary. The Ma compta app is a tool you use yourself to record your sales and expenses and keep your invoices: it makes no official filing and does not replace an accountant, but it saves them a lot of time."))
