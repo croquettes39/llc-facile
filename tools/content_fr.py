@@ -289,11 +289,13 @@ T["included"] = {"k": "Inclus dans toutes les formules", "t": "Tout ce qu'il fau
                  "items": [("bank", "2 ou 3 comptes bancaires pro US", "Au choix : Mercury, Wise, Airwallex"), ("card", "Encaissements", "Stripe, PayPal, Payoneer"), ("mail", "Domiciliation 12 mois", "Adresse légale au Wyoming"), ("doc", "Numéro EIN", "Délivré par l'IRS")],
                  "note": "L'ouverture des comptes reste soumise à l'acceptation de chaque banque ou plateforme."}
 T["promo_nm"] = {"tag": "Offre spéciale fin d'année", "name": "Ultimate Nouveau-Mexique",
-                 "title": "Prix exceptionnel : votre LLC au Nouveau-Mexique à 399 € au lieu de 499 €",
-                 "lead": "Jusqu'au 31 décembre 2026 : la formule Ultimate, créée au Nouveau-Mexique, l'autre grand État des LLC anonymes. Tout est inclus, avec le même accompagnement complet.",
+                 "title": "Prix exceptionnels : votre LLC au Nouveau-Mexique dès 399 €, jusqu'à 200 € de remise",
+                 "lead": "Jusqu'au 31 décembre 2026 : nos 3 formules créées au Nouveau-Mexique, l'autre grand État des LLC anonymes. Ultimate à 399 € au lieu de 499 €, Ultimate Launch (avec votre boutique en ligne) à 549 € au lieu de 699 €, Premium (la plus complète) à 799 € au lieu de 999 €. Tout est inclus, avec le même accompagnement complet.",
                  "points": ["Création de votre LLC anonyme au Nouveau-Mexique, frais d'État inclus", "Votre numéro de téléphone américain", "Domiciliation aux États-Unis pendant 12 mois", "Votre numéro fiscal américain (EIN)", "Ouverture de 2 ou 3 comptes bancaires pro US, au choix (Mercury, Wise, Airwallex)", "Stripe, PayPal, Payoneer : encaissez du monde entier", "6 mois de suivi après la création : nous restons à vos côtés", "Aucun rapport annuel à déposer auprès de l'État", "Application comptable « Ma compta » incluse : votre comptable jusqu'à 3 fois moins cher"],
-                 "cta": "J'en profite", "until": "Offre valable jusqu'au 31 décembre 2026 inclus, formule Ultimate uniquement. Vous préférez le Wyoming ? Nos formules habituelles restent disponibles.",
-                 "desc": "Offre fin d'année : la formule Ultimate, au Nouveau-Mexique, jusqu'au 31/12."}
+                 "cta": "J'en profite", "until": "Offre valable jusqu'au 31 décembre 2026 inclus, paiement en une fois. Vous préférez le Wyoming ? Nos formules habituelles restent disponibles.",
+                 "desc": "Offre fin d'année : la formule Ultimate, au Nouveau-Mexique, jusqu'au 31/12.",
+        "names": {"ultimate_nm": "Ultimate Nouveau-Mexique", "launch_nm": "Ultimate Launch Nouveau-Mexique", "premium_nm": "Premium Nouveau-Mexique"},
+        "descs": {"ultimate_nm": "Offre fin d'année : la formule Ultimate, au Nouveau-Mexique, jusqu'au 31/12.", "launch_nm": "Offre fin d'année : tout l'Ultimate Launch (boutique en ligne ou Shopify), au Nouveau-Mexique, jusqu'au 31/12. Paiement en une fois.", "premium_nm": "Offre fin d'année : la formule la plus complète (Launch + comptabilité et déclaration fédérale de la 1re année, agent de la 2e année), au Nouveau-Mexique, jusqu'au 31/12. Paiement en une fois."}}
 
 # Page Avantages : bloc « 6 mois d'accompagnement » (7 déc. 2026), repris de la brochure PDF documents/brochure-llc-facile-accompagnement.pdf
 T["acc6"] = {

@@ -5,7 +5,7 @@
   const root = $('#ap');
   const API = root.dataset.endpoint;
   const KEY = 'llcf-apporteur';
-  const NOMS = { basic: 'Basic', ultimate: 'Ultimate', ultimate_launch: 'Ultimate Launch', premium: 'Premium', ultimate_nm: 'Ultimate Nouveau-Mexique' };
+  const NOMS = { basic: 'Basic', ultimate: 'Ultimate', ultimate_launch: 'Ultimate Launch', premium: 'Premium', ultimate_nm: 'Ultimate Nouveau-Mexique', launch_nm: 'Ultimate Launch Nouveau-Mexique', premium_nm: 'Premium Nouveau-Mexique' };
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const dh = (n) => Number(n || 0).toLocaleString('fr-FR') + ' DH';
   const fdate = (d, long) => d ? new Date(d).toLocaleDateString('fr-FR', long ? { day: 'numeric', month: 'long', year: 'numeric' } : { day: '2-digit', month: 'short' }) : '';

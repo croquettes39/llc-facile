@@ -778,3 +778,5 @@ input[type=file]{font:inherit;font-size:15px;padding:12px;border:1px dashed #B9B
 .rl-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px;background:#0E1B2C;color:#fff;border-radius:14px;padding:16px 20px}
 .rl-sum b{color:var(--gold)}
 @media(max-width:900px){.rl-grid,.rl-sum{grid-template-columns:1fr}}
+.nm-rows{display:grid;gap:8px;margin:0 0 16px}.nm-row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(233,196,106,.35);border-radius:14px;padding:10px 14px;color:#fff;text-decoration:none;text-align:start}.nm-row:hover{background:rgba(233,196,106,.14)}
+.nm-n{font-weight:700;font-size:14.5px;line-height:1.25}.nm-p{text-align:end;white-space:nowrap}.nm-p del{display:block;opacity:.6;font-size:13px}.nm-p b{display:block;color:#E9C46A;font-size:22px;line-height:1.1}

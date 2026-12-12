@@ -6,9 +6,11 @@ import postgres from "npm:postgres@3.4.5";
 const ORIGINS = ["https://llcfacile.com", "https://www.llcfacile.com", "https://llc-facile.vercel.app"];
 // [EUR, MAD, CHF] — MAD et CHF : montants indicatifs (le paiement Stripe se fait en euros)
 // Basic (299 €) retirée le 4 déc. 2026 : plus proposée.
-const PRIX = { ultimate: [499, 5390, 479], ultimate_launch: [699, 7590, 669], premium: [999, 10850, 959], ultimate_nm: [399, 4310, 385] } as const;
+const PRIX = { ultimate: [499, 5390, 479], ultimate_launch: [699, 7590, 669], premium: [999, 10850, 959], ultimate_nm: [399, 4310, 385], launch_nm: [549, 5930, 525], premium_nm: [799, 8630, 765] } as const;
 // Offre spéciale fin d'année (7 déc. 2026) : Ultimate au Nouveau-Mexique, jusqu'au 31/12/2026 inclus (heure du Maroc).
-const FIN_PROMO: Record<string, number> = { ultimate_nm: Date.parse("2027-01-01T00:00:00+01:00") };
+// 12 déc. 2026 : aussi Ultimate Launch (549 €) et Premium (799 €) au Nouveau-Mexique, paiement en une fois.
+const FIN_NM = Date.parse("2027-01-01T00:00:00+01:00");
+const FIN_PROMO: Record<string, number> = { ultimate_nm: FIN_NM, launch_nm: FIN_NM, premium_nm: FIN_NM };
 const ITIN = [249, 2690, 239];
 // Liens de paiement Stripe (Payment Links). Un secret STRIPE_LINK_<FORMULE>[_ITIN] peut les remplacer.
 // L'option ITIN se paie avec un second lien, à part.
@@ -19,6 +21,8 @@ const LINKS: Record<string, string> = {
   STRIPE_LINK_ITIN: "https://buy.stripe.com/00w00l1k96aEb6kazw5J60s",
   // Offre Nouveau-Mexique 399 € (lien donné par Angélica, remis à 399 € le 11 déc. 2026)
   STRIPE_LINK_ULTIMATE_NM: "https://buy.stripe.com/6oUaEZe6V7eI4HWazw5J60J",
+  // Launch NM 549 € et Premium NM 799 € : liens Stripe à créer par Sandra (secrets STRIPE_LINK_LAUNCH_NM / STRIPE_LINK_PREMIUM_NM ou ici).
+  // Sans lien, le client est invité à attendre le lien sur WhatsApp.
   // Paiement en 2 fois (5 déc. 2026) : acompte payé à la commande ; le solde est envoyé depuis l'admin.
   STRIPE_LINK_ULTIMATE_LAUNCH_ACOMPTE: "https://buy.stripe.com/14AcN78MB0Qk0rG4b85J60E",
   STRIPE_LINK_PREMIUM_ACOMPTE: "https://buy.stripe.com/dRmcN75Ap8iMeiwgXU5J60H",

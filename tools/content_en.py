@@ -218,11 +218,13 @@ T["included"] = {"k": "Included in every package", "t": "Everything you need to 
                  "items": [("bank", "2 or 3 US business bank accounts", "Your choice: Mercury, Wise, Airwallex"), ("card", "Get paid", "Stripe, PayPal, Payoneer"), ("mail", "12-month registered address", "Legal address in Wyoming"), ("doc", "EIN", "Issued by the IRS")],
                  "note": "Account approval depends on each bank or platform."}
 T["promo_nm"] = {"tag": "Special year-end offer", "name": "Ultimate New Mexico",
-                 "title": "Exceptional price: your LLC in New Mexico for €399 instead of €499",
-                 "lead": "Until 31 December 2026: the Ultimate package, formed in New Mexico, the other leading state for anonymous LLCs. Everything included, with the same full support.",
+                 "title": "Exceptional prices: your LLC in New Mexico from €399, up to €200 off",
+                 "lead": "Until 31 December 2026: our 3 packages formed in New Mexico, the other leading state for anonymous LLCs. Ultimate at €399 instead of €499, Ultimate Launch (with your online store) at €549 instead of €699, Premium (the most complete) at €799 instead of €999. Everything included, with the same full support.",
                  "points": ["Formation of your anonymous LLC in New Mexico, state fees included", "Your US phone number", "US registered address for 12 months", "Your US tax ID (EIN)", "Opening of 2 or 3 US business bank accounts of your choice (Mercury, Wise, Airwallex)", "Stripe, PayPal, Payoneer: get paid from all over the world", "6 months of follow-up after formation: we stay by your side", "No annual report to file with the state", "\"Ma compta\" accounting app included: your accountant up to 3 times cheaper"],
-                 "cta": "Claim the offer", "until": "Offer valid until 31 December 2026 inclusive, Ultimate package only. Prefer Wyoming? Our usual packages remain available.",
-                 "desc": "Year-end offer: the Ultimate package in New Mexico, until 31/12."}
+                 "cta": "Claim the offer", "until": "Offer valid until 31 December 2026 inclusive, single payment. Prefer Wyoming? Our usual packages remain available.",
+                 "desc": "Year-end offer: the Ultimate package in New Mexico, until 31/12.",
+        "names": {"ultimate_nm": "Ultimate New Mexico", "launch_nm": "Ultimate Launch New Mexico", "premium_nm": "Premium New Mexico"},
+        "descs": {"ultimate_nm": "Year-end offer: the Ultimate package in New Mexico, until 31/12.", "launch_nm": "Year-end offer: all of Ultimate Launch (online store or Shopify) in New Mexico, until 31/12. Single payment.", "premium_nm": "Year-end offer: the most complete package (Launch + first-year bookkeeping and federal filing, year-two agent) in New Mexico, until 31/12. Single payment."}}
 
 # Benefits page: "6 months of support" block (7 Dec 2026), from the PDF brochure (French only)
 T["acc6"] = {

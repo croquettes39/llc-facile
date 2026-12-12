@@ -50,10 +50,13 @@ PRICES = {"ultimate": (499, 5390, 479), "ultimate_launch": (699, 7590, 669), "pr
 # Anciennes formules (dossiers déjà enregistrés, plus proposées) : basic = Basic 299 €, retirée le 4 déc. 2026
 # Valeur si achetée séparément : Premium = Ultimate Launch (699) + maintenance et comptabilité (690)
 PLAN_VALUE = {"premium": tuple(a + b for a, b in zip((699, 7590, 669), (690, 7490, 659)))}
-PLAN_NAMES = {"basic": "Basic", "ultimate": "Ultimate", "ultimate_launch": "Ultimate Launch", "premium": "Premium", "ultimate_nm": "Ultimate Nouveau-Mexique"}
+PLAN_NAMES = {"basic": "Basic", "ultimate": "Ultimate", "ultimate_launch": "Ultimate Launch", "premium": "Premium", "ultimate_nm": "Ultimate Nouveau-Mexique", "launch_nm": "Ultimate Launch Nouveau-Mexique", "premium_nm": "Premium Nouveau-Mexique"}
 # Offre spéciale fin d'année (7 déc. 2026) : Ultimate créée au Nouveau-Mexique, 399 € au lieu de 499 € (remis à 399 € le 11 déc. 2026 ; 299 € du 9 au 11 déc.), jusqu'au 31/12/2026.
 # Mêmes montants dans llcfacile-commande / -apporteur / -stripe. Masquée côté navigateur après la date (data-until) et refusée par le serveur.
 PROMO_NM = (399, 4310, 385)
+# 12 déc. 2026 (demandé par Sandra) : aussi Ultimate Launch (549 € au lieu de 699 €) et Premium (799 € au lieu de 999 €) au Nouveau-Mexique, jusqu'au 31/12.
+# Paiement en une fois seulement (pas de paiement en 2 fois sur ces prix). Clé de formule -> (prix promo, formule Wyoming correspondante)
+PROMO_NM_ALL = {"ultimate_nm": (PROMO_NM, "ultimate"), "launch_nm": ((549, 5930, 525), "ultimate_launch"), "premium_nm": ((799, 8630, 765), "premium")}
 PROMO_UNTIL = "2026-12-31"
 COMPTA_UNTIL = "2027-03-09"
 COMPTA_PDF = "/documents/ma-compta-llc-facile.pdf"  # brochure « Ma compta » (tools/brochure/ma-compta/)  # application « Ma compta » offerte 1 an pour les souscriptions jusqu'à cette date incluse
@@ -181,7 +184,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=50">
+<link rel="stylesheet" href="/assets/site.css?v=51">
 {breadcrumb_ld(lang, key, title)}{extra_head}
 </head>
 <body>
@@ -217,7 +220,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 </div>
 </footer>
 {chat_widget(lang)}
-<script src="/assets/lea.js?v=22" defer></script>
+<script src="/assets/lea.js?v=23" defer></script>
 <script src="/assets/site.js?v=16" defer></script>
 </body>
 </html>
@@ -330,12 +333,11 @@ def split(k, lang):
 def promo_band(lang, compact=False):
     w = LANGS[lang]["promo_nm"]
     pts = "".join(f'<li>{CHECK.format(c="#0E1B2C")}<span>{e(x)}</span></li>' for x in w["points"])
-    eur, mad, chf = PROMO_NM
-    old = money(*PRICES["ultimate"], lang)
+    rows = "".join(f'''<a class="nm-row" href="{href(lang, "order")}?formule={k}"><span class="nm-n">{e(w["names"][k])}</span><span class="nm-p"><del>{money(*PRICES[base], lang)}</del><b>{money(*pr, lang)}</b></span></a>''' for k, (pr, base) in PROMO_NM_ALL.items())
     return f'''<section class="nm-band{" nm-compact" if compact else ""}" data-until="{PROMO_UNTIL}"><div class="wrap"><div class="nm-box">
 <div class="nm-l"><span class="nm-tag">{e(w["tag"])}</span><h2>{e(w["title"])}</h2><p>{e(w["lead"])}</p><ul class="feat">{pts}</ul></div>
-<div class="nm-r"><div class="nm-price"><del>{old}</del><b>{money(eur, mad, chf, lang)}</b></div>
-<a class="btn" href="{href(lang, "order")}?formule=ultimate_nm">{e(w["cta"])} {ARROW}</a><p class="nm-until">{e(w["until"])}</p></div>
+<div class="nm-r"><div class="nm-rows">{rows}</div>
+<a class="btn" href="{href(lang, "order")}?formule=launch_nm">{e(w["cta"])} {ARROW}</a><p class="nm-until">{e(w["until"])}</p></div>
 </div></div></section>
 '''
 
@@ -803,8 +805,8 @@ def p_order(lang):
         return f'<div class="f"><label for="{name}">{e(label)}{r}</label><select id="{name}" name="{name}"{" required" if req else ""}>{ops}</select></div>'
 
     w_nm = LANGS[lang]["promo_nm"]
-    choices = f'''<label class="choice nm-choice" data-until="{PROMO_UNTIL}"><input type="radio" name="formule" value="ultimate_nm" data-eur="{PROMO_NM[0]}" data-mad="{PROMO_NM[1]}" data-chf="{PROMO_NM[2]}" data-itin='{{"EUR":{ITIN[0]},"MAD":{ITIN[1]},"CHF":{ITIN[2]}}}' required>
-<span><b>{e(w_nm["name"])} <small class="nm-mini">{e(w_nm["tag"])}</small></b>{money(*PROMO_NM, lang)} <del style="opacity:.6;font-size:.9em">{money(*PRICES["ultimate"], lang)}</del><em>{e(w_nm["desc"])}</em></span></label>'''
+    choices = "".join(f'''<label class="choice nm-choice" data-until="{PROMO_UNTIL}"><input type="radio" name="formule" value="{k}" data-eur="{pr[0]}" data-mad="{pr[1]}" data-chf="{pr[2]}" data-itin='{{"EUR":{ITIN[0]},"MAD":{ITIN[1]},"CHF":{ITIN[2]}}}' required>
+<span><b>{e(w_nm["names"][k])} <small class="nm-mini">{e(w_nm["tag"])}</small></b>{money(*pr, lang)} <del style="opacity:.6;font-size:.9em">{money(*PRICES[base], lang)}</del><em>{e(w_nm["descs"][k])}</em></span></label>''' for k, (pr, base) in PROMO_NM_ALL.items())
     for k in PRICES:
         eur, mad, chf = PRICES[k]
         choices += f'''<label class="choice"><input type="radio" name="formule" value="{k}" data-eur="{eur}" data-mad="{mad}" data-chf="{chf}" data-itin='{{"EUR":{ITIN[0]},"MAD":{ITIN[1]},"CHF":{ITIN[2]}}}'{" checked" if k == "ultimate" else ""} required>

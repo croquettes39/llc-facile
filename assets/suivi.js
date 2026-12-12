@@ -10,7 +10,7 @@
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const loc = lang === 'ar' ? 'ar-MA' : lang === 'en' ? 'en-GB' : 'fr-FR';
   const fdate = (d) => d ? new Date(d).toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' }) : '';
-  const CODE = { basic: 'b', ultimate: 'u', ultimate_launch: 'l', premium: 'p', ultimate_nm: 'u' };
+  const CODE = { basic: 'b', ultimate: 'u', ultimate_launch: 'l', premium: 'p', ultimate_nm: 'u', launch_nm: 'l', premium_nm: 'p' };
 
   // Garder le lien personnel quand on change de langue
   document.querySelectorAll('.langs a').forEach(a => {
