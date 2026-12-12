@@ -58,5 +58,11 @@
       "destination": "/",
       "permanent": false
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/rappels",
+      "schedule": "13 8 * * *"
+    }
   ]
 }
