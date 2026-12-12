@@ -158,7 +158,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
               if os.path.exists(os.path.join(ROOT, _og)) else f'<meta property="og:image" content="{SITE}/hero.jpg">')
     legal = "".join(f'<a href="/{p}">{e(n)}</a>' for p, n in t["legal_links"])
     legal += f'<a href="/compta/">{e(t["compta_app"]["app_title"])}</a>'
-    footnav = "".join(f'<a href="{href(lang, k)}">{e(t["nav"][k])}</a>' for k in ["home"] + NAV + ["order"] + (["partners"] if lang == "fr" else []))
+    footnav = "".join(f'<a href="{href(lang, k)}">{e(t["nav"][k])}</a>' for k in ["home"] + NAV + ["order"])
     return f'''<!doctype html>
 <html lang="{lang}" dir="{d}">
 <head>
@@ -250,7 +250,7 @@ def menu_html(lang, key):
     offers = link("pricing", t["nav"]["plans"]) + "".join(f'<a class="dd-sub" href="{href(lang, ok)}"{cur(ok)}>{e(t["pricing"]["plans"][pk]["name"])}</a>' for ok, pk in OFFERS.items()) + f'<a class="dd-sub" href="{href(lang, "uk")}"{cur("uk")}>{e(t["nav"]["uk"])}</a>' + f'<a class="dd-sub" href="{href("fr", "cmp")}"{' hreflang="fr"' if lang != "fr" else ""}{cur("cmp")}>{e(t["nav"]["cmp"])}</a>' + f'<span class="dd-h">{e(t["nav"]["countries"])}</span>' + "".join(link(k, country_name(lang, k)) for k in COUNTRIES)
     info = "".join(link(k) for k in MENU_INFO)
     return (link("benefits") + group("offres", t["nav"]["offers"], ["pricing", "uk", "cmp"] + COUNTRIES + list(OFFERS), offers)
-            + group("infos", t["nav"]["info"], MENU_INFO, info) + (link("partners") if lang == "fr" else ""))
+            + group("infos", t["nav"]["info"], MENU_INFO, info))
 
 
 def breadcrumb_ld(lang, key, title):
@@ -1077,7 +1077,7 @@ def p_partner_space(lang):
 <div class="f"><label for="l-mdp">Mot de passe</label><input id="l-mdp" name="mdp" type="password" autocomplete="current-password" dir="ltr" required></div>
 <div class="alert err" id="l-err" role="alert" hidden></div>
 <button class="btn btn-gold" type="submit">Se connecter {ARROW}</button>
-<p class="hint">Code ou mot de passe perdu ? <a href="{lost}" target="_blank" rel="noopener">Écrivez-nous sur WhatsApp</a>. Pas encore apporteur ? <a href="/apporteurs">Découvrir le programme</a>.</p>
+<p class="hint">Code ou mot de passe perdu ? <a href="{lost}" target="_blank" rel="noopener">Écrivez-nous sur WhatsApp</a>. Pas encore apporteur ? <a href="/devenir-apporteur">Envoyer ma candidature</a>.</p>
 </form>
 
 <div id="ap-app" hidden>
@@ -1346,7 +1346,7 @@ def p_apply(lang):
 <div class="f" style="grid-column:1/-1"><label for="c-message">Un message pour nous (facultatif)</label><textarea id="c-message" name="message" rows="3"></textarea></div>
 </div></fieldset>
 <fieldset><legend>Validation</legend>
-<label class="check"><input type="checkbox" name="accepte_conditions" value="1" required><span>J'ai lu la page <a href="/apporteurs" target="_blank">Devenir apporteur d'affaires</a> et j'accepte que ces informations servent à établir mon contrat d'apporteur d'affaires indépendant. Elles restent confidentielles (loi 09-08 et RGPD) et ma pièce d'identité n'est visible que par l'équipe LLC Facile. <span class="req">*</span></span></label>
+<label class="check"><input type="checkbox" name="accepte_conditions" value="1" required><span>J'accepte que ces informations servent à établir mon contrat d'apporteur d'affaires indépendant. Elles restent confidentielles (loi 09-08 et RGPD) et ma pièce d'identité n'est visible que par l'équipe LLC Facile. <span class="req">*</span></span></label>
 <p class="hint">Apporteur d'affaires = partenaire indépendant, pas un emploi salarié. Aucun frais d'inscription.</p>
 </fieldset>
 <div class="alert err" id="cand-err" role="alert" hidden></div>
@@ -1356,7 +1356,7 @@ def p_apply(lang):
 <h2 style="font-size:28px">Merci, votre candidature est bien envoyée !</h2>
 <p>Nous la vérifions et revenons vers vous très vite sur WhatsApp avec votre contrat personnalisé. Dès la signature, vous recevez votre code et votre mot de passe pour votre espace privé apporteur.</p>
 <p class="hint">Un e-mail de confirmation vient de vous être envoyé (pensez à regarder dans les spams).</p>
-<div class="row"><a class="btn btn-wa" href="{e(wa)}" target="_blank" rel="noopener">{CHAT} Nous écrire sur WhatsApp</a><a class="btn btn-line" href="/apporteurs">Revoir la présentation</a></div>
+<div class="row"><a class="btn btn-wa" href="{e(wa)}" target="_blank" rel="noopener">{CHAT} Nous écrire sur WhatsApp</a><a class="btn btn-line" href="/">Retour à l'accueil</a></div>
 </div>
 </div>
 </div></section>'''
@@ -1801,7 +1801,7 @@ def p_notfound(lang):
     return body, '<meta name="robots" content="noindex">'
 
 
-PAGES = {"notfound": p_notfound, "home": p_home, "benefits": p_benefits, "how": p_how, "pricing": p_pricing, "faq": p_faq, "order": p_order, "contact": p_contact, "partners": p_partners, "partner_space": p_partner_space, "finalize": p_finalize, "services": p_services, "apply": p_apply, "paid": p_paid, "track": p_track}
+PAGES = {"notfound": p_notfound, "home": p_home, "benefits": p_benefits, "how": p_how, "pricing": p_pricing, "faq": p_faq, "order": p_order, "contact": p_contact, "partner_space": p_partner_space, "finalize": p_finalize, "services": p_services, "apply": p_apply, "paid": p_paid, "track": p_track}
 PAGES.update({k: make_country(k) for k in COUNTRIES})
 PAGES.update({k: make_offer(v) for k, v in OFFERS.items()})
 PAGES["uk"] = p_uk
