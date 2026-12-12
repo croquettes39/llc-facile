@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="/compta/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/compta/app.css?v=5">
+<link rel="stylesheet" href="/compta/app.css?v=6">
 </head>
 <body>
 <div id="app" data-endpoint="https://gbdjiczesmhhsrqhvrgj.supabase.co/functions/v1/llcfacile-compta">
@@ -68,6 +68,17 @@
 
       <!-- Tableau de bord -->
       <div id="p-bord" class="page" hidden>
+        <details class="card tips" id="tips">
+          <summary>💡 Les bons réflexes pour une comptabilité sans effort</summary>
+          <ol>
+            <li><b>Une dépense = une photo, tout de suite.</b> Facture ou ticket de caisse : on doit y lire la date, le montant, le vendeur et ce qui a été acheté. Les tickets de caisse s'effacent en quelques mois : photographiez-les le jour même.</li>
+            <li><b>Payez avec le compte ou la carte de votre LLC</b> (Mercury, Wise, Airwallex). Demandez des factures au nom de votre LLC.</li>
+            <li><b>Espèces retirées au distributeur avec la carte de la LLC</b> : notez le retrait en « Retrait d'espèces au distributeur ». C'est toujours l'argent de la LLC. Ensuite, chaque achat payé avec ces espèces : photo du ticket et « Payé avec : des espèces retirées avec la carte de la LLC ».</li>
+            <li><b>Payé avec votre argent personnel ?</b> Choisissez « Payé avec : mon argent personnel ». L'application note toute seule que vous avez avancé cet argent à la LLC.</li>
+            <li><b>Pas de dépenses personnelles avec la LLC.</b> Si cela arrive, notez-les en « Retrait du propriétaire ».</li>
+            <li><b>Gros achat (voiture, ordinateur, matériel…) ?</b> Prévenez-nous avant sur WhatsApp : il se traite à part.</li>
+          </ol>
+        </details>
         <div class="kpis" id="kpis"></div>
         <div class="grid2">
           <div class="card"><h2>Mois par mois</h2><div id="chart" class="chart"></div>
@@ -162,6 +173,11 @@
           <div class="f"><label for="f-date">Date *</label><input id="f-date" type="date"></div>
           <div class="f"><label for="f-cat">Catégorie *</label><select id="f-cat"></select></div>
         </div>
+        <div class="f" id="f-paye-w"><label for="f-paye">Payé avec</label><select id="f-paye">
+          <option value="llc">Le compte ou la carte de la LLC</option>
+          <option value="especes">Des espèces retirées avec la carte de la LLC</option>
+          <option value="perso">Mon argent personnel (espèces ou carte perso)</option></select>
+          <p class="hint" id="f-paye-hint" hidden></p></div>
         <div class="f"><label for="f-lib">Description *</label><input id="f-lib" maxlength="200" placeholder="Ex. : Abonnement Shopify de mars"></div>
         <div class="f"><label for="f-tiers" id="f-tiers-l">Fournisseur</label><input id="f-tiers" maxlength="150" placeholder="Nom de l'entreprise ou de la personne"></div>
         <div class="f"><label for="f-note">Note (facultatif)</label><textarea id="f-note" rows="2" maxlength="1000"></textarea></div>
@@ -208,6 +224,6 @@
 
   <div class="toast" id="toast" role="status" hidden></div>
 </div>
-<script src="/compta/app.js?v=7" defer></script>
+<script src="/compta/app.js?v=8" defer></script>
 </body>
 </html>

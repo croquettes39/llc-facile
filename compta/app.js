@@ -29,6 +29,7 @@
       ['frais_societe', 'Frais de la société (agent, État, LLC Facile)'], ['livraison', 'Transport et livraison'], ['deplacements', 'Déplacements'],
       ['materiel', 'Matériel et équipement'], ['remboursements_clients', 'Remboursements aux clients'], ['autre_depense', 'Autre dépense'],
       ['retrait', 'Retrait du propriétaire (argent versé à vous-même)', 1], ['pret_rembourse', 'Remboursement de prêt au propriétaire', 1],
+      ['retrait_especes', 'Retrait d\'espèces au distributeur avec la carte de la LLC (l\'argent reste à la LLC)', 2],
       ['transfert', 'Virement entre vos comptes (ni recette ni dépense)', 2],
     ],
   };
@@ -44,7 +45,7 @@
     frais_paiement: ['Bank & merchant fees', 'exp'], sous_traitance: ['Contract labor', 'exp'], honoraires: ['Legal & professional fees', 'exp'],
     frais_societe: ['Taxes, licenses & registered agent', 'exp'], livraison: ['Shipping & delivery', 'exp'], deplacements: ['Travel', 'exp'],
     materiel: ['Equipment (review: expense or asset)', 'exp'], remboursements_clients: ['Returns & refunds to customers', 'ret'], autre_depense: ['Other expenses', 'exp'],
-    retrait: ['Owner distribution (draw)', 'own_out'], pret_rembourse: ['Loan repayment to owner', 'loan_out'], transfert: ['Transfer between own accounts', 'trf'],
+    retrait: ['Owner distribution (draw)', 'own_out'], pret_rembourse: ['Loan repayment to owner', 'loan_out'], transfert: ['Transfer between own accounts', 'trf'], retrait_especes: ['Cash withdrawal (petty cash)', 'trf'],
   };
   const usCat = (k) => US[k]?.[0] ?? k;
   const usGrp = (k) => US[k]?.[1] ?? 'exp';
@@ -55,6 +56,21 @@
   const setRate = (d, v) => { const r = rates(); if (v > 0) r[d] = v; else delete r[d]; try { localStorage.setItem(RKEY(), JSON.stringify(r)); } catch (e) { } };
   const rateOf = (d) => d === 'USD' ? 1 : (rates()[d] || null);
   const toUsd = (o) => { const r = rateOf(o.devise); return r ? Math.round(o.montant * r * 100) / 100 : null; };
+  // Moyen de paiement d'une dépense (12 déc. 2026) : marqueur en tête de la note.
+  // llc = compte ou carte de la LLC (par défaut) ; especes = espèces retirées au distributeur avec la carte de la LLC ; perso = argent personnel.
+  const PAY = { especes: '[Payé en espèces de la LLC]', perso: '[Payé avec mon argent personnel]' };
+  const payOf = (o) => o?.sens === 'depense' ? (Object.entries(PAY).find(([, m]) => (o.note || '').startsWith(m))?.[0] || 'llc') : 'llc';
+  const noteSans = (n) => { let t = n || ''; for (const m of Object.values(PAY)) if (t.startsWith(m)) t = t.slice(m.length).trim(); return t; };
+  const PAY_L = { llc: 'Compte LLC / LLC account', especes: 'Espèces de la LLC / LLC petty cash', perso: 'Argent personnel / Paid by owner' };
+  // Espèces : retraits au distributeur − dépenses payées en espèces, par devise
+  function caisse(ops) {
+    const c = {};
+    for (const o of ops) {
+      if (o.categorie === 'retrait_especes') (c[o.devise] ??= { in: 0, out: 0 }).in += o.montant;
+      else if (payOf(o) === 'especes') (c[o.devise] ??= { in: 0, out: 0 }).out += o.montant;
+    }
+    return c;
+  }
   const catLabel = (k) => CAT[k]?.l ?? k;
   const catCourt = (k) => catLabel(k).replace(/ \(.*\)$/, '');
   // Pas de facture à demander pour les virements internes, les mouvements du propriétaire,
@@ -207,6 +223,11 @@
       if (!ops.some(o => +o.date_op.slice(5, 7) === now.getMonth() + 1)) todo.push(['🗓️', `Rien encore pour ${mois}. Pensez à saisir vos opérations au fil de l'eau (ou une fois par semaine).`, 0]);
       else if (last) todo.push(['✓', `Dernière opération saisie : ${fdate(last)}.`, 1]);
     }
+    for (const [dv, x] of Object.entries(caisse(ops))) {
+      const reste = Math.round((x.in - x.out) * 100) / 100;
+      if (reste > 0) todo.push(['💵', `<b>${money(reste, dv)} d'espèces retirées</b> avec la carte de la LLC sans ticket de dépense en face. Ajoutez les tickets (« Payé avec : espèces de la LLC »), ou notez un « Retrait du propriétaire » si vous avez gardé cet argent pour vous.`, 0]);
+      else if (reste < 0) todo.push(['💵', `Vous avez noté plus de dépenses en espèces (${money(x.out, dv)}) que de retraits au distributeur (${money(x.in, dv)}). Vérifiez s'il manque un retrait, ou si une partie a été payée avec votre argent personnel.`, 0]);
+    }
     todo.push(['📄', `Avant le 15 avril ${S.year + 1}, votre comptable prépare la déclaration fédérale de la LLC. <a href="#comptable">Préparer son dossier</a>`, 0]);
     if (!sans.length && ops.length) todo.unshift(['✓', `Toutes les opérations de ${S.year} ont leur facture. Bravo !`, 1]);
     $('#todo').innerHTML = todo.map(([i, t, ok]) => `<div class="todo"><span class="ic ${ok ? 'ok' : ''}">${i}</span><p>${t}</p></div>`).join('');
@@ -310,6 +331,7 @@
     sel.innerHTML = `<option value="">Choisir…</option>` + CATS[s].map(([k, l, o]) => `<option value="${k}">${esc(l)}</option>`).join('');
     if (keepCat && CATS[s].some(c => c[0] === old)) sel.value = old;
     $('#f-tiers-l').textContent = s === 'recette' ? 'Client' : 'Fournisseur';
+    $('#f-paye-w').hidden = s !== 'depense';
   }
   $$('#dlg .sens button').forEach(b => b.addEventListener('click', () => { if (!dlg.dataset.ro) setSens(b.dataset.s, true); }));
   function pieceCur() {
@@ -360,7 +382,9 @@
     $('#f-cat').value = o?.categorie || '';
     $('#f-lib').value = o?.libelle || '';
     $('#f-tiers').value = o?.tiers || '';
-    $('#f-note').value = o?.note || '';
+    $('#f-note').value = noteSans(o?.note);
+    $('#f-paye').value = payOf(o);
+    $('#f-paye-hint').hidden = true;
     $$('#op-form input, #op-form select, #op-form textarea').forEach(i => { i.disabled = ro; });
     $('.piece-btns').hidden = ro; $('#op-save').hidden = ro; $('#op-del').hidden = ro || !o;
     $('#op-cancel').textContent = ro ? 'Fermer' : 'Annuler';
@@ -370,6 +394,14 @@
     if (!ro && !o) setTimeout(() => $('#f-montant').focus(), 60);
   }
   $('#add').addEventListener('click', () => openOp());
+  $('#f-paye').addEventListener('change', () => {
+    const h = $('#f-paye-hint'), v = $('#f-paye').value;
+    h.textContent = v === 'perso' ? 'L’application notera toute seule que vous avez avancé cet argent à votre LLC.' : v === 'especes' ? 'N’oubliez pas de noter aussi le retrait au distributeur (catégorie « Retrait d’espèces au distributeur »).' : '';
+    h.hidden = !h.textContent;
+  });
+  // « Les bons réflexes » : ouvert tant que le client ne l'a pas refermé (mémorisé sur l'appareil)
+  { const t = $('#tips'); try { t.open = localStorage.getItem('llcf-tips') !== 'ferme'; } catch (e) { t.open = true; }
+    t.addEventListener('toggle', () => { try { localStorage.setItem('llcf-tips', t.open ? 'ouvert' : 'ferme'); } catch (e) { } }); }
   $('#dlg-x').addEventListener('click', () => dlg.close());
   $('#op-cancel').addEventListener('click', () => dlg.close());
 
@@ -384,7 +416,9 @@
     if (cur) fd.append('id', cur.id);
     fd.append('sens', sens); fd.append('montant', String(montant)); fd.append('devise', $('#f-devise').value);
     for (const [k, val] of Object.entries(v)) fd.append(k, val);
-    fd.append('tiers', $('#f-tiers').value.trim()); fd.append('note', $('#f-note').value.trim());
+    const paye = sens === 'depense' && !CAT[v.categorie]?.o ? $('#f-paye').value : 'llc';
+    const noteTxt = $('#f-note').value.trim();
+    fd.append('tiers', $('#f-tiers').value.trim()); fd.append('note', (PAY[paye] ? PAY[paye] + (noteTxt ? ' ' + noteTxt : '') : noteTxt).slice(0, 1000));
     if (newFile) fd.append('piece', newFile, newFile.name);
     const btn = $('#op-save'); btn.disabled = true; btn.textContent = newFile ? 'Envoi de la facture…' : 'Enregistrement…';
     try {
@@ -395,6 +429,17 @@
       if (!r.ok) throw new Error(d.error);
       const i = S.ops.findIndex(o => o.id === d.operation.id);
       if (i >= 0) S.ops[i] = d.operation; else S.ops.unshift(d.operation);
+      // Payé avec l'argent personnel : l'application note toute seule l'avance du propriétaire (une seule fois par dépense)
+      if (paye === 'perso' && !S.ops.some(x => x.categorie === 'apport' && (x.note || '').includes(`#${d.operation.id}`))) {
+        try {
+          const f2 = new FormData();
+          for (const [k, val] of Object.entries({ sens: 'recette', montant: String(montant), devise: d.operation.devise, date_op: d.operation.date_op, categorie: 'apport',
+            libelle: `Avance personnelle : ${d.operation.libelle}`.slice(0, 200), tiers: 'Propriétaire', note: `Créé automatiquement : dépense payée avec votre argent personnel (réf. dépense #${d.operation.id}).` })) f2.append(k, val);
+          const r2 = await fetch(API, { method: 'POST', headers: { 'x-jeton': store.get() || '' }, body: f2 });
+          const d2 = await r2.json().catch(() => ({}));
+          if (r2.ok && d2.operation) S.ops.unshift(d2.operation);
+        } catch (e) { }
+      }
       S.ops.sort((a, b) => b.date_op.localeCompare(a.date_op));
       const y = +d.operation.date_op.slice(0, 4);
       if (![...$('#year').options].some(o => +o.value === y)) { $('#year').insertAdjacentHTML('beforeend', `<option>${y}</option>`); }
@@ -408,7 +453,12 @@
   });
   $('#op-del').addEventListener('click', async () => {
     if (!cur || !confirm('Supprimer cette opération et sa facture ?')) return;
-    try { await api('supprimer', { id: cur.id }); S.ops = S.ops.filter(o => o.id !== cur.id); dlg.close(); toast('Opération supprimée'); route(); }
+    try {
+      await api('supprimer', { id: cur.id }); S.ops = S.ops.filter(o => o.id !== cur.id);
+      const lie = S.ops.find(x => x.categorie === 'apport' && (x.note || '').includes(`#${cur.id})`));
+      if (lie && confirm('Supprimer aussi l’avance personnelle notée automatiquement pour cette dépense ?')) { await api('supprimer', { id: lie.id }); S.ops = S.ops.filter(o => o.id !== lie.id); }
+      dlg.close(); toast('Opération supprimée'); route();
+    }
     catch (e) { toast('Suppression impossible'); }
   });
 
@@ -597,18 +647,20 @@
       H('Mouvements avec le propriétaire (USD) / Transactions with the owner (USD)'),
       ...Object.entries(OWN).map(([k, l]) => [l, '', r2(R.own[k])]),
       ['(Utiles pour la déclaration fédérale / Needed for the federal filing)'], [],
+      ...(Object.keys(caisse(ops)).length ? [H('Espèces de la LLC / Petty cash'), ...Object.entries(caisse(ops)).map(([dv, x]) => [`${dv} : retraits ${x.in.toFixed(2)} − dépenses ${x.out.toFixed(2)} / withdrawals − cash expenses`, 'Reste / Balance', r2(x.in - x.out)]), []] : []),
+      ['Dépenses payées avec l\'argent personnel / Expenses paid by owner', '', ops.filter(o => payOf(o) === 'perso').length],
       H('Contrôles / Checks'), ['Opérations / Transactions', '', ops.length], ['À vérifier / To review', '', R.review], ['Sans facture / Missing receipt', '', R.noPiece],
       ...(R.missing.size ? [[`Taux manquant pour : ${[...R.missing].join(', ')} — montants USD incomplets / Missing rate: USD totals incomplete`]] : []),
     ];
-    const tx = [H('Date', 'Type', 'Category (US)', 'Catégorie', 'Description', 'Client / fournisseur — Payee', 'Montant / Amount', 'Devise / Currency', 'Taux / Rate', 'Montant USD / Amount USD', 'Propriétaire ou virement / Owner or transfer', 'À vérifier / To review', 'Facture / Receipt', 'Source', 'Note'),
-      ...sorted.map(o => [o.date_op, o.sens === 'recette' ? 'Recette / Income' : 'Dépense / Expense', usCat(o.categorie), catCourt(o.categorie), o.libelle, o.tiers, r2(o.montant), o.devise, rateOf(o.devise) ?? '', toUsd(o) ?? '', own(o.categorie), o.a_verifier ? 'Oui / Yes' : '', o.piece ? (names[o.id] || 'Oui / Yes') : (needsPiece(o) ? 'Non / No' : ''), o.source || 'manuel', o.note])];
+    const tx = [H('Date', 'Type', 'Category (US)', 'Catégorie', 'Description', 'Client / fournisseur — Payee', 'Montant / Amount', 'Devise / Currency', 'Taux / Rate', 'Montant USD / Amount USD', 'Propriétaire ou virement / Owner or transfer', 'Payé avec / Paid with', 'À vérifier / To review', 'Facture / Receipt', 'Source', 'Note'),
+      ...sorted.map(o => [o.date_op, o.sens === 'recette' ? 'Recette / Income' : 'Dépense / Expense', usCat(o.categorie), catCourt(o.categorie), o.libelle, o.tiers, r2(o.montant), o.devise, rateOf(o.devise) ?? '', toUsd(o) ?? '', own(o.categorie), o.sens === 'depense' && !CAT[o.categorie]?.o ? PAY_L[payOf(o)] : '', o.a_verifier ? 'Oui / Yes' : '', o.piece ? (names[o.id] || 'Oui / Yes') : (needsPiece(o) ? 'Non / No' : ''), o.source || 'manuel', o.note])];
     const ownOps = sorted.filter(o => usGrp(o.categorie) in R.own);
     const ow = [H('Date', 'Type', 'Description', 'Montant / Amount', 'Devise / Currency', 'Montant USD / Amount USD'),
       ...ownOps.map(o => [o.date_op, own(o.categorie), o.libelle, r2(o.montant), o.devise, toUsd(o) ?? '']), [],
       ...Object.entries(OWN).map(([k, l]) => ({ b: 1, cells: [l, '', '', '', 'USD', r2(R.own[k])] }))];
     const mo = [H('Mois / Month', 'Recettes USD / Income USD', 'Dépenses USD / Expenses USD', 'Résultat USD / Net USD'),
       ...Object.entries(R.months).sort().map(([m, x]) => [m, r2(x.i), r2(x.e), r2(x.i - x.e)])];
-    return xlsx([{ name: 'Résumé - Summary', rows: summary, widths: [58, 26, 16] }, { name: 'Opérations - Transactions', rows: tx, widths: [11, 16, 34, 26, 34, 24, 13, 9, 8, 15, 30, 12, 40, 10, 24] },
+    return xlsx([{ name: 'Résumé - Summary', rows: summary, widths: [58, 26, 16] }, { name: 'Opérations - Transactions', rows: tx, widths: [11, 16, 34, 26, 34, 24, 13, 9, 8, 15, 30, 26, 12, 40, 10, 24] },
       { name: 'Propriétaire - Owner', rows: ow, widths: [11, 30, 34, 13, 9, 15] }, { name: 'Par mois - Monthly', rows: mo, widths: [12, 22, 22, 20] }]);
   }
   const XLSX_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
