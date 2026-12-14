@@ -934,3 +934,8 @@ T["paybox"] = {"k": "Paiement", "title": "Payez comme vous voulez : -10 % en un
   "once_t": "En une fois : 10 % de remise", "once_d": "Vous réglez tout à la commande et vous économisez 10 %.",
   "two_t": "En 2 fois, sans frais", "two_d": "Un premier paiement à la commande, le solde avant la livraison de votre boutique.",
   "note": "L'Ultimate (499 €) et les offres Ultimate et Ultimate Launch Nouveau-Mexique se paient en une fois.", "cta": "Commander"}
+
+# Page « Notre équipe » (FR uniquement, 14 déc. 2026)
+T["nav"]["team"] = "Notre équipe"
+T["seo"]["team"] = ("Notre équipe : vos managers LLC Facile sur WhatsApp – LLC Facile",
+                     "Les managers LLC Facile, Ludovic et Mehdi, vous répondent en français sur WhatsApp et suivent votre dossier de création de LLC aux États-Unis. Une équipe complète : juriste, comptable, direction suisse.")

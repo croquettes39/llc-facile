@@ -672,3 +672,6 @@ T["paybox"] = {"k": "Payment", "title": "Pay your way: 10% off in one go, or in 
   "once_t": "In one go: 10% off", "once_d": "Pay everything when you order and save 10%.",
   "two_t": "In 2 payments, no fees", "two_d": "A first payment when you order, the balance before your store is delivered.",
   "note": "Ultimate (€499) and the Ultimate and Ultimate Launch New Mexico offers are paid in one go.", "cta": "Order now"}
+
+# Page « Notre équipe » (FR uniquement, 14 déc. 2026)
+T["nav"]["team"] = "Our team"

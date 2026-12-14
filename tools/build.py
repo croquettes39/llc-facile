@@ -19,7 +19,7 @@ LANGS = {"fr": FR, "ar": AR, "en": EN}
 PREFIX = {"fr": "", "ar": "/ar", "en": "/en"}
 # clé de page -> chemin (sans préfixe de langue)
 SLUGS = {
-    "fr": {"home": "/", "c_fr": "/creer-llc-depuis-la-france", "c_tn": "/creer-llc-depuis-la-tunisie", "notfound": "/404", "c_be": "/creer-llc-depuis-la-belgique", "c_ch": "/creer-llc-depuis-la-suisse", "c_ma": "/creer-llc-depuis-le-maroc", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "partners": "/apporteurs", "partner_space": "/espace-apporteur", "finalize": "/finaliser", "services": "/paiements", "apply": "/devenir-apporteur", "paid": "/paiement-confirme", "track": "/suivi", "of_ultimate": "/offre-ultimate", "of_ultimate_launch": "/offre-ultimate-launch", "of_premium": "/offre-premium", "uk": "/societe-royaume-uni", "cmp": "/comparatif-sarl-maroc-llc", "nm": "/offre-nouveau-mexique"},
+    "fr": {"home": "/", "c_fr": "/creer-llc-depuis-la-france", "c_tn": "/creer-llc-depuis-la-tunisie", "notfound": "/404", "c_be": "/creer-llc-depuis-la-belgique", "c_ch": "/creer-llc-depuis-la-suisse", "c_ma": "/creer-llc-depuis-le-maroc", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "partners": "/apporteurs", "partner_space": "/espace-apporteur", "finalize": "/finaliser", "services": "/paiements", "apply": "/devenir-apporteur", "paid": "/paiement-confirme", "track": "/suivi", "of_ultimate": "/offre-ultimate", "of_ultimate_launch": "/offre-ultimate-launch", "of_premium": "/offre-premium", "uk": "/societe-royaume-uni", "cmp": "/comparatif-sarl-maroc-llc", "nm": "/offre-nouveau-mexique", "team": "/notre-equipe"},
     "ar": {"home": "/", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "finalize": "/finaliser", "services": "/paiements", "paid": "/paiement-confirme", "track": "/suivi", "of_ultimate": "/offre-ultimate", "of_ultimate_launch": "/offre-ultimate-launch", "of_premium": "/offre-premium", "uk": "/societe-royaume-uni", "nm": "/offre-nouveau-mexique"},
     "en": {"home": "/", "benefits": "/benefits", "how": "/how-it-works", "pricing": "/pricing", "faq": "/faq", "order": "/order", "contact": "/contact", "finalize": "/finalize", "services": "/payments", "paid": "/payment-confirmed", "track": "/tracking", "of_ultimate": "/offer-ultimate", "of_ultimate_launch": "/offer-ultimate-launch", "of_premium": "/offer-premium", "uk": "/uk-company", "nm": "/new-mexico-offer"},
 }
@@ -34,8 +34,8 @@ COUNTRIES = ["c_ma", "c_tn", "c_fr", "c_be", "c_ch"]
 COUNTRY_NAMES = {"en": {"c_ma": "Morocco", "c_tn": "Tunisia", "c_fr": "France", "c_be": "Belgium", "c_ch": "Switzerland"},
                  "ar": {"c_ma": "المغرب", "c_tn": "تونس", "c_fr": "فرنسا", "c_be": "بلجيكا", "c_ch": "سويسرا"}}
 # menu : groupes déroulants
-MENU_INFO = ["how", "faq", "contact"]
-FR_ONLY = {"partners", "partner_space", "apply", "notfound", "cmp"} | set(COUNTRIES)
+MENU_INFO = ["team", "how", "faq", "contact"]
+FR_ONLY = {"partners", "partner_space", "apply", "notfound", "cmp", "team"} | set(COUNTRIES)
 # pages privées : pas dans le sitemap, balise noindex
 NOINDEX = {"partner_space", "finalize", "services", "paid", "track", "notfound"}
 APPORTEUR_URL = "https://gbdjiczesmhhsrqhvrgj.supabase.co/functions/v1/llcfacile-apporteur"
@@ -1883,6 +1883,57 @@ PAGES.update({k: make_offer(v) for k, v in OFFERS.items()})
 PAGES["uk"] = p_uk
 PAGES["cmp"] = p_cmp
 PAGES["nm"] = p_nm
+
+
+# Managers de l'équipe (14 déc. 2026, demandé par Sandra : « une page exprès pour mettre en avant les managers, avec leurs contacts »).
+# Pour ajouter un manager : une ligne dans MANAGERS + sa photo carrée dans assets/img/ (webp, 560 px).
+MANAGERS = [
+    ("Ludovic", "Manager · Marrakech", "/assets/img/equipe-ludovic.webp", "33604185009", "+33 6 04 18 50 09",
+     "Il vous aide à choisir la bonne formule, répond à toutes vos questions et suit votre dossier jusqu'à la création de votre LLC. Il s'occupe notamment des clients en France et en Belgique."),
+    ("Mehdi", "Responsable · Maroc", "/assets/img/equipe-mehdi.webp", "212719050831", "+212 7 19 05 08 31",
+     "Il vous conseille, vous explique chaque étape et vous aide à lancer votre LLC et votre activité en toute confiance."),
+]
+
+
+def p_team(lang):
+    """Page « Notre équipe » (FR) : les managers avec photo, rôle et WhatsApp."""
+    wa_ic = '<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>'
+    cards = "".join(
+        f'<article class="tm-card"><div class="tm-ph"><img src="{img}" alt="{e(n)}, {e(r)} LLC Facile" width="280" height="280" loading="lazy"></div>'
+        f'<h2>{e(n)}</h2><span class="tm-role">{e(r)}</span><p>{e(d)}</p>'
+        f'<a class="tm-wa" href="{wa_link(num, f"Bonjour {n}, je viens du site LLC Facile et j\'aimerais des informations pour créer ma LLC.")}" target="_blank" rel="noopener">{wa_ic}<span><small>Écrire sur WhatsApp</small>{e(tel)}</span></a></article>'
+        for n, r, img, num, tel, d in MANAGERS)
+    team = [("Direction", "LLC Facile est fondée et dirigée par des entrepreneurs suisses : expérience, qualité de travail et droiture."),
+            ("Service juridique", "Notre juriste répond à vos questions sur votre société, vos documents et vos obligations."),
+            ("Comptabilité", "Notre comptable vous accompagne pour votre comptabilité et vos déclarations annuelles."),
+            ("Vos managers", "Un interlocuteur qui connaît votre dossier, en français, du premier message jusqu'à vos comptes bancaires.")]
+    tcards = "".join(f'<div class="tm-s"><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a, b in team)
+    head = """<style>
+.tm-hero{text-align:center}.tm-hero .head{margin-left:auto;margin-right:auto;text-align:center;max-width:760px}.tm-hero .lead{margin-left:auto;margin-right:auto}
+.tm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;max-width:900px;margin:0 auto}
+.tm-card{background:#fff;border-radius:22px;padding:34px 26px 28px;text-align:center;box-shadow:0 14px 40px rgba(11,26,51,.10);border-top:4px solid var(--gold,#D4A63A)}
+.tm-ph{width:190px;height:190px;margin:0 auto;border-radius:50%;padding:6px;background:linear-gradient(135deg,#E9C46A,#B8862A)}
+.tm-ph img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:5px solid #fff;display:block}
+.tm-card h2{font-size:30px;margin:20px 0 6px}
+.tm-role{display:inline-block;background:#0B1A33;color:#E9C46A;font-weight:700;font-size:14px;padding:6px 16px;border-radius:30px}
+.tm-card p{color:#4A5568;margin:16px 0 22px;line-height:1.6}
+.tm-wa{display:flex;align-items:center;justify-content:center;gap:12px;background:#25D366;color:#fff;text-decoration:none;border-radius:14px;padding:14px 18px;font-weight:800;font-size:20px}
+.tm-wa:hover{background:#1EBE5A;color:#fff}.tm-wa small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.9}
+.tm-wa span{text-align:left;line-height:1.2}
+.tm-team{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.tm-s{background:#fff;border:1px solid #EADFC0;border-radius:16px;padding:20px}.tm-s h3{font-size:18px;margin-bottom:6px}.tm-s p{color:#4A5568;font-size:15px;line-height:1.55}
+</style>"""
+    body = f'''<section class="band dark tm-hero"><div class="wrap">
+<div class="head" style="margin-bottom:0"><span class="kicker" style="color:var(--gold)">Notre équipe</span><h1>Vos managers LLC Facile</h1>
+<p class="lead">Une vraie personne pour vous répondre, en français, du premier message jusqu'à l'ouverture de vos comptes. Écrivez directement à votre manager sur WhatsApp.</p></div>
+</div></section>
+<section class="band"><div class="wrap"><div class="tm-grid">{cards}</div></div></section>
+<section class="band" style="padding-top:0"><div class="wrap"><div class="head"><h2>Une équipe complète derrière vous</h2></div><div class="tm-team">{tcards}</div>
+<p style="text-align:center;margin-top:30px"><a class="btn btn-gold" href="{href(lang, "order")}">Créer ma LLC {ARROW}</a></p></div></section>'''
+    return body, head
+
+
+PAGES["team"] = p_team
 
 
 def out_path(lang, key):
