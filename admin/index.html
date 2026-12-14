@@ -20,6 +20,7 @@
     </a>
     <nav class="admin-nav" id="admin-nav" hidden aria-label="Admin">
       <a href="#dossiers" data-view="dossiers">Dossiers</a>
+      <a href="#cash" data-view="cash">Vente cash</a>
       <a href="#stats" data-view="stats">Statistiques</a>
       <a href="#messages" data-view="messages">Messages <span class="count" id="msg-count" hidden></span></a>
       <a href="#chat" data-view="chat">Questions à Léa</a>
@@ -146,6 +147,60 @@
         <div class="f"><label for="cpn-dev">Devise principale</label><select id="cpn-dev"><option>USD</option><option>EUR</option><option>MAD</option><option>CHF</option></select></div>
       </div>
       <button type="button" class="btn btn-gold" id="cpn-go" style="margin-top:12px">Créer l'accès</button>
+    </div>
+  </section>
+
+  <!-- Vente payée en espèces (réservé à l'admin) -->
+  <section id="v-cash" hidden>
+    <h1>Vente payée en espèces</h1>
+    <p class="hint">Pour un client qui vous paie en cash. Le dossier est créé comme une commande du site, déjà marqué « payé » (ou « acompte » si le client n'a pas tout donné), sans lien Stripe. Le reste se fait ensuite dans le dossier, comme d'habitude.</p>
+    <div class="panel">
+      <h2>1. La formule et le paiement</h2>
+      <div class="d-fields ap-grid">
+        <div class="f"><label for="ca-formule">Formule *</label><select id="ca-formule">
+          <option value="ultimate">Ultimate (Wyoming)</option><option value="ultimate_launch" selected>Ultimate Launch (Wyoming)</option><option value="premium">Premium (Wyoming)</option>
+          <option value="ultimate_nm">Ultimate Nouveau-Mexique</option><option value="launch_nm">Ultimate Launch Nouveau-Mexique</option><option value="premium_nm">Premium Nouveau-Mexique</option></select></div>
+        <div class="f"><label for="ca-devise">Devise</label><select id="ca-devise"><option value="MAD">Dirhams (MAD)</option><option value="EUR">Euros (EUR)</option><option value="CHF">Francs suisses (CHF)</option></select></div>
+        <div class="f"><label for="ca-itin">Option ITIN</label><select id="ca-itin"><option value="0">Non</option><option value="1">Oui</option></select></div>
+        <div class="f"><label for="ca-total">Prix total *</label><input id="ca-total" type="number" min="0" step="1"></div>
+        <div class="f"><label for="ca-recu">Montant reçu en espèces *</label><input id="ca-recu" type="number" min="0" step="1"></div>
+        <div class="f"><label for="ca-date">Date du paiement</label><input id="ca-date" type="date"></div>
+        <div class="f"><label for="ca-par">Reçu par</label><input id="ca-par" placeholder="Ex. Sandra, Mehdi…"></div>
+        <div class="f"><label for="ca-ap">Apporteur / manager</label><select id="ca-ap"><option value="">Aucun</option></select></div>
+      </div>
+      <p class="hint" id="ca-prixinfo" style="margin:10px 0 0"></p>
+    </div>
+    <div class="panel">
+      <h2>2. Le client</h2>
+      <div class="d-fields ap-grid">
+        <div class="f"><label for="ca-civilite">Civilité</label><select id="ca-civilite"><option value="">—</option><option>M.</option><option>Mme</option></select></div>
+        <div class="f"><label for="ca-prenom">Prénom *</label><input id="ca-prenom"></div>
+        <div class="f"><label for="ca-nom">Nom *</label><input id="ca-nom"></div>
+        <div class="f"><label for="ca-tel">Téléphone / WhatsApp *</label><input id="ca-tel" placeholder="+212…"></div>
+        <div class="f"><label for="ca-email">E-mail</label><input id="ca-email" type="email"></div>
+        <div class="f"><label for="ca-dn">Date de naissance</label><input id="ca-dn" type="date"></div>
+        <div class="f"><label for="ca-nat">Nationalité</label><input id="ca-nat" placeholder="Marocaine"></div>
+        <div class="f"><label for="ca-pays">Pays de résidence</label><input id="ca-pays" value="Maroc"></div>
+        <div class="f"><label for="ca-ville">Ville</label><input id="ca-ville"></div>
+        <div class="f"><label for="ca-adresse">Adresse</label><input id="ca-adresse"></div>
+        <div class="f"><label for="ca-cp">Code postal</label><input id="ca-cp"></div>
+        <div class="f"><label for="ca-langue">Langue du client</label><select id="ca-langue"><option value="fr">Français</option><option value="ar">Darija</option><option value="en">Anglais</option></select></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>3. La société</h2>
+      <div class="d-fields ap-grid">
+        <div class="f"><label for="ca-soc1">Nom souhaité (1er choix) *</label><input id="ca-soc1"></div>
+        <div class="f"><label for="ca-soc2">2e choix</label><input id="ca-soc2"></div>
+        <div class="f"><label for="ca-soc3">3e choix</label><input id="ca-soc3"></div>
+        <div class="f"><label for="ca-suffixe">Terminaison</label><select id="ca-suffixe"><option>LLC</option><option>L.L.C.</option><option>Limited Liability Company</option></select></div>
+        <div class="f"><label for="ca-activite">Activité</label><input id="ca-activite" placeholder="Ex. e-commerce, services web…"></div>
+        <div class="f"><label for="ca-cgv">CGV acceptées par le client</label><select id="ca-cgv"><option value="1">Oui (signées sur papier ou par WhatsApp)</option><option value="0">Pas encore</option></select></div>
+        <div class="f" style="grid-column:1/-1"><label for="ca-desc">Description de l'activité</label><textarea id="ca-desc" rows="2"></textarea></div>
+        <div class="f" style="grid-column:1/-1"><label for="ca-notes">Notes internes</label><textarea id="ca-notes" rows="2" placeholder="Ex. passeport reçu sur WhatsApp, reçu papier n°…"></textarea></div>
+      </div>
+      <p class="hint" style="margin:10px 0 0">Le passeport et les autres pièces se déposent ensuite dans le dossier (« Déposer un fichier »).</p>
+      <button type="button" class="btn btn-gold" id="ca-go" style="margin-top:14px">Enregistrer la vente</button>
     </div>
   </section>
 
@@ -332,7 +387,7 @@
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
-<script src="/admin/admin.js?v=19" defer></script>
+<script src="/admin/admin.js?v=20" defer></script>
 
 </body>
 </html>

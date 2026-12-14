@@ -264,7 +264,7 @@
           <div class="panel"><h2>Paiements</h2><ul style="margin:0;padding-inline-start:18px;font-size:14px">${pays}</ul>${deuxFoisHtml(c)}</div>
           ${suiviHtml(c)}
           <div class="panel"><h2>Apporteur d'affaires</h2>
-            <p class="hint" style="margin:0 0 10px">${c.source === 'apporteur' ? 'Dossier ouvert par l’apporteur pendant l’appel.' : c.source === 'site_code' ? 'Le client a commandé sur le site avec le code de l’apporteur.' : 'Commande passée directement sur le site.'}${c.source === 'apporteur' ? (c.finalise_le ? ` Complété par le client le ${fdate(c.finalise_le, true)}.` : ' <b>Pas encore complété par le client</b> (adresse, passeport, CGV).') : ''}</p>
+            <p class="hint" style="margin:0 0 10px">${c.source === 'cash' ? 'Vente payée en espèces, enregistrée dans l’admin (voir les notes internes).' : c.source === 'apporteur' ? 'Dossier ouvert par l’apporteur pendant l’appel.' : c.source === 'site_code' ? 'Le client a commandé sur le site avec le code de l’apporteur.' : 'Commande passée directement sur le site.'}${c.source === 'apporteur' ? (c.finalise_le ? ` Complété par le client le ${fdate(c.finalise_le, true)}.` : ' <b>Pas encore complété par le client</b> (adresse, passeport, CGV).') : ''}</p>
             <div class="f"><label for="x-ap">Apporteur</label><select id="x-ap"><option value="">— Aucun —</option>${(d.apporteurs || []).map(a => `<option value="${a.id}" ${d.apporteur && d.apporteur.id === a.id ? 'selected' : ''}>${esc(a.prenom)} ${esc(a.nom)} (${esc(a.code)})</option>`).join('')}</select></div>
             ${(d.commissions || []).length ? `<ul style="margin:10px 0 0;padding-inline-start:18px;font-size:14px">${d.commissions.map(k => `<li>${k.type === 'itin' ? 'ITIN' : 'Formule'} : ${Number(k.montant_dh).toLocaleString('fr-FR')} DH · ${k.statut === 'payee' ? 'payée le ' + fdate(k.payee_le) : k.statut === 'annulee' ? 'annulée' : 'à verser le ' + fdate(k.echeance)}</li>`).join('')}</ul>` : ''}
             ${d.apporteur ? `<p style="margin:10px 0 0"><a href="#ap/${d.apporteur.id}">Voir la fiche de ${esc(d.apporteur.prenom)} →</a></p>` : ''}
@@ -832,11 +832,67 @@ Si tout vous convient, envoyez-moi une copie de votre CIN, vos nom et prénom, v
     } catch (x) { toast('Erreur : ' + x.message); }
   });
 
+  // ---------------- Vente payée en espèces ----------------
+  // Prix [EUR, MAD, CHF] (mêmes chiffres que PRIX / REMISE / ITIN de la fonction llcfacile-commande)
+  const CA_PRIX = { ultimate: [499, 5390, 479], ultimate_launch: [699, 7590, 669], premium: [999, 10850, 959], ultimate_nm: [399, 4310, 385], launch_nm: [549, 5930, 525], premium_nm: [799, 8630, 765] };
+  const CA_REMISE = { ultimate_launch: [629, 6830, 602], premium: [899, 9770, 863], premium_nm: [719, 7770, 689] };
+  const CA_ITIN = [249, 2690, 239];
+  const caIdx = () => ({ EUR: 0, MAD: 1, CHF: 2 })[$('#ca-devise').value] ?? 0;
+  function caPrix() {
+    const f = $('#ca-formule').value, i = caIdx(), dev = $('#ca-devise').value, itin = $('#ca-itin').value === '1' ? CA_ITIN[i] : 0;
+    const normal = CA_PRIX[f][i] + itin, remise = CA_REMISE[f] ? CA_REMISE[f][i] + itin : null;
+    const total = remise ?? normal;
+    $('#ca-total').value = total; $('#ca-recu').value = total;
+    $('#ca-prixinfo').textContent = remise ? `Prix payé en une fois (−10 %) : ${remise} ${dev} · prix normal : ${normal} ${dev}${itin ? ' (ITIN compris)' : ''}. Modifiez le prix total si besoin.` : `Prix : ${normal} ${dev}${itin ? ' (ITIN compris)' : ''}. Modifiez le prix total si besoin.`;
+  }
+  let caReady = false;
+  async function loadCash() {
+    if (!caReady) {
+      caReady = true;
+      ['#ca-formule', '#ca-devise', '#ca-itin'].forEach(sel => $(sel).addEventListener('change', caPrix));
+      $('#ca-go').addEventListener('click', caSave);
+    }
+    if (!$('#ca-date').value) $('#ca-date').value = new Date().toISOString().slice(0, 10);
+    if (!$('#ca-total').value) caPrix();
+    try {
+      const d = await api('ap_liste');
+      const cur = $('#ca-ap').value;
+      $('#ca-ap').innerHTML = '<option value="">Aucun</option>' + d.apporteurs.filter(a => a.actif).map(a => `<option value="${esc(a.id)}">${esc(a.prenom || '')} ${esc(a.nom || '')} (${esc(a.code)})</option>`).join('');
+      $('#ca-ap').value = cur;
+    } catch (e) { /* la liste des apporteurs est facultative */ }
+  }
+  async function caSave() {
+    const v = (id) => $('#ca-' + id).value.trim();
+    const data = {
+      formule: v('formule'), devise: v('devise'), option_itin: v('itin') === '1', montant_total: Number(v('total')), montant_recu: Number(v('recu')),
+      date_paiement: v('date'), recu_par: v('par'), apporteur_id: v('ap'),
+      civilite: v('civilite'), prenom: v('prenom'), nom: v('nom'), telephone: v('tel'), email: v('email'), date_naissance: v('dn'),
+      nationalite: v('nat'), pays_residence: v('pays'), ville: v('ville'), adresse: v('adresse'), code_postal: v('cp'), langue: v('langue'),
+      nom_societe_1: v('soc1'), nom_societe_2: v('soc2'), nom_societe_3: v('soc3'), suffixe: v('suffixe'), activite: v('activite'),
+      accepte_cgv: v('cgv') === '1', description_activite: v('desc'), notes: v('notes'),
+    };
+    if (!data.prenom || !data.nom || !data.telephone || !data.nom_societe_1) return toast('Prénom, nom, téléphone et nom de la société sont obligatoires');
+    if (!data.montant_total || !data.montant_recu) return toast('Indiquez le prix total et le montant reçu');
+    const btn = $('#ca-go'); btn.disabled = true;
+    try {
+      const { data: { session } } = await sb.auth.getSession();
+      const res = await fetch(SB_URL + '/functions/v1/llcfacile-cash', { method: 'POST', headers: { Authorization: 'Bearer ' + session.access_token, apikey: SB_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ action: 'cash_creer', ...data }) });
+      const r = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(r.error || 'erreur');
+      toast(r.complet ? 'Vente enregistrée : dossier payé' : 'Vente enregistrée : acompte reçu');
+      $$('#v-cash input:not([type=date]), #v-cash textarea').forEach(el => { if (el.id !== 'ca-pays') el.value = ''; });
+      caPrix();
+      location.hash = 'd/' + r.reference;
+    } catch (e) { toast('Erreur : ' + e.message); }
+    finally { btn.disabled = false; }
+  }
+
   // ---------------- Navigation ----------------
   async function route() {
     const h = location.hash.slice(1) || 'dossiers';
     try {
       if (h.startsWith('d/')) { show('v-dossier'); setNav(''); await loadDossier(h.slice(2)); }
+      else if (h === 'cash') { show('v-cash'); setNav('cash'); await loadCash(); }
       else if (h === 'messages') { show('v-messages'); setNav('messages'); await loadMessages(); }
       else if (h === 'chat') { show('v-chat'); setNav('chat'); await loadChat(); }
       else if (h === 'demarches') { show('v-demarches'); setNav('demarches'); }
