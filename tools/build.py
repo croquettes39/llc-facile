@@ -1889,9 +1889,9 @@ PAGES["nm"] = p_nm
 # Pour ajouter un manager : une ligne dans MANAGERS + sa photo carrée dans assets/img/ (webp, 560 px).
 MANAGERS = [
     ("Ludovic", "Manager · Marrakech", "/assets/img/equipe-ludovic.webp", "33604185009", "+33 6 04 18 50 09",
-     "Il vous aide à choisir la bonne formule, répond à toutes vos questions et suit votre dossier jusqu'à la création de votre LLC. Il s'occupe des clients en France, en Belgique et au Maroc."),
+     "Il vous aide à choisir la bonne formule, répond à toutes vos questions et suit votre dossier jusqu'à la création de votre LLC. Il s'occupe des clients en France, en Belgique et au Maroc.", "Français"),
     ("Mehdi", "Manager · Maroc", "/assets/img/equipe-mehdi.webp", "212719050831", "+212 7 19 05 08 31",
-     "Il vous conseille, vous explique chaque étape et vous aide à lancer votre LLC et votre activité en toute confiance."),
+     "Il vous conseille, vous explique chaque étape et vous aide à lancer votre LLC et votre activité en toute confiance.", "Français · Darija"),
 ]
 
 
@@ -1900,9 +1900,9 @@ def p_team(lang):
     wa_ic = '<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>'
     cards = "".join(
         f'<article class="tm-card"><div class="tm-ph"><img src="{img}" alt="{e(n)}, {e(r)} LLC Facile" width="280" height="280" loading="lazy"></div>'
-        f'<h2>{e(n)}</h2><span class="tm-role">{e(r)}</span><p>{e(d)}</p>'
+        f'<h2>{e(n)}</h2><span class="tm-role">{e(r)}</span><p class="tm-lang">Parle {e(lg)}</p><p>{e(d)}</p>'
         f'<a class="tm-wa" href="{wa_link(num, f"Bonjour {n}, je viens du site LLC Facile et j\'aimerais des informations pour créer ma LLC.")}" target="_blank" rel="noopener">{wa_ic}<span><small>Écrire sur WhatsApp</small>{e(tel)}</span></a></article>'
-        for n, r, img, num, tel, d in MANAGERS)
+        for n, r, img, num, tel, d, lg in MANAGERS)
     team = [("Direction", "LLC Facile est fondée et dirigée par des entrepreneurs suisses : expérience, qualité de travail et droiture."),
             ("Service juridique", "Notre juriste répond à vos questions sur votre société, vos documents et vos obligations."),
             ("Comptabilité", "Notre comptable vous accompagne pour votre comptabilité et vos déclarations annuelles."),
@@ -1917,6 +1917,7 @@ def p_team(lang):
 .tm-card h2{font-size:30px;margin:20px 0 6px}
 .tm-role{display:inline-block;background:#0B1A33;color:#E9C46A;font-weight:700;font-size:14px;padding:6px 16px;border-radius:30px}
 .tm-card p{color:#4A5568;margin:16px 0 22px;line-height:1.6}
+.tm-card p.tm-lang{margin:12px 0 0;color:#8A6514;font-weight:700;font-size:15px}
 .tm-wa{display:flex;align-items:center;justify-content:center;gap:12px;background:#25D366;color:#fff;text-decoration:none;border-radius:14px;padding:14px 18px;font-weight:800;font-size:20px}
 .tm-wa:hover{background:#1EBE5A;color:#fff}.tm-wa small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.9}
 .tm-wa span{text-align:left;line-height:1.2}
