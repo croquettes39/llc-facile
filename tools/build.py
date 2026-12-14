@@ -1928,7 +1928,7 @@ def p_team(lang):
 </style>"""
     body = f'''<section class="band dark tm-hero"><div class="wrap">
 <div class="head" style="margin-bottom:0"><span class="kicker" style="color:var(--gold)">Notre équipe</span><h1>Vos managers LLC Facile</h1>
-<p class="lead">Une vraie personne pour vous répondre, en français, du premier message jusqu'à l'ouverture de vos comptes. Écrivez directement à votre manager sur WhatsApp.</p></div>
+<p class="lead">Chez LLC Facile, ce n'est pas un robot qui vous répond : c'est une vraie personne, qui connaît votre dossier et vous suit de A à Z, du premier message jusqu'à l'ouverture de vos comptes, et même après. Pour nous, bien s'occuper de vous, c'est essentiel. Écrivez directement à votre manager sur WhatsApp.</p></div>
 </div></section>
 <section class="band"><div class="wrap"><div class="tm-grid">{cards}</div></div></section>
 <section class="band" style="padding-top:0"><div class="wrap"><div class="head"><h2>Une équipe complète derrière vous</h2></div><div class="tm-team">{tcards}</div>
