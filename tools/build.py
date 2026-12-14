@@ -1888,9 +1888,9 @@ PAGES["nm"] = p_nm
 # Managers de l'équipe (14 déc. 2026, demandé par Sandra : « une page exprès pour mettre en avant les managers, avec leurs contacts »).
 # Pour ajouter un manager : une ligne dans MANAGERS + sa photo carrée dans assets/img/ (webp, 560 px).
 MANAGERS = [
-    ("Ludovic", "Manager · Marrakech", "/assets/img/equipe-ludovic.webp", "33604185009", "+33 6 04 18 50 09",
+    ("Ludovic", "Manager · Marrakech", "/assets/img/equipe-ludovic.webp", [("France", "33604185009", "+33 6 04 18 50 09"), ("Maroc", "212638457988", "+212 6 38 45 79 88")],
      "Il vous aide à choisir la bonne formule, répond à toutes vos questions et suit votre dossier jusqu'à la création de votre LLC. Il s'occupe des clients en France, en Belgique et au Maroc.", "français"),
-    ("Mehdi", "Manager · Maroc", "/assets/img/equipe-mehdi.webp", "212719050831", "+212 7 19 05 08 31",
+    ("Mehdi", "Manager · Maroc", "/assets/img/equipe-mehdi.webp", [("", "212719050831", "+212 7 19 05 08 31")],
      "Il vous conseille, vous explique chaque étape et vous aide à lancer votre LLC et votre activité en toute confiance.", "français et darija"),
 ]
 
@@ -1901,8 +1901,9 @@ def p_team(lang):
     cards = "".join(
         f'<article class="tm-card"><div class="tm-ph"><img src="{img}" alt="{e(n)}, {e(r)} LLC Facile" width="280" height="280" loading="lazy"></div>'
         f'<h2>{e(n)}</h2><span class="tm-role">{e(r)}</span><p class="tm-lang">Parle {e(lg)}</p><p>{e(d)}</p>'
-        f'<a class="tm-wa" href="{wa_link(num, f"Bonjour {n}, je viens du site LLC Facile et j\'aimerais des informations pour créer ma LLC.")}" target="_blank" rel="noopener">{wa_ic}<span><small>Écrire sur WhatsApp</small>{e(tel)}</span></a></article>'
-        for n, r, img, num, tel, d, lg in MANAGERS)
+        "".join(f'<a class="tm-wa" href="{wa_link(num, f"Bonjour {n}, je viens du site LLC Facile et j\'aimerais des informations pour créer ma LLC.")}" target="_blank" rel="noopener">{wa_ic}<span><small>{"WhatsApp " + e(pays) if pays else "Écrire sur WhatsApp"}</small>{e(tel)}</span></a>' for pays, num, tel in nums)
+        + '</article>'
+        for n, r, img, nums, d, lg in MANAGERS)
     team = [("Direction", "LLC Facile est fondée et dirigée par des entrepreneurs suisses : expérience, qualité de travail et droiture."),
             ("Service juridique", "Notre juriste répond à vos questions sur votre société, vos documents et vos obligations."),
             ("Comptabilité", "Notre comptable vous accompagne pour votre comptabilité et vos déclarations annuelles."),
@@ -1919,6 +1920,7 @@ def p_team(lang):
 .tm-card p{color:#4A5568;margin:16px 0 22px;line-height:1.6}
 .tm-card p.tm-lang{margin:12px 0 0;color:#8A6514;font-weight:700;font-size:15px}
 .tm-wa{display:flex;align-items:center;justify-content:center;gap:12px;background:#25D366;color:#fff;text-decoration:none;border-radius:14px;padding:14px 18px;font-weight:800;font-size:20px}
+.tm-wa+.tm-wa{margin-top:10px}
 .tm-wa:hover{background:#1EBE5A;color:#fff}.tm-wa small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.9}
 .tm-wa span{text-align:left;line-height:1.2}
 .tm-team{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
