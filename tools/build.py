@@ -1901,7 +1901,7 @@ def p_team(lang):
     cards = "".join(
         f'<article class="tm-card"><div class="tm-ph"><img src="{img}" alt="{e(n)}, {e(r)} LLC Facile" width="280" height="280" loading="lazy"></div>'
         f'<h2>{e(n)}</h2><span class="tm-role">{e(r)}</span><p class="tm-lang">Parle {e(lg)}</p><p>{e(d)}</p>'
-        "".join(f'<a class="tm-wa" href="{wa_link(num, f"Bonjour {n}, je viens du site LLC Facile et j\'aimerais des informations pour créer ma LLC.")}" target="_blank" rel="noopener">{wa_ic}<span><small>{"WhatsApp " + e(pays) if pays else "Écrire sur WhatsApp"}</small>{e(tel)}</span></a>' for pays, num, tel in nums)
+        + "".join(f'<a class="tm-wa" href="{wa_link(num, f"Bonjour {n}, je viens du site LLC Facile et j\'aimerais des informations pour créer ma LLC.")}" target="_blank" rel="noopener">{wa_ic}<span><small>{"WhatsApp " + e(pays) if pays else "Écrire sur WhatsApp"}</small>{e(tel)}</span></a>' for pays, num, tel in nums)
         + '</article>'
         for n, r, img, nums, d, lg in MANAGERS)
     team = [("Direction", "LLC Facile est fondée et dirigée par des entrepreneurs suisses : expérience, qualité de travail et droiture."),
