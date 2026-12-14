@@ -1890,7 +1890,7 @@ PAGES["nm"] = p_nm
 MANAGERS = [
     ("Ludovic", "Manager · Marrakech", "/assets/img/equipe-ludovic.webp", "33604185009", "+33 6 04 18 50 09",
      "Il vous aide à choisir la bonne formule, répond à toutes vos questions et suit votre dossier jusqu'à la création de votre LLC. Il s'occupe des clients en France, en Belgique et au Maroc."),
-    ("Mehdi", "Responsable · Maroc", "/assets/img/equipe-mehdi.webp", "212719050831", "+212 7 19 05 08 31",
+    ("Mehdi", "Manager · Maroc", "/assets/img/equipe-mehdi.webp", "212719050831", "+212 7 19 05 08 31",
      "Il vous conseille, vous explique chaque étape et vous aide à lancer votre LLC et votre activité en toute confiance."),
 ]
 
