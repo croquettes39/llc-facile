@@ -164,6 +164,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
               if os.path.exists(os.path.join(ROOT, _og)) else f'<meta property="og:image" content="{SITE}/hero.jpg">')
     legal = "".join(f'<a href="/{p}">{e(n)}</a>' for p, n in t["legal_links"])
     legal += f'<a href="/compta/">{e(t["compta_app"]["app_title"])}</a>'
+    legal += f'<a href="/espace-apporteur" hreflang="fr">{e(PARTNER_LBL[lang])}</a>'
     footnav = "".join(f'<a href="{href(lang, k)}">{e(t["nav"][k])}</a>' for k in ["home"] + NAV + ["order"])
     return f'''<!doctype html>
 <html lang="{lang}" dir="{d}">
@@ -187,7 +188,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=53">
+<link rel="stylesheet" href="/assets/site.css?v=54">
 {breadcrumb_ld(lang, key, title)}{extra_head}
 </head>
 <body>
@@ -202,6 +203,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <nav class="menu" id="menu" aria-label="{e(t["menu"])}">
 {nav}
 <a class="app" href="/compta/" title="{e(t["compta_app"]["app_title"])}">{APP_ICON}<span>Ma compta</span></a>
+<a class="app ap" href="/espace-apporteur" hreflang="fr" title="{e(PARTNER_LBL[lang])}"{" aria-current=page" if key == "partner_space" else ""}>{PARTNER_ICON}<span>{e(PARTNER_SHORT[lang])}</span></a>
 <a class="cta" href="{href(lang, "order")}"{" aria-current=page" if key == "order" else ""}>{e(t["nav"]["order"])}</a>
 <div class="langs" aria-label="Langue / Language">{langs}</div>
 </nav>
@@ -231,6 +233,10 @@ def layout(lang, key, title, desc, body, extra_head=""):
 
 
 # ---------------------------------------------------------------- menu
+# Bouton « Partenaires » du menu et lien du pied de page vers l'espace apporteur (15 déc. 2026, demandé par Sandra)
+PARTNER_LBL = {"fr": "Espace partenaire (apporteurs)", "ar": "فضاء الشركاء", "en": "Partner area"}
+PARTNER_SHORT = {"fr": "Partenaires", "ar": "الشركاء", "en": "Partners"}
+PARTNER_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.7.8 2.8 2.5 3 5.2"></path></svg>'
 APP_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2.5"></rect><path d="M9 7h6M9 11h6M9 15h3"></path></svg>'
 CHEVRON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>'
 
