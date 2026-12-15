@@ -109,7 +109,11 @@ async function icon(name, color, size=256) {
     'artisan2': [512, 710, 'Artisan, décoration', 1],
     'createur': [478, 366, 'Créateur de contenu', 1],
     'retraites': [635, 482, 'Retraités, nouveau projet', 1],
-    'voyage': [962, 991, 'Expatriée, nomade', 0] };
+    'voyage': [962, 991, 'Expatriée, nomade', 0],
+    'juriste': [1199, 1308, 'Juriste, conseil', 0],
+    'bureau3': [1262, 1199, 'Profession libérale', 0],
+    'tablette': [1112, 1199, 'E-commerce, gérante', 0],
+    'presente': [1361, 1075, 'Conseillère commerciale', 0] };
   const pill = (sl, x, y, w, h, t, fill, col, fs) => {
     sl.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, fill: { color: fill }, line: { color: fill }, rectRadius: h / 2 });
     txt(sl, t, { x, y, w, h, fontSize: fs || 12, bold: true, color: col, align: 'center', valign: 'middle' });
@@ -147,7 +151,7 @@ async function icon(name, color, size=256) {
   const box = (sl, x, y, w, h, fill) => sl.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, fill: { color: fill }, line: { color: fill }, rectRadius: 0.1 });
 
   // 3. LLC
-  s = P('consultante2', 'Une LLC, c’est quoi ?', 'La LLC');
+  s = P('juriste', 'Une LLC, c’est quoi ?', 'La LLC');
   box(s, X, 1.25, W, 0.95, GOLD);
   txt(s, 'Une LLC, c’est comme une SARL : ça s’appelle juste LLC aux États-Unis.', { x: X + 0.2, y: 1.25, w: W - 0.4, h: 0.95, fontSize: 15, bold: true, color: NAVY, valign: 'middle' });
   await rows(s, [['FaFlagUsa', 'Wyoming ou Nouveau-Mexique', 'Deux États simples. Au Nouveau-Mexique, pas de rapport annuel.'],
@@ -188,7 +192,7 @@ async function icon(name, color, size=256) {
   s.addNotes("On propose aussi la société au Royaume-Uni, une Ltd, à 349 euros tout compris, avec les frais officiels. Création à distance, adresse à Londres, 6 mois d'accompagnement. La commande se fait sur WhatsApp.");
 
   // 8. MA COMPTA
-  s = P('femme-bureau', 'Offert : l’application comptable, 12 mois');
+  s = P('bureau3', 'Offert : l’application comptable, 12 mois');
   pill(s, X, 1.3, W, 0.42, 'Gratuite 12 mois · commandes jusqu’au 9 mars 2027', GOLD, NAVY, 12);
   await rows(s, [['FaCamera', 'Factures en photo, recettes et dépenses'], ['FaLink', 'Stripe, PayPal, Wise, Mercury connectés'], ['FaFileExport', 'Export pour le comptable en un clic'], ['FaMobileAlt', 'Sur téléphone et ordinateur']], 2.0, 0.68);
   s.addNotes("Gros cadeau : notre application de comptabilité Ma compta est 100 % gratuite pendant 12 mois pour toute société commandée jusqu'au 9 mars 2027. Vous prenez vos factures en photo, vos comptes se connectent, et vous envoyez tout à votre comptable en un clic.");
@@ -207,7 +211,7 @@ async function icon(name, color, size=256) {
   s.addNotes("Le monde change : de plus en plus de gens ne cherchent plus sur Google, ils demandent à une IA comme ChatGPT. Nous avons pris de l'avance : nos sites sont construits pour que l'IA les comprenne et puisse les proposer. Vous avez plus de chances d'être proposé.");
 
   // 11. SHOPIFY
-  s = P('ecommerce2', 'Shopify, c’est quoi ?');
+  s = P('tablette', 'Shopify, c’est quoi ?');
   txt(s, 'L’une des plateformes de boutique en ligne les plus utilisées au monde : votre magasin sur internet, sans coder.', { x: X, y: 1.25, w: W, h: 0.8, fontSize: 13, color: 'FFFFFF' });
   await rows(s, [['FaShoppingCart', 'Boutique clé en main, ordinateur et téléphone'], ['FaCreditCard', 'Paiements, commandes et suivi au même endroit'], ['FaTools', 'Nous la créons et la relions aux fournisseurs']], 2.3, 0.7);
   txt(s, 'Inclus dans Ultimate Launch et Premium.', { x: X, y: 4.55, w: W, h: 0.3, fontSize: 11, italic: true, color: GOLD });
@@ -236,7 +240,7 @@ async function icon(name, color, size=256) {
   s.addNotes("On ne vous laisse pas chercher seuls. On a déjà sélectionné des produits qui fonctionnent très bien dans toutes sortes de rubriques, et on a le réseau de fournisseurs qui ont pignon sur rue : pour la France, la Belgique, la Suisse, et des fournisseurs marocains pour le Maroc. Vous, vous vendez.");
 
   // 14. OFFRES
-  s = P('createur', 'Nos offres (Wyoming)', 'Offres et commande');
+  s = P('presente', 'Nos offres (Wyoming)', 'Offres et commande');
   const of = [['Ultimate', '499 €', 'La société + tout ce qui est inclus', false], ['Ultimate Launch', '699 €', '+ boutique ou Shopify · 629 € en une fois', true], ['Premium', '999 €', '+ compta 1re année · 899 € en une fois', false]];
   for (let i = 0; i < 3; i++) { const y = 1.25 + i * 0.98, hi = of[i][3];
     box(s, X, y, W, 0.86, hi ? GOLD : '17284A');
