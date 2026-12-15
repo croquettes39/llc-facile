@@ -318,12 +318,37 @@ async function icon(name, color, size=256) {
     txt(s, of[i][2], { x: x + 0.25, y: 2.62, w: 2.4, h: 0.6, fontSize: 12, color: hi ? 'D7DCE6' : MUTED });
     if (of[i][3]) txt(s, of[i][3], { x: x + 0.25, y: 3.3, w: 2.4, h: 0.3, fontSize: 12, bold: true, color: hi ? GOLD : DGOLD });
   }
-  card(s, 0.5, 4.0, 9.0, 1.0, SAND, 'Offre Nouveau-Mexique');
-  txt(s, [{ text: 'Jusqu’au 31 décembre – au Nouveau-Mexique : ', options: { bold: true, color: DGOLD } },
-          { text: 'Ultimate 399 € · Launch 549 € · Premium 799 €', options: { bold: true, color: NAVY, breakLine: true } },
-          { text: 'Paiement en 2 fois possible (Launch et Premium Wyoming, Premium Nouveau-Mexique) · Ltd britannique 349 €', options: { color: NAVY, fontSize: 12 } }],
+  card(s, 0.5, 4.0, 9.0, 1.0, SAND, 'Paiement');
+  txt(s, [{ text: 'Paiement en 2 fois possible ', options: { bold: true, color: DGOLD } },
+          { text: 'pour Ultimate Launch et Premium · Ltd britannique : 349 € tout compris', options: { color: NAVY, breakLine: true } },
+          { text: 'Et jusqu’au 31 décembre : l’offre spéciale Nouveau-Mexique →', options: { bold: true, color: NAVY } }],
     { x: 0.75, y: 4.05, w: 8.5, h: 0.9, fontSize: 14, valign: 'middle' });
-  s.addNotes("Nos trois formules au Wyoming : Ultimate à 499 euros, Ultimate Launch à 699 euros avec la boutique ou Shopify, c'est celle qu'on recommande, et Premium à 999 euros avec la comptabilité de la première année. Payées en une fois, Launch passe à 629 et Premium à 899. Et jusqu'au 31 décembre, offre spéciale au Nouveau-Mexique : 399, 549 et 799 euros.");
+  s.addNotes("Nos trois formules au Wyoming : Ultimate à 499 euros, Ultimate Launch à 699 euros avec la boutique ou Shopify, c'est celle qu'on recommande, et Premium à 999 euros avec la comptabilité de la première année. Payées en une fois, Launch passe à 629 et Premium à 899. Et la bonne nouvelle, c'est l'offre spéciale de fin d'année, slide suivante.");
+
+  // ---------- 14b. OFFRE SPECIALE NOUVEAU-MEXIQUE
+  s = pres.addSlide({ masterName: 'DARK', sectionTitle: 'Offres et commande' });
+  T(s, 'Offre spéciale fin d’année : Nouveau-Mexique');
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.5, y: 1.15, w: 4.6, h: 0.42, fill: { color: GOLD }, line: { color: GOLD }, rectRadius: 0.21 });
+  txt(s, 'Jusqu’au 31 décembre 2026 seulement', { x: 0.5, y: 1.15, w: 4.6, h: 0.42, fontSize: 14, bold: true, color: NAVY, align: 'center', valign: 'middle' });
+  const nmo = [
+    ['Ultimate', '399 €', '499 €', 'Économisez 100 €', 'Payée en une fois', false],
+    ['Ultimate Launch', '549 €', '699 €', 'Économisez 150 €', 'Avec votre boutique ou Shopify · en une fois', true],
+    ['Premium', '799 €', '999 €', 'Économisez 200 €', '719 € en une fois, ou 400 € + 399 €', false],
+  ];
+  for (let i = 0; i < 3; i++) {
+    const x = 0.5 + i * 3.07, hi = nmo[i][5];
+    card(s, x, 1.8, 2.86, 2.45, hi ? 'FFFFFF' : '17284A', 'Offre NM ' + nmo[i][0]);
+    txt(s, nmo[i][0] + ' Nouveau-Mexique', { x: x + 0.22, y: 1.95, w: 2.45, h: 0.55, fontSize: 14, bold: true, color: hi ? DGOLD : GOLD });
+    txt(s, [{ text: nmo[i][1] + '  ', options: { fontSize: 36, bold: true, color: hi ? NAVY : 'FFFFFF' } }, { text: nmo[i][2], options: { fontSize: 16, strike: 'sngStrike', color: hi ? MUTED : 'A9B2C3' } }],
+      { x: x + 0.22, y: 2.5, w: 2.5, h: 0.65, valign: 'middle' });
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x + 0.22, y: 3.22, w: 1.75, h: 0.32, fill: { color: hi ? NAVY : GOLD }, line: { color: hi ? NAVY : GOLD }, rectRadius: 0.16 });
+    txt(s, nmo[i][3], { x: x + 0.22, y: 3.22, w: 1.75, h: 0.32, fontSize: 11, bold: true, color: hi ? GOLD : NAVY, align: 'center', valign: 'middle' });
+    txt(s, nmo[i][4], { x: x + 0.22, y: 3.62, w: 2.45, h: 0.55, fontSize: 12, color: hi ? MUTED : 'D7DCE6' });
+  }
+  txt(s, [{ text: 'Même contenu que les formules du Wyoming ', options: { bold: true, color: 'FFFFFF' } },
+          { text: '+ pas de rapport annuel à déposer au Nouveau-Mexique + Ma compta offerte 12 mois', options: { color: 'D7DCE6' } }],
+    { x: 0.5, y: 4.45, w: 9.0, h: 0.55, fontSize: 13, valign: 'middle' });
+  s.addNotes("Et l'offre spéciale de fin d'année, valable uniquement jusqu'au 31 décembre : les mêmes formules, créées au Nouveau-Mexique, à prix réduit. Ultimate à 399 euros au lieu de 499, Ultimate Launch avec la boutique ou Shopify à 549 euros au lieu de 699, et Premium à 799 euros au lieu de 999, ou même 719 euros si vous payez en une fois. Au Nouveau-Mexique, en plus, il n'y a pas de rapport annuel à déposer. Ne laissez pas passer la date !");
 
   // ---------- 15. COMMANDER
   s = pres.addSlide({ masterName: 'DARK', sectionTitle: 'Offres et commande' });
