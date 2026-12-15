@@ -98,9 +98,20 @@ async function icon(name, color, size=256) {
 
   // ===== Slides avec personnage : image en fond, texte sur le panneau bleu à droite
   const PROFILS = {
-    artisan: [1095, 1008, 'Artisan, commerçant'], chantier: [1147, 1080, 'BTP, ingénieur'], cheffe: [749, 1063, 'Restauration, terroir'],
-    ecommerce: [686, 627, 'E-commerce'], 'femme-bureau': [799, 874, 'Consultante, indépendante'], france: [1041, 1044, 'Chef d’entreprise'],
-    tech: [792, 1063, 'Développeur, freelance'], tourisme: [766, 1076, 'Tourisme, riads'], voyage: [962, 991, 'Expatriée, nomade'] };
+    'consultante2': [393, 598, 'Consultante, coach', 1],
+    'chantier': [1147, 1080, 'BTP, ingénieur', 0],
+    'riad': [398, 725, 'Hôtellerie, riads', 1],
+    'france': [1041, 1044, 'Chef d’entreprise', 0],
+    'import': [432, 743, 'Import-export, logistique', 1],
+    'femme-bureau': [799, 874, 'Profession libérale', 0],
+    'tourisme': [766, 1076, 'Guide, excursions', 0],
+    'tech': [792, 1063, 'Développeur, freelance', 0],
+    'ecommerce2': [461, 655, 'E-commerce', 1],
+    'cheffe': [749, 1063, 'Restauration, terroir', 0],
+    'artisan2': [512, 710, 'Artisan, décoration', 1],
+    'createur': [478, 366, 'Créateur de contenu', 1],
+    'retraites': [635, 482, 'Retraités, nouveau projet', 1],
+    'voyage': [962, 991, 'Expatriée, nomade', 0] };
   const pill = (sl, x, y, w, h, t, fill, col, fs) => {
     sl.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, fill: { color: fill }, line: { color: fill }, rectRadius: h / 2 });
     txt(sl, t, { x, y, w, h, fontSize: fs || 12, bold: true, color: col, align: 'center', valign: 'middle' });
@@ -112,10 +123,10 @@ async function icon(name, color, size=256) {
     const sl = pres.addSlide({ masterName: 'COVER', sectionTitle: section || CUR });
     if (section) CUR = section;
     NUM++;
-    const [pw, ph, metier] = PROFILS[img];
+    const [pw, ph, metier, alignR] = PROFILS[img];
     sl.addShape(pres.shapes.OVAL, { x: 0.3, y: 0.95, w: 4.0, h: 4.0, fill: { color: '17284A' }, line: { color: GOLD, width: 2 } });
     let w = 4.4, h = w * ph / pw; if (h > 4.75) { h = 4.75; w = h * pw / ph; }
-    sl.addImage({ path: CUT + img + '.png', x: 2.3 - w / 2, y: 5.625 - h, w, h, objectName: 'Personnage ' + metier });
+    sl.addImage({ path: CUT + img + '.png', x: alignR ? 4.85 - w : 2.3 - w / 2, y: 5.625 - h, w, h, objectName: 'Personnage ' + metier });
     pill(sl, 0.35, 0.3, Math.max(2.2, metier.length * 0.12 + 0.5), 0.42, metier, GOLD, NAVY, 13);
     sl.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 4.65, y: 0.22, w: 5.13, h: 5.18, fill: { color: '132447' }, line: { color: GOLD, width: 1 }, rectRadius: 0.15 });
     txt(sl, title, { x: X, y: 0.38, w: W, h: 0.8, fontSize: 21, bold: true, color: 'FFFFFF', valign: 'middle' });
@@ -138,7 +149,7 @@ async function icon(name, color, size=256) {
   const box = (sl, x, y, w, h, fill) => sl.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, fill: { color: fill }, line: { color: fill }, rectRadius: 0.1 });
 
   // 3. LLC
-  s = P('femme-bureau', 'Une LLC, c’est quoi ?', 'La LLC');
+  s = P('consultante2', 'Une LLC, c’est quoi ?', 'La LLC');
   box(s, X, 1.25, W, 0.95, GOLD);
   txt(s, 'Une LLC, c’est comme une SARL : ça s’appelle juste LLC aux États-Unis.', { x: X + 0.2, y: 1.25, w: W - 0.4, h: 0.95, fontSize: 15, bold: true, color: NAVY, valign: 'middle' });
   await rows(s, [['FaFlagUsa', 'Wyoming ou Nouveau-Mexique', 'Deux États simples. Au Nouveau-Mexique, pas de rapport annuel.'],
@@ -154,7 +165,7 @@ async function icon(name, color, size=256) {
   s.addNotes("Dans toutes nos formules : un numéro américain, la domiciliation 12 mois, l'EIN, l'ouverture de 2 ou 3 comptes bancaires pro américains, Stripe, PayPal et Payoneer, et 6 mois d'accompagnement.");
 
   // 5. PAYS
-  s = P('artisan', 'Les avantages selon votre pays');
+  s = P('riad', 'Les avantages selon votre pays');
   const pays = [['France', 'Vendre aux États-Unis et à l’international : dollars, Stripe, Amazon US.'], ['Belgique', 'Encaisser en dollars ou en euros. Tout à distance.'],
     ['Suisse', 'Fondée par des entrepreneurs suisses. Dès 479 CHF.'], ['Maroc', 'Stripe et PayPal enfin accessibles, conseiller en darija, fournisseurs marocains.']];
   for (let i = 0; i < 4; i++) { const y = 1.3 + i * 0.9;
@@ -173,7 +184,7 @@ async function icon(name, color, size=256) {
   s.addNotes("Question qu'on nous pose tout le temps. Au Wyoming et au Nouveau-Mexique, il n'y a pas d'impôt d'État sur les bénéfices, et vous n'avez besoin d'aucun salarié ni bureau sur place. Mais on reste honnêtes : vous déclarez vos revenus dans votre pays de résidence. La Ltd britannique, elle, paie 19 % d'impôt au Royaume-Uni. Notre comptable vous oriente pour votre cas.");
 
   // 7. UK
-  s = P('voyage', 'Aussi : votre société au Royaume-Uni');
+  s = P('import', 'Aussi : votre société au Royaume-Uni');
   txt(s, [{ text: '349 €', options: { fontSize: 40, bold: true, color: GOLD } }, { text: '  tout compris, frais officiels inclus', options: { fontSize: 12, color: 'D7DCE6' } }], { x: X, y: 1.2, w: W, h: 0.75, valign: 'middle' });
   await rows(s, [['FaLandmark', 'Créée à distance par un prestataire agréé'], ['FaMapMarkerAlt', 'Adresse officielle à Londres'], ['FaHandsHelping', '6 mois d’accompagnement inclus'], ['FaWhatsapp', 'Commande sur WhatsApp']], 2.2, 0.62);
   s.addNotes("On propose aussi la société au Royaume-Uni, une Ltd, à 349 euros tout compris, avec les frais officiels. Création à distance, adresse à Londres, 6 mois d'accompagnement. La commande se fait sur WhatsApp.");
@@ -198,7 +209,7 @@ async function icon(name, color, size=256) {
   s.addNotes("Le monde change : de plus en plus de gens ne cherchent plus sur Google, ils demandent à une IA comme ChatGPT. Nous avons pris de l'avance : nos sites sont construits pour que l'IA les comprenne et puisse les proposer. Vous avez plus de chances d'être proposé.");
 
   // 11. SHOPIFY
-  s = P('ecommerce', 'Shopify, c’est quoi ?');
+  s = P('ecommerce2', 'Shopify, c’est quoi ?');
   txt(s, 'L’une des plateformes de boutique en ligne les plus utilisées au monde : votre magasin sur internet, sans coder.', { x: X, y: 1.25, w: W, h: 0.8, fontSize: 13, color: 'FFFFFF' });
   await rows(s, [['FaShoppingCart', 'Boutique clé en main, ordinateur et téléphone'], ['FaCreditCard', 'Paiements, commandes et suivi au même endroit'], ['FaTools', 'Nous la créons et la relions aux fournisseurs']], 2.3, 0.7);
   txt(s, 'Inclus dans Ultimate Launch et Premium.', { x: X, y: 4.55, w: W, h: 0.3, fontSize: 11, italic: true, color: GOLD });
@@ -217,7 +228,7 @@ async function icon(name, color, size=256) {
   s.addNotes("Le principe est simple. Votre client commande et paie sur votre boutique. Une partie de l'argent part automatiquement chez le fournisseur pour le produit et l'envoi. Le fournisseur livre votre client. Et tout ce qui reste, c'est pour vous. Les ventes dépendent bien sûr des produits et de votre publicité.");
 
   // 13. PRODUITS
-  s = P('artisan', 'Produits gagnants, fournisseurs sérieux');
+  s = P('artisan2', 'Produits gagnants, fournisseurs sérieux');
   const prods = [['p01', 'Bague connectée'], ['p02', 'Masque LED'], ['p04', 'Pistolet massage'], ['p08', 'Mini projecteur'], ['p09', 'Blender portable'], ['p12', 'Diffuseur flamme']];
   for (let i = 0; i < 6; i++) { const c = i % 3, r = Math.floor(i / 3), x = X + 0.05 + c * 1.5, y = 1.32 + r * 1.38;
     s.addImage({ path: IMG + prods[i][0] + '.jpg', x, y, w: 1.08, h: 1.08 });
@@ -227,7 +238,7 @@ async function icon(name, color, size=256) {
   s.addNotes("On ne vous laisse pas chercher seuls. On a déjà sélectionné des produits qui fonctionnent très bien dans toutes sortes de rubriques, et on a le réseau de fournisseurs qui ont pignon sur rue : pour la France, la Belgique, la Suisse, et des fournisseurs marocains pour le Maroc. Vous, vous vendez.");
 
   // 14. OFFRES
-  s = P('france', 'Nos offres (Wyoming)', 'Offres et commande');
+  s = P('createur', 'Nos offres (Wyoming)', 'Offres et commande');
   const of = [['Ultimate', '499 €', 'La société + tout ce qui est inclus', false], ['Ultimate Launch', '699 €', '+ boutique ou Shopify · 629 € en une fois', true], ['Premium', '999 €', '+ compta 1re année · 899 € en une fois', false]];
   for (let i = 0; i < 3; i++) { const y = 1.25 + i * 0.98, hi = of[i][3];
     box(s, X, y, W, 0.86, hi ? GOLD : '17284A');
@@ -238,7 +249,7 @@ async function icon(name, color, size=256) {
   s.addNotes("Nos trois formules au Wyoming : Ultimate à 499 euros, Ultimate Launch à 699 euros avec la boutique ou Shopify, c'est celle qu'on recommande, et Premium à 999 euros avec la comptabilité de la première année. Payées en une fois, Launch passe à 629 et Premium à 899. Et la bonne nouvelle, c'est l'offre spéciale de fin d'année, slide suivante.");
 
   // 15. NOUVEAU-MEXIQUE
-  s = P('tourisme', 'Offre spéciale fin d’année : Nouveau-Mexique');
+  s = P('retraites', 'Offre spéciale fin d’année : Nouveau-Mexique');
   pill(s, X, 1.25, W, 0.4, 'Jusqu’au 31 décembre 2026 seulement', GOLD, NAVY, 13);
   const nm = [['Ultimate', '399 €', '499 €', 'Économisez 100 €', false], ['Ultimate Launch', '549 €', '699 €', 'Économisez 150 € · boutique ou Shopify', true], ['Premium', '799 €', '999 €', '719 € en une fois, ou 400 € + 399 €', false]];
   for (let i = 0; i < 3; i++) { const y = 1.82 + i * 0.85, hi = nm[i][4];
