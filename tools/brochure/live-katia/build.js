@@ -151,6 +151,26 @@ async function icon(name, color, size=256) {
   };
   const box = (sl, x, y, w, h, fill) => sl.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, fill: { color: fill }, line: { color: fill }, rectRadius: 0.1 });
 
+
+  // ===== Slides de démonstration : personnage plus petit à gauche, écrans en grand
+  const D = (img, title) => {
+    const sl = pres.addSlide({ masterName: 'COVER', sectionTitle: CUR }); NUM++;
+    const [pw, ph, metier] = PROFILS[img];
+    sl.addShape(pres.shapes.OVAL, { x: 0.25, y: 1.55, w: 3.0, h: 3.0, fill: { color: '17284A' }, line: { color: GOLD, width: 2 } });
+    let w = 3.3, h = w * ph / pw; if (h > 3.9) { h = 3.9; w = h * pw / ph; }
+    sl.addImage({ path: CUT + img + '.png', x: Math.max(0.02, 1.75 - w / 2), y: 5.625 - h, w, h, objectName: 'Personnage ' + metier });
+    pill(sl, 0.3, 0.3, Math.max(2.2, metier.length * 0.12 + 0.5), 0.42, metier, GOLD, NAVY, 13);
+    txt(sl, title, { x: 3.6, y: 0.22, w: 6.0, h: 0.6, fontSize: 22, bold: true, color: 'FFFFFF', valign: 'middle' });
+    txt(sl, 'Code partenaire : KATIA-JWJY', { x: 3.6, y: 5.3, w: 3, h: 0.22, fontSize: 9, bold: true, color: GOLD });
+    txt(sl, String(NUM), { x: 9.1, y: 5.3, w: 0.5, h: 0.22, fontSize: 9, color: 'C9CFDA', align: 'right' });
+    return sl;
+  };
+  const feat = async (sl, items, x0, y0) => {
+    for (let i = 0; i < items.length; i++) { const x = x0 + (i % 2) * 3.0, y = y0 + Math.floor(i / 2) * 0.62;
+      await circIcon(sl, x, y, 0.4, items[i][0], GOLD, NAVY);
+      txt(sl, items[i][1], { x: x + 0.5, y: y - 0.05, w: 2.45, h: 0.5, fontSize: 11, bold: true, color: 'FFFFFF', valign: 'middle' }); }
+  };
+
   // 3. LLC
   s = P('juriste', 'Une LLC, c’est quoi ?', 'La LLC');
   box(s, X, 1.25, W, 0.95, GOLD);
@@ -198,6 +218,18 @@ async function icon(name, color, size=256) {
   await rows(s, [['FaCamera', 'Factures en photo, recettes et dépenses'], ['FaLink', 'Stripe, PayPal, Wise, Mercury connectés'], ['FaFileExport', 'Export pour le comptable en un clic'], ['FaMobileAlt', 'Sur téléphone et ordinateur']], 2.0, 0.68);
   s.addNotes("Gros cadeau : notre application de comptabilité Ma compta est 100 % gratuite pendant 12 mois pour toute société commandée jusqu'au 9 mars 2027. Vous prenez vos factures en photo, vos comptes se connectent, et vous envoyez tout à votre comptable en un clic.");
 
+
+  // 8b. DEMO MA COMPTA
+  s = D('bureau3', 'Ma compta : voici ce que vous voyez');
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 3.55, y: 0.95, w: 4.3, h: 2.75, fill: { color: '2A3B5E' }, line: { color: GOLD, width: 1 }, rectRadius: 0.08 });
+  s.addImage({ path: IMG + 'pc.jpg', x: 3.62, y: 1.02, w: 4.16, h: 2.6, objectName: 'Ma compta sur ordinateur' });
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 8.1, y: 0.9, w: 1.42, h: 2.95, fill: { color: '05080F' }, line: { color: GOLD, width: 1 }, rectRadius: 0.18 });
+  s.addImage({ path: IMG + 'mobile-operations.jpg', x: 8.16, y: 0.98, w: 1.3, h: 2.8, objectName: 'Ma compta sur téléphone' });
+  await feat(s, [['FaChartBar', 'Recettes, dépenses et résultat d’un coup d’œil'], ['FaCalendarAlt', 'Graphique mois par mois'],
+    ['FaCamera', 'Chaque opération avec sa facture en photo'], ['FaMobileAlt', 'Sur téléphone : une dépense ajoutée en quelques secondes']], 3.6, 3.95);
+  txt(s, 'Exemple avec des chiffres fictifs.', { x: 3.6, y: 3.72, w: 4, h: 0.2, fontSize: 8, italic: true, color: 'A9B2C3' });
+  s.addNotes("Voici à quoi ressemble l'application. Sur l'ordinateur, le tableau de bord : vos recettes, vos dépenses et votre résultat, le graphique mois par mois, et ce qu'il reste à faire. Sur le téléphone, toutes vos opérations avec leur facture. Vous prenez votre ticket en photo, c'est classé. Et à la fin de l'année, vous envoyez tout à votre comptable en un clic. C'est offert 12 mois.");
+
   // 9. BUSINESS
   s = P('tourisme', 'Faire du business partout dans le monde', 'Vendre en ligne');
   await rows(s, [['FaGlobeAmericas', 'Clients du monde entier', 'Amazon US, marketplaces, clients américains et européens.'],
@@ -217,6 +249,14 @@ async function icon(name, color, size=256) {
   await rows(s, [['FaShoppingCart', 'Boutique clé en main, ordinateur et téléphone'], ['FaCreditCard', 'Paiements, commandes et suivi au même endroit'], ['FaTools', 'Nous la créons et la relions aux fournisseurs']], 2.3, 0.7);
   txt(s, 'Inclus dans Ultimate Launch et Premium.', { x: X, y: 4.55, w: W, h: 0.3, fontSize: 11, italic: true, color: GOLD });
   s.addNotes("Shopify, c'est une plateforme qui vous permet d'avoir votre magasin sur internet sans savoir coder. Vos paiements, vos commandes, tout est au même endroit. Nous, on vous la crée, on la configure et on la branche directement sur les fournisseurs.");
+
+
+  // 11b. DEMO BOUTIQUE
+  s = D('tablette', 'Votre boutique en ligne, partout');
+  s.addImage({ path: IMG + 'boutique.png', x: 4.0, y: 0.9, w: 5.1, h: 3.16, objectName: 'Boutique sur ordinateur et téléphone' });
+  await feat(s, [['FaDesktop', 'Votre site de vente sur ordinateur'], ['FaMobileAlt', 'Sur téléphone, comme une vraie application'],
+    ['FaLock', 'Paiement sécurisé par carte, Stripe et PayPal'], ['FaTruck', 'Commande transmise au fournisseur, qui livre']], 3.6, 4.15);
+  s.addNotes("Et voici la boutique. Sur l'ordinateur, votre site de vente avec vos produits. Sur le téléphone, vos clients l'utilisent comme une vraie application. Ils paient par carte, avec Stripe ou PayPal. La commande part chez le fournisseur, qui livre votre client. Vous, vous suivez vos ventes depuis votre téléphone. C'est un exemple de boutique, la vôtre sera à votre nom.");
 
   // 12. DROPSHIPPING
   s = P('cheffe', 'Vendre sans stock : comment ça marche');
