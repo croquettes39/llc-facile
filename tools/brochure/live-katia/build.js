@@ -77,21 +77,19 @@ async function icon(name, color, size=256) {
   // ---------- 2. QUI SOMMES-NOUS
   s = pres.addSlide({ masterName: 'LIGHT2', sectionTitle: 'Présentation' });
   T(s, 'LLC Facile, qui sommes-nous ?');
-  card(s, 0.5, 1.25, 2.9, 3.75, 'FFFFFF', 'Carte Sarah');
-  s.addImage({ path: IMG + 'sarah-buste.png', x: 1.0, y: 1.32, w: 1.9, h: 3.03, objectName: 'Sarah' });
-  txt(s, 'Sarah, LLC Facile', { x: 0.5, y: 4.42, w: 2.9, h: 0.3, fontSize: 14, bold: true, align: 'center' });
-  txt(s, 'Votre interlocutrice ce soir', { x: 0.5, y: 4.68, w: 2.9, h: 0.25, fontSize: 11, color: MUTED, align: 'center' });
+  s.addImage({ path: IMG + 'equipe.jpg', x: 0.5, y: 1.2, w: 3.8, h: 3.8, objectName: 'Équipe LLC Facile', rounding: false,
+    shadow: { type: 'outer', color: '0B1A33', opacity: 0.2, blur: 6, offset: 2, angle: 90 } });
   const who = [
-    ['FaUsers', 'Fondée et dirigée par des entrepreneurs suisses', 'L’expérience, la qualité de travail et la droiture suisses.'],
+    ['FaUsers', 'Des entrepreneurs suisses', 'Fondée et dirigée avec l’expérience, la qualité et la droiture suisses.'],
     ['FaBalanceScale', 'Une équipe complète', 'Direction, juriste, comptable et conseillers.'],
     ['FaLaptop', '100 % à distance, en français', 'Et en darija pour nos clients au Maroc.'],
     ['FaHandsHelping', '6 mois d’accompagnement', 'On reste à vos côtés après la création.'],
   ];
   for (let i = 0; i < who.length; i++) {
-    const y = 1.3 + i * 0.93;
-    await circIcon(s, 3.8, y, 0.62, who[i][0], NAVY, GOLD);
-    txt(s, who[i][1], { x: 4.6, y: y - 0.02, w: 4.9, h: 0.34, fontSize: 16, bold: true });
-    txt(s, who[i][2], { x: 4.6, y: y + 0.32, w: 4.9, h: 0.3, fontSize: 13, color: MUTED });
+    const y = 1.25 + i * 0.95;
+    await circIcon(s, 4.65, y, 0.62, who[i][0], NAVY, GOLD);
+    txt(s, who[i][1], { x: 5.45, y: y - 0.02, w: 4.1, h: 0.34, fontSize: 16, bold: true });
+    txt(s, who[i][2], { x: 5.45, y: y + 0.32, w: 4.1, h: 0.3, fontSize: 13, color: MUTED });
   }
   s.addNotes("LLC Facile, c'est une équipe fondée et dirigée par des entrepreneurs suisses. On a un juriste et un comptable dans l'équipe, des conseillers sur WhatsApp, et on vous accompagne 6 mois après la création. Tout se fait à distance, en français.");
 
