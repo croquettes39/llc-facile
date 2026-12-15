@@ -103,17 +103,18 @@ async function icon(name, color, size=256) {
     'import': [432, 743, 'Import-export, logistique', 1],
     'femme-bureau': [799, 874, 'Profession libérale', 0],
     'tourisme': [766, 1076, 'Guide, excursions', 0],
-    'tech': [792, 1063, 'Développeur, freelance', 0],
+    'tech': [1536, 1080, 'Développeur, freelance', 0],
     'ecommerce2': [461, 655, 'E-commerce', 1],
-    'cheffe': [749, 1063, 'Restauration, terroir', 0],
+    'cheffe': [746, 1067, 'Restauration, terroir', 0],
     'artisan2': [512, 710, 'Artisan, décoration', 1],
     'createur': [478, 366, 'Créateur de contenu', 1],
     'retraites': [635, 482, 'Retraités, nouveau projet', 1],
-    'voyage': [962, 991, 'Expatriée, nomade', 0],
+    'voyage': [1110, 1069, 'Expatriée, nomade', 0],
     'juriste': [1199, 1308, 'Juriste, conseil', 0],
     'bureau3': [1262, 1199, 'Profession libérale', 0],
     'tablette': [1112, 1199, 'E-commerce, gérante', 0],
-    'presente': [1361, 1075, 'Conseillère commerciale', 0] };
+    'presente': [1361, 1075, 'Conseillère commerciale', 0],
+    'artisan': [1095, 1008, 'Artisan, décoration', 0] };
   const pill = (sl, x, y, w, h, t, fill, col, fs) => {
     sl.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, fill: { color: fill }, line: { color: fill }, rectRadius: h / 2 });
     txt(sl, t, { x, y, w, h, fontSize: fs || 12, bold: true, color: col, align: 'center', valign: 'middle' });
@@ -127,8 +128,8 @@ async function icon(name, color, size=256) {
     NUM++;
     const [pw, ph, metier, alignR] = PROFILS[img];
     sl.addShape(pres.shapes.OVAL, { x: 0.3, y: 0.95, w: 4.0, h: 4.0, fill: { color: '17284A' }, line: { color: GOLD, width: 2 } });
-    let w = 4.4, h = w * ph / pw; if (h > 4.75) { h = 4.75; w = h * pw / ph; }
-    sl.addImage({ path: CUT + img + '.png', x: alignR ? 4.85 - w : 2.3 - w / 2, y: 5.625 - h, w, h, objectName: 'Personnage ' + metier });
+    let w = pw / ph > 1.3 ? 4.75 : 4.4, h = w * ph / pw; if (h > 4.75) { h = 4.75; w = h * pw / ph; }
+    sl.addImage({ path: CUT + img + '.png', x: alignR ? 4.85 - w : Math.max(0.02, 2.3 - w / 2), y: 5.625 - h, w, h, objectName: 'Personnage ' + metier });
     pill(sl, 0.35, 0.3, Math.max(2.2, metier.length * 0.12 + 0.5), 0.42, metier, GOLD, NAVY, 13);
     sl.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 4.65, y: 0.22, w: 5.13, h: 5.18, fill: { color: '132447' }, line: { color: GOLD, width: 1 }, rectRadius: 0.15 });
     txt(sl, title, { x: X, y: 0.38, w: W, h: 0.8, fontSize: 21, bold: true, color: 'FFFFFF', valign: 'middle' });
@@ -230,7 +231,7 @@ async function icon(name, color, size=256) {
   s.addNotes("Le principe est simple. Votre client commande et paie sur votre boutique. Une partie de l'argent part automatiquement chez le fournisseur pour le produit et l'envoi. Le fournisseur livre votre client. Et tout ce qui reste, c'est pour vous. Les ventes dépendent bien sûr des produits et de votre publicité.");
 
   // 13. PRODUITS
-  s = P('artisan2', 'Produits gagnants, fournisseurs sérieux');
+  s = P('artisan', 'Produits gagnants, fournisseurs sérieux');
   const prods = [['p01', 'Bague connectée'], ['p02', 'Masque LED'], ['p04', 'Pistolet massage'], ['p08', 'Mini projecteur'], ['p09', 'Blender portable'], ['p12', 'Diffuseur flamme']];
   for (let i = 0; i < 6; i++) { const c = i % 3, r = Math.floor(i / 3), x = X + 0.05 + c * 1.5, y = 1.32 + r * 1.38;
     s.addImage({ path: IMG + prods[i][0] + '.jpg', x, y, w: 1.08, h: 1.08 });
