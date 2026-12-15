@@ -332,6 +332,23 @@ async function icon(name, color, size=256) {
   }
   s.addNotes("C'est à vous ! Posez toutes vos questions dans le chat, on répond à tout. Rappel : l'offre Nouveau-Mexique s'arrête le 31 décembre, Ma compta est offerte pour toute commande jusqu'au 9 mars, et n'oubliez pas le code KATIA-JWJY.");
 
+
+  // 18. CONTACT
+  s = pres.addSlide({ masterName: 'COVER', sectionTitle: 'Offres et commande' });
+  s.addImage({ path: IMG + 'equipe.jpg', x: 0.45, y: 0.6, w: 3.9, h: 3.9, objectName: 'Équipe LLC Facile' });
+  txt(s, 'Plus d’informations ? Contactez-nous', { x: 4.75, y: 0.4, w: 4.9, h: 0.6, fontSize: 22, bold: true, color: 'FFFFFF', valign: 'middle' });
+  const ct = [['FaWhatsapp', 'Maroc (WhatsApp)', '+212 6 63 28 51 19'], ['FaWhatsapp', 'France (WhatsApp)', '+33 7 80 80 31 30'],
+    ['FaEnvelope', 'E-mail', 'contact@llcfacile.com'], ['FaGlobe', 'Commander en ligne', 'llcfacile.com/commander?code=KATIA-JWJY']];
+  for (let i = 0; i < ct.length; i++) { const y = 1.2 + i * 0.68;
+    await circIcon(s, 4.75, y, 0.5, ct[i][0], ct[i][0] === 'FaWhatsapp' ? '25D366' : GOLD, ct[i][0] === 'FaWhatsapp' ? 'FFFFFF' : NAVY);
+    txt(s, ct[i][1], { x: 5.4, y: y - 0.04, w: 4.2, h: 0.24, fontSize: 10, color: 'C9CFDA' });
+    txt(s, ct[i][2], { x: 5.4, y: y + 0.18, w: 4.2, h: 0.34, fontSize: i === 3 ? 13 : 17, bold: true, color: 'FFFFFF' }); }
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 4.75, y: 4.05, w: 4.85, h: 0.85, fill: { color: GOLD }, line: { color: GOLD }, rectRadius: 0.12 });
+  txt(s, [{ text: 'Quand vous appelez ou écrivez, donnez le code :', options: { color: NAVY, breakLine: true } }, { text: 'KATIA-JWJY', options: { color: NAVY, bold: true, fontSize: 20 } }],
+    { x: 4.95, y: 4.05, w: 4.5, h: 0.85, fontSize: 13, bold: true, valign: 'middle' });
+  txt(s, 'Nous répondons à toutes vos questions, en français.', { x: 0.45, y: 4.7, w: 3.9, h: 0.35, fontSize: 12, color: GOLD, align: 'center' });
+  s.addNotes("Pour toute information, écrivez-nous sur WhatsApp : au Maroc au +212 6 63 28 51 19, en France au +33 7 80 80 31 30, ou par e-mail à contact@llcfacile.com. Et surtout, quand vous nous contactez, donnez le code KATIA-JWJY, c'est comme ça qu'on sait que vous venez du live. Nous répondrons à toutes vos questions.");
+
   await pres.writeFile({ fileName: OUT });
   await applyTheme(OUT, THEME);
   console.log('ok', OUT);
