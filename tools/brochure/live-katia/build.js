@@ -3,7 +3,7 @@ const React = require('react'); const RDS = require('react-dom/server');
 const sharp = require('sharp');
 const fa = require('react-icons/fa');
 const { applyTheme } = require('/mnt/skills/public/pptx/scripts/apply_theme.js');
-const IMG = '/home/claude/live/img/';
+const IMG = '/home/claude/live/img/'; const PER = require('path').join(__dirname, 'personnages') + '/';
 const OUT = process.argv[2] || 'deck.pptx';
 
 const THEME = { name: 'LLC Facile', headFontFace: 'Calibri', bodyFontFace: 'Calibri',
@@ -45,6 +45,10 @@ async function icon(name, color, size=256) {
       ...footer(true),
       { placeholder: { options: { name: 'title', type: 'title', x: 0.5, y: 0.3, w: 8.2, h: 0.75, fontSize: 28, bold: true, color: 'FFFFFF', align: 'left', valign: 'middle', margin: 0 }, text: '' } },
     ], slideNumber: { x: 9.2, y: 5.22, w: 0.4, h: 0.28, fontSize: 10, color: 'C9CFDA' } });
+  pres.defineSlideMaster({ title: 'LIGHT2', background: { color: CREAM },
+    objects: [ ...footer(false),
+      { placeholder: { options: { name: 'title', type: 'title', x: 0.5, y: 0.3, w: 9.0, h: 0.75, fontSize: 28, bold: true, color: NAVY, align: 'left', valign: 'middle', margin: 0 }, text: '' } },
+    ], slideNumber: { x: 9.2, y: 5.22, w: 0.4, h: 0.28, fontSize: 10, color: MUTED } });
   pres.defineSlideMaster({ title: 'COVER', background: { color: NAVY }, objects: [] });
 
   const T = (s, txt) => s.addText(txt, { placeholder: 'title' });
@@ -71,7 +75,7 @@ async function icon(name, color, size=256) {
   s.addNotes("Bienvenue à tous ! Ce soir avec Katia, on vous explique pas à pas comment créer votre société à l'international : la LLC américaine, la société au Royaume-Uni, et comment vendre en ligne sans stock. Gardez bien le code KATIA-JWJY : c'est lui qui vous donne accès aux offres ce soir.");
 
   // ---------- 2. QUI SOMMES-NOUS
-  s = pres.addSlide({ masterName: 'LIGHT', sectionTitle: 'Présentation' });
+  s = pres.addSlide({ masterName: 'LIGHT2', sectionTitle: 'Présentation' });
   T(s, 'LLC Facile, qui sommes-nous ?');
   card(s, 0.5, 1.25, 2.9, 3.75, 'FFFFFF', 'Carte Sarah');
   s.addImage({ path: IMG + 'sarah-buste.png', x: 1.0, y: 1.32, w: 1.9, h: 3.03, objectName: 'Sarah' });
@@ -91,281 +95,165 @@ async function icon(name, color, size=256) {
   }
   s.addNotes("LLC Facile, c'est une équipe fondée et dirigée par des entrepreneurs suisses. On a un juriste et un comptable dans l'équipe, des conseillers sur WhatsApp, et on vous accompagne 6 mois après la création. Tout se fait à distance, en français.");
 
-  // ---------- 3. LLC C'EST QUOI
-  pres.addSection({ title: 'La LLC' });
-  s = pres.addSlide({ masterName: 'LIGHT', sectionTitle: 'La LLC' });
-  T(s, 'Une LLC, c’est quoi ?');
-  card(s, 0.5, 1.25, 9.0, 1.15, NAVY, 'Définition');
-  txt(s, [{ text: 'Une LLC, c’est comme une SARL : ', options: { color: 'FFFFFF' } }, { text: 'ça s’appelle juste LLC aux États-Unis.', options: { color: GOLD } }],
-    { x: 0.8, y: 1.25, w: 8.4, h: 1.15, fontSize: 22, bold: true, valign: 'middle' });
-  const llc = [
-    ['FaFlagUsa', 'Wyoming ou Nouveau-Mexique', 'Deux États simples et peu coûteux. Au Nouveau-Mexique, pas de rapport annuel à déposer.'],
-    ['FaUserShield', 'Anonyme vis-à-vis du public', 'Votre nom n’apparaît pas sur le registre public. L’IRS, la banque et Stripe connaissent votre identité.'],
-    ['FaPassport', 'Créée à distance', 'Pas de visa, pas de voyage : une pièce d’identité suffit. Tout se fait en ligne.'],
-  ];
-  for (let i = 0; i < 3; i++) {
-    const x = 0.5 + i * 3.07;
-    card(s, x, 2.65, 2.86, 2.35, 'FFFFFF', 'Carte ' + (i+1));
-    await circIcon(s, x + 0.25, 2.85, 0.6, llc[i][0], SAND, DGOLD);
-    txt(s, llc[i][1], { x: x + 0.25, y: 3.52, w: 2.45, h: 0.55, fontSize: 15, bold: true });
-    txt(s, llc[i][2], { x: x + 0.25, y: 4.1, w: 2.42, h: 0.85, fontSize: 12, color: MUTED });
-  }
+
+  // ===== Slides avec personnage : image en fond, texte sur le panneau bleu à droite
+  let NUM = 2;
+  const X = 4.95, W = 4.45;
+  const P = (img, title, section) => {
+    if (section) pres.addSection({ title: section });
+    const sl = pres.addSlide({ masterName: 'COVER', sectionTitle: section || CUR });
+    if (section) CUR = section;
+    NUM++;
+    sl.addImage({ path: PER + img + '.jpg', x: 0, y: 0, w: 10, h: 5.625, objectName: 'Personnage' });
+    sl.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 4.65, y: 0.22, w: 5.13, h: 5.18, fill: { color: NAVY, transparency: 12 }, line: { color: GOLD, width: 1 }, rectRadius: 0.15 });
+    txt(sl, title, { x: X, y: 0.38, w: W, h: 0.8, fontSize: 21, bold: true, color: 'FFFFFF', valign: 'middle' });
+    txt(sl, 'Code partenaire : KATIA-JWJY', { x: X, y: 5.02, w: 3, h: 0.25, fontSize: 9, bold: true, color: GOLD });
+    txt(sl, String(NUM), { x: X + W - 0.5, y: 5.02, w: 0.5, h: 0.25, fontSize: 9, color: 'C9CFDA', align: 'right' });
+    return sl;
+  };
+  let CUR = 'La LLC';
+  const rows = async (sl, items, y0, gap, o = {}) => {
+    const d = o.d || 0.42;
+    for (let i = 0; i < items.length; i++) {
+      const y = y0 + i * gap, it = items[i];
+      await circIcon(sl, X, y, d, it[0], GOLD, NAVY);
+      if (it[2]) {
+        txt(sl, it[1], { x: X + d + 0.15, y: y - 0.04, w: W - d - 0.15, h: 0.3, fontSize: o.t || 13, bold: true, color: 'FFFFFF' });
+        txt(sl, it[2], { x: X + d + 0.15, y: y + 0.25, w: W - d - 0.15, h: gap - 0.3, fontSize: o.s || 11, color: 'D7DCE6' });
+      } else txt(sl, it[1], { x: X + d + 0.15, y, w: W - d - 0.15, h: d, fontSize: o.t || 13, bold: true, color: 'FFFFFF', valign: 'middle' });
+    }
+  };
+  const pill = (sl, x, y, w, h, t, fill, col, fs) => {
+    sl.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, fill: { color: fill }, line: { color: fill }, rectRadius: h / 2 });
+    txt(sl, t, { x, y, w, h, fontSize: fs || 12, bold: true, color: col, align: 'center', valign: 'middle' });
+  };
+  const box = (sl, x, y, w, h, fill) => sl.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, fill: { color: fill }, line: { color: fill }, rectRadius: 0.1 });
+
+  // 3. LLC
+  s = P('femme-bureau', 'Une LLC, c’est quoi ?', 'La LLC');
+  box(s, X, 1.25, W, 0.95, GOLD);
+  txt(s, 'Une LLC, c’est comme une SARL : ça s’appelle juste LLC aux États-Unis.', { x: X + 0.2, y: 1.25, w: W - 0.4, h: 0.95, fontSize: 15, bold: true, color: NAVY, valign: 'middle' });
+  await rows(s, [['FaFlagUsa', 'Wyoming ou Nouveau-Mexique', 'Deux États simples. Au Nouveau-Mexique, pas de rapport annuel.'],
+    ['FaUserShield', 'Anonyme vis-à-vis du public', 'Votre nom n’est pas sur le registre public (l’IRS, la banque et Stripe vous connaissent).'],
+    ['FaPassport', 'Créée à distance', 'Pas de visa, pas de voyage : une pièce d’identité suffit.']], 2.45, 0.85);
   s.addNotes("Une LLC, c'est tout simplement l'équivalent d'une SARL, mais aux États-Unis. On la crée au Wyoming ou au Nouveau-Mexique. Elle est anonyme vis-à-vis du public : votre nom n'est pas sur le registre. Et vous n'avez pas besoin de vous déplacer.");
 
-  // ---------- 4. INCLUS
-  s = pres.addSlide({ masterName: 'DARK', sectionTitle: 'La LLC' });
-  T(s, 'Tout ce qui est inclus');
-  const inc = [
-    ['FaPhone', 'Numéro de téléphone américain'], ['FaMapMarkerAlt', 'Domiciliation au Wyoming pendant 12 mois'],
-    ['FaIdCard', 'EIN : votre numéro fiscal américain'], ['FaUniversity', '2 ou 3 comptes bancaires pro US, au choix (Mercury, Wise, Airwallex)'],
-    ['FaCreditCard', 'Stripe, PayPal et Payoneer pour encaisser'], ['FaHandsHelping', '6 mois d’accompagnement sur WhatsApp'],
-  ];
-  for (let i = 0; i < 6; i++) {
-    const col = i % 3, row = Math.floor(i / 3), x = 0.5 + col * 3.07, y = 1.3 + row * 1.75;
-    card(s, x, y, 2.86, 1.55, '17284A', 'Inclus ' + (i+1));
-    await circIcon(s, x + 0.22, y + 0.22, 0.55, inc[i][0], GOLD, NAVY);
-    txt(s, inc[i][1], { x: x + 0.22, y: y + 0.85, w: 2.45, h: 0.62, fontSize: 13, bold: true, color: 'FFFFFF' });
-  }
-  txt(s, 'Ouverture des comptes soumise à l’acceptation de chaque banque.', { x: 0.5, y: 4.85, w: 6, h: 0.25, fontSize: 10, color: 'A9B2C3', italic: true });
-  s.addNotes("Dans toutes nos formules : un numéro américain, la domiciliation 12 mois, l'EIN, l'ouverture de 2 ou 3 comptes bancaires pro américains, Stripe, PayPal et Payoneer, et 6 mois d'accompagnement. Au Maroc par exemple, la domiciliation se paie à part : chez nous elle est incluse.");
+  // 4. INCLUS
+  s = P('chantier', 'Tout ce qui est inclus');
+  await rows(s, [['FaPhone', 'Numéro de téléphone américain'], ['FaMapMarkerAlt', 'Domiciliation au Wyoming 12 mois'], ['FaIdCard', 'EIN : numéro fiscal américain'],
+    ['FaUniversity', '2 ou 3 comptes bancaires pro US au choix'], ['FaCreditCard', 'Stripe, PayPal et Payoneer'], ['FaHandsHelping', '6 mois d’accompagnement WhatsApp']], 1.3, 0.58);
+  txt(s, 'Comptes : Mercury, Wise, Airwallex, soumis à l’acceptation de chaque banque.', { x: X, y: 4.72, w: W, h: 0.25, fontSize: 9, italic: true, color: 'A9B2C3' });
+  s.addNotes("Dans toutes nos formules : un numéro américain, la domiciliation 12 mois, l'EIN, l'ouverture de 2 ou 3 comptes bancaires pro américains, Stripe, PayPal et Payoneer, et 6 mois d'accompagnement.");
 
-  // ---------- 5. PAYS
-  s = pres.addSlide({ masterName: 'LIGHT', sectionTitle: 'La LLC' });
-  T(s, 'Les avantages selon votre pays');
-  const pays = [
-    ['France', 'Vendez aux États-Unis et à l’international : numéro US, comptes en dollars, Stripe, Amazon US. Gardez votre activité en France, la LLC sert à l’international.'],
-    ['Belgique', 'Encaissez en dollars ou en euros avec Stripe, PayPal et Payoneer. Tout à distance : une pièce d’identité suffit.'],
-    ['Suisse', 'Fondée par des entrepreneurs suisses comme vous. Prix indiqués en francs : à partir de 479 CHF.'],
-    ['Maroc', 'Stripe et PayPal enfin accessibles, prix en dirhams, un conseiller qui parle darija, et des fournisseurs marocains pour votre boutique.'],
-  ];
-  for (let i = 0; i < 4; i++) {
-    const col = i % 2, row = Math.floor(i / 2), x = 0.5 + col * 4.6, y = 1.25 + row * 1.9;
-    card(s, x, y, 4.4, 1.72, 'FFFFFF', 'Pays ' + pays[i][0]);
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x + 0.25, y: y + 0.22, w: 1.3, h: 0.36, fill: { color: NAVY }, line: { color: NAVY }, rectRadius: 0.18 });
-    txt(s, pays[i][0], { x: x + 0.25, y: y + 0.22, w: 1.3, h: 0.36, fontSize: 13, bold: true, color: GOLD, align: 'center', valign: 'middle' });
-    txt(s, pays[i][1], { x: x + 0.25, y: y + 0.7, w: 3.9, h: 0.95, fontSize: 13, color: NAVY });
-  }
+  // 5. PAYS
+  s = P('artisan', 'Les avantages selon votre pays');
+  const pays = [['France', 'Vendre aux États-Unis et à l’international : dollars, Stripe, Amazon US.'], ['Belgique', 'Encaisser en dollars ou en euros. Tout à distance.'],
+    ['Suisse', 'Fondée par des entrepreneurs suisses. Dès 479 CHF.'], ['Maroc', 'Stripe et PayPal enfin accessibles, conseiller en darija, fournisseurs marocains.']];
+  for (let i = 0; i < 4; i++) { const y = 1.3 + i * 0.9;
+    pill(s, X, y, 1.15, 0.34, pays[i][0], GOLD, NAVY, 12);
+    txt(s, pays[i][1], { x: X + 1.3, y: y - 0.06, w: W - 1.3, h: 0.75, fontSize: 12, color: 'FFFFFF' }); }
   s.addNotes("Selon où vous vivez, la LLC vous ouvre des portes différentes. France et Belgique : vendre à l'international, encaisser en dollars. Suisse : on est des entrepreneurs suisses, les prix sont aussi en francs. Maroc : c'est souvent la seule façon d'avoir Stripe et PayPal, et on a des fournisseurs marocains.");
 
-  // ---------- 6. IMPOTS
-  s = pres.addSlide({ masterName: 'LIGHT', sectionTitle: 'La LLC' });
-  T(s, 'Et les impôts, concrètement ?');
-  const tax = [
-    ['LLC au Wyoming ou au Nouveau-Mexique', ['0 % d’impôt d’État sur les bénéfices', 'Aucun salarié à embaucher, aucun bureau sur place', 'Vos impôts se déclarent dans votre pays de résidence']],
-    ['Société au Royaume-Uni (Ltd)', ['Impôt britannique : 19 % jusqu’à 50 000 £ de bénéfice', 'Aucun salarié à embaucher, aucun bureau sur place', 'Le nom du dirigeant est public sur le registre']],
-  ];
-  for (let i = 0; i < 2; i++) {
-    const x = 0.5 + i * 4.6;
-    card(s, x, 1.25, 4.4, 2.75, 'FFFFFF', 'Impôts ' + (i+1));
-    txt(s, tax[i][0], { x: x + 0.3, y: 1.42, w: 3.9, h: 0.4, fontSize: 16, bold: true, color: DGOLD });
-    for (let j = 0; j < 3; j++) {
-      await circIcon(s, x + 0.3, 2.0 + j * 0.62, 0.36, 'FaCheck', NAVY, GOLD);
-      txt(s, tax[i][1][j], { x: x + 0.8, y: 1.98 + j * 0.62, w: 3.45, h: 0.5, fontSize: 13, valign: 'middle' });
-    }
-  }
-  card(s, 0.5, 4.2, 9.0, 0.8, NAVY, 'À retenir');
-  txt(s, 'À retenir : les impôts se paient là où vous vivez. Notre comptable vous oriente selon votre situation.',
-    { x: 0.8, y: 4.2, w: 8.4, h: 0.8, fontSize: 14, bold: true, color: 'FFFFFF', valign: 'middle' });
-  s.addNotes("Question qu'on nous pose tout le temps. Au Wyoming et au Nouveau-Mexique, il n'y a pas d'impôt d'État sur les bénéfices, et vous n'avez besoin d'aucun salarié ni bureau sur place. Mais attention, on reste honnêtes : vous déclarez vos revenus dans votre pays de résidence. La Ltd britannique, elle, paie 19 % d'impôt au Royaume-Uni. Notre comptable vous oriente pour votre cas.");
+  // 6. IMPOTS
+  s = P('france', 'Et les impôts, concrètement ?');
+  txt(s, 'LLC (Wyoming / Nouveau-Mexique)', { x: X, y: 1.25, w: W, h: 0.3, fontSize: 13, bold: true, color: GOLD });
+  await rows(s, [['FaCheck', '0 % d’impôt d’État sur les bénéfices'], ['FaCheck', 'Aucun salarié ni bureau sur place']], 1.6, 0.45, { d: 0.32, t: 12 });
+  txt(s, 'Ltd au Royaume-Uni', { x: X, y: 2.6, w: W, h: 0.3, fontSize: 13, bold: true, color: GOLD });
+  await rows(s, [['FaCheck', 'Impôt UK : 19 % jusqu’à 50 000 £'], ['FaCheck', 'Aucun salarié ni bureau sur place']], 2.95, 0.45, { d: 0.32, t: 12 });
+  box(s, X, 4.05, W, 0.8, GOLD);
+  txt(s, 'À retenir : les impôts se paient là où vous vivez. Notre comptable vous oriente.', { x: X + 0.18, y: 4.05, w: W - 0.36, h: 0.8, fontSize: 12, bold: true, color: NAVY, valign: 'middle' });
+  s.addNotes("Question qu'on nous pose tout le temps. Au Wyoming et au Nouveau-Mexique, il n'y a pas d'impôt d'État sur les bénéfices, et vous n'avez besoin d'aucun salarié ni bureau sur place. Mais on reste honnêtes : vous déclarez vos revenus dans votre pays de résidence. La Ltd britannique, elle, paie 19 % d'impôt au Royaume-Uni. Notre comptable vous oriente pour votre cas.");
 
-  // ---------- 7. UK
-  s = pres.addSlide({ masterName: 'LIGHT', sectionTitle: 'La LLC' });
-  T(s, 'Aussi : votre société au Royaume-Uni');
-  card(s, 0.5, 1.25, 3.4, 3.75, NAVY, 'Prix Ltd');
-  txt(s, 'Ltd britannique', { x: 0.8, y: 1.5, w: 2.8, h: 0.35, fontSize: 15, bold: true, color: GOLD });
-  txt(s, '349 €', { x: 0.8, y: 1.95, w: 2.8, h: 1.0, fontSize: 60, bold: true, color: 'FFFFFF' });
-  txt(s, 'tout compris, frais officiels de Companies House inclus', { x: 0.8, y: 3.05, w: 2.8, h: 0.6, fontSize: 13, color: 'D7DCE6' });
-  txt(s, 'Commande sur WhatsApp', { x: 0.8, y: 4.3, w: 2.8, h: 0.35, fontSize: 13, bold: true, color: GOLD });
-  const uk = [['FaLandmark', 'Créée à distance avec un prestataire agréé au Royaume-Uni'], ['FaMapMarkerAlt', 'Une adresse officielle à Londres'],
-    ['FaHandsHelping', '6 mois d’accompagnement inclus'], ['FaGift', 'Ma compta offerte 12 mois (voir slide suivante)']];
-  for (let i = 0; i < 4; i++) {
-    const y = 1.35 + i * 0.9;
-    await circIcon(s, 4.3, y, 0.58, uk[i][0], SAND, DGOLD);
-    txt(s, uk[i][1], { x: 5.1, y: y, w: 4.4, h: 0.58, fontSize: 15, bold: true, valign: 'middle' });
-  }
-  s.addNotes("On propose aussi la société au Royaume-Uni, une Ltd, à 349 euros tout compris, avec les frais officiels. Création à distance, adresse à Londres, 6 mois d'accompagnement. Pour celle-ci, la commande se fait sur WhatsApp.");
+  // 7. UK
+  s = P('voyage', 'Aussi : votre société au Royaume-Uni');
+  txt(s, [{ text: '349 €', options: { fontSize: 40, bold: true, color: GOLD } }, { text: '  tout compris, frais officiels inclus', options: { fontSize: 12, color: 'D7DCE6' } }], { x: X, y: 1.2, w: W, h: 0.75, valign: 'middle' });
+  await rows(s, [['FaLandmark', 'Créée à distance par un prestataire agréé'], ['FaMapMarkerAlt', 'Adresse officielle à Londres'], ['FaHandsHelping', '6 mois d’accompagnement inclus'], ['FaWhatsapp', 'Commande sur WhatsApp']], 2.2, 0.62);
+  s.addNotes("On propose aussi la société au Royaume-Uni, une Ltd, à 349 euros tout compris, avec les frais officiels. Création à distance, adresse à Londres, 6 mois d'accompagnement. La commande se fait sur WhatsApp.");
 
-  // ---------- 8. MA COMPTA
-  s = pres.addSlide({ masterName: 'DARK', sectionTitle: 'La LLC' });
-  T(s, 'Offert : l’application comptable, 12 mois');
-  s.addImage({ path: IMG + 'macompta.png', x: 0.5, y: 1.35, w: 4.8, h: 2.82, objectName: 'Aperçu Ma compta' });
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.5, y: 4.35, w: 4.8, h: 0.6, fill: { color: GOLD }, line: { color: GOLD }, rectRadius: 0.3 });
-  txt(s, 'Gratuite 12 mois · commandes jusqu’au 9 mars 2027', { x: 0.6, y: 4.35, w: 4.6, h: 0.6, fontSize: 12, bold: true, color: NAVY, align: 'center', valign: 'middle' });
-  const mc = [['FaCamera', 'Recettes, dépenses et factures en photo'], ['FaLink', 'Stripe, PayPal, Wise et Mercury connectés'],
-    ['FaFileExport', 'Export pour le comptable en un clic'], ['FaMobileAlt', 'Sur téléphone et ordinateur']];
-  for (let i = 0; i < 4; i++) {
-    const y = 1.4 + i * 0.9;
-    await circIcon(s, 5.7, y, 0.55, mc[i][0], GOLD, NAVY);
-    txt(s, mc[i][1], { x: 6.45, y: y, w: 3.1, h: 0.55, fontSize: 14, bold: true, color: 'FFFFFF', valign: 'middle' });
-  }
-  s.addNotes("Gros cadeau : notre application de comptabilité Ma compta est 100 % gratuite pendant 12 mois pour toute société commandée jusqu'au 9 mars 2027. Vous prenez vos factures en photo, vos comptes Stripe, PayPal, Wise ou Mercury se connectent, et vous envoyez tout à votre comptable en un clic.");
+  // 8. MA COMPTA
+  s = P('femme-bureau', 'Offert : l’application comptable, 12 mois');
+  pill(s, X, 1.3, W, 0.42, 'Gratuite 12 mois · commandes jusqu’au 9 mars 2027', GOLD, NAVY, 12);
+  await rows(s, [['FaCamera', 'Factures en photo, recettes et dépenses'], ['FaLink', 'Stripe, PayPal, Wise, Mercury connectés'], ['FaFileExport', 'Export pour le comptable en un clic'], ['FaMobileAlt', 'Sur téléphone et ordinateur']], 2.0, 0.68);
+  s.addNotes("Gros cadeau : notre application de comptabilité Ma compta est 100 % gratuite pendant 12 mois pour toute société commandée jusqu'au 9 mars 2027. Vous prenez vos factures en photo, vos comptes se connectent, et vous envoyez tout à votre comptable en un clic.");
 
-  // ---------- 9. DIVIDER VENDRE
-  pres.addSection({ title: 'Vendre en ligne' });
-  s = pres.addSlide({ masterName: 'DARK', sectionTitle: 'Vendre en ligne' });
-  T(s, 'Faire du business partout dans le monde');
-  const biz = [['FaGlobeAmericas', 'Clients du monde entier', 'Amazon US, marketplaces, clients américains et européens.'],
+  // 9. BUSINESS
+  s = P('tourisme', 'Faire du business partout dans le monde', 'Vendre en ligne');
+  await rows(s, [['FaGlobeAmericas', 'Clients du monde entier', 'Amazon US, marketplaces, clients américains et européens.'],
     ['FaDollarSign', 'Encaissez en dollars et en euros', 'Cartes du monde entier avec Stripe et PayPal, au nom de votre LLC.'],
-    ['FaStore', 'Une boutique ouverte jour et nuit', 'Vous vendez même quand vous dormez.']];
-  for (let i = 0; i < 3; i++) {
-    const x = 0.5 + i * 3.07;
-    await circIcon(s, x + 0.95, 1.45, 0.95, biz[i][0], GOLD, NAVY);
-    txt(s, biz[i][1], { x, y: 2.6, w: 2.86, h: 0.65, fontSize: 17, bold: true, color: 'FFFFFF', align: 'center' });
-    txt(s, biz[i][2], { x: x + 0.1, y: 3.3, w: 2.66, h: 0.9, fontSize: 13, color: 'D7DCE6', align: 'center' });
-  }
-  s.addNotes("Deuxième partie : avec votre société, vous pouvez vendre partout. Clients américains, européens, Amazon US. Vous encaissez en dollars et en euros. Et avec une boutique en ligne, vous vendez 24 heures sur 24.");
+    ['FaStore', 'Une boutique ouverte jour et nuit', 'Vous vendez même quand vous dormez.']], 1.35, 1.05, { d: 0.5, t: 14, s: 12 });
+  s.addNotes("Deuxième partie : avec votre société, vous pouvez vendre partout. Tourisme, artisanat, services, produits : clients américains, européens, Amazon US. Vous encaissez en dollars et en euros, et votre boutique en ligne vend 24 heures sur 24.");
 
-  // ---------- 10. IA
-  s = pres.addSlide({ masterName: 'LIGHT', sectionTitle: 'Vendre en ligne' });
-  T(s, 'Demain, c’est l’IA qui recommande les sites');
-  card(s, 0.5, 1.25, 4.2, 3.75, NAVY, 'Exemple conversation IA');
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 1.6, y: 1.5, w: 2.85, h: 0.75, fill: { color: '2A3B5E' }, line: { color: '2A3B5E' }, rectRadius: 0.12 });
-  txt(s, '« Où acheter un réveil lumineux livré en France ? »', { x: 1.75, y: 1.5, w: 2.6, h: 0.75, fontSize: 12, color: 'FFFFFF', valign: 'middle', italic: true });
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.75, y: 2.45, w: 3.4, h: 1.6, fill: { color: 'FFFFFF' }, line: { color: 'FFFFFF' }, rectRadius: 0.12 });
-  await circIcon(s, 0.9, 2.6, 0.42, 'FaRobot', GOLD, NAVY);
-  txt(s, [{ text: 'Voici des boutiques à découvrir :', options: { breakLine: true } }, { text: '★ Votre boutique', options: { bold: true, color: DGOLD, breakLine: true } }, { text: 'Livraison en France, paiement sécurisé…' }],
-    { x: 1.45, y: 2.6, w: 2.6, h: 1.35, fontSize: 12, color: NAVY });
-  txt(s, 'Exemple illustratif', { x: 0.75, y: 4.25, w: 3.4, h: 0.3, fontSize: 10, color: 'A9B2C3', italic: true });
-  const ia = [['FaSearch', 'Les gens cherchent de plus en plus avec ChatGPT, Gemini, Claude ou Perplexity'],
-    ['FaCode', 'Nos sites sont construits pour être lus et compris par l’IA'],
-    ['FaSitemap', 'Contenu clair, données structurées, fichier spécial pour les IA'],
-    ['FaRocket', 'Une longueur d’avance : plus de chances d’être proposé']];
-  for (let i = 0; i < 4; i++) {
-    const y = 1.3 + i * 0.92;
-    await circIcon(s, 5.0, y, 0.55, ia[i][0], SAND, DGOLD);
-    txt(s, ia[i][1], { x: 5.75, y: y - 0.05, w: 3.75, h: 0.68, fontSize: 13, bold: true, valign: 'middle' });
-  }
-  s.addNotes("Le monde change : de plus en plus de gens ne cherchent plus sur Google, ils demandent à une IA comme ChatGPT. Nous avons pris de l'avance : nos sites sont construits pour que l'IA les comprenne et puisse les proposer. Données structurées, contenu clair, fichier dédié aux IA. Vous avez plus de chances d'être proposé.");
+  // 10. IA
+  s = P('tech', 'Demain, c’est l’IA qui recommande les sites');
+  await rows(s, [['FaSearch', 'On cherche de plus en plus avec ChatGPT, Gemini ou Claude'], ['FaCode', 'Nos sites sont construits pour être compris par l’IA'],
+    ['FaSitemap', 'Contenu clair, données structurées, fichier pour les IA'], ['FaRocket', 'Une longueur d’avance : plus de chances d’être proposé']], 1.3, 0.85, { t: 13 });
+  s.addNotes("Le monde change : de plus en plus de gens ne cherchent plus sur Google, ils demandent à une IA comme ChatGPT. Nous avons pris de l'avance : nos sites sont construits pour que l'IA les comprenne et puisse les proposer. Vous avez plus de chances d'être proposé.");
 
-  // ---------- 11. SHOPIFY
-  s = pres.addSlide({ masterName: 'LIGHT', sectionTitle: 'Vendre en ligne' });
-  T(s, 'Shopify, c’est quoi ?');
-  txt(s, 'Shopify est l’une des plateformes de boutique en ligne les plus utilisées au monde : votre magasin sur internet, sans coder.', { x: 0.5, y: 1.25, w: 4.3, h: 0.95, fontSize: 15 });
-  const sh = [['FaShoppingCart', 'Boutique clé en main, sur ordinateur et téléphone'], ['FaCreditCard', 'Paiements, commandes et suivi au même endroit'],
-    ['FaTools', 'Nous la créons, la configurons et la relions aux fournisseurs']];
-  for (let i = 0; i < 3; i++) {
-    const y = 2.35 + i * 0.85;
-    await circIcon(s, 0.5, y, 0.55, sh[i][0], NAVY, GOLD);
-    txt(s, sh[i][1], { x: 1.25, y: y - 0.02, w: 3.6, h: 0.6, fontSize: 14, bold: true, valign: 'middle' });
-  }
-  s.addImage({ path: IMG + 'boutique.png', x: 5.0, y: 1.45, w: 4.6, h: 2.85, objectName: 'Aperçu boutique' });
-  txt(s, 'Aperçu d’exemple (boutique fictive). Inclus dans Ultimate Launch et Premium.', { x: 5.0, y: 4.45, w: 4.5, h: 0.4, fontSize: 10, color: MUTED, italic: true });
+  // 11. SHOPIFY
+  s = P('ecommerce', 'Shopify, c’est quoi ?');
+  txt(s, 'L’une des plateformes de boutique en ligne les plus utilisées au monde : votre magasin sur internet, sans coder.', { x: X, y: 1.25, w: W, h: 0.8, fontSize: 13, color: 'FFFFFF' });
+  await rows(s, [['FaShoppingCart', 'Boutique clé en main, ordinateur et téléphone'], ['FaCreditCard', 'Paiements, commandes et suivi au même endroit'], ['FaTools', 'Nous la créons et la relions aux fournisseurs']], 2.3, 0.7);
+  txt(s, 'Inclus dans Ultimate Launch et Premium.', { x: X, y: 4.55, w: W, h: 0.3, fontSize: 11, italic: true, color: GOLD });
   s.addNotes("Shopify, c'est une plateforme qui vous permet d'avoir votre magasin sur internet sans savoir coder. Vos paiements, vos commandes, tout est au même endroit. Nous, on vous la crée, on la configure et on la branche directement sur les fournisseurs.");
 
-  // ---------- 12. DROPSHIPPING
-  s = pres.addSlide({ masterName: 'LIGHT', sectionTitle: 'Vendre en ligne' });
-  T(s, 'Vendre sans stock : comment ça marche');
-  const st = [['FaShoppingBag', '1. Le client commande', 'sur votre boutique et paie en ligne'],
-    ['FaTruck', '2. Le fournisseur reçoit', 'sa part : le produit et l’envoi'],
-    ['FaWallet', '3. Il livre votre client', 'et tout ce qui reste est pour vous']];
-  for (let i = 0; i < 3; i++) {
-    const x = 0.5 + i * 3.07;
-    card(s, x, 1.25, 2.6, 2.0, 'FFFFFF', 'Étape ' + (i+1));
-    await circIcon(s, x + 0.95, 1.4, 0.7, st[i][0], NAVY, GOLD);
-    txt(s, st[i][1], { x: x + 0.1, y: 2.2, w: 2.4, h: 0.35, fontSize: 15, bold: true, align: 'center' });
-    txt(s, st[i][2], { x: x + 0.15, y: 2.57, w: 2.3, h: 0.6, fontSize: 12, color: MUTED, align: 'center' });
-    if (i < 2) s.addImage({ data: await icon('FaArrowRight', GOLD), x: x + 2.7, y: 2.1, w: 0.3, h: 0.3 });
-  }
-  card(s, 0.5, 3.5, 5.3, 1.5, NAVY, 'Exemple');
-  txt(s, [{ text: 'Exemple : ', options: { bold: true, color: GOLD } }, { text: 'un produit vendu 49 €, produit + envoi au fournisseur 20 €, il vous reste 29 €.', options: { color: 'FFFFFF' } }],
-    { x: 0.75, y: 3.62, w: 4.85, h: 0.85, fontSize: 14 });
-  txt(s, 'Exemple indicatif, avant publicité et frais. Les ventes dépendent des produits et de votre publicité.', { x: 0.75, y: 4.45, w: 4.85, h: 0.45, fontSize: 10, color: 'A9B2C3', italic: true });
-  const zero = ['Pas de stock', 'Pas de colis à envoyer', 'Pas d’entrepôt'];
-  for (let i = 0; i < 3; i++) {
-    const y = 3.5 + i * 0.52;
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 6.1, y, w: 3.4, h: 0.42, fill: { color: SAND }, line: { color: SAND }, rectRadius: 0.21 });
-    txt(s, '✓  ' + zero[i], { x: 6.3, y, w: 3.1, h: 0.42, fontSize: 14, bold: true, color: DGOLD, valign: 'middle' });
-  }
-  s.addNotes("Le principe est simple. Votre client commande et paie sur votre boutique. Une partie de l'argent part automatiquement chez le fournisseur pour le produit et l'envoi. Le fournisseur livre votre client. Et tout ce qui reste, c'est pour vous. Pas de stock, pas de colis, rien à gérer.");
+  // 12. DROPSHIPPING
+  s = P('cheffe', 'Vendre sans stock : comment ça marche');
+  const st = ['Le client commande et paie sur votre boutique', 'Le fournisseur reçoit sa part : produit + envoi', 'Il livre votre client : le reste est pour vous'];
+  for (let i = 0; i < 3; i++) { const y = 1.3 + i * 0.6;
+    s.addShape(pres.shapes.OVAL, { x: X, y, w: 0.4, h: 0.4, fill: { color: GOLD }, line: { color: GOLD } });
+    txt(s, String(i + 1), { x: X, y, w: 0.4, h: 0.4, fontSize: 14, bold: true, color: NAVY, align: 'center', valign: 'middle' });
+    txt(s, st[i], { x: X + 0.55, y, w: W - 0.55, h: 0.4, fontSize: 12, bold: true, color: 'FFFFFF', valign: 'middle' }); }
+  box(s, X, 3.2, W, 0.85, '17284A');
+  txt(s, [{ text: 'Exemple : ', options: { bold: true, color: GOLD } }, { text: 'vendu 49 €, produit + envoi 20 €, il vous reste 29 € (avant publicité et frais).', options: { color: 'FFFFFF' } }], { x: X + 0.15, y: 3.2, w: W - 0.3, h: 0.85, fontSize: 12, valign: 'middle' });
+  ['Pas de stock', 'Pas de colis', 'Pas d’entrepôt'].forEach((t, i) => pill(s, X + i * 1.5, 4.25, 1.4, 0.36, '✓ ' + t, SAND, DGOLD, 11));
+  s.addNotes("Le principe est simple. Votre client commande et paie sur votre boutique. Une partie de l'argent part automatiquement chez le fournisseur pour le produit et l'envoi. Le fournisseur livre votre client. Et tout ce qui reste, c'est pour vous. Les ventes dépendent bien sûr des produits et de votre publicité.");
 
-  // ---------- 13. PRODUITS & FOURNISSEURS
-  s = pres.addSlide({ masterName: 'LIGHT', sectionTitle: 'Vendre en ligne' });
-  T(s, 'Produits gagnants, fournisseurs sérieux');
-  const prods = [['p01', 'Bague connectée'], ['p02', 'Masque LED'], ['p04', 'Pistolet de massage'], ['p08', 'Mini projecteur'], ['p09', 'Blender portable'], ['p12', 'Diffuseur flamme']];
-  for (let i = 0; i < 6; i++) {
-    const col = i % 3, row = Math.floor(i / 3), x = 0.5 + col * 1.6, y = 1.25 + row * 1.9;
-    card(s, x, y, 1.45, 1.75, 'FFFFFF', 'Produit ' + (i+1));
-    s.addImage({ path: IMG + prods[i][0] + '.jpg', x: x + 0.1, y: y + 0.1, w: 1.25, h: 1.25, rounding: false });
-    txt(s, prods[i][1], { x: x + 0.05, y: y + 1.38, w: 1.35, h: 0.3, fontSize: 10, bold: true, align: 'center' });
-  }
-  const fo = [['FaFire', '30 produits tendance, prêts à installer', 'Photos, prix conseillés et fournisseurs.'],
-    ['FaHandshake', 'Un réseau de fournisseurs qui ont pignon sur rue', 'Nous faisons le lien entre vous et eux.'],
-    ['FaMapMarkedAlt', 'France, Belgique, Suisse… et le Maroc', 'Des fournisseurs marocains pour vendre au Maroc.']];
-  for (let i = 0; i < 3; i++) {
-    const y = 1.3 + i * 1.25;
-    await circIcon(s, 5.5, y, 0.55, fo[i][0], NAVY, GOLD);
-    txt(s, fo[i][1], { x: 6.2, y: y - 0.05, w: 3.35, h: 0.55, fontSize: 14, bold: true });
-    txt(s, fo[i][2], { x: 6.2, y: y + 0.5, w: 3.35, h: 0.45, fontSize: 12, color: MUTED });
-  }
-  s.addNotes("On ne vous laisse pas chercher seuls. On a déjà sélectionné des produits qui fonctionnent très bien dans toutes sortes de rubriques, et on a le réseau de fournisseurs qui ont pignon sur rue : pour la France, la Belgique, la Suisse, et des fournisseurs marocains pour ceux qui veulent vendre au Maroc. Vous, vous vendez.");
+  // 13. PRODUITS
+  s = P('ecommerce', 'Produits gagnants, fournisseurs sérieux');
+  const prods = [['p01', 'Bague connectée'], ['p02', 'Masque LED'], ['p04', 'Pistolet massage'], ['p08', 'Mini projecteur'], ['p09', 'Blender portable'], ['p12', 'Diffuseur flamme']];
+  for (let i = 0; i < 6; i++) { const c = i % 3, r = Math.floor(i / 3), x = X + 0.05 + c * 1.5, y = 1.32 + r * 1.38;
+    s.addImage({ path: IMG + prods[i][0] + '.jpg', x, y, w: 1.08, h: 1.08 });
+    txt(s, prods[i][1], { x: x - 0.13, y: y + 1.09, w: 1.35, h: 0.22, fontSize: 9, bold: true, color: 'FFFFFF', align: 'center' }); }
+  txt(s, [{ text: '30 produits tendance prêts à installer. ', options: { bold: true, color: GOLD } }, { text: 'Des fournisseurs qui ont pignon sur rue : France, Belgique, Suisse, et des fournisseurs marocains pour le Maroc.', options: { color: 'FFFFFF' } }],
+    { x: X, y: 4.15, w: W, h: 0.8, fontSize: 11 });
+  s.addNotes("On ne vous laisse pas chercher seuls. On a déjà sélectionné des produits qui fonctionnent très bien dans toutes sortes de rubriques, et on a le réseau de fournisseurs qui ont pignon sur rue : pour la France, la Belgique, la Suisse, et des fournisseurs marocains pour le Maroc. Vous, vous vendez.");
 
-  // ---------- 14. OFFRES
-  pres.addSection({ title: 'Offres et commande' });
-  s = pres.addSlide({ masterName: 'LIGHT', sectionTitle: 'Offres et commande' });
-  T(s, 'Nos offres');
-  const of = [
-    ['Ultimate', '499 €', 'La société + tout ce qui est inclus', null, false],
-    ['Ultimate Launch', '699 €', 'Tout Ultimate + votre boutique en ligne ou Shopify', '629 € si payée en une fois', true],
-    ['Premium', '999 €', 'Tout Launch + la comptabilité de la 1re année', '899 € si payée en une fois', false],
-  ];
-  for (let i = 0; i < 3; i++) {
-    const x = 0.5 + i * 3.07, hi = of[i][4];
-    card(s, x, 1.25, 2.86, 2.55, hi ? NAVY : 'FFFFFF', 'Offre ' + of[i][0]);
-    if (hi) { s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x + 0.7, y: 1.1, w: 1.46, h: 0.3, fill: { color: GOLD }, line: { color: GOLD }, rectRadius: 0.15 });
-      txt(s, 'RECOMMANDÉE', { x: x + 0.7, y: 1.1, w: 1.46, h: 0.3, fontSize: 10, bold: true, color: NAVY, align: 'center', valign: 'middle' }); }
-    txt(s, of[i][0], { x: x + 0.25, y: 1.5, w: 2.4, h: 0.35, fontSize: 16, bold: true, color: hi ? GOLD : DGOLD });
-    txt(s, of[i][1], { x: x + 0.25, y: 1.88, w: 2.4, h: 0.7, fontSize: 38, bold: true, color: hi ? 'FFFFFF' : NAVY });
-    txt(s, of[i][2], { x: x + 0.25, y: 2.62, w: 2.4, h: 0.6, fontSize: 12, color: hi ? 'D7DCE6' : MUTED });
-    if (of[i][3]) txt(s, of[i][3], { x: x + 0.25, y: 3.3, w: 2.4, h: 0.3, fontSize: 12, bold: true, color: hi ? GOLD : DGOLD });
-  }
-  card(s, 0.5, 4.0, 9.0, 1.0, SAND, 'Paiement');
-  txt(s, [{ text: 'Paiement en 2 fois possible ', options: { bold: true, color: DGOLD } },
-          { text: 'pour Ultimate Launch et Premium · Ltd britannique : 349 € tout compris', options: { color: NAVY, breakLine: true } },
-          { text: 'Et jusqu’au 31 décembre : l’offre spéciale Nouveau-Mexique →', options: { bold: true, color: NAVY } }],
-    { x: 0.75, y: 4.05, w: 8.5, h: 0.9, fontSize: 14, valign: 'middle' });
+  // 14. OFFRES
+  s = P('france', 'Nos offres (Wyoming)', 'Offres et commande');
+  const of = [['Ultimate', '499 €', 'La société + tout ce qui est inclus', false], ['Ultimate Launch', '699 €', '+ boutique ou Shopify · 629 € en une fois', true], ['Premium', '999 €', '+ compta 1re année · 899 € en une fois', false]];
+  for (let i = 0; i < 3; i++) { const y = 1.25 + i * 0.98, hi = of[i][3];
+    box(s, X, y, W, 0.86, hi ? GOLD : '17284A');
+    txt(s, of[i][0] + (hi ? '  · RECOMMANDÉE' : ''), { x: X + 0.18, y: y + 0.08, w: 3, h: 0.3, fontSize: 13, bold: true, color: hi ? NAVY : GOLD });
+    txt(s, of[i][2], { x: X + 0.18, y: y + 0.42, w: 3.0, h: 0.38, fontSize: 10.5, color: hi ? NAVY : 'D7DCE6' });
+    txt(s, of[i][1], { x: X + 3.1, y, w: 1.2, h: 0.86, fontSize: 24, bold: true, color: hi ? NAVY : 'FFFFFF', align: 'right', valign: 'middle' }); }
+  txt(s, 'Paiement en 2 fois possible pour Launch et Premium. Et jusqu’au 31 décembre : l’offre Nouveau-Mexique →', { x: X, y: 4.2, w: W, h: 0.6, fontSize: 11, bold: true, color: 'FFFFFF' });
   s.addNotes("Nos trois formules au Wyoming : Ultimate à 499 euros, Ultimate Launch à 699 euros avec la boutique ou Shopify, c'est celle qu'on recommande, et Premium à 999 euros avec la comptabilité de la première année. Payées en une fois, Launch passe à 629 et Premium à 899. Et la bonne nouvelle, c'est l'offre spéciale de fin d'année, slide suivante.");
 
-  // ---------- 14b. OFFRE SPECIALE NOUVEAU-MEXIQUE
-  s = pres.addSlide({ masterName: 'DARK', sectionTitle: 'Offres et commande' });
-  T(s, 'Offre spéciale fin d’année : Nouveau-Mexique');
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.5, y: 1.15, w: 4.6, h: 0.42, fill: { color: GOLD }, line: { color: GOLD }, rectRadius: 0.21 });
-  txt(s, 'Jusqu’au 31 décembre 2026 seulement', { x: 0.5, y: 1.15, w: 4.6, h: 0.42, fontSize: 14, bold: true, color: NAVY, align: 'center', valign: 'middle' });
-  const nmo = [
-    ['Ultimate', '399 €', '499 €', 'Économisez 100 €', 'Payée en une fois', false],
-    ['Ultimate Launch', '549 €', '699 €', 'Économisez 150 €', 'Avec votre boutique ou Shopify · en une fois', true],
-    ['Premium', '799 €', '999 €', 'Économisez 200 €', '719 € en une fois, ou 400 € + 399 €', false],
-  ];
-  for (let i = 0; i < 3; i++) {
-    const x = 0.5 + i * 3.07, hi = nmo[i][5];
-    card(s, x, 1.8, 2.86, 2.45, hi ? 'FFFFFF' : '17284A', 'Offre NM ' + nmo[i][0]);
-    txt(s, nmo[i][0] + ' Nouveau-Mexique', { x: x + 0.22, y: 1.95, w: 2.45, h: 0.55, fontSize: 14, bold: true, color: hi ? DGOLD : GOLD });
-    txt(s, [{ text: nmo[i][1] + '  ', options: { fontSize: 36, bold: true, color: hi ? NAVY : 'FFFFFF' } }, { text: nmo[i][2], options: { fontSize: 16, strike: 'sngStrike', color: hi ? MUTED : 'A9B2C3' } }],
-      { x: x + 0.22, y: 2.5, w: 2.5, h: 0.65, valign: 'middle' });
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x + 0.22, y: 3.22, w: 1.75, h: 0.32, fill: { color: hi ? NAVY : GOLD }, line: { color: hi ? NAVY : GOLD }, rectRadius: 0.16 });
-    txt(s, nmo[i][3], { x: x + 0.22, y: 3.22, w: 1.75, h: 0.32, fontSize: 11, bold: true, color: hi ? GOLD : NAVY, align: 'center', valign: 'middle' });
-    txt(s, nmo[i][4], { x: x + 0.22, y: 3.62, w: 2.45, h: 0.55, fontSize: 12, color: hi ? MUTED : 'D7DCE6' });
-  }
-  txt(s, [{ text: 'Même contenu que les formules du Wyoming ', options: { bold: true, color: 'FFFFFF' } },
-          { text: '+ pas de rapport annuel à déposer au Nouveau-Mexique + Ma compta offerte 12 mois', options: { color: 'D7DCE6' } }],
-    { x: 0.5, y: 4.45, w: 9.0, h: 0.55, fontSize: 13, valign: 'middle' });
+  // 15. NOUVEAU-MEXIQUE
+  s = P('tourisme', 'Offre spéciale fin d’année : Nouveau-Mexique');
+  pill(s, X, 1.25, W, 0.4, 'Jusqu’au 31 décembre 2026 seulement', GOLD, NAVY, 13);
+  const nm = [['Ultimate', '399 €', '499 €', 'Économisez 100 €', false], ['Ultimate Launch', '549 €', '699 €', 'Économisez 150 € · boutique ou Shopify', true], ['Premium', '799 €', '999 €', '719 € en une fois, ou 400 € + 399 €', false]];
+  for (let i = 0; i < 3; i++) { const y = 1.82 + i * 0.85, hi = nm[i][4];
+    box(s, X, y, W, 0.75, hi ? 'FFFFFF' : '17284A');
+    txt(s, nm[i][0] + ' NM', { x: X + 0.18, y: y + 0.06, w: 2.6, h: 0.3, fontSize: 13, bold: true, color: hi ? DGOLD : GOLD });
+    txt(s, nm[i][3], { x: X + 0.18, y: y + 0.38, w: 2.75, h: 0.32, fontSize: 10, color: hi ? MUTED : 'D7DCE6' });
+    txt(s, [{ text: nm[i][1], options: { fontSize: 22, bold: true, color: hi ? NAVY : 'FFFFFF', breakLine: true } }, { text: nm[i][2], options: { fontSize: 11, strike: 'sngStrike', color: hi ? MUTED : 'A9B2C3' } }],
+      { x: X + 3.0, y, w: 1.3, h: 0.75, align: 'right', valign: 'middle' }); }
+  txt(s, 'Même contenu qu’au Wyoming + pas de rapport annuel + Ma compta offerte 12 mois.', { x: X, y: 4.4, w: W, h: 0.5, fontSize: 11, bold: true, color: 'FFFFFF' });
   s.addNotes("Et l'offre spéciale de fin d'année, valable uniquement jusqu'au 31 décembre : les mêmes formules, créées au Nouveau-Mexique, à prix réduit. Ultimate à 399 euros au lieu de 499, Ultimate Launch avec la boutique ou Shopify à 549 euros au lieu de 699, et Premium à 799 euros au lieu de 999, ou même 719 euros si vous payez en une fois. Au Nouveau-Mexique, en plus, il n'y a pas de rapport annuel à déposer. Ne laissez pas passer la date !");
 
-  // ---------- 15. COMMANDER
-  s = pres.addSlide({ masterName: 'DARK', sectionTitle: 'Offres et commande' });
-  T(s, 'Commander avec le lien de Katia');
-  card(s, 0.5, 1.25, 2.9, 3.75, 'FFFFFF', 'QR code');
-  s.addImage({ path: IMG + 'qr.png', x: 0.75, y: 1.45, w: 2.4, h: 2.4, objectName: 'QR code commande' });
-  txt(s, 'Scannez pour commander', { x: 0.5, y: 3.95, w: 2.9, h: 0.3, fontSize: 13, bold: true, align: 'center' });
-  txt(s, 'llcfacile.com/commander?code=KATIA-JWJY', { x: 0.55, y: 4.3, w: 2.8, h: 0.5, fontSize: 10, color: DGOLD, bold: true, align: 'center' });
-  const cmd = ['Ouvrez le lien de Katia (ou scannez le code)', 'Choisissez votre formule', 'Envoyez votre pièce d’identité et payez en ligne, en toute sécurité', 'On s’occupe de tout, et on vous suit 6 mois'];
-  for (let i = 0; i < 4; i++) {
-    const y = 1.3 + i * 0.78;
-    s.addShape(pres.shapes.OVAL, { x: 3.8, y, w: 0.5, h: 0.5, fill: { color: GOLD }, line: { color: GOLD } });
-    txt(s, String(i + 1), { x: 3.8, y, w: 0.5, h: 0.5, fontSize: 16, bold: true, color: NAVY, align: 'center', valign: 'middle' });
-    txt(s, cmd[i], { x: 4.5, y: y - 0.05, w: 5.0, h: 0.6, fontSize: 14, bold: true, color: 'FFFFFF', valign: 'middle' });
-  }
-  await circIcon(s, 3.8, 4.45, 0.5, 'FaWhatsapp', '25D366', 'FFFFFF');
-  txt(s, 'WhatsApp France +33 7 80 80 31 30 · Maroc +212 6 63 28 51 19', { x: 4.5, y: 4.45, w: 5.0, h: 0.5, fontSize: 13, color: 'D7DCE6', valign: 'middle' });
+  // 16. COMMANDER
+  s = P('voyage', 'Commander avec le lien de Katia');
+  box(s, X, 1.25, 1.75, 1.75, 'FFFFFF');
+  s.addImage({ path: IMG + 'qr.png', x: X + 0.1, y: 1.35, w: 1.55, h: 1.55, objectName: 'QR code' });
+  txt(s, [{ text: 'Scannez ou ouvrez :', options: { color: 'FFFFFF', breakLine: true } }, { text: 'llcfacile.com/commander', options: { bold: true, color: GOLD, breakLine: true } }, { text: '?code=KATIA-JWJY', options: { bold: true, color: GOLD } }],
+    { x: X + 1.95, y: 1.3, w: 2.5, h: 1.2, fontSize: 12 });
+  const cmd = ['Choisissez votre formule', 'Pièce d’identité + paiement en ligne sécurisé', 'On s’occupe de tout, suivi 6 mois'];
+  for (let i = 0; i < 3; i++) { const y = 3.2 + i * 0.45;
+    s.addShape(pres.shapes.OVAL, { x: X, y, w: 0.34, h: 0.34, fill: { color: GOLD }, line: { color: GOLD } });
+    txt(s, String(i + 1), { x: X, y, w: 0.34, h: 0.34, fontSize: 12, bold: true, color: NAVY, align: 'center', valign: 'middle' });
+    txt(s, cmd[i], { x: X + 0.48, y, w: W - 0.48, h: 0.34, fontSize: 12, bold: true, color: 'FFFFFF', valign: 'middle' }); }
+  txt(s, 'WhatsApp : France +33 7 80 80 31 30 · Maroc +212 6 63 28 51 19', { x: X, y: 4.6, w: W, h: 0.3, fontSize: 10, color: 'D7DCE6' });
   s.addNotes("Pour commander, passez par le lien de Katia ou scannez ce code : llcfacile.com/commander, code KATIA-JWJY. Vous choisissez votre formule, vous envoyez votre pièce d'identité, vous payez en ligne de façon sécurisée, et on s'occupe de tout. Une question ? WhatsApp, on répond en français.");
 
   // ---------- 16. QUESTIONS
