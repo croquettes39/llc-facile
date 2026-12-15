@@ -3,7 +3,7 @@ const React = require('react'); const RDS = require('react-dom/server');
 const sharp = require('sharp');
 const fa = require('react-icons/fa');
 const { applyTheme } = require('/mnt/skills/public/pptx/scripts/apply_theme.js');
-const IMG = '/home/claude/live/img/'; const PER = require('path').join(__dirname, 'personnages') + '/';
+const IMG = '/home/claude/live/img/'; const CUT = require('path').join(__dirname, 'personnages-detoures') + '/';
 const OUT = process.argv[2] || 'deck.pptx';
 
 const THEME = { name: 'LLC Facile', headFontFace: 'Calibri', bodyFontFace: 'Calibri',
@@ -97,6 +97,14 @@ async function icon(name, color, size=256) {
 
 
   // ===== Slides avec personnage : image en fond, texte sur le panneau bleu à droite
+  const PROFILS = {
+    artisan: [1095, 1008, 'Artisan, commerçant'], chantier: [1147, 1080, 'BTP, ingénieur'], cheffe: [749, 1063, 'Restauration, terroir'],
+    ecommerce: [686, 627, 'E-commerce'], 'femme-bureau': [799, 874, 'Consultante, indépendante'], france: [1041, 1044, 'Chef d’entreprise'],
+    tech: [792, 1063, 'Développeur, freelance'], tourisme: [766, 1076, 'Tourisme, riads'], voyage: [962, 991, 'Expatriée, nomade'] };
+  const pill = (sl, x, y, w, h, t, fill, col, fs) => {
+    sl.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, fill: { color: fill }, line: { color: fill }, rectRadius: h / 2 });
+    txt(sl, t, { x, y, w, h, fontSize: fs || 12, bold: true, color: col, align: 'center', valign: 'middle' });
+  };
   let NUM = 2;
   const X = 4.95, W = 4.45;
   const P = (img, title, section) => {
@@ -104,8 +112,12 @@ async function icon(name, color, size=256) {
     const sl = pres.addSlide({ masterName: 'COVER', sectionTitle: section || CUR });
     if (section) CUR = section;
     NUM++;
-    sl.addImage({ path: PER + img + '.jpg', x: 0, y: 0, w: 10, h: 5.625, objectName: 'Personnage' });
-    sl.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 4.65, y: 0.22, w: 5.13, h: 5.18, fill: { color: NAVY, transparency: 12 }, line: { color: GOLD, width: 1 }, rectRadius: 0.15 });
+    const [pw, ph, metier] = PROFILS[img];
+    sl.addShape(pres.shapes.OVAL, { x: 0.3, y: 0.95, w: 4.0, h: 4.0, fill: { color: '17284A' }, line: { color: GOLD, width: 2 } });
+    let w = 4.4, h = w * ph / pw; if (h > 4.75) { h = 4.75; w = h * pw / ph; }
+    sl.addImage({ path: CUT + img + '.png', x: 2.3 - w / 2, y: 5.625 - h, w, h, objectName: 'Personnage ' + metier });
+    pill(sl, 0.35, 0.3, Math.max(2.2, metier.length * 0.12 + 0.5), 0.42, metier, GOLD, NAVY, 13);
+    sl.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 4.65, y: 0.22, w: 5.13, h: 5.18, fill: { color: '132447' }, line: { color: GOLD, width: 1 }, rectRadius: 0.15 });
     txt(sl, title, { x: X, y: 0.38, w: W, h: 0.8, fontSize: 21, bold: true, color: 'FFFFFF', valign: 'middle' });
     txt(sl, 'Code partenaire : KATIA-JWJY', { x: X, y: 5.02, w: 3, h: 0.25, fontSize: 9, bold: true, color: GOLD });
     txt(sl, String(NUM), { x: X + W - 0.5, y: 5.02, w: 0.5, h: 0.25, fontSize: 9, color: 'C9CFDA', align: 'right' });
@@ -122,10 +134,6 @@ async function icon(name, color, size=256) {
         txt(sl, it[2], { x: X + d + 0.15, y: y + 0.25, w: W - d - 0.15, h: gap - 0.3, fontSize: o.s || 11, color: 'D7DCE6' });
       } else txt(sl, it[1], { x: X + d + 0.15, y, w: W - d - 0.15, h: d, fontSize: o.t || 13, bold: true, color: 'FFFFFF', valign: 'middle' });
     }
-  };
-  const pill = (sl, x, y, w, h, t, fill, col, fs) => {
-    sl.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, fill: { color: fill }, line: { color: fill }, rectRadius: h / 2 });
-    txt(sl, t, { x, y, w, h, fontSize: fs || 12, bold: true, color: col, align: 'center', valign: 'middle' });
   };
   const box = (sl, x, y, w, h, fill) => sl.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, fill: { color: fill }, line: { color: fill }, rectRadius: 0.1 });
 
@@ -209,7 +217,7 @@ async function icon(name, color, size=256) {
   s.addNotes("Le principe est simple. Votre client commande et paie sur votre boutique. Une partie de l'argent part automatiquement chez le fournisseur pour le produit et l'envoi. Le fournisseur livre votre client. Et tout ce qui reste, c'est pour vous. Les ventes dépendent bien sûr des produits et de votre publicité.");
 
   // 13. PRODUITS
-  s = P('ecommerce', 'Produits gagnants, fournisseurs sérieux');
+  s = P('artisan', 'Produits gagnants, fournisseurs sérieux');
   const prods = [['p01', 'Bague connectée'], ['p02', 'Masque LED'], ['p04', 'Pistolet massage'], ['p08', 'Mini projecteur'], ['p09', 'Blender portable'], ['p12', 'Diffuseur flamme']];
   for (let i = 0; i < 6; i++) { const c = i % 3, r = Math.floor(i / 3), x = X + 0.05 + c * 1.5, y = 1.32 + r * 1.38;
     s.addImage({ path: IMG + prods[i][0] + '.jpg', x, y, w: 1.08, h: 1.08 });
