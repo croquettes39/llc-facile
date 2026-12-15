@@ -22,6 +22,12 @@ async function icon(name, color, size=256) {
   pres.theme = { headFontFace: 'Calibri', bodyFontFace: 'Calibri' };
   pres.title = 'Live Katia Médium × LLC Facile'; pres.author = 'LLC Facile';
   const C = pres.SchemeColor;
+  // Noms uniques pour chaque objet (l'aperçu iPhone mélange les objets de même nom d'une slide à l'autre)
+  let UID = 0; const _add = pres.addSlide.bind(pres);
+  pres.addSlide = (o) => { const sl = _add(o);
+    for (const m of ['addShape', 'addText', 'addImage']) { const f = sl[m].bind(sl);
+      sl[m] = (a, opt) => { if (opt && !opt.placeholder) opt.objectName = (opt.objectName || m.slice(3)) + ' ' + (++UID); return f(a, opt); }; }
+    return sl; };
 
   const footer = (dark) => [
     { text: { text: 'LLC Facile × Katia Médium', options: { x: 0.5, y: 5.22, w: 4, h: 0.28, fontSize: 10, color: dark ? 'C9CFDA' : MUTED, margin: 0 } } },
