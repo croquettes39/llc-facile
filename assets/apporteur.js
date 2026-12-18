@@ -77,7 +77,7 @@
     $('#ap-hello').textContent = groupe ? `Bienvenue, ${a.libelle || a.nom} 👋` : `Bonjour ${a.prenom} 👋`;
     $('#ap-sub').textContent = groupe ? `${W().esp} · ${data.cabinets.length} ${W().des}${a.ref_contrat ? ' · Contrat ' + a.ref_contrat : ''}`
       : `Code apporteur : ${a.code}${a.ref_contrat ? ' · Contrat ' + a.ref_contrat : ''}`;
-    renderTiles(); renderCabinets(); renderPartenaires(); renderClients(); renderCom(); renderDocs(); renderLien(); cabinetField();
+    renderTiles(); renderCadeaux(); renderCabinets(); renderPartenaires(); renderClients(); renderCom(); renderDocs(); renderLien(); cabinetField();
   }
 
   function etat(c) {
@@ -146,6 +146,23 @@ ${w.centre ? `<div class="row" style="margin-top:12px"><button type="button" cla
       } catch (e) { alert('La modification n’a pas abouti. Réessayez.'); }
     }));
   }
+  // ---------------- Cadeaux des partenaires d'un manager : seuls les clients Ultimate Launch / Premium payés comptent
+  const GROS = ['ultimate_launch', 'premium', 'launch_nm', 'premium_nm'];
+  const nbGros = (cl) => cl.filter(c => c.paye_le && c.statut !== 'annulee' && GROS.includes(c.formule)).length;
+  const barre = (n, max) => `<div style="background:#E6DFC9;border-radius:6px;height:8px;overflow:hidden;margin-top:6px"><div style="background:#D4A63A;height:8px;width:${Math.min(100, Math.round(n / max * 100))}%"></div></div>`;
+  function cadeauxHtml(n, qui) {
+    return `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
+<div style="background:#fff;border:2px solid #D4A63A;border-radius:12px;padding:12px 14px"><b>5 clients : LLC Ultimate offerte</b> <small style="color:var(--muted)">(valeur 499 €)</small><div style="font-size:14px;margin-top:4px">${n >= 5 ? '✅ Atteint !' : `${n} / 5`}</div>${barre(n, 5)}</div>
+<div style="background:#0B1A33;color:#fff;border-radius:12px;padding:12px 14px"><b style="color:#D4A63A">10 clients : LLC Premium offerte</b> <small style="color:#C9D2E3">(valeur 999 €)</small><div style="font-size:14px;margin-top:4px">${n >= 10 ? '✅ Atteint !' : `${n} / 10`}</div>${barre(n, 10)}</div></div>
+<p class="hint" style="margin:8px 0 0">Seuls les clients en Ultimate Launch ou Premium (Wyoming ou Nouveau-Mexique) qui ont tout payé comptent. Un client en Ultimate donne la commission seulement. ${qui}</p>`;
+  }
+  function renderCadeaux() {
+    let box = $('#ap-cadeaux');
+    if (!(data.apporteur && data.apporteur.cadeaux)) { if (box) box.remove(); return; }
+    if (!box) { box = document.createElement('div'); box.id = 'ap-cadeaux'; box.style.margin = '20px 0'; $('#ap-tiles').after(box); }
+    box.innerHTML = `<h3 style="margin:0 0 10px">Vos cadeaux 🎁</h3>` + cadeauxHtml(nbGros(data.clients), 'À 5, prenez votre LLC Ultimate, ou continuez jusqu’à 10 pour la Premium. Une seule société offerte, à votre nom ou au nom de votre entreprise.');
+  }
+
   // ---------------- Manager (ex. Mehdi) : ses partenaires (ex. Abdellah) et sa part sur leurs clients
   function renderPartenaires() {
     let box = $('#ap-part');
@@ -159,6 +176,7 @@ ${P.map(k => `<article class="ap-item" style="margin:0${k.actif === false ? ';op
 <div class="ap-item-top"><b>${esc(k.libelle)}</b><span class="ap-tag ${k.actif === false ? 't-off' : 't-ok'}" dir="ltr">${esc(k.code)}</span></div>
 <p class="hint" style="margin:4px 0 12px">${vu(k)}</p>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${st('Clients inscrits', k.clients)}${st('Clients payés', k.payes)}${st('Votre part à venir', dh(k.moi_a_venir), 1)}${st('Votre part déjà payée', dh(k.moi_paye))}${st('Sa commission à venir', dh(k.lui_a_venir))}${st('Sa commission payée', dh(k.lui_paye))}</div>
+<div style="margin-top:12px">${cadeauxHtml(nbGros(data.clients.filter(c => c.cabinet === k.libelle)), '')}</div>
 <p class="hint" style="margin:10px 0 0">Lien de ${esc(k.libelle)} pour ses clients : <span dir="ltr">llcfacile.com/commander?code=${esc(k.code)}</span></p>
 </article>`).join('')}</div>`;
   }

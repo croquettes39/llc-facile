@@ -263,6 +263,9 @@ Deno.serve(async (req) => {
           return { nom: x.name, date: x.created_at, url: d ? `${URL_}/storage/v1${d.signedURL}` : null };
         }));
       }
+      // Partenaire d'un manager (ex. Abdellah) : compteur des cadeaux (5 clients Launch/Premium = Ultimate offerte, 10 = Premium offerte)
+      const [par] = a.cabinet_parent ? await sql`select groupe from llcfacile.apporteurs where id = ${a.cabinet_parent}` : [null];
+      const partenaireDeManager = par?.groupe === "manager";
       const partenaires = mgr ? kids.map((k: any) => {
         const cl = clients.filter((c: any) => c.apporteur_id === k.id);
         const ck = comKids.filter((c: any) => c.apporteur_id === k.id);
@@ -288,7 +291,7 @@ Deno.serve(async (req) => {
       });
       return json({
         ok: true,
-        apporteur: { prenom: a.prenom, nom: a.nom, code: a.code, date_debut: a.date_debut, ref_contrat: a.ref_contrat, commissions: a.commissions, libelle: a.libelle, groupe: a.groupe },
+        apporteur: { prenom: a.prenom, nom: a.nom, code: a.code, date_debut: a.date_debut, ref_contrat: a.ref_contrat, commissions: a.commissions, libelle: a.libelle, groupe: a.groupe, cadeaux: partenaireDeManager },
         clients: clients.map((c: any) => ({ ...c, cabinet: lib(c.apporteur_id), apporteur_id: undefined, lien: lienFinaliser(c.reference, c.jeton_client, c.langue), jeton_client: undefined })),
         commissions: commissions.map((c: any) => ({ ...c, cabinet: lib(mgr ? c.client_ap : c.apporteur_id), apporteur_id: undefined, client_ap: undefined })),
         cabinets, partenaires, prochaines_dates: dates.map((x: any) => x.d), documents,
