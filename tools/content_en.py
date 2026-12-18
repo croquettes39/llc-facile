@@ -85,7 +85,7 @@ T = {
             "ultimate": {"name": "Ultimate", "desc": "The complete solution to start and grow your business.",
                          "features": ["Wyoming LLC formation (state fees included)", "Wyoming registered address included for 12 months (registered agent)", "US phone number included", "EIN (US tax ID)", "Payment solutions (Stripe, PayPal, Payoneer…)", "Opening of 2 or 3 US business bank accounts, your choice (Mercury, Wise, Airwallex)", "Full support and 6 months of follow-up"]},
             "ultimate_launch": {"name": "Ultimate Launch", "desc": "Launch your online store and start selling.",
-                                "features": ["Everything in Ultimate", "Your online store or Shopify store built for you, your choice", "Card payments via Stripe and PayPal", "Guided store launch"]},
+                                "features": ["Everything in Ultimate", "Your online store or Shopify store built for you, your choice (Shopify subscription paid by you, about $29/month; custom store with no subscription)", "Card payments via Stripe and PayPal", "Guided store launch"]},
             "premium": {"name": "Premium", "desc": "The all-in-one package: nothing to worry about in year one.",
                         "features": ["Everything in Ultimate Launch", "First-year bookkeeping (sales, expenses, bank and Stripe statements, simple year-end summary)", "First-year federal filing, done for you", "First Wyoming annual report and year-two registered address included", "Reminders for every deadline"]},
         },
@@ -383,7 +383,7 @@ T["offer"] = {
                      "From year two: LLC maintenance at {renew}."],
             "faq": [("Do I need to buy stock?", "No. You pay the supplier only once your customer has paid for the order."),
                     ("Can I sell to the US from Morocco?", "Yes: your LLC is a US company. We favour suppliers with US warehouses for fast delivery. Your taxes depend on your country of residence."),
-                    ("Shopify or a custom store?", "To sell many products through suppliers, we recommend Shopify: suppliers connect in a few clicks and you stay independent. A custom store suits a brand with a few products."),
+                    ("Shopify or a custom store?", "To sell many products through suppliers, we recommend Shopify: suppliers connect in a few clicks and you stay independent. A custom store suits a brand with a few products. Important: the Shopify subscription (about $29 to $39 a month) is not included in the plan price; your LLC pays it directly to Shopify. A custom store has no subscription."),
                     ("How do I find customers?", "We help you choose products that sell, optimise the store for Google and AI, and set up influencers paid on commission. An advertising budget is often useful at the start.")]},
         "premium": {
             "title": "Premium: your LLC, your store and your first year handled",
@@ -635,7 +635,7 @@ T["nm_page"] = {
     "choose": "Choose",
     "features": {
         "ultimate_nm": ["Formation of your anonymous LLC in New Mexico (state fees included)", "US registered address included for 12 months (legal address and registered agent)", "US phone number included", "EIN (tax ID number)", "Payment solutions (Stripe, PayPal, Payoneer…)", "Opening of 2 or 3 US business bank accounts of your choice (Mercury, Wise, Airwallex)", "Full support and 6 months of follow-up", "No annual report to file with the state"],
-        "launch_nm": ["All Ultimate New Mexico services", "Your own online store or Shopify store, your choice", "Card payments via Stripe and PayPal", "Guided launch of your store", "Sell without stock or shipping: 30 trending products ready to install"],
+        "launch_nm": ["All Ultimate New Mexico services", "Your own online store or Shopify store, your choice (Shopify subscription paid by you, about $29/month; custom store with no subscription)", "Card payments via Stripe and PayPal", "Guided launch of your store", "Sell without stock or shipping: 30 trending products ready to install"],
         "premium_nm": ["All Ultimate Launch New Mexico services", "First-year bookkeeping (sales, expenses, bank and Stripe statements, simple balance sheet)", "First-year federal filing, filed for you", "Year-two registered agent and address included", "Reminders for every deadline: nothing to worry about in year one"],
     },
     "diff_t": "Wyoming or New Mexico: what changes",
