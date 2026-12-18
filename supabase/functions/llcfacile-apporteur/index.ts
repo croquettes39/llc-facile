@@ -222,6 +222,11 @@ Deno.serve(async (req) => {
     from llcfacile.apporteurs where cabinet_parent = ${a.id} order by code`;
   const ids: string[] = [a.id, ...kids.map((k: any) => k.id)];
   const lib = (id: string) => (kids.find((k: any) => k.id === id) as any)?.libelle ?? null;
+  // Manager (groupe = 'manager', 18 déc. 2026, ex. Mehdi) : ses partenaires (ex. Abdellah) ont leur propre connexion et leurs
+  // propres commissions ; le manager voit leurs clients et touche sa part (lignes de type 'manager', créées par le trigger
+  // llcfacile.commission_manager). Ses gains = seulement ses lignes à lui.
+  const mgr = a.groupe === "manager";
+  const comIds: string[] = mgr ? [a.id] : ids;
 
   switch (b.action) {
     case "deconnexion":
@@ -235,9 +240,11 @@ Deno.serve(async (req) => {
         from llcfacile.commandes where apporteur_id = any(${sql.array(ids)}::uuid[]) order by created_at desc limit 500`;
       const commissions = await sql`
         select co.id, co.reference, co.type, co.montant_dh, co.statut, co.client_paye_le, co.echeance, co.payee_le, co.note,
-               c.prenom, c.nom, c.formule, co.apporteur_id
+               c.prenom, c.nom, c.formule, co.apporteur_id, c.apporteur_id as client_ap
         from llcfacile.commissions co join llcfacile.commandes c on c.reference = co.reference
-        where co.apporteur_id = any(${sql.array(ids)}::uuid[]) order by co.created_at desc`;
+        where co.apporteur_id = any(${sql.array(comIds)}::uuid[]) order by co.created_at desc`;
+      const comKids = mgr && kids.length ? await sql`select apporteur_id, reference, montant_dh, statut from llcfacile.commissions
+        where type <> 'manager' and apporteur_id = any(${sql.array(kids.map((k: any) => k.id))}::uuid[])` : [];
       const dates = await sql`select (${a.date_debut}::date + 15 * n)::date as d from generate_series(1, 400) n
         where ${a.date_debut}::date + 15 * n >= (now() at time zone 'Africa/Casablanca')::date limit 3`;
       // Documents de l'apporteur déposés par l'admin : apporteurs/<id>/
@@ -256,7 +263,19 @@ Deno.serve(async (req) => {
           return { nom: x.name, date: x.created_at, url: d ? `${URL_}/storage/v1${d.signedURL}` : null };
         }));
       }
-      const cabinets = kids.map((k: any) => {
+      const partenaires = mgr ? kids.map((k: any) => {
+        const cl = clients.filter((c: any) => c.apporteur_id === k.id);
+        const ck = comKids.filter((c: any) => c.apporteur_id === k.id);
+        const refs = new Set(cl.map((c: any) => c.reference));
+        const moi = commissions.filter((c: any) => c.type === "manager" && refs.has(c.reference));
+        const tot = (l: any[], st: string) => l.filter((c: any) => c.statut === st).reduce((t: number, c: any) => t + c.montant_dh, 0);
+        return {
+          code: k.code, libelle: k.libelle || `${k.prenom} ${k.nom}`, actif: k.actif, derniere_connexion: k.derniere_connexion,
+          bareme: k.commissions, clients: cl.length, payes: cl.filter((c: any) => c.paye_le && c.statut !== "annulee").length,
+          lui_a_venir: tot(ck, "due"), lui_paye: tot(ck, "payee"), moi_a_venir: tot(moi, "due"), moi_paye: tot(moi, "payee"),
+        };
+      }) : [];
+      const cabinets = mgr ? [] : kids.map((k: any) => {
         const cl = clients.filter((c: any) => c.apporteur_id === k.id);
         const co = commissions.filter((c: any) => c.apporteur_id === k.id);
         return {
@@ -271,8 +290,8 @@ Deno.serve(async (req) => {
         ok: true,
         apporteur: { prenom: a.prenom, nom: a.nom, code: a.code, date_debut: a.date_debut, ref_contrat: a.ref_contrat, commissions: a.commissions, libelle: a.libelle, groupe: a.groupe },
         clients: clients.map((c: any) => ({ ...c, cabinet: lib(c.apporteur_id), apporteur_id: undefined, lien: lienFinaliser(c.reference, c.jeton_client, c.langue), jeton_client: undefined })),
-        commissions: commissions.map((c: any) => ({ ...c, cabinet: lib(c.apporteur_id), apporteur_id: undefined })),
-        cabinets, prochaines_dates: dates.map((x: any) => x.d), documents,
+        commissions: commissions.map((c: any) => ({ ...c, cabinet: lib(mgr ? c.client_ap : c.apporteur_id), apporteur_id: undefined, client_ap: undefined })),
+        cabinets, partenaires, prochaines_dates: dates.map((x: any) => x.d), documents,
       });
     }
 
@@ -280,7 +299,10 @@ Deno.serve(async (req) => {
       const c = b.client ?? {};
       // Compte cabinet : le client est rattaché au cabinet choisi (Tanger, Paris, Casablanca…)
       let cible: any = a;
-      if (kids.length) {
+      if (mgr && s(c.cabinet, 40)) {
+        const k = kids.find((k: any) => k.actif && String(k.code).toUpperCase() === s(c.cabinet, 40).toUpperCase());
+        if (k) cible = { ...a, id: k.id, code: k.code, prenom: k.prenom || a.prenom, nom: k.nom || a.nom };
+      } else if (kids.length && !mgr) {
         const k = kids.find((k: any) => k.actif && String(k.code).toUpperCase() === s(c.cabinet, 40).toUpperCase());
         if (!k) return json({ error: "cabinet" }, 400);
         cible = { ...a, id: k.id, code: k.code, prenom: k.prenom || a.prenom, nom: k.nom || a.nom };
@@ -330,6 +352,7 @@ Deno.serve(async (req) => {
     case "membre_nom":
     case "membre_mdp":
     case "membre_actif": {
+      if (mgr) return json({ error: "membre" }, 403); // le manager ne gère pas les accès de ses partenaires
       const k: any = kids.find((k: any) => String(k.code).toUpperCase() === s(b.code, 40).toUpperCase());
       if (!k) return json({ error: "membre" }, 404);
       if (b.action === "membre_nom") {

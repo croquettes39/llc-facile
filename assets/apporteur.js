@@ -77,7 +77,7 @@
     $('#ap-hello').textContent = groupe ? `Bienvenue, ${a.libelle || a.nom} 👋` : `Bonjour ${a.prenom} 👋`;
     $('#ap-sub').textContent = groupe ? `${W().esp} · ${data.cabinets.length} ${W().des}${a.ref_contrat ? ' · Contrat ' + a.ref_contrat : ''}`
       : `Code apporteur : ${a.code}${a.ref_contrat ? ' · Contrat ' + a.ref_contrat : ''}`;
-    renderTiles(); renderCabinets(); renderClients(); renderCom(); renderDocs(); renderLien(); cabinetField();
+    renderTiles(); renderCabinets(); renderPartenaires(); renderClients(); renderCom(); renderDocs(); renderLien(); cabinetField();
   }
 
   function etat(c) {
@@ -146,6 +146,22 @@ ${w.centre ? `<div class="row" style="margin-top:12px"><button type="button" cla
       } catch (e) { alert('La modification n’a pas abouti. Réessayez.'); }
     }));
   }
+  // ---------------- Manager (ex. Mehdi) : ses partenaires (ex. Abdellah) et sa part sur leurs clients
+  function renderPartenaires() {
+    let box = $('#ap-part');
+    const P = data.partenaires || [];
+    if (!P.length) { if (box) box.remove(); return; }
+    if (!box) { box = document.createElement('div'); box.id = 'ap-part'; box.style.margin = '20px 0'; $('#ap-tiles').after(box); }
+    const st = (k, v, strong) => `<div style="background:#F4F2EE;border-radius:10px;padding:10px 12px"><span style="display:block;font-size:12px;color:var(--muted)">${k}</span><b style="font-size:${strong ? 18 : 16}px">${v}</b></div>`;
+    const vu = (k) => k.derniere_connexion ? `Dernière connexion : ${new Date(k.derniere_connexion).toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}` : 'Ne s’est encore jamais connecté';
+    box.innerHTML = `<h3 style="margin:0 0 6px">Mes partenaires</h3><p class="hint" style="margin:0 0 12px">Les clients de vos partenaires apparaissent dans « Mes clients » avec leur nom. Sur chaque client payé, vous touchez votre part (lignes « Part manager » dans vos commissions) : LLC Facile la verse avec vos autres commissions.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">
+${P.map(k => `<article class="ap-item" style="margin:0${k.actif === false ? ';opacity:.65' : ''}">
+<div class="ap-item-top"><b>${esc(k.libelle)}</b><span class="ap-tag ${k.actif === false ? 't-off' : 't-ok'}" dir="ltr">${esc(k.code)}</span></div>
+<p class="hint" style="margin:4px 0 12px">${vu(k)}</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${st('Clients inscrits', k.clients)}${st('Clients payés', k.payes)}${st('Votre part à venir', dh(k.moi_a_venir), 1)}${st('Votre part déjà payée', dh(k.moi_paye))}${st('Sa commission à venir', dh(k.lui_a_venir))}${st('Sa commission payée', dh(k.lui_paye))}</div>
+<p class="hint" style="margin:10px 0 0">Lien de ${esc(k.libelle)} pour ses clients : <span dir="ltr">llcfacile.com/commander?code=${esc(k.code)}</span></p>
+</article>`).join('')}</div>`;
+  }
   function cabinetField() {
     const old = $('#a-cab-f');
     if (!(data.cabinets || []).length) { if (old) old.remove(); return; }
@@ -184,13 +200,13 @@ ${relance ? `<div class="row"><button type="button" class="btn btn-line" data-re
     const box = $('#ap-com');
     const bar = data.apporteur.commissions || {};
     const bareme = `<div class="card soft" style="margin-bottom:20px"><h3 style="margin:0 0 8px">Votre barème (par contrat payé)</h3>
-<p class="hint" style="margin:0">Ultimate : <b>${dh(bar.ultimate)}</b> · Ultimate Launch : <b>${dh(bar.ultimate_launch)}</b> · Premium : <b>${dh(bar.premium ?? 3800)}</b> · Ultimate Nouveau-Mexique (offre jusqu'au 31/12) : <b>${dh(bar.ultimate_nm ?? 1350)}</b>${bar.itin ? ` · Option ITIN : <b>${dh(bar.itin)}</b>` : ''}</p>
+<p class="hint" style="margin:0">Ultimate : <b>${dh(bar.ultimate)}</b> · Ultimate Launch : <b>${dh(bar.ultimate_launch)}</b> · Premium : <b>${dh(bar.premium ?? 3800)}</b> · Ultimate Nouveau-Mexique (offre jusqu'au 31/12) : <b>${dh(bar.ultimate_nm ?? 1350)}</b>${bar.launch_nm ? ` · Launch Nouveau-Mexique : <b>${dh(bar.launch_nm)}</b>` : ''}${bar.premium_nm ? ` · Premium Nouveau-Mexique : <b>${dh(bar.premium_nm)}</b>` : ''}${bar.itin ? ` · Option ITIN : <b>${dh(bar.itin)}</b>` : ''}</p>
 <p class="hint" style="margin:8px 0 0">Versement tous les 15 jours à partir du début de votre contrat, une fois passé le délai de rétractation de 14 jours du client. Prochaines dates : ${data.prochaines_dates.map(d => fdate(d, true)).join(' · ')}.</p></div>`;
     if (!data.commissions.length) { box.innerHTML = bareme + '<p class="hint">Vos commissions apparaîtront ici dès qu’un de vos clients aura payé.</p>'; return; }
     const st = (c) => c.statut === 'payee' ? `<span class="ap-tag t-ok">Payée le ${fdate(c.payee_le, true)}</span>`
       : c.statut === 'annulee' ? `<span class="ap-tag t-off">Annulée</span>` : `<span class="ap-tag t-wait">Versée le ${fdate(c.echeance, true)}</span>`;
-    box.innerHTML = bareme + `<div class="table-wrap"><table class="ap-table"><thead><tr><th>Client</th>${(data.cabinets || []).length ? `<th>${W().Un}</th>` : ''}<th>Contrat</th><th>Payé par le client</th><th>Commission</th><th>Statut</th></tr></thead><tbody>
-${data.commissions.map(c => `<tr><td data-l="Client">${esc(c.prenom)} ${esc(c.nom)}<br><small>${esc(c.reference)}</small></td>${(data.cabinets || []).length ? `<td data-l="${W().Un}">${esc(c.cabinet || '')}</td>` : ''}<td data-l="Contrat">${c.type === 'itin' ? 'Option ITIN' : NOMS[c.formule]}</td><td data-l="Payé par le client">${fdate(c.client_paye_le, true)}</td><td data-l="Commission"><b>${dh(c.montant_dh)}</b></td><td data-l="Statut">${st(c)}${c.note ? `<br><small>${esc(c.note)}</small>` : ''}</td></tr>`).join('')}
+    box.innerHTML = bareme + `<div class="table-wrap"><table class="ap-table"><thead><tr><th>Client</th>${(data.cabinets || []).length ? `<th>${W().Un}</th>` : (data.partenaires || []).length ? '<th>Partenaire</th>' : ''}<th>Contrat</th><th>Payé par le client</th><th>Commission</th><th>Statut</th></tr></thead><tbody>
+${data.commissions.map(c => `<tr><td data-l="Client">${esc(c.prenom)} ${esc(c.nom)}<br><small>${esc(c.reference)}</small></td>${(data.cabinets || []).length ? `<td data-l="${W().Un}">${esc(c.cabinet || '')}</td>` : (data.partenaires || []).length ? `<td data-l="Partenaire">${esc(c.cabinet || 'Vous')}</td>` : ''}<td data-l="Contrat">${c.type === 'itin' ? 'Option ITIN' : NOMS[c.formule]}${c.type === 'manager' ? '<br><small>Part manager</small>' : ''}</td><td data-l="Payé par le client">${fdate(c.client_paye_le, true)}</td><td data-l="Commission"><b>${dh(c.montant_dh)}</b></td><td data-l="Statut">${st(c)}${c.note ? `<br><small>${esc(c.note)}</small>` : ''}</td></tr>`).join('')}
 </tbody></table></div>`;
   }
 
