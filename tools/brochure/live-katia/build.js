@@ -99,7 +99,7 @@ async function icon(name, color, size=256) {
 
   // ===== Slides avec personnage : image en fond, texte sur le panneau bleu à droite
   const PROFILS = {
-    'consultante2': [393, 598, 'Consultante, coach', 1, { x: 2.1 }],
+    'consultante2': [393, 598, 'Consultante, coach', 1, { x: -0.3, flip: true }],
     'chantier': [1147, 1080, 'BTP, ingénieur', 0],
     'riad': [335, 662, 'Hôtellerie, riads', 1],
     'france': [1041, 1044, 'Chef d’entreprise', 0],
@@ -135,7 +135,7 @@ async function icon(name, color, size=256) {
     if (opt.h) { h = opt.h; w = h * pw / ph; }
     // opt.x : décale le personnage pour que les bords coupés du détourage passent sous le panneau bleu ou hors de la slide
     const ix = opt.x !== undefined ? opt.x : (alignR ? 4.85 - w : Math.max(0.02, 2.3 - w / 2));
-    sl.addImage({ path: CUT + img + '.png', x: ix, y: 5.625 - h, w, h, objectName: 'Personnage ' + metier });
+    sl.addImage({ path: CUT + img + '.png', x: ix, y: 5.625 - h, w, h, flipH: !!opt.flip, objectName: 'Personnage ' + metier });
     pill(sl, 0.35, 0.3, Math.max(2.2, metier.length * 0.12 + 0.5), 0.42, metier, GOLD, NAVY, 13);
     sl.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 4.65, y: 0.22, w: 5.13, h: 5.18, fill: { color: '132447' }, line: { color: GOLD, width: 1 }, rectRadius: 0.15 });
     txt(sl, title, { x: X, y: 0.38, w: W, h: 0.8, fontSize: 21, bold: true, color: 'FFFFFF', valign: 'middle' });
