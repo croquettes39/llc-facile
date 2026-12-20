@@ -99,22 +99,22 @@ async function icon(name, color, size=256) {
 
   // ===== Slides avec personnage : image en fond, texte sur le panneau bleu à droite
   const PROFILS = {
-    'consultante2': [393, 598, 'Consultante, coach', 1, 'rond'],
+    'consultante2': [393, 598, 'Consultante, coach', 1, { x: 2.1 }],
     'chantier': [1147, 1080, 'BTP, ingénieur', 0],
     'riad': [335, 662, 'Hôtellerie, riads', 1],
     'france': [1041, 1044, 'Chef d’entreprise', 0],
     'import': [431, 668, 'Import-export, logistique', 1],
-    'femme-bureau': [799, 874, 'Formatrice, conseil', 0, 'rond'],
+    'femme-bureau': [799, 874, 'Formatrice, conseil', 0, { x: 0.9 }],
     'tourisme': [766, 1076, 'Guide, excursions', 0],
     'tech': [1536, 1080, 'Développeur, freelance', 0],
-    'ecommerce2': [461, 655, 'Commerçante, e-commerce', 1, 'rond'],
-    'cheffe': [746, 992, 'Restauration, terroir', 0],
+    'ecommerce2': [461, 655, 'Commerçante, e-commerce', 1, { x: 2.0 }],
+    'cheffe': [746, 992, 'Restauration, terroir', 0, { x: 1.6 }],
     'artisan2': [512, 710, 'Artisan, décoration', 1],
     'createur': [478, 366, 'Créateur de contenu', 1],
     'retraites': [635, 482, 'Retraités, nouveau projet', 1],
     'voyage': [1110, 1069, 'Expatriée, nomade', 0],
     'juriste': [1199, 1308, 'Juriste, conseil', 0],
-    'bureau3': [1234, 1191, 'Profession libérale', 1],
+    'bureau3': [1234, 1191, 'Profession libérale', 1, { h: 5.0, x: -0.48 }],
     'tablette': [1112, 1199, 'E-commerce, gérante', 0],
     'presente': [1361, 1075, 'Conseillère commerciale', 0],
     'artisan': [1095, 1008, 'Artisan, décoration', 0] };
@@ -129,12 +129,13 @@ async function icon(name, color, size=256) {
     const sl = pres.addSlide({ masterName: 'COVER', sectionTitle: section || CUR });
     if (section) CUR = section;
     NUM++;
-    const [pw, ph, metier, alignR, rond] = PROFILS[img];
-    if (rond) sl.addImage({ path: IMG + 'rond-' + img + '.png', x: 0.3, y: 0.95, w: 4.0, h: 4.0, objectName: 'Personnage ' + metier });
-    else {
+    const [pw, ph, metier, alignR, opt = {}] = PROFILS[img];
     sl.addShape(pres.shapes.OVAL, { x: 0.3, y: 0.95, w: 4.0, h: 4.0, fill: { color: '17284A' }, line: { color: GOLD, width: 2 } });
     let w = pw / ph > 1.3 ? 4.75 : 4.4, h = w * ph / pw; if (h > 4.75) { h = 4.75; w = h * pw / ph; }
-    sl.addImage({ path: CUT + img + '.png', x: alignR ? 4.85 - w : Math.max(0.02, 2.3 - w / 2), y: 5.625 - h, w, h, objectName: 'Personnage ' + metier }); }
+    if (opt.h) { h = opt.h; w = h * pw / ph; }
+    // opt.x : décale le personnage pour que les bords coupés du détourage passent sous le panneau bleu ou hors de la slide
+    const ix = opt.x !== undefined ? opt.x : (alignR ? 4.85 - w : Math.max(0.02, 2.3 - w / 2));
+    sl.addImage({ path: CUT + img + '.png', x: ix, y: 5.625 - h, w, h, objectName: 'Personnage ' + metier });
     pill(sl, 0.35, 0.3, Math.max(2.2, metier.length * 0.12 + 0.5), 0.42, metier, GOLD, NAVY, 13);
     sl.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 4.65, y: 0.22, w: 5.13, h: 5.18, fill: { color: '132447' }, line: { color: GOLD, width: 1 }, rectRadius: 0.15 });
     txt(sl, title, { x: X, y: 0.38, w: W, h: 0.8, fontSize: 21, bold: true, color: 'FFFFFF', valign: 'middle' });
