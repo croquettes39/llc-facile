@@ -99,15 +99,15 @@ async function icon(name, color, size=256) {
 
   // ===== Slides avec personnage : image en fond, texte sur le panneau bleu à droite
   const PROFILS = {
-    'consultante2': [393, 598, 'Consultante, coach', 1],
+    'consultante2': [393, 598, 'Consultante, coach', 1, 'rond'],
     'chantier': [1147, 1080, 'BTP, ingénieur', 0],
     'riad': [335, 662, 'Hôtellerie, riads', 1],
     'france': [1041, 1044, 'Chef d’entreprise', 0],
     'import': [431, 668, 'Import-export, logistique', 1],
-    'femme-bureau': [799, 874, 'Profession libérale', 0],
+    'femme-bureau': [799, 874, 'Formatrice, conseil', 0, 'rond'],
     'tourisme': [766, 1076, 'Guide, excursions', 0],
     'tech': [1536, 1080, 'Développeur, freelance', 0],
-    'ecommerce2': [461, 655, 'E-commerce', 1],
+    'ecommerce2': [461, 655, 'Commerçante, e-commerce', 1, 'rond'],
     'cheffe': [746, 992, 'Restauration, terroir', 0],
     'artisan2': [512, 710, 'Artisan, décoration', 1],
     'createur': [478, 366, 'Créateur de contenu', 1],
@@ -129,10 +129,12 @@ async function icon(name, color, size=256) {
     const sl = pres.addSlide({ masterName: 'COVER', sectionTitle: section || CUR });
     if (section) CUR = section;
     NUM++;
-    const [pw, ph, metier, alignR] = PROFILS[img];
+    const [pw, ph, metier, alignR, rond] = PROFILS[img];
+    if (rond) sl.addImage({ path: IMG + 'rond-' + img + '.png', x: 0.3, y: 0.95, w: 4.0, h: 4.0, objectName: 'Personnage ' + metier });
+    else {
     sl.addShape(pres.shapes.OVAL, { x: 0.3, y: 0.95, w: 4.0, h: 4.0, fill: { color: '17284A' }, line: { color: GOLD, width: 2 } });
     let w = pw / ph > 1.3 ? 4.75 : 4.4, h = w * ph / pw; if (h > 4.75) { h = 4.75; w = h * pw / ph; }
-    sl.addImage({ path: CUT + img + '.png', x: alignR ? 4.85 - w : Math.max(0.02, 2.3 - w / 2), y: 5.625 - h, w, h, objectName: 'Personnage ' + metier });
+    sl.addImage({ path: CUT + img + '.png', x: alignR ? 4.85 - w : Math.max(0.02, 2.3 - w / 2), y: 5.625 - h, w, h, objectName: 'Personnage ' + metier }); }
     pill(sl, 0.35, 0.3, Math.max(2.2, metier.length * 0.12 + 0.5), 0.42, metier, GOLD, NAVY, 13);
     sl.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 4.65, y: 0.22, w: 5.13, h: 5.18, fill: { color: '132447' }, line: { color: GOLD, width: 1 }, rectRadius: 0.15 });
     txt(sl, title, { x: X, y: 0.38, w: W, h: 0.8, fontSize: 21, bold: true, color: 'FFFFFF', valign: 'middle' });
@@ -295,6 +297,21 @@ async function icon(name, color, size=256) {
   s.addNotes("On ne vous laisse pas chercher seuls. On a déjà sélectionné des produits qui fonctionnent très bien dans toutes sortes de rubriques, et on a le réseau de fournisseurs qui ont pignon sur rue : pour la France, la Belgique, la Suisse, et des fournisseurs marocains pour le Maroc. Vous, vous vendez.");
 
   // 14. OFFRES
+  // QUESTIONS-RÉPONSES (avant les tarifs)
+  const qr = (sl, items) => { for (let i = 0; i < items.length; i++) { const y = 1.3 + i * 1.18;
+    txt(sl, items[i][0], { x: X, y, w: W, h: 0.32, fontSize: 13, bold: true, color: GOLD });
+    txt(sl, items[i][1], { x: X, y: y + 0.34, w: W, h: 0.78, fontSize: 11, color: 'FFFFFF' }); } };
+  s = P('ecommerce2', 'Vos questions, nos réponses (1/2)');
+  qr(s, [['C’est légal ?', 'Oui. C’est une vraie société, enregistrée officiellement aux États-Unis. Vous déclarez vos revenus dans votre pays (au Maroc : règles de l’Office des Changes, on vous explique).'],
+    ['Faut-il aller aux États-Unis ?', 'Non. Tout se fait à distance, en français : une pièce d’identité suffit. Pas de visa, pas de voyage.'],
+    ['Et les impôts ?', '0 impôt d’État sur les bénéfices au Wyoming et au Nouveau-Mexique. Vous déclarez vos revenus là où vous vivez, et notre comptable vous oriente.']]);
+  s.addNotes("Avant de passer aux tarifs, les questions qu'on nous pose le plus souvent. Est-ce que c'est légal ? Oui, c'est une vraie société enregistrée aux États-Unis, et vous déclarez vos revenus dans votre pays. Pour nos amis au Maroc, il y a les règles de l'Office des Changes, et on vous les explique. Faut-il aller aux États-Unis ? Non, tout se fait à distance. Et les impôts : zéro impôt d'État au Wyoming et au Nouveau-Mexique, vous déclarez vos revenus là où vous vivez, et notre comptable vous oriente.");
+  s = P('femme-bureau', 'Vos questions, nos réponses (2/2)');
+  qr(s, [['Mon nom sera-t-il public ?', 'Non : la LLC est anonyme vis-à-vis du public. Seuls l’IRS, la banque et Stripe connaissent votre identité.'],
+    ['Et la banque, Stripe, PayPal ?', 'Ouverture de 2 ou 3 comptes bancaires pro US au choix (Mercury, Wise, Airwallex), Stripe, PayPal et Payoneer. Soumis à l’acceptation de chaque banque.'],
+    ['Et après la création ?', '6 mois d’accompagnement sur WhatsApp. Ensuite, la maintenance (290 € par an) garde votre société en règle.']]);
+  s.addNotes("Votre nom sera-t-il public ? Non, la LLC est anonyme vis-à-vis du public : seuls l'IRS, la banque et Stripe connaissent votre identité. La banque : on ouvre 2 ou 3 comptes pro américains au choix, et on branche Stripe, PayPal et Payoneer. Et après la création, on reste avec vous 6 mois sur WhatsApp. Ensuite, la maintenance à 290 euros par an garde votre société en règle. 2027 commence dans quelques jours : c'est le bon moment pour lancer votre projet à l'international. Voyons maintenant les offres.");
+
   s = P('presente', 'Nos offres (Wyoming)', 'Offres et commande');
   const of = [['Ultimate', '499 €', 'La société + tout ce qui est inclus', false], ['Ultimate Launch', '699 €', '+ boutique ou Shopify · 629 € en une fois', true], ['Premium', '999 €', '+ compta 1re année · 899 € en une fois', false]];
   for (let i = 0; i < 3; i++) { const y = 1.25 + i * 0.98, hi = of[i][3];
@@ -334,8 +351,9 @@ async function icon(name, color, size=256) {
 
   // ---------- 16. QUESTIONS
   s = pres.addSlide({ masterName: 'COVER', sectionTitle: 'Offres et commande' });
-  s.addShape(pres.shapes.OVAL, { x: 5.9, y: 0.45, w: 4.6, h: 4.6, fill: { color: '17284A' }, line: { color: GOLD, width: 2 } });
-  s.addImage({ path: CUT + 'femme-bureau.png', x: 5.95, y: 0.725, w: 4.48, h: 4.9, objectName: 'Personnage Questions' });
+  s.addImage({ path: IMG + 'ludovic-rond.png', x: 6.0, y: 0.35, w: 4.2, h: 4.2, objectName: 'Ludovic' });
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 6.45, y: 4.68, w: 3.3, h: 0.5, fill: { color: 'FFFFFF' }, line: { color: GOLD, width: 1.5 }, rectRadius: 0.25 });
+  txt(s, 'Ludovic vous répond', { x: 6.45, y: 4.68, w: 3.3, h: 0.5, fontSize: 15, bold: true, color: NAVY, align: 'center', valign: 'middle' });
   txt(s, 'Vos questions ?', { x: 0.6, y: 0.8, w: 5.3, h: 1.0, fontSize: 44, bold: true, color: 'FFFFFF' });
   txt(s, 'On répond à tout, en direct.', { x: 0.6, y: 1.8, w: 5.3, h: 0.45, fontSize: 18, color: GOLD });
   const rec = [['FaCalendarAlt', 'Offre Nouveau-Mexique : jusqu’au 31 décembre'], ['FaGift', 'Ma compta offerte 12 mois : jusqu’au 9 mars 2027'], ['FaTag', 'Votre code : KATIA-JWJY']];

@@ -24,3 +24,13 @@ out = Image.new('RGBA', (900, 900), (0, 0, 0, 0)); ImageDraw.Draw(out).ellipse((
 m = Image.new('L', (840, 840), 0); ImageDraw.Draw(m).ellipse((0, 0, 839, 839), fill=255); out.paste(im, (30, 30), m); out.save(o + 'ludovic-rond.png')
 import shutil; shutil.copy('tools/brochure/live-katia/equipe.jpg', o + 'equipe.jpg')
 for f in ['pc.jpg', 'mobile-operations.jpg']: shutil.copy('tools/brochure/ma-compta/' + f, o + f)
+# Personnages dans un cadre rond (cache les bords coupés du détourage)
+def rond(nom, S=1000):
+    p = Image.open(f'tools/brochure/live-katia/personnages-detoures/{nom}.png').convert('RGBA')
+    from PIL import ImageFilter  # ouverture morphologique : retire les fins débris du détourage
+    a = p.getchannel('A').filter(ImageFilter.MinFilter(9)).filter(ImageFilter.MaxFilter(9)); p.putalpha(Image.composite(p.getchannel('A'), a, a.point(lambda v: 255 if v > 0 else 0)))
+    h = int(S * 1.2); w = int(p.width * h / p.height); p = p.resize((w, h), Image.LANCZOS)
+    bg = Image.new('RGBA', (S, S), (23, 40, 74, 255)); bg.alpha_composite(p, ((S - w) // 2, int(S * 0.04))) if w <= S else bg.paste(p.crop(((w - S) // 2, 0, (w - S) // 2 + S, h)), (0, int(S * 0.04)), p.crop(((w - S) // 2, 0, (w - S) // 2 + S, h)))
+    out = Image.new('RGBA', (S + 40, S + 40), (0, 0, 0, 0)); ImageDraw.Draw(out).ellipse((0, 0, S + 39, S + 39), fill=(212, 166, 58, 255))
+    m = Image.new('L', (S, S), 0); ImageDraw.Draw(m).ellipse((0, 0, S - 1, S - 1), fill=255); out.paste(bg, (20, 20), m); out.save(o + f'rond-{nom}.png')
+for n in ['consultante2', 'femme-bureau', 'ecommerce2', 'chef2', 'artisan2']: rond(n)
