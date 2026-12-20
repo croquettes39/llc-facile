@@ -100,6 +100,7 @@ async function icon(name, color, size=256) {
   // ===== Slides avec personnage : image en fond, texte sur le panneau bleu à droite
   const PROFILS = {
     'consultante2': [393, 598, 'Consultante, coach', 1, { x: -0.3, flip: true }],
+    'consultante-fauteuil': [985, 1523, 'Consultante, coach', 0, { h: 5.0, x: 0.75 }],
     'chantier': [1147, 1080, 'BTP, ingénieur', 0],
     'riad': [335, 662, 'Hôtellerie, riads', 1],
     'france': [1041, 1044, 'Chef d’entreprise', 0],
@@ -203,7 +204,7 @@ async function icon(name, color, size=256) {
   s.addNotes("Selon où vous vivez, la LLC vous ouvre des portes différentes. France et Belgique : vendre à l'international, encaisser en dollars, et une très bonne nouvelle sur la facture électronique, je vous en parle tout de suite. Suisse : on est des entrepreneurs suisses, les prix sont aussi en francs. Maroc : c'est souvent la seule façon d'avoir Stripe et PayPal, et on a des fournisseurs marocains.");
 
   // 5 bis. FACTURE ELECTRONIQUE (France, Belgique)
-  s = P('consultante2', 'Facture électronique : votre LLC n’est pas concernée');
+  s = P('consultante-fauteuil', 'Facture électronique : votre LLC n’est pas concernée');
   box(s, X, 1.25, W, 0.95, GOLD);
   txt(s, 'Une LLC américaine sans établissement ni numéro de TVA en France ou en Belgique n’a pas l’obligation de la facture électronique.',
     { x: X + 0.18, y: 1.25, w: W - 0.36, h: 0.95, fontSize: 13, bold: true, color: NAVY, valign: 'middle' });
