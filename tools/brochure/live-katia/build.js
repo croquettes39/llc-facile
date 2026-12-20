@@ -64,15 +64,18 @@ async function icon(name, color, size=256) {
   // ---------- 1. COVER
   pres.addSection({ title: 'Présentation' });
   let s = pres.addSlide({ masterName: 'COVER', sectionTitle: 'Présentation' });
-  s.addShape(pres.shapes.OVAL, { x: 5.9, y: 0.45, w: 4.6, h: 4.6, fill: { color: '17284A' }, line: { color: GOLD, width: 2 } });
-  s.addImage({ path: IMG + 'sarah-pied.png', x: 6.95, y: 0.3, w: 1.78, h: 5.28, objectName: 'Sarah' });
+  s.addImage({ path: IMG + 'ludovic-rond.png', x: 6.0, y: 0.35, w: 4.2, h: 4.2, objectName: 'Ludovic' });
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 6.25, y: 4.68, w: 3.7, h: 0.6, fill: { color: 'FFFFFF' }, line: { color: GOLD, width: 1.5 }, rectRadius: 0.3 });
+  txt(s, [{ text: 'Présenté par Ludovic', options: { bold: true, fontSize: 15, color: NAVY, breakLine: true } }, { text: 'Manager · LLC Facile', options: { fontSize: 11, color: DGOLD } }],
+    { x: 6.25, y: 4.68, w: 3.7, h: 0.6, align: 'center', valign: 'middle' });
   txt(s, 'EN DIRECT · KATIA MÉDIUM × LLC FACILE', { x: 0.6, y: 0.75, w: 5.4, h: 0.3, fontSize: 12, bold: true, color: GOLD, charSpacing: 2 });
   txt(s, 'Votre société à l’international, simplement', { x: 0.6, y: 1.1, w: 5.1, h: 1.65, fontSize: 34, bold: true, color: 'FFFFFF', fontFace: 'Calibri', valign: 'top' });
-  txt(s, 'LLC américaine · Société au Royaume-Uni · Boutique en ligne visible par l’IA', { x: 0.6, y: 2.9, w: 5.2, h: 0.7, fontSize: 16, color: 'D7DCE6' });
+  txt(s, 'LLC américaine · Société au Royaume-Uni · Boutique en ligne visible par l’IA', { x: 0.6, y: 2.8, w: 5.2, h: 0.62, fontSize: 15, color: 'D7DCE6' });
+  txt(s, 'France · Belgique · Suisse · Maroc', { x: 0.6, y: 3.45, w: 5.2, h: 0.32, fontSize: 14, bold: true, color: GOLD });
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: 3.9, w: 3.3, h: 0.55, fill: { color: GOLD }, line: { color: GOLD }, rectRadius: 0.27 });
   txt(s, 'Code partenaire : KATIA-JWJY', { x: 0.6, y: 3.9, w: 3.3, h: 0.55, fontSize: 15, bold: true, color: NAVY, align: 'center', valign: 'middle' });
   txt(s, 'llcfacile.com', { x: 0.6, y: 4.75, w: 3, h: 0.3, fontSize: 12, color: 'C9CFDA' });
-  s.addNotes("Bienvenue à tous ! Ce soir avec Katia, on vous explique pas à pas comment créer votre société à l'international : la LLC américaine, la société au Royaume-Uni, et comment vendre en ligne sans stock. Gardez bien le code KATIA-JWJY : c'est lui qui vous donne accès aux offres ce soir.");
+  s.addNotes("Bonsoir à tous et bienvenue ! Je suis Ludovic, manager chez LLC Facile, et je suis ravi d'être avec Katia ce soir. Que vous soyez en France, en Belgique, en Suisse ou au Maroc, cette soirée est pour vous. Ce soir, on vous explique pas à pas comment créer votre société à l'international : la LLC américaine, la société au Royaume-Uni, et comment vendre en ligne sans stock. Gardez bien le code KATIA-JWJY : c'est lui qui vous donne accès aux offres ce soir.");
 
   // ---------- 2. QUI SOMMES-NOUS
   s = pres.addSlide({ masterName: 'LIGHT2', sectionTitle: 'Présentation' });
@@ -189,12 +192,23 @@ async function icon(name, color, size=256) {
 
   // 5. PAYS
   s = P('riad', 'Les avantages selon votre pays');
-  const pays = [['France', 'Vendre aux États-Unis et à l’international : dollars, Stripe, Amazon US.'], ['Belgique', 'Encaisser en dollars ou en euros. Tout à distance.'],
+  const pays = [['France', 'Vendre partout dans le monde, encaisser en dollars. Et la facture électronique ? On en parle juste après.'], ['Belgique', 'Encaisser en dollars ou en euros, tout à distance. Facture électronique : bonne nouvelle aussi.'],
     ['Suisse', 'Fondée par des entrepreneurs suisses. Dès 479 CHF.'], ['Maroc', 'Stripe et PayPal enfin accessibles, conseiller en darija, fournisseurs marocains.']];
   for (let i = 0; i < 4; i++) { const y = 1.3 + i * 0.9;
     pill(s, X, y, 1.15, 0.34, pays[i][0], GOLD, NAVY, 12);
     txt(s, pays[i][1], { x: X + 1.3, y: y - 0.06, w: W - 1.3, h: 0.75, fontSize: 12, color: 'FFFFFF' }); }
-  s.addNotes("Selon où vous vivez, la LLC vous ouvre des portes différentes. France et Belgique : vendre à l'international, encaisser en dollars. Suisse : on est des entrepreneurs suisses, les prix sont aussi en francs. Maroc : c'est souvent la seule façon d'avoir Stripe et PayPal, et on a des fournisseurs marocains.");
+  s.addNotes("Selon où vous vivez, la LLC vous ouvre des portes différentes. France et Belgique : vendre à l'international, encaisser en dollars, et une très bonne nouvelle sur la facture électronique, je vous en parle tout de suite. Suisse : on est des entrepreneurs suisses, les prix sont aussi en francs. Maroc : c'est souvent la seule façon d'avoir Stripe et PayPal, et on a des fournisseurs marocains.");
+
+  // 5 bis. FACTURE ELECTRONIQUE (France, Belgique)
+  s = P('consultante2', 'Facture électronique : votre LLC n’est pas concernée');
+  box(s, X, 1.25, W, 0.95, GOLD);
+  txt(s, 'Une LLC américaine sans établissement ni numéro de TVA en France ou en Belgique n’a pas l’obligation de la facture électronique.',
+    { x: X + 0.18, y: 1.25, w: W - 0.36, h: 0.95, fontSize: 13, bold: true, color: NAVY, valign: 'middle' });
+  await rows(s, [['FaFileInvoice', 'France', 'Réception obligatoire depuis le 1er sept. 2026, émission au 1er sept. 2027 pour les PME et TPE.'],
+    ['FaFileInvoice', 'Belgique', 'Obligatoire depuis le 1er janvier 2026 pour les entreprises établies en Belgique.'],
+    ['FaSmile', 'Pour vous : plus simple', 'Pas de plateforme imposée ni d’abonnement en plus : vous facturez vos clients du monde entier.']], 2.4, 0.72);
+  txt(s, 'Condition : la LLC n’est pas dirigée depuis la France ou la Belgique. Notre équipe vérifie votre cas.', { x: X, y: 4.6, w: W, h: 0.35, fontSize: 9, italic: true, color: 'A9B2C3' });
+  s.addNotes("Une bonne nouvelle pour nos amis français et belges. En France, la facture électronique devient obligatoire : la réception depuis septembre 2026, l'émission en septembre 2027 pour les PME et les TPE. En Belgique, c'est déjà obligatoire depuis janvier 2026. Mais une LLC américaine, sans établissement ni numéro de TVA en France ou en Belgique, n'a pas cette obligation. Pas de plateforme imposée, pas d'abonnement en plus : vous facturez librement vos clients, partout dans le monde. La seule condition, c'est que la société ne soit pas dirigée depuis la France ou la Belgique, et notre équipe vérifie ça avec vous.");
 
   // 6. IMPOTS
   s = P('france', 'Et les impôts, concrètement ?');
@@ -321,7 +335,7 @@ async function icon(name, color, size=256) {
   // ---------- 16. QUESTIONS
   s = pres.addSlide({ masterName: 'COVER', sectionTitle: 'Offres et commande' });
   s.addShape(pres.shapes.OVAL, { x: 5.9, y: 0.45, w: 4.6, h: 4.6, fill: { color: '17284A' }, line: { color: GOLD, width: 2 } });
-  s.addImage({ path: IMG + 'sarah-pied.png', x: 6.95, y: 0.3, w: 1.78, h: 5.28, objectName: 'Sarah' });
+  s.addImage({ path: CUT + 'femme-bureau.png', x: 5.95, y: 0.725, w: 4.48, h: 4.9, objectName: 'Personnage Questions' });
   txt(s, 'Vos questions ?', { x: 0.6, y: 0.8, w: 5.3, h: 1.0, fontSize: 44, bold: true, color: 'FFFFFF' });
   txt(s, 'On répond à tout, en direct.', { x: 0.6, y: 1.8, w: 5.3, h: 0.45, fontSize: 18, color: GOLD });
   const rec = [['FaCalendarAlt', 'Offre Nouveau-Mexique : jusqu’au 31 décembre'], ['FaGift', 'Ma compta offerte 12 mois : jusqu’au 9 mars 2027'], ['FaTag', 'Votre code : KATIA-JWJY']];
@@ -330,12 +344,15 @@ async function icon(name, color, size=256) {
     await circIcon(s, 0.6, y, 0.5, rec[i][0], GOLD, NAVY);
     txt(s, rec[i][1], { x: 1.3, y, w: 4.6, h: 0.5, fontSize: 15, bold: true, color: 'FFFFFF', valign: 'middle' });
   }
-  s.addNotes("C'est à vous ! Posez toutes vos questions dans le chat, on répond à tout. Rappel : l'offre Nouveau-Mexique s'arrête le 31 décembre, Ma compta est offerte pour toute commande jusqu'au 9 mars, et n'oubliez pas le code KATIA-JWJY.");
+  s.addNotes("C'est à vous ! France, Belgique, Suisse, Maroc : posez toutes vos questions dans le chat, on répond à tout. Rappel : l'offre Nouveau-Mexique s'arrête le 31 décembre, Ma compta est offerte pour toute commande jusqu'au 9 mars, et n'oubliez pas le code KATIA-JWJY.");
 
 
   // 18. CONTACT
   s = pres.addSlide({ masterName: 'COVER', sectionTitle: 'Offres et commande' });
-  s.addImage({ path: IMG + 'equipe.jpg', x: 0.45, y: 0.6, w: 3.9, h: 3.9, objectName: 'Équipe LLC Facile' });
+  s.addImage({ path: IMG + 'ludovic-rond.png', x: 0.85, y: 0.35, w: 3.1, h: 3.1, objectName: 'Ludovic' });
+  txt(s, 'Ludovic, votre interlocuteur', { x: 0.45, y: 3.55, w: 3.9, h: 0.38, fontSize: 17, bold: true, color: 'FFFFFF', align: 'center' });
+  txt(s, [{ text: 'WhatsApp France +33 6 04 18 50 09', options: { breakLine: true } }, { text: 'WhatsApp Maroc +212 6 38 45 79 88' }],
+    { x: 0.45, y: 3.95, w: 3.9, h: 0.6, fontSize: 12, bold: true, color: GOLD, align: 'center' });
   txt(s, 'Plus d’informations ? Contactez-nous', { x: 4.75, y: 0.4, w: 4.9, h: 0.6, fontSize: 22, bold: true, color: 'FFFFFF', valign: 'middle' });
   const ct = [['FaWhatsapp', 'Maroc (WhatsApp)', '+212 6 63 28 51 19'], ['FaWhatsapp', 'France (WhatsApp)', '+33 7 80 80 31 30'],
     ['FaEnvelope', 'E-mail', 'contact@llcfacile.com'], ['FaGlobe', 'Commander en ligne', 'llcfacile.com/commander?code=KATIA-JWJY']];
@@ -346,8 +363,8 @@ async function icon(name, color, size=256) {
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 4.75, y: 4.05, w: 4.85, h: 0.85, fill: { color: GOLD }, line: { color: GOLD }, rectRadius: 0.12 });
   txt(s, [{ text: 'Quand vous appelez ou écrivez, donnez le code :', options: { color: NAVY, breakLine: true } }, { text: 'KATIA-JWJY', options: { color: NAVY, bold: true, fontSize: 20 } }],
     { x: 4.95, y: 4.05, w: 4.5, h: 0.85, fontSize: 13, bold: true, valign: 'middle' });
-  txt(s, 'Nous répondons à toutes vos questions, en français.', { x: 0.45, y: 4.7, w: 3.9, h: 0.35, fontSize: 12, color: GOLD, align: 'center' });
-  s.addNotes("Pour toute information, écrivez-nous sur WhatsApp : au Maroc au +212 6 63 28 51 19, en France au +33 7 80 80 31 30, ou par e-mail à contact@llcfacile.com. Et surtout, quand vous nous contactez, donnez le code KATIA-JWJY, c'est comme ça qu'on sait que vous venez du live. Nous répondrons à toutes vos questions.");
+  txt(s, 'Nous répondons à toutes vos questions, en français.', { x: 0.45, y: 4.75, w: 3.9, h: 0.35, fontSize: 12, color: GOLD, align: 'center' });
+  s.addNotes("Merci à tous pour ce moment ! Vous pouvez m'écrire directement, Ludovic, sur WhatsApp au +33 6 04 18 50 09 ou au +212 6 38 45 79 88. Vous pouvez aussi écrire à l'équipe sur WhatsApp : au Maroc au +212 6 63 28 51 19, en France au +33 7 80 80 31 30, ou par e-mail à contact@llcfacile.com. Et surtout, quand vous nous contactez, donnez le code KATIA-JWJY, c'est comme ça qu'on sait que vous venez du live. Nous répondrons à toutes vos questions.");
 
   await pres.writeFile({ fileName: OUT });
   await applyTheme(OUT, THEME);
