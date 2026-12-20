@@ -355,16 +355,20 @@ async function icon(name, color, size=256) {
     { x: 0.45, y: 3.95, w: 3.9, h: 0.6, fontSize: 12, bold: true, color: GOLD, align: 'center' });
   txt(s, 'Plus d’informations ? Contactez-nous', { x: 4.75, y: 0.4, w: 4.9, h: 0.6, fontSize: 22, bold: true, color: 'FFFFFF', valign: 'middle' });
   const ct = [['FaWhatsapp', 'Maroc (WhatsApp)', '+212 6 63 28 51 19'], ['FaWhatsapp', 'France (WhatsApp)', '+33 7 80 80 31 30'],
-    ['FaEnvelope', 'E-mail', 'contact@llcfacile.com'], ['FaGlobe', 'Commander en ligne', 'llcfacile.com/commander?code=KATIA-JWJY']];
-  for (let i = 0; i < ct.length; i++) { const y = 1.2 + i * 0.68;
-    await circIcon(s, 4.75, y, 0.5, ct[i][0], ct[i][0] === 'FaWhatsapp' ? '25D366' : GOLD, ct[i][0] === 'FaWhatsapp' ? 'FFFFFF' : NAVY);
-    txt(s, ct[i][1], { x: 5.4, y: y - 0.04, w: 4.2, h: 0.24, fontSize: 10, color: 'C9CFDA' });
-    txt(s, ct[i][2], { x: 5.4, y: y + 0.18, w: 4.2, h: 0.34, fontSize: i === 3 ? 13 : 17, bold: true, color: 'FFFFFF' }); }
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 4.75, y: 4.05, w: 4.85, h: 0.85, fill: { color: GOLD }, line: { color: GOLD }, rectRadius: 0.12 });
-  txt(s, [{ text: 'Quand vous appelez ou écrivez, donnez le code :', options: { color: NAVY, breakLine: true } }, { text: 'KATIA-JWJY', options: { color: NAVY, bold: true, fontSize: 20 } }],
-    { x: 4.95, y: 4.05, w: 4.5, h: 0.85, fontSize: 13, bold: true, valign: 'middle' });
+    ['FaEnvelope', 'E-mail', 'contact@llcfacile.com']];
+  for (let i = 0; i < ct.length; i++) { const y = 1.12 + i * 0.6;
+    await circIcon(s, 4.75, y, 0.46, ct[i][0], ct[i][0] === 'FaWhatsapp' ? '25D366' : GOLD, ct[i][0] === 'FaWhatsapp' ? 'FFFFFF' : NAVY);
+    txt(s, ct[i][1], { x: 5.35, y: y - 0.04, w: 4.2, h: 0.22, fontSize: 10, color: 'C9CFDA' });
+    txt(s, ct[i][2], { x: 5.35, y: y + 0.17, w: 4.2, h: 0.32, fontSize: 16, bold: true, color: 'FFFFFF' }); }
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 4.75, y: 3.0, w: 1.85, h: 1.85, fill: { color: 'FFFFFF' }, line: { color: GOLD, width: 1.5 }, rectRadius: 0.1 });
+  s.addImage({ path: IMG + 'qr.png', x: 4.85, y: 3.1, w: 1.65, h: 1.65, objectName: 'QR code commande' });
+  txt(s, [{ text: 'Scannez pour commander votre LLC', options: { bold: true, color: 'FFFFFF', fontSize: 14, breakLine: true } },
+    { text: 'llcfacile.com/commander?code=KATIA-JWJY', options: { color: 'D7DCE6', fontSize: 10 } }], { x: 6.8, y: 3.0, w: 2.85, h: 0.8, valign: 'top' });
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 6.8, y: 3.95, w: 2.85, h: 0.9, fill: { color: GOLD }, line: { color: GOLD }, rectRadius: 0.12 });
+  txt(s, [{ text: 'Donnez le code :', options: { color: NAVY, breakLine: true } }, { text: 'KATIA-JWJY', options: { color: NAVY, bold: true, fontSize: 20 } }],
+    { x: 6.95, y: 3.95, w: 2.6, h: 0.9, fontSize: 13, bold: true, valign: 'middle' });
   txt(s, 'Nous répondons à toutes vos questions, en français.', { x: 0.45, y: 4.75, w: 3.9, h: 0.35, fontSize: 12, color: GOLD, align: 'center' });
-  s.addNotes("Merci à tous pour ce moment ! Vous pouvez m'écrire directement, Ludovic, sur WhatsApp au +33 6 04 18 50 09 ou au +212 6 38 45 79 88. Vous pouvez aussi écrire à l'équipe sur WhatsApp : au Maroc au +212 6 63 28 51 19, en France au +33 7 80 80 31 30, ou par e-mail à contact@llcfacile.com. Et surtout, quand vous nous contactez, donnez le code KATIA-JWJY, c'est comme ça qu'on sait que vous venez du live. Nous répondrons à toutes vos questions.");
+  s.addNotes("Merci à tous pour ce moment ! Vous pouvez m'écrire directement, Ludovic, sur WhatsApp au +33 6 04 18 50 09 ou au +212 6 38 45 79 88. Vous pouvez aussi écrire à l'équipe sur WhatsApp : au Maroc au +212 6 63 28 51 19, en France au +33 7 80 80 31 30, ou par e-mail à contact@llcfacile.com. Pour commander, scannez simplement ce QR code avec votre téléphone : il ouvre la commande avec le code de Katia. Et quand vous nous contactez, donnez le code KATIA-JWJY, c'est comme ça qu'on sait que vous venez du live. Nous répondrons à toutes vos questions.");
 
   await pres.writeFile({ fileName: OUT });
   await applyTheme(OUT, THEME);
