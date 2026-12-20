@@ -5,6 +5,10 @@ const fa = require('react-icons/fa');
 const { applyTheme } = require('/mnt/skills/public/pptx/scripts/apply_theme.js');
 const IMG = '/home/claude/live/img/'; const CUT = require('path').join(__dirname, 'personnages-detoures') + '/';
 const OUT = process.argv[2] || 'deck.pptx';
+// Présentateur : PRESENTER=mehdi node build.js … (par défaut Ludovic). Le code et le lien de Katia ne changent pas.
+const PR = process.env.PRESENTER === 'mehdi'
+  ? { nom: 'Mehdi', img: 'mehdi-rond.png', tels: ['WhatsApp France +33 7 80 80 31 30'], telsDit: 'au +33 7 80 80 31 30', moi: '' }
+  : { nom: 'Ludovic', img: 'ludovic-rond.png', tels: ['WhatsApp France +33 6 04 18 50 09', 'WhatsApp Maroc +212 6 38 45 79 88'], telsDit: 'au +33 6 04 18 50 09 ou au +212 6 38 45 79 88', moi: ', comme moi,' };
 
 const THEME = { name: 'LLC Facile', headFontFace: 'Calibri', bodyFontFace: 'Calibri',
   colors: { dk1: '0B1A33', lt1: 'FFFFFF', dk2: '22314F', lt2: 'F4F2EE', accent1: 'D4A63A', accent2: '8A6514',
@@ -64,9 +68,9 @@ async function icon(name, color, size=256) {
   // ---------- 1. COVER
   pres.addSection({ title: 'Présentation' });
   let s = pres.addSlide({ masterName: 'COVER', sectionTitle: 'Présentation' });
-  s.addImage({ path: IMG + 'ludovic-rond.png', x: 6.0, y: 0.35, w: 4.2, h: 4.2, objectName: 'Ludovic' });
+  s.addImage({ path: IMG + PR.img, x: 6.0, y: 0.35, w: 4.2, h: 4.2, objectName: PR.nom });
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 6.25, y: 4.68, w: 3.7, h: 0.6, fill: { color: 'FFFFFF' }, line: { color: GOLD, width: 1.5 }, rectRadius: 0.3 });
-  txt(s, [{ text: 'Présenté par Ludovic', options: { bold: true, fontSize: 15, color: NAVY, breakLine: true } }, { text: 'Manager · LLC Facile', options: { fontSize: 11, color: DGOLD } }],
+  txt(s, [{ text: 'Présenté par ' + PR.nom, options: { bold: true, fontSize: 15, color: NAVY, breakLine: true } }, { text: 'Manager · LLC Facile', options: { fontSize: 11, color: DGOLD } }],
     { x: 6.25, y: 4.68, w: 3.7, h: 0.6, align: 'center', valign: 'middle' });
   txt(s, 'EN DIRECT · KATIA MÉDIUM × LLC FACILE', { x: 0.6, y: 0.75, w: 5.4, h: 0.3, fontSize: 12, bold: true, color: GOLD, charSpacing: 2 });
   txt(s, 'Votre société à l’international, simplement', { x: 0.6, y: 1.1, w: 5.1, h: 1.65, fontSize: 34, bold: true, color: 'FFFFFF', fontFace: 'Calibri', valign: 'top' });
@@ -75,7 +79,7 @@ async function icon(name, color, size=256) {
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: 3.9, w: 3.3, h: 0.55, fill: { color: GOLD }, line: { color: GOLD }, rectRadius: 0.27 });
   txt(s, 'Code partenaire : KATIA-JWJY', { x: 0.6, y: 3.9, w: 3.3, h: 0.55, fontSize: 15, bold: true, color: NAVY, align: 'center', valign: 'middle' });
   txt(s, 'llcfacile.com', { x: 0.6, y: 4.75, w: 3, h: 0.3, fontSize: 12, color: 'C9CFDA' });
-  s.addNotes("Bonsoir à tous et bienvenue ! Je suis Ludovic, manager chez LLC Facile, et je suis ravi d'être avec Katia ce soir. Que vous soyez en France, en Belgique, en Suisse ou au Maroc, cette soirée est pour vous. Ce soir, on vous explique pas à pas comment créer votre société à l'international : la LLC américaine, la société au Royaume-Uni, et comment vendre en ligne sans stock. Gardez bien le code KATIA-JWJY : c'est lui qui vous donne accès aux offres ce soir.");
+  s.addNotes("Bonsoir à tous et bienvenue ! Je suis " + PR.nom + ", manager chez LLC Facile, et je suis ravi d'être avec Katia ce soir. Que vous soyez en France, en Belgique, en Suisse ou au Maroc, cette soirée est pour vous. Ce soir, on vous explique pas à pas comment créer votre société à l'international : la LLC américaine, la société au Royaume-Uni, et comment vendre en ligne sans stock. Gardez bien le code KATIA-JWJY : c'est lui qui vous donne accès aux offres ce soir.");
 
   // ---------- 2. QUI SOMMES-NOUS
   s = pres.addSlide({ masterName: 'LIGHT2', sectionTitle: 'Présentation' });
@@ -94,7 +98,7 @@ async function icon(name, color, size=256) {
     txt(s, who[i][1], { x: 5.45, y: y - 0.02, w: 4.1, h: 0.34, fontSize: 16, bold: true });
     txt(s, who[i][2], { x: 5.45, y: y + 0.32, w: 4.1, h: 0.3, fontSize: 13, color: MUTED });
   }
-  s.addNotes("LLC Facile, c'est une équipe fondée et dirigée par des entrepreneurs suisses, avec des managers français, comme moi, à vos côtés. On a un juriste et un comptable dans l'équipe, des conseillers sur WhatsApp, et on vous accompagne 6 mois après la création. Tout se fait à distance, en français.");
+  s.addNotes("LLC Facile, c'est une équipe fondée et dirigée par des entrepreneurs suisses, avec des managers français" + PR.moi + " à vos côtés. On a un juriste et un comptable dans l'équipe, des conseillers sur WhatsApp, et on vous accompagne 6 mois après la création. Tout se fait à distance, en français.");
 
 
   // ===== Slides avec personnage : image en fond, texte sur le panneau bleu à droite
@@ -316,9 +320,9 @@ async function icon(name, color, size=256) {
 
   // ---------- 16. QUESTIONS
   s = pres.addSlide({ masterName: 'COVER', sectionTitle: CUR }); NUM++;
-  s.addImage({ path: IMG + 'ludovic-rond.png', x: 6.0, y: 0.35, w: 4.2, h: 4.2, objectName: 'Ludovic' });
+  s.addImage({ path: IMG + PR.img, x: 6.0, y: 0.35, w: 4.2, h: 4.2, objectName: PR.nom });
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 6.45, y: 4.68, w: 3.3, h: 0.5, fill: { color: 'FFFFFF' }, line: { color: GOLD, width: 1.5 }, rectRadius: 0.25 });
-  txt(s, 'Ludovic vous répond', { x: 6.45, y: 4.68, w: 3.3, h: 0.5, fontSize: 15, bold: true, color: NAVY, align: 'center', valign: 'middle' });
+  txt(s, PR.nom + ' vous répond', { x: 6.45, y: 4.68, w: 3.3, h: 0.5, fontSize: 15, bold: true, color: NAVY, align: 'center', valign: 'middle' });
   txt(s, 'Vos questions ?', { x: 0.6, y: 0.8, w: 5.3, h: 1.0, fontSize: 44, bold: true, color: 'FFFFFF' });
   txt(s, 'On répond à tout, en direct.', { x: 0.6, y: 1.8, w: 5.3, h: 0.45, fontSize: 18, color: GOLD });
   const rec = [['FaCalendarAlt', 'Offre Nouveau-Mexique : jusqu’au 31 décembre'], ['FaGift', 'Ma compta offerte 12 mois : jusqu’au 9 mars 2027'], ['FaTag', 'Votre code : KATIA-JWJY']];
@@ -369,9 +373,9 @@ async function icon(name, color, size=256) {
 
   // 18. CONTACT
   s = pres.addSlide({ masterName: 'COVER', sectionTitle: 'Offres et commande' });
-  s.addImage({ path: IMG + 'ludovic-rond.png', x: 0.85, y: 0.35, w: 3.1, h: 3.1, objectName: 'Ludovic' });
-  txt(s, 'Ludovic, votre interlocuteur', { x: 0.45, y: 3.55, w: 3.9, h: 0.38, fontSize: 17, bold: true, color: 'FFFFFF', align: 'center' });
-  txt(s, [{ text: 'WhatsApp France +33 6 04 18 50 09', options: { breakLine: true } }, { text: 'WhatsApp Maroc +212 6 38 45 79 88' }],
+  s.addImage({ path: IMG + PR.img, x: 0.85, y: 0.35, w: 3.1, h: 3.1, objectName: PR.nom });
+  txt(s, PR.nom + ', votre interlocuteur', { x: 0.45, y: 3.55, w: 3.9, h: 0.38, fontSize: 17, bold: true, color: 'FFFFFF', align: 'center' });
+  txt(s, PR.tels.map((t, i) => ({ text: t, options: i < PR.tels.length - 1 ? { breakLine: true } : {} })),
     { x: 0.45, y: 3.95, w: 3.9, h: 0.6, fontSize: 12, bold: true, color: GOLD, align: 'center' });
   txt(s, 'Plus d’informations ? Contactez-nous', { x: 4.75, y: 0.4, w: 4.9, h: 0.6, fontSize: 22, bold: true, color: 'FFFFFF', valign: 'middle' });
   const ct = [['FaWhatsapp', 'Maroc (WhatsApp)', '+212 6 63 28 51 19'], ['FaWhatsapp', 'France (WhatsApp)', '+33 7 80 80 31 30'],
@@ -388,7 +392,7 @@ async function icon(name, color, size=256) {
   txt(s, [{ text: 'Donnez le code :', options: { color: NAVY, breakLine: true } }, { text: 'KATIA-JWJY', options: { color: NAVY, bold: true, fontSize: 20 } }],
     { x: 6.95, y: 3.95, w: 2.6, h: 0.9, fontSize: 13, bold: true, valign: 'middle' });
   txt(s, 'Nous répondons à toutes vos questions, en français.', { x: 0.45, y: 4.75, w: 3.9, h: 0.35, fontSize: 12, color: GOLD, align: 'center' });
-  s.addNotes("Merci à tous pour ce moment ! Vous pouvez m'écrire directement, Ludovic, sur WhatsApp au +33 6 04 18 50 09 ou au +212 6 38 45 79 88. Vous pouvez aussi écrire à l'équipe sur WhatsApp : au Maroc au +212 6 63 28 51 19, en France au +33 7 80 80 31 30, ou par e-mail à contact@llcfacile.com. Pour commander, scannez simplement ce QR code avec votre téléphone : il ouvre la commande avec le code de Katia. Et quand vous nous contactez, donnez le code KATIA-JWJY, c'est comme ça qu'on sait que vous venez du live. Nous répondrons à toutes vos questions.");
+  s.addNotes("Merci à tous pour ce moment ! Vous pouvez m'écrire directement, " + PR.nom + ", sur WhatsApp " + PR.telsDit + ". Vous pouvez aussi écrire à l'équipe sur WhatsApp : au Maroc au +212 6 63 28 51 19, en France au +33 7 80 80 31 30, ou par e-mail à contact@llcfacile.com. Pour commander, scannez simplement ce QR code avec votre téléphone : il ouvre la commande avec le code de Katia. Et quand vous nous contactez, donnez le code KATIA-JWJY, c'est comme ça qu'on sait que vous venez du live. Nous répondrons à toutes vos questions.");
 
   await pres.writeFile({ fileName: OUT });
   await applyTheme(OUT, THEME);

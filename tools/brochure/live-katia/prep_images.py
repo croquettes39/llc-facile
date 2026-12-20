@@ -34,3 +34,7 @@ def rond(nom, S=1000):
     out = Image.new('RGBA', (S + 40, S + 40), (0, 0, 0, 0)); ImageDraw.Draw(out).ellipse((0, 0, S + 39, S + 39), fill=(212, 166, 58, 255))
     m = Image.new('L', (S, S), 0); ImageDraw.Draw(m).ellipse((0, 0, S - 1, S - 1), fill=255); out.paste(bg, (20, 20), m); out.save(o + f'rond-{nom}.png')
 for n in ['consultante2', 'femme-bureau', 'ecommerce2', 'chef2', 'artisan2']: rond(n)
+# Mehdi (présentateur de la version Mehdi) : même photo ronde avec anneau doré
+im = Image.open('assets/img/equipe-mehdi.webp').convert('RGBA').resize((840, 840), Image.LANCZOS)
+out = Image.new('RGBA', (900, 900), (0, 0, 0, 0)); ImageDraw.Draw(out).ellipse((0, 0, 899, 899), fill=(212, 166, 58, 255))
+m = Image.new('L', (840, 840), 0); ImageDraw.Draw(m).ellipse((0, 0, 839, 839), fill=255); out.paste(im, (30, 30), m); out.save(o + 'mehdi-rond.png')
