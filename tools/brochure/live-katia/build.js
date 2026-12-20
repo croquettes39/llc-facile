@@ -104,7 +104,7 @@ async function icon(name, color, size=256) {
     'riad': [335, 662, 'Hôtellerie, riads', 1],
     'france': [1041, 1044, 'Chef d’entreprise', 0],
     'import': [431, 668, 'Import-export, logistique', 1],
-    'femme-bureau': [799, 874, 'Formatrice, conseil', 0, { x: 0.9 }],
+    'femme-bureau': [799, 874, 'Formatrice, conseil', 0, { x: 1.4 }],
     'tourisme': [766, 1076, 'Guide, excursions', 0],
     'tech': [1536, 1080, 'Développeur, freelance', 0],
     'ecommerce2': [461, 655, 'Commerçante, e-commerce', 1, { x: 2.0 }],
