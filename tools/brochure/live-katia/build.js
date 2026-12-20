@@ -83,7 +83,7 @@ async function icon(name, color, size=256) {
   s.addImage({ path: IMG + 'equipe.jpg', x: 0.5, y: 1.2, w: 3.8, h: 3.8, objectName: 'Équipe LLC Facile', rounding: false,
     shadow: { type: 'outer', color: '0B1A33', opacity: 0.2, blur: 6, offset: 2, angle: 90 } });
   const who = [
-    ['FaUsers', 'Des entrepreneurs suisses', 'Fondée et dirigée avec l’expérience, la qualité et la droiture suisses.'],
+    ['FaUsers', 'Entrepreneurs suisses, managers français', 'Fondée et dirigée par des entrepreneurs suisses, avec des managers français à vos côtés.'],
     ['FaBalanceScale', 'Une équipe complète', 'Direction, juriste, comptable et conseillers.'],
     ['FaLaptop', '100 % à distance, en français', 'Et en darija pour nos clients au Maroc.'],
     ['FaHandsHelping', '6 mois d’accompagnement', 'On reste à vos côtés après la création.'],
@@ -94,7 +94,7 @@ async function icon(name, color, size=256) {
     txt(s, who[i][1], { x: 5.45, y: y - 0.02, w: 4.1, h: 0.34, fontSize: 16, bold: true });
     txt(s, who[i][2], { x: 5.45, y: y + 0.32, w: 4.1, h: 0.3, fontSize: 13, color: MUTED });
   }
-  s.addNotes("LLC Facile, c'est une équipe fondée et dirigée par des entrepreneurs suisses. On a un juriste et un comptable dans l'équipe, des conseillers sur WhatsApp, et on vous accompagne 6 mois après la création. Tout se fait à distance, en français.");
+  s.addNotes("LLC Facile, c'est une équipe fondée et dirigée par des entrepreneurs suisses, avec des managers français, comme moi, à vos côtés. On a un juriste et un comptable dans l'équipe, des conseillers sur WhatsApp, et on vous accompagne 6 mois après la création. Tout se fait à distance, en français.");
 
 
   // ===== Slides avec personnage : image en fond, texte sur le panneau bleu à droite
