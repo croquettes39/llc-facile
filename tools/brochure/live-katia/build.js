@@ -314,6 +314,22 @@ async function icon(name, color, size=256) {
     ['Et après la création ?', '6 mois d’accompagnement sur WhatsApp. Ensuite, la maintenance (290 € par an) garde votre société en règle.']]);
   s.addNotes("Votre nom sera-t-il public ? Non, la LLC est anonyme vis-à-vis du public : seuls l'IRS, la banque et Stripe connaissent votre identité. La banque : on ouvre 2 ou 3 comptes pro américains au choix, et on branche Stripe, PayPal et Payoneer. Et après la création, on reste avec vous 6 mois sur WhatsApp. Ensuite, la maintenance à 290 euros par an garde votre société en règle. 2027 commence dans quelques jours : c'est le bon moment pour lancer votre projet à l'international. Voyons maintenant les offres.");
 
+  // ---------- 16. QUESTIONS
+  s = pres.addSlide({ masterName: 'COVER', sectionTitle: CUR }); NUM++;
+  s.addImage({ path: IMG + 'ludovic-rond.png', x: 6.0, y: 0.35, w: 4.2, h: 4.2, objectName: 'Ludovic' });
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 6.45, y: 4.68, w: 3.3, h: 0.5, fill: { color: 'FFFFFF' }, line: { color: GOLD, width: 1.5 }, rectRadius: 0.25 });
+  txt(s, 'Ludovic vous répond', { x: 6.45, y: 4.68, w: 3.3, h: 0.5, fontSize: 15, bold: true, color: NAVY, align: 'center', valign: 'middle' });
+  txt(s, 'Vos questions ?', { x: 0.6, y: 0.8, w: 5.3, h: 1.0, fontSize: 44, bold: true, color: 'FFFFFF' });
+  txt(s, 'On répond à tout, en direct.', { x: 0.6, y: 1.8, w: 5.3, h: 0.45, fontSize: 18, color: GOLD });
+  const rec = [['FaCalendarAlt', 'Offre Nouveau-Mexique : jusqu’au 31 décembre'], ['FaGift', 'Ma compta offerte 12 mois : jusqu’au 9 mars 2027'], ['FaTag', 'Votre code : KATIA-JWJY']];
+  for (let i = 0; i < 3; i++) {
+    const y = 2.6 + i * 0.7;
+    await circIcon(s, 0.6, y, 0.5, rec[i][0], GOLD, NAVY);
+    txt(s, rec[i][1], { x: 1.3, y, w: 4.6, h: 0.5, fontSize: 15, bold: true, color: 'FFFFFF', valign: 'middle' });
+  }
+  s.addNotes("Avant de vous présenter les tarifs, c'est à vous ! France, Belgique, Suisse, Maroc : posez toutes vos questions dans le chat, je réponds à tout. Rappel : l'offre Nouveau-Mexique s'arrête le 31 décembre, Ma compta est offerte pour toute commande jusqu'au 9 mars, et n'oubliez pas le code KATIA-JWJY.");
+
+
   s = P('presente', 'Nos offres (Wyoming)', 'Offres et commande');
   const of = [['Ultimate', '499 €', 'La société + tout ce qui est inclus', false], ['Ultimate Launch', '699 €', '+ boutique ou Shopify · 629 € en une fois', true], ['Premium', '999 €', '+ compta 1re année · 899 € en une fois', false]];
   for (let i = 0; i < 3; i++) { const y = 1.25 + i * 0.98, hi = of[i][3];
@@ -350,22 +366,6 @@ async function icon(name, color, size=256) {
     txt(s, cmd[i], { x: X + 0.48, y, w: W - 0.48, h: 0.34, fontSize: 12, bold: true, color: 'FFFFFF', valign: 'middle' }); }
   txt(s, 'WhatsApp : France +33 7 80 80 31 30 · Maroc +212 6 63 28 51 19', { x: X, y: 4.6, w: W, h: 0.3, fontSize: 10, color: 'D7DCE6' });
   s.addNotes("Pour commander, passez par le lien de Katia ou scannez ce code : llcfacile.com/commander, code KATIA-JWJY. Vous choisissez votre formule, vous envoyez votre pièce d'identité, vous payez en ligne de façon sécurisée, et on s'occupe de tout. Une question ? WhatsApp, on répond en français.");
-
-  // ---------- 16. QUESTIONS
-  s = pres.addSlide({ masterName: 'COVER', sectionTitle: 'Offres et commande' });
-  s.addImage({ path: IMG + 'ludovic-rond.png', x: 6.0, y: 0.35, w: 4.2, h: 4.2, objectName: 'Ludovic' });
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 6.45, y: 4.68, w: 3.3, h: 0.5, fill: { color: 'FFFFFF' }, line: { color: GOLD, width: 1.5 }, rectRadius: 0.25 });
-  txt(s, 'Ludovic vous répond', { x: 6.45, y: 4.68, w: 3.3, h: 0.5, fontSize: 15, bold: true, color: NAVY, align: 'center', valign: 'middle' });
-  txt(s, 'Vos questions ?', { x: 0.6, y: 0.8, w: 5.3, h: 1.0, fontSize: 44, bold: true, color: 'FFFFFF' });
-  txt(s, 'On répond à tout, en direct.', { x: 0.6, y: 1.8, w: 5.3, h: 0.45, fontSize: 18, color: GOLD });
-  const rec = [['FaCalendarAlt', 'Offre Nouveau-Mexique : jusqu’au 31 décembre'], ['FaGift', 'Ma compta offerte 12 mois : jusqu’au 9 mars 2027'], ['FaTag', 'Votre code : KATIA-JWJY']];
-  for (let i = 0; i < 3; i++) {
-    const y = 2.6 + i * 0.7;
-    await circIcon(s, 0.6, y, 0.5, rec[i][0], GOLD, NAVY);
-    txt(s, rec[i][1], { x: 1.3, y, w: 4.6, h: 0.5, fontSize: 15, bold: true, color: 'FFFFFF', valign: 'middle' });
-  }
-  s.addNotes("C'est à vous ! France, Belgique, Suisse, Maroc : posez toutes vos questions dans le chat, on répond à tout. Rappel : l'offre Nouveau-Mexique s'arrête le 31 décembre, Ma compta est offerte pour toute commande jusqu'au 9 mars, et n'oubliez pas le code KATIA-JWJY.");
-
 
   // 18. CONTACT
   s = pres.addSlide({ masterName: 'COVER', sectionTitle: 'Offres et commande' });
