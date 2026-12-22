@@ -4,12 +4,15 @@
 // POST { action, … } en-tête x-jeton : etat, enregistrer {table,id?,data}, supprimer {table,id}, tache {id,fait?,envoye?},
 //   lien_ajouter {bien_id,source,url}, synchroniser, reverser {bien_id,mois,paye}, lier_compta {code}, delier_compta, envoyer_compta {mois}
 //   reglages {telephone}, acces_creer {id}, acces_couper {id}, photos {tache_id | souci_id}, souci {id,regle}
+//   identite {…}, regles {bien_id,…}, contrat_creer {type,reservation_id|bien_id,heures,…}, contrat_voir {id | reservation_id | bien_id}
+// Signataire (sans compte) : c_voir {lien}, c_signer {lien,empreinte,nom,piece_type,piece_numero,accepte}. Textes des contrats : contrat.ts (fr, ar, en).
 // Employés : POST { action: "employe_connexion", lien } puis actions e_* (voir employe.ts). Une session employé n'ouvre AUCUNE autre action.
 // POST { action: "admin_*" } en-tête authorization (compte présent dans llcfacile.admins) : admin_liste, admin_creer, admin_maj, admin_code, admin_ouvrir
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import postgres from "npm:postgres@3.4.5";
 import { analyser, echapper, urlSure } from "./ical.ts";
 import { effacer, employe, signer } from "./employe.ts";
+import { LANGUES, manque, PIECES, rendre, signature } from "./contrat.ts";
 
 const ORIGINS = ["https://llcfacile.com", "https://www.llcfacile.com", "https://llc-facile.vercel.app"];
 const URL_ = Deno.env.get("SUPABASE_URL")!;
@@ -159,6 +162,18 @@ async function calendrier(u: URL) {
   return new Response(txt, { headers: { "Content-Type": "text/calendar; charset=utf-8", "Content-Disposition": 'inline; filename="calendrier.ics"', "Cache-Control": "no-store" } });
 }
 
+// Contrat : tant qu'il n'est pas signé, il suit la réservation et le bien ; une fois signé, le texte ne bouge plus.
+const HTML_VIDE = { reference: "–", created_at: new Date(), options: {} };
+async function contratVivant(k: any, c: any) {
+  const [r] = k.reservation_id ? await sql`select * from llcfacile.conc_reservations where id = ${k.reservation_id} and compte_id = ${c.id}` : [];
+  const bid = k.type === "sejour" ? r?.bien_id : k.bien_id;
+  const [bien] = bid ? await sql`select * from llcfacile.conc_biens where id = ${bid} and compte_id = ${c.id}` : [];
+  if (!bien || (k.type === "sejour" && (!r || r.statut !== "confirmee"))) return null;
+  const html = rendre(k.type, c, bien, r, k, iso);
+  return { html, r, bien, empreinte: await sha256(LANGUES.map((l) => html[l]).join("\n")) };
+}
+const cleSejour = (r: any) => r ? { a: iso(r.arrivee), d: iso(r.depart), m: Number(r.montant_centimes), n: r.nb, c: Number(r.caution_centimes) } : null;
+
 // Commission du mois (mois d'arrivée) : % du montant reçu, par bien
 const commission = async (cid: string, mois: string) => {
   const [r] = await sql`select coalesce(sum(round(r.montant_centimes * b.commission / 100)), 0)::bigint as c from llcfacile.conc_reservations r
@@ -205,6 +220,33 @@ Deno.serve(async (req) => {
       return json({ ok: true, jeton: await ouvrir(p.compte_id, "180 days", p.id) });
     }
 
+    if (action === "c_voir" || action === "c_signer") {
+      if (await trop(ip)) return json({ error: "bloque" }, 429);
+      const l = s(b.lien, 80);
+      const [k] = l.length >= 40 ? await sql`select * from llcfacile.conc_contrats where jeton_hash = ${await sha256(l)}` : [];
+      if (!k) { await rate(ip); return json({ error: "lien" }, 404); }
+      const [c] = await sql`select * from llcfacile.conc_comptes where id = ${k.compte_id}`;
+      const infos = { type: k.type, reference: k.reference, societe: c.identite?.nom || c.societe, limite: k.limite };
+      if (k.signe_le) return json({ ok: true, ...infos, signe: true, html: JSON.parse(k.html_signe) });
+      if (!c.actif || new Date(k.limite) < new Date()) return json({ error: "limite", societe: infos.societe }, 410);
+      const v = await contratVivant(k, c);
+      if (!v) return json({ error: "annule", societe: infos.societe }, 410);
+      if (action === "c_voir") {
+        if (!k.ouvert_le) await sql`update llcfacile.conc_contrats set ouvert_le = now() where id = ${k.id}`;
+        return json({ ok: true, ...infos, signe: false, html: v.html, empreinte: v.empreinte, nom: k.type === "sejour" ? v.r.voyageur : v.bien.proprietaire });
+      }
+      const nom = s(b.nom, 120), num = s(b.piece_numero, 40), pt = s(b.piece_type, 20);
+      if (b.accepte !== true || nom.length < 3 || num.length < 4 || !PIECES[pt]) return json({ error: "champs" }, 400);
+      if (s(b.empreinte, 80) !== v.empreinte) return json({ error: "change" }, 409);
+      const signe = { ...k, signataire: nom, piece_type: pt, piece_numero: num, signe_le: new Date(), empreinte: v.empreinte };
+      const html = Object.fromEntries(LANGUES.map((x) => [x, v.html[x] + signature(x, c, signe)]));
+      const [ok] = await sql`update llcfacile.conc_contrats set signe_le = ${signe.signe_le}, signataire = ${nom}, piece_type = ${pt}, piece_numero = ${num}, navigateur = ${s(req.headers.get("user-agent"), 300)}, ip = ${ip},
+        empreinte = ${v.empreinte}, html_signe = ${JSON.stringify(html)}, cle = ${v.r ? sql.json(cleSejour(v.r)!) : null} where id = ${k.id} and signe_le is null returning id`;
+      if (!ok) return json({ error: "change" }, 409);
+      if (v.r) await sql`update llcfacile.conc_reservations set contrat_signe = true where id = ${v.r.id}`;
+      return json({ ok: true, ...infos, signe: true, html });
+    }
+
     const jeton = req.headers.get("x-jeton") ?? "";
     const jh = jeton ? await sha256(jeton) : "";
     const [c] = jeton ? await sql`select c.*, se.personne_id as session_personne from llcfacile.conc_sessions se join llcfacile.conc_comptes c on c.id = se.compte_id where se.jeton_hash = ${jh} and se.expire_le > now()` : [];
@@ -223,6 +265,7 @@ Deno.serve(async (req) => {
     if (action === "etat") {
       const soucis = await sql`select s.id, s.bien_id, s.tache_id, s.personne_id, s.texte, s.created_at, s.regle_le, (select count(*)::int from llcfacile.conc_photos f where f.souci_id = s.id) as photos
         from llcfacile.conc_soucis s where s.compte_id = ${cid} and (s.regle_le is null or s.created_at > now() - interval '30 days') order by s.created_at desc limit 200`;
+      const contrats = await sql`select id, type, reservation_id, bien_id, reference, created_at, limite, ouvert_le, signe_le, signataire, cle from llcfacile.conc_contrats where compte_id = ${cid} order by created_at desc limit 1000`;
       const [biens, equipe, reservations, tch, liens, rev, env] = [
         await sql`select * from llcfacile.conc_biens where compte_id = ${cid} order by created_at`,
         await sql`select id, nom, role, telephone, (acces_hash is not null) as acces, vu_le from llcfacile.conc_equipe where compte_id = ${cid} order by nom`,
@@ -234,7 +277,7 @@ Deno.serve(async (req) => {
       ];
       const n = (x: any) => Number(x) / 100;
       return json({
-        ok: true, ecriture, acces_jusqua: fin, compte: { societe: c.societe, prenom: c.prenom, devise: c.devise, compta: !!c.compta_compte_id, telephone: c.telephone }, soucis,
+        ok: true, ecriture, acces_jusqua: fin, compte: { societe: c.societe, prenom: c.prenom, devise: c.devise, compta: !!c.compta_compte_id, telephone: c.telephone, identite: c.identite }, soucis, contrats,
         biens: biens.map((x: any) => ({ ...x, compte_id: undefined, created_at: undefined, commission: Number(x.commission), menage: n(x.menage_centimes), menage_centimes: undefined })),
         equipe, liens,
         reservations: reservations.map((r: any) => ({ id: r.id, bien_id: r.bien_id, source: r.source, statut: r.statut, importee: !!(r.uid && r.lien_id), arrivee: iso(r.arrivee), depart: iso(r.depart), voyageur: r.voyageur,
@@ -249,6 +292,14 @@ Deno.serve(async (req) => {
       const l = await sql`select path from llcfacile.conc_photos where compte_id = ${cid} and ${t ? sql`tache_id = ${t.id}` : sql`souci_id = ${so.id}`} order by created_at limit 60`;
       return json({ ok: true, photos: await signer(l.map((x: any) => x.path)) });
     }
+    if (action === "contrat_voir") {
+      const k0 = await aMoi("contrats", b.id);
+      if (k0?.signe_le) return json({ ok: true, signe: true, type: k0.type, reference: k0.reference, html: JSON.parse(k0.html_signe) });
+      const rid = await refOuNul("reservations", b.reservation_id), bid = await refOuNul("biens", b.bien_id);
+      const k = k0 ?? (rid ? { ...HTML_VIDE, created_at: new Date(), type: "sejour", reservation_id: rid } : bid ? { ...HTML_VIDE, created_at: new Date(), type: "mandat", bien_id: bid, options: { encaissement: "conciergerie", plafond_centimes: 100000, duree: 12, preavis: 60, jour: 5 } } : null);
+      const v = k && await contratVivant(k, c); if (!v) return json({ error: "introuvable", message: "Ce contrat n'existe plus." }, 404);
+      return json({ ok: true, apercu: true, type: k.type, reference: k.reference, html: v.html });
+    }
     if (action === "acces_couper") {
       const p = await aMoi("equipe", b.id); if (!p) return json({ error: "introuvable" }, 404);
       await sql`update llcfacile.conc_equipe set acces_hash = null where id = ${p.id}`; await sql`delete from llcfacile.conc_sessions where personne_id = ${p.id}`;
@@ -260,6 +311,34 @@ Deno.serve(async (req) => {
       const p = await aMoi("equipe", b.id); if (!p) return json({ error: "introuvable" }, 404);
       const lien = b64url(crypto.getRandomValues(new Uint8Array(32)));
       await sql`update llcfacile.conc_equipe set acces_hash = ${await sha256(lien)}, acces_le = now() where id = ${p.id}`; await sql`delete from llcfacile.conc_sessions where personne_id = ${p.id}`;
+      return json({ ok: true, lien });
+    }
+    if (action === "identite") {
+      const i = { nom: s(b.nom, 150) || c.societe, adresse: s(b.adresse, 250), contact: s(b.contact, 150), immat: s(b.immat, 100) };
+      await sql`update llcfacile.conc_comptes set identite = ${sql.json(i)} where id = ${cid}`; return json({ ok: true });
+    }
+    if (action === "regles") {
+      const x = await aMoi("biens", b.bien_id); if (!x) return json({ error: "introuvable" }, 404);
+      const g = { animaux: !!b.animaux, fumeurs: !!b.fumeurs, fetes: !!b.fetes, annulation: ["souple", "moderee", "stricte"].includes(b.annulation) ? b.annulation : "moderee", reglement: s(b.reglement, 2000), autorisation: s(b.autorisation, 80) };
+      await sql`update llcfacile.conc_biens set regles = ${sql.json(g)} where id = ${x.id}`; return json({ ok: true });
+    }
+    if (action === "contrat_creer") {
+      const type = b.type === "mandat" ? "mandat" : "sejour";
+      const r = type === "sejour" ? await aMoi("reservations", b.reservation_id) : null, bien = await aMoi("biens", type === "sejour" ? r?.bien_id : b.bien_id);
+      if (!bien || (type === "sejour" && (!r || r.statut !== "confirmee"))) return json({ error: "introuvable" }, 404);
+      if (r && ["airbnb", "booking", "sundarly"].includes(r.source)) return json({ error: "source", message: "Ce contrat est réservé aux réservations directes. Les plateformes ont leurs propres règles." }, 400);
+      const m = manque(type, c, bien, r); if (m.length) return json({ error: "manque", message: `Il manque : ${m.join(", ")}.` }, 400);
+      const lien = b64url(crypto.getRandomValues(new Uint8Array(32))), h = Math.min(720, Math.max(1, Math.round(Number(b.heures)) || 48));
+      // Déjà signé et rien n'a changé : on redonne seulement un lien vers la copie signée
+      const [dj] = await sql`select id, cle from llcfacile.conc_contrats where compte_id = ${cid} and type = ${type} and signe_le is not null and ${r ? sql`reservation_id = ${r.id}` : sql`bien_id = ${bien.id}`} order by signe_le desc limit 1`;
+      const cs = cleSejour(r), pareil = dj && (type === "mandat" ? !b.nouveau : cs && dj.cle && Object.entries(cs).every(([k, v]) => dj.cle[k] === v));
+      if (pareil) { await sql`update llcfacile.conc_contrats set jeton_hash = ${await sha256(lien)} where id = ${dj.id}`; return json({ ok: true, lien, copie: true }); }
+      const pl = cent(b.plafond), borne = (v: unknown, mi: number, ma: number, d: number) => { const n = Math.round(Number(v)); return n >= mi && n <= ma ? n : d; };
+      const o = type === "mandat" ? { encaissement: b.encaissement === "proprietaire" ? "proprietaire" : "conciergerie", plafond_centimes: isNaN(pl) ? 0 : pl, duree: borne(b.duree, 1, 60, 12), preavis: borne(b.preavis, 1, 180, 60), jour: borne(b.jour, 1, 28, 5) } : {};
+      await sql`delete from llcfacile.conc_contrats where compte_id = ${cid} and type = ${type} and signe_le is null and ${r ? sql`reservation_id = ${r.id}` : sql`bien_id = ${bien.id}`}`;
+      await sql`insert into llcfacile.conc_contrats (compte_id, type, reservation_id, bien_id, reference, jeton_hash, options, limite)
+        values (${cid}, ${type}, ${r?.id ?? null}, ${type === "mandat" ? bien.id : null}, ${(type === "mandat" ? "MAN-" : "SEJ-") + today().slice(2).replace(/-/g, "") + "-" + tirage(5)}, ${await sha256(lien)}, ${sql.json(o)}, now() + ${h} * interval '1 hour')`;
+      if (r) await sql`update llcfacile.conc_reservations set contrat_signe = false where id = ${r.id}`;
       return json({ ok: true, lien });
     }
     if (action === "reglages") { await sql`update llcfacile.conc_comptes set telephone = ${sn(b.telephone, 40)} where id = ${cid}`; return json({ ok: true }); }
