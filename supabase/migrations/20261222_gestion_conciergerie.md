@@ -1,0 +1,2 @@
+Migrations appliquées dans Supabase (schéma `llcfacile`) le 22 déc. 2026 : `llcfacile_gestion_conciergerie` puis `llcfacile_conciergerie_employes`.
+Tables : conc_comptes, conc_sessions, conc_echecs, conc_equipe, conc_biens, conc_liens, conc_reservations, conc_taches, conc_reversements, conc_envois, conc_soucis, conc_photos (RLS activée, aucun accès direct : tout passe par la fonction `llcfacile-conciergerie`). Le SQL complet est dans l'historique des migrations du projet Supabase.

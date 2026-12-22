@@ -44,12 +44,38 @@
           "value": "no-cache"
         }
       ]
+    },
+    {
+      "source": "/conciergerie(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/calendrier/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
     }
   ],
   "rewrites": [
     {
       "source": "/admin/documents/Formulaire-SS-4-IRS.pdf",
       "destination": "https://www.irs.gov/pub/irs-pdf/fss4.pdf"
+    },
+    {
+      "source": "/calendrier/:jeton/:source.ics",
+      "destination": "https://gbdjiczesmhhsrqhvrgj.supabase.co/functions/v1/llcfacile-conciergerie?cal=:jeton&sauf=:source"
     }
   ],
   "redirects": [

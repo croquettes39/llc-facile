@@ -887,6 +887,37 @@ Si tout vous convient, envoyez-moi une copie de votre CIN, vos nom et prénom, v
     finally { btn.disabled = false; }
   }
 
+  // ---------------- Application « Gestion Conciergerie » (fonction llcfacile-conciergerie) ----------------
+  let cgData = [];
+  async function cgApi(action, data = {}) {
+    const { data: { session } } = await sb.auth.getSession();
+    const r = await fetch(SB_URL + '/functions/v1/llcfacile-conciergerie', { method: 'POST', headers: { Authorization: 'Bearer ' + (session?.access_token || ''), apikey: SB_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ action, ...data }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw Object.assign(new Error(d.message || d.error || 'erreur'), { code: r.status });
+    return d;
+  }
+  function cgShow(c, code) {
+    const msg = `Bonjour ${c.prenom || ''},\n\nVoici votre accès à « Gestion Conciergerie » pour ${c.societe} : vos biens, vos réservations, votre équipe et l'argent des propriétaires, au même endroit.\n\n👉 https://llcfacile.com/conciergerie/\nVotre code d'accès : ${code}\nAccès jusqu'au ${fdate(c.acces_jusqua)}.\n\nGardez ce code pour vous. Vos employés auront chacun leur propre lien, à créer dans « Équipe ».` + SIGN;
+    const n = String(c.telephone || '').replace(/\D/g, '').replace(/^00/, '').replace(/^0/, '212');
+    $('#cg-new').innerHTML = `<div class="panel"><h2>Code de ${esc(c.societe)} : ${esc(code)}</h2><p class="hint">Affiché une seule fois. Envoyez-le maintenant.</p><textarea rows="9" readonly style="width:100%" aria-label="Message">${esc(msg)}</textarea><div class="doc-btns" style="margin-top:10px">${n ? `<a class="btn btn-gold" target="_blank" rel="noopener" href="https://wa.me/${n}?text=${encodeURIComponent(msg)}">Envoyer sur WhatsApp</a>` : ''}<button type="button" class="btn btn-line" data-cgcopy>Copier le message</button></div></div>`;
+    window.scrollTo(0, 0);
+  }
+  async function loadConciergerie() {
+    cgData = (await cgApi('admin_liste')).comptes;
+    $('#cg-rows').innerHTML = cgData.map(c => `<tr><td><b>${esc(c.societe)}</b><span class="sub">${esc([c.prenom, c.telephone].filter(Boolean).join(' · '))}${c.actif ? '' : ' · désactivé'}</span></td><td>${c.biens} bien${c.biens > 1 ? 's' : ''} · ${c.reservations} réservation${c.reservations > 1 ? 's' : ''}<span class="sub">${c.derniere_connexion ? 'vu le ' + fdate(c.derniere_connexion, true) : 'jamais connecté'}</span></td><td><input type="date" value="${esc(String(c.acces_jusqua).slice(0, 10))}" data-cgd="${c.id}" aria-label="Accès jusqu'au"></td><td>…${esc(c.code_indice)}</td><td><div class="doc-btns"><button type="button" class="btn btn-line" data-cgo="${c.id}">Ouvrir</button><button type="button" class="btn btn-line" data-cgc="${c.id}">Nouveau code</button><button type="button" class="btn btn-line" data-cga="${c.id}">${c.actif ? 'Désactiver' : 'Réactiver'}</button></div></td></tr>`).join('') || '<tr><td colspan="5">Aucun client pour le moment.</td></tr>';
+  }
+  $('#v-conciergerie').addEventListener('change', async (e) => { const id = e.target.dataset.cgd; if (!id) return; try { await cgApi('admin_maj', { id, acces_jusqua: e.target.value }); toast('Date de fin enregistrée'); } catch (x) { toast('Erreur : ' + x.message); } });
+  $('#v-conciergerie').addEventListener('click', async (e) => {
+    const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
+    try {
+      if (t.id === 'cg-go') { if (!$('#cg-societe').value.trim()) return toast('Indiquez le nom de la société'); const r = await cgApi('admin_creer', { societe: $('#cg-societe').value, prenom: $('#cg-prenom').value, telephone: $('#cg-tel').value, devise: $('#cg-dev').value }); ['societe', 'prenom', 'tel'].forEach(k => { $('#cg-' + k).value = ''; }); cgShow(r.compte, r.code); await loadConciergerie(); }
+      else if ('cgcopy' in d) { await navigator.clipboard.writeText($('#cg-new textarea').value); toast('Message copié'); }
+      else if (d.cgo) { const w = window.open('', '_blank'); try { const r = await cgApi('admin_ouvrir', { id: d.cgo }); const u = '/conciergerie/#j=' + r.jeton; if (w) w.location = u; else location.href = u; } catch (x) { w?.close(); throw x; } }
+      else if (d.cgc) { if (!confirm('Créer un nouveau code ? L\'ancien ne marchera plus.')) return; const r = await cgApi('admin_code', { id: d.cgc }); cgShow(r.compte, r.code); await loadConciergerie(); }
+      else if (d.cga) { const c = cgData.find(x => x.id === d.cga); await cgApi('admin_maj', { id: c.id, actif: !c.actif }); toast(c.actif ? 'Accès désactivé' : 'Accès réactivé'); await loadConciergerie(); }
+    } catch (x) { toast('Erreur : ' + x.message); }
+  });
+
   // ---------------- Navigation ----------------
   async function route() {
     const h = location.hash.slice(1) || 'dossiers';
@@ -900,6 +931,7 @@ Si tout vous convient, envoyez-moi une copie de votre CIN, vos nom et prénom, v
       else if (h.startsWith('cand/')) { show('v-candidatures'); setNav('candidatures'); $('#cand-box').innerHTML = '<p class="loading">Chargement…</p>'; await loadCand(h.slice(5)); }
       else if (h === 'contrats') { show('v-contrats'); setNav('contrats'); await loadContrats(); }
       else if (h === 'compta') { show('v-compta'); setNav('compta'); $('#cp-new').innerHTML = ''; await loadCompta(); }
+      else if (h === 'conciergerie') { show('v-conciergerie'); setNav('conciergerie'); $('#cg-new').innerHTML = ''; await loadConciergerie(); }
       else if (h === 'documents') { show('v-documents'); setNav('documents'); await loadDocs(); }
       else if (h === 'apporteurs') { show('v-apporteurs'); setNav('apporteurs'); renderApporteurs(); await loadApList(); }
       else if (h.startsWith('ap/')) { show('v-ap'); setNav('apporteurs'); $('#ap-fiche').innerHTML = '<p class="loading">Chargement…</p>'; await loadAp(h.slice(3)); }

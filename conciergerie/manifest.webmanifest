@@ -1,0 +1,16 @@
+{
+  "name": "Gestion Conciergerie – LLC Facile",
+  "short_name": "Gestion Conciergerie",
+  "description": "Biens, équipe, réservations et argent des propriétaires – réservé aux clients LLC Facile.",
+  "lang": "fr",
+  "start_url": "/conciergerie/",
+  "scope": "/conciergerie/",
+  "display": "standalone",
+  "background_color": "#0B1A33",
+  "theme_color": "#0B1A33",
+  "icons": [
+    { "src": "/conciergerie/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/conciergerie/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/conciergerie/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
