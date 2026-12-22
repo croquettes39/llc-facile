@@ -11,6 +11,7 @@ Disallow: /ar/suivi
 Disallow: /en/tracking
 Disallow: /compta
 Disallow: /conciergerie
+Disallow: /voyages
 Disallow: /calendrier
 
 User-agent: GPTBot
@@ -35,6 +36,7 @@ Disallow: /ar/suivi
 Disallow: /en/tracking
 Disallow: /compta
 Disallow: /conciergerie
+Disallow: /voyages
 Disallow: /calendrier
 
 Sitemap: https://llcfacile.com/sitemap.xml

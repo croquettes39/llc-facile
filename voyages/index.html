@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Gestion Voyages – LLC Facile</title>
+<meta name="description" content="Application de gestion pour les agences touristiques et les agences de voyage, réservée aux clients LLC Facile.">
+<meta name="theme-color" content="#0B1A33">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/voyages/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/voyages/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/voyages/app.css?v=1">
+</head>
+<body>
+<section id="login" class="login" hidden>
+  <div class="login-card">
+    <div class="langs clair" role="group" aria-label="Langue"><button type="button" data-l="fr" data-brut>Français</button><button type="button" data-l="ar" data-brut>الدارجة</button><button type="button" data-l="en" data-brut>English</button></div>
+    <div class="logo"><b>LLC</b>Facile<i>.com</i></div>
+    <h1>Gestion Voyages</h1>
+    <p>Vos départs, vos clients, votre équipe et votre argent, au même endroit.</p>
+    <form id="login-form" novalidate>
+      <label for="code">Votre code d'accès</label>
+      <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="VOYA-XXXX-XXXX-XXXX">
+      <div class="err" id="login-err" role="alert" hidden></div>
+      <button class="btn gold block" type="submit">Ouvrir mon application</button>
+    </form>
+    <p class="petit">Réservée aux clients LLC Facile. Pas encore de code ? <a href="https://wa.me/212663285119?text=Bonjour%2C%20je%20souhaite%20mon%20code%20d%E2%80%99acc%C3%A8s%20%C3%A0%20Gestion%20Conciergerie." target="_blank" rel="noopener">Demandez-le sur WhatsApp</a>.</p>
+  </div>
+</section>
+<div id="app" hidden>
+  <header class="tete"><div class="wrap">
+    <div class="tete-l"><div><strong class="nom-app">Gestion Voyages</strong><span id="soc"></span></div><button type="button" class="lien clair" id="sortir">Se déconnecter</button></div>
+    <div class="langs" role="group" aria-label="Langue"><button type="button" data-l="fr" data-brut>Français</button><button type="button" data-l="ar" data-brut>الدارجة</button><button type="button" data-l="en" data-brut>English</button></div>
+    <h1 id="titre"></h1><p id="sous"></p><div id="chiffres"></div>
+  </div></header>
+  <main class="wrap" id="vue"></main>
+  <nav class="menu" aria-label="Menu"><div id="menu"></div></nav>
+</div>
+<dialog id="dlg" aria-labelledby="dlg-t"><form method="dialog" novalidate id="dlg-f"></form></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="/voyages/langues.js?v=1" defer></script>
+<script type="module" src="/voyages/app.js?v=1"></script>
+</body>
+</html>

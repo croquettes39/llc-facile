@@ -918,6 +918,37 @@ Si tout vous convient, envoyez-moi une copie de votre CIN, vos nom et prénom, v
     } catch (x) { toast('Erreur : ' + x.message); }
   });
 
+  // ---------------- Application « Gestion Voyages » (fonction llcfacile-voyages) ----------------
+  let vyData = [];
+  async function vyApi(action, data = {}) {
+    const { data: { session } } = await sb.auth.getSession();
+    const r = await fetch(SB_URL + '/functions/v1/llcfacile-voyages', { method: 'POST', headers: { Authorization: 'Bearer ' + (session?.access_token || ''), apikey: SB_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ action, ...data }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw Object.assign(new Error(d.message || d.error || 'erreur'), { code: r.status });
+    return d;
+  }
+  function vyShow(c, code) {
+    const msg = `Bonjour ${c.prenom || ''},\n\nVoici votre accès à « Gestion Voyages » pour ${c.societe} : vos départs, vos clients, vos dossiers, votre équipe et votre argent, au même endroit.\n\n👉 https://llcfacile.com/voyages/\nVotre code d'accès : ${code}\nAccès jusqu'au ${fdate(c.acces_jusqua)}.\n\nGardez ce code pour vous. Vos guides et chauffeurs auront chacun leur propre lien, à créer dans « Équipe ».` + SIGN;
+    const n = String(c.telephone || '').replace(/\D/g, '').replace(/^00/, '').replace(/^0/, '212');
+    $('#vy-new').innerHTML = `<div class="panel"><h2>Code de ${esc(c.societe)} : ${esc(code)}</h2><p class="hint">Affiché une seule fois. Envoyez-le maintenant.</p><textarea rows="9" readonly style="width:100%" aria-label="Message">${esc(msg)}</textarea><div class="doc-btns" style="margin-top:10px">${n ? `<a class="btn btn-gold" target="_blank" rel="noopener" href="https://wa.me/${n}?text=${encodeURIComponent(msg)}">Envoyer sur WhatsApp</a>` : ''}<button type="button" class="btn btn-line" data-vycopy>Copier le message</button></div></div>`;
+    window.scrollTo(0, 0);
+  }
+  async function loadVoyages() {
+    vyData = (await vyApi('admin_liste')).comptes;
+    $('#vy-rows').innerHTML = vyData.map(c => `<tr><td><b>${esc(c.societe)}</b><span class="sub">${esc([c.prenom, c.telephone].filter(Boolean).join(' · '))}${c.actif ? '' : ' · désactivé'}</span></td><td>${{ tourisme: 'Agence touristique', voyage: 'Agence de voyage', deux: 'Les deux métiers' }[c.metier]}<span class="sub">${c.departs} départ${c.departs > 1 ? 's' : ''} · ${c.resas} réservation${c.resas > 1 ? 's' : ''} · ${c.dossiers} dossier${c.dossiers > 1 ? 's' : ''}</span><span class="sub">${c.derniere_connexion ? 'vu le ' + fdate(c.derniere_connexion, true) : 'jamais connecté'}</span></td><td><input type="date" value="${esc(String(c.acces_jusqua).slice(0, 10))}" data-vyd="${c.id}" aria-label="Accès jusqu'au"></td><td>…${esc(c.code_indice)}</td><td><div class="doc-btns"><button type="button" class="btn btn-line" data-vyo="${c.id}">Ouvrir</button><button type="button" class="btn btn-line" data-vyc="${c.id}">Nouveau code</button><button type="button" class="btn btn-line" data-vya="${c.id}">${c.actif ? 'Désactiver' : 'Réactiver'}</button></div></td></tr>`).join('') || '<tr><td colspan="5">Aucun client pour le moment.</td></tr>';
+  }
+  $('#v-voyages').addEventListener('change', async (e) => { const id = e.target.dataset.vyd; if (!id) return; try { await vyApi('admin_maj', { id, acces_jusqua: e.target.value }); toast('Date de fin enregistrée'); } catch (x) { toast('Erreur : ' + x.message); } });
+  $('#v-voyages').addEventListener('click', async (e) => {
+    const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
+    try {
+      if (t.id === 'vy-go') { if (!$('#vy-societe').value.trim()) return toast('Indiquez le nom de la société'); const r = await vyApi('admin_creer', { societe: $('#vy-societe').value, prenom: $('#vy-prenom').value, telephone: $('#vy-tel').value, devise: $('#vy-dev').value, metier: $('#vy-metier').value }); ['societe', 'prenom', 'tel'].forEach(k => { $('#vy-' + k).value = ''; }); vyShow(r.compte, r.code); await loadVoyages(); }
+      else if ('vycopy' in d) { await navigator.clipboard.writeText($('#vy-new textarea').value); toast('Message copié'); }
+      else if (d.vyo) { const w = window.open('', '_blank'); try { const r = await vyApi('admin_ouvrir', { id: d.vyo }); const u = '/voyages/#j=' + r.jeton; if (w) w.location = u; else location.href = u; } catch (x) { w?.close(); throw x; } }
+      else if (d.vyc) { if (!confirm('Créer un nouveau code ? L\'ancien ne marchera plus.')) return; const r = await vyApi('admin_code', { id: d.vyc }); vyShow(r.compte, r.code); await loadVoyages(); }
+      else if (d.vya) { const c = vyData.find(x => x.id === d.vya); await vyApi('admin_maj', { id: c.id, actif: !c.actif }); toast(c.actif ? 'Accès désactivé' : 'Accès réactivé'); await loadVoyages(); }
+    } catch (x) { toast('Erreur : ' + x.message); }
+  });
+
   // ---------------- Navigation ----------------
   async function route() {
     const h = location.hash.slice(1) || 'dossiers';
@@ -932,6 +963,7 @@ Si tout vous convient, envoyez-moi une copie de votre CIN, vos nom et prénom, v
       else if (h === 'contrats') { show('v-contrats'); setNav('contrats'); await loadContrats(); }
       else if (h === 'compta') { show('v-compta'); setNav('compta'); $('#cp-new').innerHTML = ''; await loadCompta(); }
       else if (h === 'conciergerie') { show('v-conciergerie'); setNav('conciergerie'); $('#cg-new').innerHTML = ''; await loadConciergerie(); }
+      else if (h === 'voyages') { show('v-voyages'); setNav('voyages'); $('#vy-new').innerHTML = ''; await loadVoyages(); }
       else if (h === 'documents') { show('v-documents'); setNav('documents'); await loadDocs(); }
       else if (h === 'apporteurs') { show('v-apporteurs'); setNav('apporteurs'); renderApporteurs(); await loadApList(); }
       else if (h.startsWith('ap/')) { show('v-ap'); setNav('apporteurs'); $('#ap-fiche').innerHTML = '<p class="loading">Chargement…</p>'; await loadAp(h.slice(3)); }

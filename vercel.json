@@ -59,6 +59,19 @@
       ]
     },
     {
+      "source": "/voyages(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
       "source": "/calendrier/(.*)",
       "headers": [
         {

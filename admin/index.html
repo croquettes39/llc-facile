@@ -26,6 +26,7 @@
       <a href="#chat" data-view="chat">Questions à Léa</a>
       <a href="#compta" data-view="compta">Ma compta</a>
       <a href="#conciergerie" data-view="conciergerie">Conciergerie</a>
+      <a href="#voyages" data-view="voyages">Voyages</a>
       <a href="#apporteurs" data-view="apporteurs">Apporteurs</a>
       <a href="#candidatures" data-view="candidatures">Candidatures <span class="count" id="cand-count" hidden></span></a>
       <a href="#demarches" data-view="demarches">Démarches LLC</a>
@@ -167,6 +168,25 @@
       <button type="button" class="btn btn-gold" id="cg-go" style="margin-top:12px">Créer l'accès (1 an)</button>
     </div>
     <div class="panel"><h2>Clients</h2><div class="table-wrap"><table class="admin-table"><thead><tr><th>Société / client</th><th>Utilisation</th><th>Accès jusqu'au</th><th>Code</th><th></th></tr></thead><tbody id="cg-rows"></tbody></table></div></div>
+  </section>
+
+  <!-- Application Gestion Voyages -->
+  <section id="v-voyages" hidden>
+    <h1>Gestion Voyages – accès clients</h1>
+    <p class="hint">L'application pour les agences touristiques et les agences de voyage : <a href="/voyages/" target="_blank" rel="noopener">llcfacile.com/voyages</a> (<a href="/voyages/?demo" target="_blank" rel="noopener">démo à montrer</a>, <a href="/voyages/mission?demo" target="_blank" rel="noopener">démo du guide</a>). Créez un code par client et envoyez-le sur WhatsApp. Le client donne ensuite lui-même l'accès à ses guides et chauffeurs. Après la date de fin, il peut consulter mais plus rien modifier.</p>
+    <div id="vy-new"></div>
+    <div class="panel">
+      <h2>Créer un accès</h2>
+      <div class="d-fields ap-grid">
+        <div class="f"><label for="vy-societe">Nom de la société *</label><input id="vy-societe" placeholder="Ex. Atlas Évasion LLC"></div>
+        <div class="f"><label for="vy-prenom">Prénom</label><input id="vy-prenom"></div>
+        <div class="f"><label for="vy-tel">WhatsApp</label><input id="vy-tel" placeholder="+212…"></div>
+        <div class="f"><label for="vy-dev">Devise</label><select id="vy-dev"><option>MAD</option><option>EUR</option><option>USD</option><option>CHF</option></select></div>
+        <div class="f"><label for="vy-metier">Métier</label><select id="vy-metier"><option value="tourisme">Agence touristique</option><option value="voyage">Agence de voyage</option><option value="deux">Les deux</option></select></div>
+      </div>
+      <button type="button" class="btn btn-gold" id="vy-go" style="margin-top:12px">Créer l'accès (1 an)</button>
+    </div>
+    <div class="panel"><h2>Clients</h2><div class="table-wrap"><table class="admin-table"><thead><tr><th>Société / client</th><th>Utilisation</th><th>Accès jusqu'au</th><th>Code</th><th></th></tr></thead><tbody id="vy-rows"></tbody></table></div></div>
   </section>
 
   <!-- Vente payée en espèces (réservé à l'admin) -->
@@ -433,7 +453,7 @@
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
-<script src="/admin/admin.js?v=23" defer></script>
+<script src="/admin/admin.js?v=24" defer></script>
 
 </body>
 </html>

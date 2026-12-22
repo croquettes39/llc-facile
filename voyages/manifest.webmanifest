@@ -1,0 +1,16 @@
+{
+  "name": "Gestion Voyages – LLC Facile",
+  "short_name": "Gestion Voyages",
+  "description": "Départs, clients, guides, dossiers et argent – réservé aux clients LLC Facile.",
+  "lang": "fr",
+  "start_url": "/voyages/",
+  "scope": "/voyages/",
+  "display": "standalone",
+  "background_color": "#0B1A33",
+  "theme_color": "#0B1A33",
+  "icons": [
+    { "src": "/voyages/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/voyages/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/voyages/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
