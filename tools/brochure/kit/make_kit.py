@@ -7,7 +7,7 @@ ICI = os.path.dirname(os.path.abspath(__file__)); RAC = os.path.abspath(ICI + "/
 from make_pdf import CSS, PRIX, CONTACTS, CT_T, NOM, e
 from playwright.sync_api import sync_playwright
 S = "https://llcfacile.com"; F = "file://" + ICI; AV = "file://" + os.path.abspath(ICI + "/../agences-voyage"); MC = "file://" + os.path.abspath(ICI + "/../ma-compta")
-CODE = {"mehdi": "MEHDI-VF6G", "ludovic": "LUDOVIC-JCYA"}  # code de commande public : la vente est comptée pour lui
+CODE = {"mehdi": "MEHDI-VF6G", "ludovic": "LUDOVIC-JCYA", "johan": "JOHAN-4S6R"}  # code de commande public : la vente est comptée pour lui
 MET = {"conciergerie": dict(doc="agences-conciergeries", site="modele-conciergerie"), "tourisme": dict(doc="agences-tourisme", site="modele-excursions"), "voyage": dict(doc="agences-voyage", site="modele-voyage")}
 COM = {"fr": "/commander", "ar": "/ar/commander", "en": "/en/order"}
 D = {"fr": "", "ar": "ar/", "en": "en/"}
@@ -38,7 +38,8 @@ wa = lambda w, txt: f"https://wa.me/{w[2]}?text={quote(txt)}"
 def boutons(ct, l, titre, txt, st):
     W = tri(ct, l); a = "".join(f'<a class="bt" href="{wa(w, txt)}" style="display:block;background:#1C7A4E;color:#fff;padding:16px;font-size:{19 if len(W) == 1 else 18}px">{e(titre) + " &nbsp; " if len(W) == 1 else e(w[0][LI[l]]) + "<br>"}<bdi dir="ltr" class="nums">{w[1]}</bdi></a>' for w in W)
     return f'<div class="fin" style="{st}">{"" if len(W) == 1 else f"<b style=display:block;margin-bottom:9px;font-size:18px>{e(titre)}</b>"}<div style="display:grid;grid-template-columns:repeat({len(W)},1fr);gap:14px">{a}</div></div>'
-def entete(ct, l): return f'<div style="display:flex;justify-content:space-between;align-items:center">{LOGO}<div style="display:flex;align-items:center;gap:12px"><img src="{AV}/{ct["ph"]}" style="width:62px;height:62px;border-radius:50%;border:3px solid #E8A33D;object-fit:cover"><div><span style="font-size:13px;color:#C9D2E0">{CT_T[l]}</span><div class="n" style="font-size:22px;font-weight:700;line-height:1.1">{ct["n"]}</div><a href="{wa(tri(ct, l)[0], "")}" class="g nums" style="font-size:15px;font-weight:700;text-decoration:none"><bdi dir="ltr">{tri(ct, l)[0][1]}</bdi></a></div></div></div>'
+PH = lambda ct: f'<img src="{AV}/{ct["ph"]}" style="width:62px;height:62px;border-radius:50%;border:3px solid #E8A33D;object-fit:cover">' if ct["ph"] else ""  # Johan : pas encore de photo
+def entete(ct, l): return f'<div style="display:flex;justify-content:space-between;align-items:center">{LOGO}<div style="display:flex;align-items:center;gap:12px">{PH(ct)}<div><span style="font-size:13px;color:#C9D2E0">{CT_T[l]}</span><div class="n" style="font-size:22px;font-weight:700;line-height:1.1">{ct["n"]}</div><a href="{wa(tri(ct, l)[0], "")}" class="g nums" style="font-size:15px;font-weight:700;text-decoration:none"><bdi dir="ltr">{tri(ct, l)[0][1]}</bdi></a></div></div></div>'
 doc = lambda l, titre, corps: f'<!doctype html><html lang="{l}" dir="{"rtl" if l == "ar" else "ltr"}"><meta charset="utf-8"><title>{titre}</title><style>{CSS}a{{color:inherit}}.bt{{display:inline-block;background:#E8A33D;color:#0B1A33;border-radius:10px;font-weight:700;text-decoration:none;text-align:center}}.v{{display:block;text-decoration:none;border:2px solid #2F446C;border-radius:16px;overflow:hidden;background:#13284A}}</style><body>{corps}</body></html>'
 def liens(m, l, qui):
     ct, t = CONTACTS[qui], T[l]; u = f"{S}/{MET[m]['site']}/"; NL = {"fr": "Français", "ar": "الدارجة", "en": "English"}
