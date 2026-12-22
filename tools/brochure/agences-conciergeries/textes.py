@@ -127,3 +127,34 @@ T["en"]["mc"]["vs"] = (("You", ["Your invoices by photo in Ma compta", "A WhatsA
 for _l, _x in (("fr", ("Site de réservation, à la place de la boutique en ligne", "Site internet avec réservation, à la place de Shopify", "2 applications offertes 1\u00a0an")), ("ar", ("موقع الحجز، فبلاصة المتجر أونلاين", "موقع إنترنت بالحجز، فبلاصة Shopify", "2 تطبيقات هدية لمدة عام")), ("en", ("Booking site, instead of the online store", "Website with booking, instead of Shopify", "2 apps free for 1\u00a0year"))):
     _t = T[_l]["o"]["b"][2][1]; _t[_t.index(_x[0])] = _x[1]; T[_l]["pill2"] = _x[2]
     T[_l]["mc"]["f"] = T[_l]["mc"]["f"][:5]
+
+# 22 déc. 2026 (demandé par Sandra) : mêmes brochures pour l'offre Nouveau-Mexique (Launch 549 €, Premium 799 €), jusqu'au 31/12/2026. nm(l, base) = textes de la formule Wyoming, avec ce qui change.
+NM = {
+ "fr": dict(tag="Offre spéciale jusqu'au 31 décembre 2026", au_lieu="au lieu de", bigp="Sur toutes vos réservations Sundarly, avec votre LLC au Nouveau-Mexique.",
+  llc="LLC au Nouveau-Mexique, frais d'État compris", rien="Aucune déclaration annuelle à faire auprès de l'État", rienp="C'est l'avantage du Nouveau-Mexique : une démarche et des frais en moins chaque année.",
+  h={"ultimate_launch": "Tout ce que vous recevez pour 549 €", "premium": "Tout ce que vous recevez pour 799 €"}, v="Premium coûte 999 € au Wyoming. Au Nouveau-Mexique : 799 €, ou 719 € en une fois.",
+  up={"ultimate_launch": "Vous préférez ne pas vous occuper des comptes ? Premium Nouveau-Mexique à 799 € ajoute la comptabilité et la déclaration fédérale de la première année.", "premium": "Tout Ultimate Launch Nouveau-Mexique est compris dans Premium."},
+  ph={"ultimate_launch": "Avec 50 000 DH de recettes par mois et la moitié en direct, votre investissement est couvert en moins de 2 mois.", "premium": "Avec 50 000 DH de recettes par mois et la moitié en direct, votre investissement est couvert en moins de 3 mois."},
+  kn="La déclaration fédérale américaine reste obligatoire chaque année, au Nouveau-Mexique comme au Wyoming."),
+ "ar": dict(tag="عرض خاص حتى ل 31 دجنبر 2026", au_lieu="فبلاصة", bigp="على كاع الحجوزات ديالك ف Sundarly، مع LLC ديالك فنيو مكسيكو.",
+  llc="LLC فنيو مكسيكو، بمصاريف الولاية", rien="بلا تصريح سنوي عند الولاية", rienp="هادي هي الميزة ديال نيو مكسيكو: إجراء ومصاريف أقل كل عام.",
+  h={"ultimate_launch": "كلشي اللي كتاخد ب 549 €", "premium": "كلشي اللي كتاخد ب 799 €"}, v="Premium فوايومينغ ب 999 €. فنيو مكسيكو: ‏799 €، ولا 719 € مرة وحدة.",
+  up={"ultimate_launch": "ما بغيتيش تتكلف بالحسابات؟ Premium نيو مكسيكو ب 799 € كيزيد المحاسبة والتصريح الفيدرالي ديال العام الأول.", "premium": "كلشي اللي ف Ultimate Launch نيو مكسيكو داخل ف Premium."},
+  ph={"ultimate_launch": "ب 50 000 درهم فالشهر ونص الحجوزات مباشر، كترجع ليك فلوسك فأقل من شهرين.", "premium": "ب 50 000 درهم فالشهر ونص الحجوزات مباشر، كترجع ليك فلوسك فأقل من 3 أشهر."},
+  kn="التصريح الفيدرالي الأمريكي كيبقى ضروري كل عام، فنيو مكسيكو بحال وايومينغ."),
+ "en": dict(tag="Special offer until 31 December 2026", au_lieu="instead of", bigp="On all your Sundarly bookings, with your New Mexico LLC.",
+  llc="New Mexico LLC, state fees included", rien="No annual report to file with the state", rienp="That is the advantage of New Mexico: one formality and one fee less every year.",
+  h={"ultimate_launch": "Everything you get for €549", "premium": "Everything you get for €799"}, v="Premium costs €999 in Wyoming. In New Mexico: €799, or €719 in one payment.",
+  up={"ultimate_launch": "Would you rather not deal with the books? Premium New Mexico at €799 adds first-year bookkeeping and the federal filing.", "premium": "Everything in Ultimate Launch New Mexico is included in Premium."},
+  ph={"ultimate_launch": "With 50,000 DH of revenue per month and half of it direct, your investment is covered in under 2 months.", "premium": "With 50,000 DH of revenue per month and half of it direct, your investment is covered in under 3 months."},
+  kn="The US federal filing is still required every year, in New Mexico as in Wyoming."),
+}
+def nm(l):
+    import copy
+    t = copy.deepcopy(T[l]); n = NM[l]
+    t["nm"] = n; t["g"]["phrase"] = n["ph"]; t["s"]["bigp"] = n["bigp"]
+    t["mc"]["f"][2] = (n["rien"], n["rienp"]); t["mc"]["v"] = n["v"]
+    t["o"]["h"] = n["h"]; t["o"]["up"] = n["up"]
+    b = t["o"]["b"][0][1]; b[0] = n["llc"]; b.insert(1, n["rien"])
+    t["o"]["pb"][1].pop(2); t["e"]["kn"].insert(0, n["kn"])
+    return t
