@@ -939,3 +939,16 @@ T["paybox"] = {"k": "Paiement", "title": "Payez comme vous voulez : -10 % en un
 T["nav"]["team"] = "Notre équipe"
 T["seo"]["team"] = ("Notre équipe : vos managers LLC Facile sur WhatsApp – LLC Facile",
                      "Les managers LLC Facile, Ludovic et Mehdi, vous répondent en français sur WhatsApp et suivent votre dossier de création de LLC aux États-Unis. Une équipe complète : juriste, comptable, direction suisse.")
+
+# Application « Gestion Conciergerie » (22 déc. 2026)
+T["nav"]["gc"] = "Application Gestion Conciergerie"
+T["seo"]["gc"] = ("Application de gestion de conciergerie Airbnb au Maroc : ménages, équipe, contrats – LLC Facile",
+                   "Gérez vos locations de courte durée : ménages avec photos, problèmes signalés, planning Airbnb et Booking, contrats en ligne, argent des propriétaires. Démo gratuite, sans compte.")
+T["gc"] = {"name": "Application Gestion Conciergerie", "tag": "Pour les conciergeries", "title": "Gestion Conciergerie\u00a0: vos logements, votre équipe et vos contrats", "lead": "Une douche cassée, un ménage fini, un voyageur qui arrive : tout est sur votre téléphone, en français, darija et anglais.",
+  "points": ["Ménages prouvés en photo", "Problèmes signalés tout de suite", "Airbnb, Booking et direct réunis", "Contrats signés en ligne"], "demo": "Essayer la démo", "demo_n": "Sans compte et sans code. Rien n'est enregistré.", "more": "Voir toutes les fonctions", "pdf": "Télécharger la brochure", "order": "Je veux cette application",
+  "wa": "Bonjour, je suis intéressé par l'application Gestion Conciergerie.", "alt": "Écran du jour : un problème de douche signalé avec sa photo", "alt2": "Photos d'un ménage terminé : chambre et salon", "faq_t": "Vos questions",
+  "faq": [("Est-ce que mes employés doivent installer quelque chose ?", "Non. Vous leur envoyez un lien personnel sur WhatsApp. Il s'ouvre sur leur téléphone, en darija, en français ou en anglais, sans mot de passe."),
+          ("Mes employés voient-ils mes montants ?", "Non. Chacun voit seulement ses missions : jamais les montants, les propriétaires ni le téléphone des voyageurs."),
+          ("L'application se connecte-t-elle à Airbnb et Booking ?", "Oui, par leurs calendriers. Les dates prises sur un site se ferment sur les autres. La mise à jour se fait plusieurs fois par jour, et vous ajoutez le nom du voyageur et le montant."),
+          ("Puis-je avoir l'application sans créer de LLC ?", "Non, elle est réservée aux clients LLC Facile. Elle est offerte 1 an avec la formule Ultimate Launch pour toute commande avant le 1er avril 2027."),
+          ("Que se passe-t-il après la première année ?", "Vous choisissez de continuer avec un abonnement annuel. Sans abonnement, vos informations restent consultables.")]}

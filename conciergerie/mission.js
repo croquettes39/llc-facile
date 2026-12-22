@@ -8,6 +8,7 @@
     en: { bonjour: 'Hello', auj: 'Today', demain: 'Tomorrow', retard: 'Not finished yet', apres: 'Next days', rien: 'No task today.', arrivee: 'Arrival', depart: 'Departure', menage: 'Cleaning', reparation: 'Repair', mission: 'Task', avant: 'Finish before', a: 'at', pers: 'guests', carte: 'Open the map', photo: 'Take a photo', encore: 'Add a photo', photos: 'photo(s) sent', fini: 'Done, everything is ready', finiv: 'Finished at', delai: 'on time', tard: 'late', annuler: 'I am not finished', souci: 'Report a problem', soucin: 'problem(s) reported', quoi: 'What is the problem?', ex: 'E.g. the shower is leaking', envoyer: 'Send', fermer: 'Cancel', envoi: 'Sending the photo…', recu: 'Photo sent', merci: 'Thank you, your manager can see it in the app.', wa: 'Also tell them on WhatsApp', besoin: 'Take a photo first.', lien: 'This link no longer works. Ask your manager for a new one.', ouvrir: 'Open the link your manager sent you on WhatsApp.', net: 'No connection. Try again.', err: 'Something went wrong. Try again.', pjointe: 'Photo added', bravo: 'Well done, it is saved!', wam: (b, t) => `Hello, there is a problem${b ? ' at ' + b : ''}${t ? ': ' + t : ''}. The photo is in the app.` },
     ar: { bonjour: 'السلام', auj: 'اليوم', demain: 'غدا', retard: 'مازال ما تسالات', apres: 'الأيام الجاية', rien: 'ما كاين حتى مهمة اليوم.', arrivee: 'وصول الضيوف', depart: 'خروج الضيوف', menage: 'التنظيف', reparation: 'إصلاح', mission: 'مهمة', avant: 'خاصها تسالي قبل', a: 'مع', pers: 'د الناس', carte: 'شوف الخريطة', photo: 'صوّر', encore: 'زيد تصويرة', photos: 'د التصاور تصيفطو', fini: 'ساليت، كلشي واجد', finiv: 'تسالات مع', delai: 'فالوقت', tard: 'بتأخير', annuler: 'مازال ما ساليت', souci: 'كاين شي مشكل', soucin: 'د المشاكل تبلّغو', quoi: 'شنو هو المشكل؟', ex: 'مثلا: الدوش كيقطر', envoyer: 'صيفط', fermer: 'رجوع', envoi: 'التصويرة كتصيفط…', recu: 'التصويرة تصيفطات', merci: 'شكرا، المسؤول ديالك وصلو الخبر فالتطبيق.', wa: 'علمو حتى فواتساب', besoin: 'صوّر الأول.', lien: 'هاد الرابط ما بقاش خدام. طلب رابط جديد من المسؤول.', ouvrir: 'حل الرابط اللي صيفط ليك المسؤول فواتساب.', net: 'ما كاينش الأنترنيت. عاود جرب.', err: 'وقع مشكل صغير. عاود جرب.', pjointe: 'التصويرة تزادت', bravo: 'مزيان، تسجلات!', wam: (b, t) => `السلام، كاين شي مشكل${b ? ' ف ' + b : ''}${t ? ': ' + t : ''}. التصويرة كاينة فالتطبيق.` },
   };
+  const DEMO = new URLSearchParams(location.search).has('demo');
   let L = TX[lire(KL)] ? lire(KL) : 'fr', S = null, enCours = false; const T = (k) => TX[L][k];
   const auj = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Casablanca', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
   const heure = (d) => new Intl.DateTimeFormat('fr-FR', { timeZone: 'Africa/Casablanca', hour: '2-digit', minute: '2-digit' }).format(new Date(d));
@@ -15,6 +16,7 @@
   const date = (j) => new Date(j + 'T12:00:00Z').toLocaleDateString({ fr: 'fr-FR', ar: 'ar-MA-u-nu-latn', en: 'en-GB' }[L], { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
   const toast = (m) => { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 3500); };
   async function api(action, data, form) {
+    if (DEMO) try { return await window.DEMO.mission(action, data, form); } catch (e) { throw new Error(T(e.photo ? 'besoin' : 'err')); }
     let r; const h = { 'x-jeton': lire(KEY) || '' };
     if (form) form.append('action', action); else h['content-type'] = 'application/json';
     try { r = await fetch(API, { method: 'POST', headers: h, body: form || JSON.stringify({ action, ...data }) }); } catch (e) { throw new Error(T('net')); }
@@ -78,7 +80,9 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden && S && !enCours && !$('#dlg').open) charger(); });
   setInterval(() => { if (!document.hidden && S && !enCours && !$('#dlg').open) charger(); }, 120000);
   (async () => {
+    { const q = new URLSearchParams(location.search).get('l'); if (TX[q]) L = q; }
     rendre(' ');
+    if (DEMO) { document.addEventListener('click', (e) => { if (e.target.closest('a[href^="https://wa.me/"]')) e.preventDefault(); }, true); await new Promise(ok => { const s = document.createElement('script'); s.src = '/conciergerie/demo.js?v=1'; s.onload = ok; document.head.append(s); }); return charger(); }
     const m = location.hash.match(/^#e=([A-Za-z0-9_-]{40,})$/);
     if (m) { history.replaceState(null, '', location.pathname); try { ecrire(KEY, (await api('employe_connexion', { lien: m[1] })).jeton); } catch (e) { if (!lire(KEY)) return rendre(e.message); } }
     if (lire(KEY)) charger(); else rendre();

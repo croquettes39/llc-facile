@@ -675,3 +675,16 @@ T["paybox"] = {"k": "Payment", "title": "Pay your way: 10% off in one go, or in 
 
 # Page « Notre équipe » (FR uniquement, 14 déc. 2026)
 T["nav"]["team"] = "Our team"
+
+# Application « Gestion Conciergerie » (22 déc. 2026)
+T["nav"]["gc"] = "Property manager app"
+T["seo"]["gc"] = ("Property manager app for short-term rentals in Morocco: cleaning, team, contracts – LLC Facile",
+                   "Run your short-term rentals: cleanings with photos, reported problems, Airbnb and Booking calendar, online contracts, owners' money. Free demo, no account.")
+T["gc"] = {"name": "Gestion Conciergerie app", "tag": "For property managers", "title": "Gestion Conciergerie: your homes, your team and your contracts", "lead": "A broken shower, a finished cleaning, a guest arriving: it is all on your phone, in French, Darija and English.",
+  "points": ["Cleanings proven with photos", "Problems reported straight away", "Airbnb, Booking and direct together", "Contracts signed online"], "demo": "Try the demo", "demo_n": "No account and no code. Nothing is saved.", "more": "See every feature", "pdf": "Download the brochure", "order": "I want this app",
+  "wa": "Hello, I am interested in the Gestion Conciergerie app.", "alt": "Today screen: a shower problem reported with its photo", "alt2": "Photos of a finished cleaning: bedroom and living room", "faq_t": "Your questions",
+  "faq": [("Do my employees have to install anything?", "No. You send them a personal link on WhatsApp. It opens on their phone, in Darija, French or English, with no password."),
+          ("Can my employees see my amounts?", "No. Everyone sees only their own tasks: never the amounts, the owners or the guests' phone numbers."),
+          ("Does the app connect to Airbnb and Booking?", "Yes, through their calendars. Dates taken on one site close on the others. It updates several times a day, and you add the guest's name and the amount."),
+          ("Can I have the app without creating an LLC?", "No, it is only for LLC Facile clients. It is free for 1 year with Ultimate Launch for any order before 1 April 2027."),
+          ("What happens after the first year?", "You choose whether to continue with a yearly subscription. Without one, your information stays readable.")]}

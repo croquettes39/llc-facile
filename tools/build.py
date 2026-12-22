@@ -19,9 +19,9 @@ LANGS = {"fr": FR, "ar": AR, "en": EN}
 PREFIX = {"fr": "", "ar": "/ar", "en": "/en"}
 # clé de page -> chemin (sans préfixe de langue)
 SLUGS = {
-    "fr": {"home": "/", "c_fr": "/creer-llc-depuis-la-france", "c_tn": "/creer-llc-depuis-la-tunisie", "notfound": "/404", "c_be": "/creer-llc-depuis-la-belgique", "c_ch": "/creer-llc-depuis-la-suisse", "c_ma": "/creer-llc-depuis-le-maroc", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "partners": "/apporteurs", "partner_space": "/espace-apporteur", "finalize": "/finaliser", "services": "/paiements", "apply": "/devenir-apporteur", "paid": "/paiement-confirme", "track": "/suivi", "of_ultimate": "/offre-ultimate", "of_ultimate_launch": "/offre-ultimate-launch", "of_premium": "/offre-premium", "uk": "/societe-royaume-uni", "cmp": "/comparatif-sarl-maroc-llc", "nm": "/offre-nouveau-mexique", "team": "/notre-equipe"},
-    "ar": {"home": "/", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "finalize": "/finaliser", "services": "/paiements", "paid": "/paiement-confirme", "track": "/suivi", "of_ultimate": "/offre-ultimate", "of_ultimate_launch": "/offre-ultimate-launch", "of_premium": "/offre-premium", "uk": "/societe-royaume-uni", "nm": "/offre-nouveau-mexique"},
-    "en": {"home": "/", "benefits": "/benefits", "how": "/how-it-works", "pricing": "/pricing", "faq": "/faq", "order": "/order", "contact": "/contact", "finalize": "/finalize", "services": "/payments", "paid": "/payment-confirmed", "track": "/tracking", "of_ultimate": "/offer-ultimate", "of_ultimate_launch": "/offer-ultimate-launch", "of_premium": "/offer-premium", "uk": "/uk-company", "nm": "/new-mexico-offer"},
+    "fr": {"home": "/", "c_fr": "/creer-llc-depuis-la-france", "c_tn": "/creer-llc-depuis-la-tunisie", "notfound": "/404", "c_be": "/creer-llc-depuis-la-belgique", "c_ch": "/creer-llc-depuis-la-suisse", "c_ma": "/creer-llc-depuis-le-maroc", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "partners": "/apporteurs", "partner_space": "/espace-apporteur", "finalize": "/finaliser", "services": "/paiements", "apply": "/devenir-apporteur", "paid": "/paiement-confirme", "track": "/suivi", "of_ultimate": "/offre-ultimate", "of_ultimate_launch": "/offre-ultimate-launch", "of_premium": "/offre-premium", "uk": "/societe-royaume-uni", "gc": "/gestion-conciergerie", "cmp": "/comparatif-sarl-maroc-llc", "nm": "/offre-nouveau-mexique", "team": "/notre-equipe"},
+    "ar": {"home": "/", "benefits": "/avantages", "how": "/comment-ca-marche", "pricing": "/tarifs", "faq": "/faq", "order": "/commander", "contact": "/contact", "finalize": "/finaliser", "services": "/paiements", "paid": "/paiement-confirme", "track": "/suivi", "of_ultimate": "/offre-ultimate", "of_ultimate_launch": "/offre-ultimate-launch", "of_premium": "/offre-premium", "uk": "/societe-royaume-uni", "gc": "/gestion-conciergerie", "nm": "/offre-nouveau-mexique"},
+    "en": {"home": "/", "benefits": "/benefits", "how": "/how-it-works", "pricing": "/pricing", "faq": "/faq", "order": "/order", "contact": "/contact", "finalize": "/finalize", "services": "/payments", "paid": "/payment-confirmed", "track": "/tracking", "of_ultimate": "/offer-ultimate", "of_ultimate_launch": "/offer-ultimate-launch", "of_premium": "/offer-premium", "uk": "/uk-company", "gc": "/property-manager-app", "nm": "/new-mexico-offer"},
 }
 NAV = ["benefits", "how", "pricing", "faq", "contact"]
 # Pages « détail de l'offre » (8 déc. 2026) : une par formule, avec sa présentation PDF (sources : tools/brochure/offres/)
@@ -188,7 +188,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=54">
+<link rel="stylesheet" href="/assets/site.css?v=55">
 {breadcrumb_ld(lang, key, title)}{extra_head}
 </head>
 <body>
@@ -225,7 +225,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 </div>
 </footer>
 {chat_widget(lang)}
-<script src="/assets/lea.js?v=24" defer></script>
+<script src="/assets/lea.js?v=25" defer></script>
 <script src="/assets/site.js?v=17" defer></script>
 </body>
 </html>
@@ -259,9 +259,9 @@ def menu_html(lang, key):
         return (f'<div class="dd"><button type="button" class="dd-b{on}" aria-expanded="false" aria-controls="dd-{gid}">{e(label)} {CHEVRON}</button>'
                 f'<div class="dd-p" id="dd-{gid}">{inner}</div></div>')
 
-    offers = link("pricing", t["nav"]["plans"]) + "".join(f'<a class="dd-sub" href="{href(lang, ok)}"{cur(ok)}>{e(t["pricing"]["plans"][pk]["name"])}</a>' for ok, pk in OFFERS.items()) + f'<a class="dd-sub" href="{href(lang, "nm")}"{cur("nm")} data-until="{PROMO_UNTIL}">{e(t["nav"]["nm"])}</a>' + f'<a class="dd-sub" href="{href(lang, "uk")}"{cur("uk")}>{e(t["nav"]["uk"])}</a>' + f'<a class="dd-sub" href="{href("fr", "cmp")}"{' hreflang="fr"' if lang != "fr" else ""}{cur("cmp")}>{e(t["nav"]["cmp"])}</a>' + f'<span class="dd-h">{e(t["nav"]["countries"])}</span>' + "".join(link(k, country_name(lang, k)) for k in COUNTRIES)
+    offers = link("pricing", t["nav"]["plans"]) + "".join(f'<a class="dd-sub" href="{href(lang, ok)}"{cur(ok)}>{e(t["pricing"]["plans"][pk]["name"])}</a>' for ok, pk in OFFERS.items()) + f'<a class="dd-sub" href="{href(lang, "nm")}"{cur("nm")} data-until="{PROMO_UNTIL}">{e(t["nav"]["nm"])}</a>' + f'<a class="dd-sub" href="{href(lang, "uk")}"{cur("uk")}>{e(t["nav"]["uk"])}</a>' + f'<a class="dd-sub" href="{href(lang, "gc")}"{cur("gc")}>{e(t["nav"]["gc"])}</a>' + f'<a class="dd-sub" href="{href("fr", "cmp")}"{' hreflang="fr"' if lang != "fr" else ""}{cur("cmp")}>{e(t["nav"]["cmp"])}</a>' + f'<span class="dd-h">{e(t["nav"]["countries"])}</span>' + "".join(link(k, country_name(lang, k)) for k in COUNTRIES)
     info = "".join(link(k) for k in MENU_INFO)
-    return (link("benefits") + group("offres", t["nav"]["offers"], ["pricing", "nm", "uk", "cmp"] + COUNTRIES + list(OFFERS), offers)
+    return (link("benefits") + group("offres", t["nav"]["offers"], ["pricing", "nm", "uk", "gc", "cmp"] + COUNTRIES + list(OFFERS), offers)
             + group("infos", t["nav"]["info"], MENU_INFO, info))
 
 
@@ -270,7 +270,7 @@ def breadcrumb_ld(lang, key, title):
         return ""
     t = LANGS[lang]
     items = [{"@type": "ListItem", "position": 1, "name": t["crumb_home"], "item": SITE + href(lang, "home")}]
-    if key in COUNTRIES or key in OFFERS or key in ("uk", "cmp", "nm"):
+    if key in COUNTRIES or key in OFFERS or key in ("uk", "gc", "cmp", "nm"):
         items.append({"@type": "ListItem", "position": 2, "name": t["nav"]["plans"], "item": SITE + href(lang, "pricing")})
     items.append({"@type": "ListItem", "position": len(items) + 1, "name": title.split(" – ")[0], "item": SITE + href(lang, key)})
     return f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}, ensure_ascii=False)}</script>\n'
@@ -393,6 +393,33 @@ def compta_band(lang, compact=False, v=None):
 <div class="ca-txt"><span class="ca-tag">{e(w["tag"])}</span><h2>{e(w["title"])}</h2><p>{e(w["lead"])}</p><ul class="feat">{pts}</ul>
 <div class="ca-btns"><a class="btn" href="{href(lang, "order")}">{e(w["cta"])} {ARROW}</a><a class="btn ca-dl" href="{COMPTA_PDF}" download>{e(w["dl"])}</a></div><p class="ca-until">{e(w["until"])}</p><p class="ca-open">{e(w["already"])} <a href="/compta/">{e(w["open"])} {ARROW}</a></p></div>
 <div class="ca-img"><span class="ca-badge">{e(w["badge"])}</span><img src="/assets/img/ma-compta-apercu.webp" width="1600" height="940" loading="lazy" decoding="async" alt="{e(w["alt"])}"></div>
+</div></div></section>
+'''
+
+
+# Application « Gestion Conciergerie » (22 déc. 2026, demandée par Sandra). Textes des fonctions : tools/brochure/gestion-conciergerie/textes.py (les mêmes que la brochure), textes du site : T["gc"].
+CONC_UNTIL = "2027-03-31"
+GC_PDF = {"fr": "/documents/gestion-conciergerie-francais.pdf", "ar": "/documents/gestion-conciergerie-darija.pdf", "en": "/documents/gestion-conciergerie-anglais.pdf"}
+sys.path.insert(0, os.path.join(ROOT, "tools", "brochure", "gestion-conciergerie"))
+from textes import T as GC  # noqa: E402
+
+
+def gc_img(lang, name, alt="", lazy=True):
+    return f'<img class="gc-tel" src="/assets/img/gc/{lang}-{name}.webp?v=1" width="468" height="960" alt="{e(alt)}"{' loading="lazy" decoding="async"' if lazy else ""}>'
+
+
+def gc_demo(lang):
+    return f"/conciergerie/?demo&amp;l={lang}"
+
+
+def gc_band(lang, compact=False):
+    """Bandeau « Gestion Conciergerie » (accueil et tarifs) : démo sans compte + page de détail."""
+    w = LANGS[lang]["gc"]
+    pts = "".join(f'<li>{CHECK.format(c="#D4A63A")}<span>{e(x)}</span></li>' for x in w["points"])
+    return f'''<section class="ca-band gc-band{" ca-compact" if compact else ""}"><div class="wrap"><div class="ca-box">
+<div class="ca-txt"><span class="ca-tag">{e(w["tag"])}</span><h2>{e(w["title"])}</h2><p>{e(w["lead"])}</p><ul class="feat">{pts}</ul>
+<div class="ca-btns"><a class="btn" href="{gc_demo(lang)}">{e(w["demo"])} {ARROW}</a><a class="btn ca-dl" href="{href(lang, "gc")}">{e(w["more"])}</a></div><p class="ca-until" data-until="{CONC_UNTIL}">{e(GC[lang]["cadeau"])}</p></div>
+<div class="gc-duo">{gc_img(lang, "jour", w["alt"])}{gc_img(lang, "photos", w["alt2"])}</div>
 </div></div></section>
 '''
 
@@ -522,7 +549,7 @@ def p_home(lang):
 </div>
 <div class="pic"><img src="/hero.jpg?v=2" width="1200" height="800" fetchpriority="high" alt="{e(h["img_alt"])}"></div>
 </div></section>
-{promo_band(lang)}{pay_band(lang)}{swiss_band(lang)}{included_band(lang)}{uk_band(lang)}{compta_band(lang)}{privacy_band(lang)}
+{promo_band(lang)}{pay_band(lang)}{swiss_band(lang)}{included_band(lang)}{uk_band(lang)}{compta_band(lang)}{gc_band(lang)}{privacy_band(lang)}
 {home_countries() if lang == "fr" else f"""<section class="band white" style="border-top:0"><div class="wrap">
 <div class="head"><span class="kicker">{e(h["who_k"])}</span><h2>{e(h["who_t"])}</h2></div>
 <div class="grid grid-2">{who}</div>
@@ -795,7 +822,7 @@ def p_pricing(lang):
 <div class="toolbar"><div class="head" style="margin:0"><span class="kicker">{e(p["k"])}</span><h1>{e(p["title"])}</h1><p class="lead">{e(p["lead"])}</p></div>{cur_toggle(lang)}</div>
 {plans(lang)}
 </div></section>
-{promo_band(lang, compact=True)}{pay_band(lang, compact=True)}{uk_band(lang, compact=True)}{compta_band(lang, compact=True)}{roles_section(lang)}{cmp_section(lang)}{privacy_band(lang)}
+{promo_band(lang, compact=True)}{pay_band(lang, compact=True)}{uk_band(lang, compact=True)}{compta_band(lang, compact=True)}{gc_band(lang, compact=True)}{roles_section(lang)}{cmp_section(lang)}{privacy_band(lang)}
 <section class="band" style="padding-top:36px;padding-bottom:0"><div class="wrap"><div class="card soft"><h2 style="font-size:24px">{e(p["excluded_t"])}</h2><ul>{excl}</ul></div></div></section>
 {cta_band(lang).replace('<section class="band">', '<section class="band" style="padding-top:28px">', 1)}'''
     ld = {"@context": "https://schema.org", "@type": "Service", "name": p["title"], "serviceType": "Création de LLC au Wyoming",
@@ -1797,6 +1824,32 @@ def p_uk(lang):
     return body, "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in (ld, faq))
 
 
+def p_gc(lang):
+    """Page « Gestion Conciergerie » : toutes les fonctions, démo sans compte, brochure, commande sur WhatsApp."""
+    w, g = LANGS[lang]["gc"], GC[lang]
+    b = g["pb"]
+    demo = f'<a class="btn btn-gold" href="{gc_demo(lang)}">{e(w["demo"])} {ARROW}</a>'
+    wa = f'<a class="btn btn-gold" href="{wa_link(WA_MA, w["wa"])}" target="_blank" rel="noopener">{CHAT} {e(w["order"])}</a>'
+    wa_fr = f'<a class="btn btn-line" href="{wa_link(WA_FR, w["wa"])}" target="_blank" rel="noopener">{CHAT}<span class="wa">{e(LANGS[lang]["cta"]["wa_fr"])}<small>+33 7 80 80 31 30</small></span></a>'
+    dl = f'<a class="btn btn-line" href="{GC_PDF[lang]}" download>{e(w["pdf"])}</a>'
+    feats = lambda f: '<div class="gc-fs">' + "".join(f"<div><h3>{e(a)}</h3><p>{e(d)}</p></div>" for a, d in f) + "</div>"
+    steps = "".join(f'<li>{gc_img(lang, i, a)}<h3><span>{k}.</span> {e(a)}</h3><p>{e(d)}</p></li>' for k, (i, (a, d)) in enumerate(zip(["signaler", "jour", "souci-photo", "reparateur"], b["et"]), 1))
+    secs = "".join(f'''<section class="band{" white" if k % 2 else ""}"><div class="wrap gc-sec"><div class="gc-duo">{gc_img(lang, p["im"][0].strip("@"), p["h"])}{gc_img("ar" if p["im"][1][0] == "@" else lang, p["im"][1].strip("@"), p["h"])}</div><div><h2>{e(p["h"])}</h2><p class="lead">{e(p["p"])}</p>{feats(p["f"])}</div></div></section>''' for k, p in enumerate(g["pages"]))
+    body = f'''<section class="band dark of-hero"><div class="wrap gc-hero"><div class="head" style="margin:0"><span class="kicker" style="color:var(--gold)">{e(w["name"])}</span><h1>{e(g["h1"])}</h1><p class="lead">{e(g["lead"])}</p>
+<ul class="feat gc-pts">{"".join(f'<li>{CHECK.format(c="#D4A63A")}<span>{e(x)}</span></li>' for x in g["couv"])}</ul><div class="row">{demo}{dl}</div><p class="gc-n">{e(w["demo_n"])}</p></div>
+<div class="gc-duo">{gc_img(lang, "jour", w["alt"], False)}{gc_img(lang, "photos", w["alt2"], False)}</div></div></section>
+<section class="band gc-pb" id="problemes"><div class="wrap"><div class="head"><h2>{e(b["h"])}</h2><p class="lead">{e(b["p"])}</p></div><ol class="gc-steps">{steps}</ol>
+<h3 class="gc-t">{e(b["t"])}</h3><div class="gc-chips">{"".join(f"<span>{e(x)}</span>" for x in b["l"])}</div>{feats(b["f"])}</div></section>
+{secs}
+<section class="band dark"><div class="wrap"><div class="head"><h2>{e(g["fin"])}</h2><p class="lead">{e(g["fin_p"])}</p></div>
+<div class="gc-offre"><div><h3>{e(g["offre"])}</h3><p class="gc-prix"><b><bdi dir="ltr">{e(g["prix"][0])}</bdi></b> <strong><bdi dir="ltr">{e(g["prix"][1])}</bdi></strong> <span>{e(g["prix"][2])}</span></p><p data-until="{CONC_UNTIL}"><strong>{e(g["cadeau"])}</strong></p></div></div>
+<ul class="feat gc-incl">{"".join(f'<li>{CHECK.format(c="#D4A63A")}<span>{e(x)}</span></li>' for x in g["inclus"])}</ul><div class="row" style="margin-top:22px">{wa}{wa_fr}{demo.replace("btn-gold", "btn-line")}</div></div></section>
+<section class="band white"><div class="wrap"><div class="grid grid-2" style="align-items:start"><div><h2 style="font-size:26px;margin-bottom:16px">{e(w["faq_t"])}</h2>{faq_list(lang, w["faq"])}</div><article class="card soft"><h2 style="font-size:24px">{e(g["savoir_t"])}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in g["savoir"])}</ul></article></div></div></section>'''
+    ld = [{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Gestion Conciergerie", "applicationCategory": "BusinessApplication", "operatingSystem": "Web, Android, iOS", "inLanguage": ["fr", "ar-MA", "en"], "description": g["lead"], "url": SITE + href(lang, "gc"), "provider": {"@type": "Organization", "name": "LLC Facile", "url": SITE}},
+          {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in w["faq"]]}]
+    return body, "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
+
+
 def p_nm(lang):
     """Offres Nouveau-Mexique (12 déc. 2026, demandé par Sandra) : les 3 formules en détail, comme celles du Wyoming."""
     t = LANGS[lang]
@@ -1868,6 +1921,7 @@ def llms_txt():
               f"- [Avantages]({SITE}/avantages)", f"- [FAQ]({SITE}/faq)", f"- [Commander]({SITE}/commander)", f"- [Contact]({SITE}/contact)"]
     lines += [f"- [{t['countries'][k]['title']}]({SITE}{href('fr', k)})" for k in COUNTRIES]
     lines.append(f"- [SARL au Maroc ou LLC : le comparatif des prix]({SITE}{href('fr', 'cmp')})")
+    lines.append(f"- [Gestion Conciergerie, l'application pour conciergeries et locations de courte durée (ménages, équipe, planning, contrats), démo sans compte]({SITE}{href('fr', 'gc')})")
     lines += [f"- [English version]({SITE}/en/)", f"- [Version darija]({SITE}/ar/)", "",
               "## Contact", "- WhatsApp Maroc : +212 6 63 28 51 19", "- WhatsApp France / Europe : +33 7 80 80 31 30", "- E-mail : contact@llcfacile.com", ""]
     return "\n".join(lines)
@@ -1887,6 +1941,7 @@ PAGES = {"notfound": p_notfound, "home": p_home, "benefits": p_benefits, "how": 
 PAGES.update({k: make_country(k) for k in COUNTRIES})
 PAGES.update({k: make_offer(v) for k, v in OFFERS.items()})
 PAGES["uk"] = p_uk
+PAGES["gc"] = p_gc
 PAGES["cmp"] = p_cmp
 PAGES["nm"] = p_nm
 

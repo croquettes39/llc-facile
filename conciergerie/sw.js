@@ -1,7 +1,7 @@
 // Gestion Conciergerie – service worker minimal : permet l'installation et garde l'interface disponible hors ligne.
 // Les données (API Supabase) ne sont jamais mises en cache.
-const CACHE = 'llcf-conc-v2';
-const SHELL = ['/conciergerie/', '/conciergerie/app.css?v=2', '/conciergerie/app.js?v=2', '/conciergerie/mission', '/conciergerie/mission.js?v=2', '/conciergerie/icon-192.png', '/favicon.svg'];
+const CACHE = 'llcf-conc-v3';
+const SHELL = ['/conciergerie/', '/conciergerie/app.css?v=3', '/conciergerie/app.js?v=3', '/conciergerie/langues.js?v=1', '/conciergerie/mission', '/conciergerie/mission.js?v=3', '/conciergerie/icon-192.png', '/favicon.svg'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {

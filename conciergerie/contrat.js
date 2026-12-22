@@ -9,8 +9,10 @@
   };
   const n = (navigator.language || 'fr').slice(0, 2); let L = n === 'ar' ? 'ar' : n === 'fr' ? 'fr' : 'en', D = null, ERR = null, V = { nom: null, piece_type: 'passeport', piece_numero: '', ok: false };
   try { L = localStorage.getItem('llcf-ct-l') || L; } catch (e) { }
-  const m = location.hash.match(/^#([cvrm])=([A-Za-z0-9_-]{36,})$/), quoi = m?.[1], id = m?.[2];
+  const DEMO = new URLSearchParams(location.search).has('demo'), m = location.hash.match(/^#([cvrm])=([A-Za-z0-9_-]{36,})$/), quoi = DEMO ? 'c' : m?.[1], id = m?.[2];
+  { const q = new URLSearchParams(location.search).get('l'); if (T[q]) L = q; }
   async function api(b) {
+    if (DEMO) { if (!window.DEMO) await new Promise(ok => { const s = document.createElement('script'); s.src = '/conciergerie/demo.js?v=1'; s.onload = ok; document.head.append(s); }); return window.DEMO.contrat(b); }
     let j = ''; if (quoi !== 'c') try { j = localStorage.getItem('llcf-conc') || ''; } catch (e) { }
     let r; try { r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json', 'x-jeton': j }, body: JSON.stringify(b) }); } catch (e) { throw 'x'; }
     const d = await r.json().catch(() => ({})); if (!r.ok) throw T.fr.e[d.error] ? d.error : r.status === 404 ? 'lien' : 'x'; return d;

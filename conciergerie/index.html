@@ -11,12 +11,13 @@
 <link rel="manifest" href="/conciergerie/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/conciergerie/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/conciergerie/app.css?v=2">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/conciergerie/app.css?v=3">
 </head>
 <body>
 <section id="login" class="login" hidden>
   <div class="login-card">
+    <div class="langs clair" role="group" aria-label="Langue"><button type="button" data-l="fr" data-brut>Français</button><button type="button" data-l="ar" data-brut>الدارجة</button><button type="button" data-l="en" data-brut>English</button></div>
     <div class="logo"><b>LLC</b>Facile<i>.com</i></div>
     <h1>Gestion Conciergerie</h1>
     <p>Vos biens, votre équipe, vos réservations et l'argent des propriétaires, au même endroit.</p>
@@ -32,6 +33,7 @@
 <div id="app" hidden>
   <header class="tete"><div class="wrap">
     <div class="tete-l"><div><strong class="nom-app">Gestion Conciergerie</strong><span id="soc"></span></div><button type="button" class="lien clair" id="sortir">Se déconnecter</button></div>
+    <div class="langs" role="group" aria-label="Langue"><button type="button" data-l="fr" data-brut>Français</button><button type="button" data-l="ar" data-brut>الدارجة</button><button type="button" data-l="en" data-brut>English</button></div>
     <h1 id="titre"></h1><p id="sous"></p><div id="chiffres"></div>
   </div></header>
   <main class="wrap" id="vue"></main>
@@ -45,6 +47,7 @@
 </div>
 <dialog id="dlg" aria-labelledby="dlg-t"><form method="dialog" novalidate id="dlg-f"></form></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="/conciergerie/app.js?v=2" defer></script>
+<script src="/conciergerie/langues.js?v=1" defer></script>
+<script src="/conciergerie/app.js?v=3" defer></script>
 </body>
 </html>

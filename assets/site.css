@@ -792,3 +792,16 @@ input[type=file]{font:inherit;font-size:15px;padding:12px;border:1px dashed #B9B
 .pb-n{font-weight:700;font-size:15px}.pb-p{text-align:end;white-space:nowrap}.pb-p del{display:block;font-size:13px;opacity:.6}.pb-p b{font-size:20px}.pb-card.pb-gold .pb-p b{color:#E9C46A}.pb-p small{display:block;font-size:13px;color:#4A5565}
 .pb-note{margin:16px 0 0;font-size:14px;color:#4A5565}.pb-note a{font-weight:700;color:#8A6514;white-space:nowrap}
 @media(max-width:860px){.pb-grid{grid-template-columns:1fr}}
+
+/* Application Gestion Conciergerie (22 déc. 2026) */
+.gc-tel{width:100%;height:auto;display:block;border:5px solid #1D2E4E;border-radius:24px;background:#fff;box-shadow:0 16px 34px rgba(5,14,32,.3)}
+.gc-duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:460px;margin-inline:auto;width:100%}.gc-duo .gc-tel:last-child{margin-top:34px}
+.gc-hero,.gc-sec{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center}.gc-sec{grid-template-columns:.8fr 1.2fr}.gc-pts{margin:18px 0 22px;display:grid;gap:8px}.gc-pts li{color:#fff}.gc-n{margin-top:12px;color:#C9D2E0;font-size:15px}
+.gc-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}.gc-steps h3{font-size:18px;margin:16px 0 4px}.gc-steps h3 span{color:#8A6514}.gc-steps p{color:var(--muted);font-size:15.5px}
+.gc-t{font-size:22px;margin:40px 0 14px}.gc-chips{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:30px}.gc-chips span{background:#FBE7E3;color:#7D2A1A;font-weight:600;font-size:15px;padding:7px 14px;border-radius:99px}
+.gc-fs{display:grid;grid-template-columns:1fr 1fr;gap:18px 34px;margin-top:22px}.gc-fs>div{border-top:2px solid #D9B25A;padding-top:10px}.gc-fs h3{font-size:17px;margin-bottom:3px}.gc-fs p{color:var(--muted);font-size:15.5px;line-height:1.5}
+.gc-offre{background:#E8A33D;color:#0B1A33;border-radius:20px;padding:26px 28px}.gc-offre h3,.gc-offre p{color:#0B1A33}.gc-offre h3{font-size:20px}.gc-prix{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:6px 0 8px}.gc-prix b{font-size:46px;line-height:1.1}.gc-prix strong{font-size:21px}.gc-incl{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:10px 28px}.gc-incl li{color:#fff}
+.gc-band .gc-duo{max-width:400px}
+@media(max-width:900px){.gc-hero,.gc-sec{grid-template-columns:1fr;gap:30px}.gc-sec>.gc-duo{order:2}.gc-steps{grid-template-columns:1fr 1fr;gap:26px 14px}.gc-duo{max-width:380px}.gc-band .gc-duo{order:-1;max-width:300px}}
+@media(max-width:560px){.gc-fs,.gc-incl{grid-template-columns:1fr}}
+.gc-sec h2{margin-bottom:8px}
