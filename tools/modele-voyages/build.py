@@ -4,7 +4,7 @@ import json, re, os, sys, shutil, importlib
 from html import escape as e
 from urllib.parse import quote
 ICI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ICI)
-V = 1; L = ["fr", "ar", "en"]; RACINE = os.path.abspath(ICI + "/../..")
+V = 2; L = ["fr", "ar", "en"]; RACINE = os.path.abspath(ICI + "/../..")
 def tr(o, i):
     if isinstance(o, tuple) and len(o) == 3 and all(isinstance(x, str) for x in o): return o[i]
     if isinstance(o, dict): return {k: tr(v, i) for k, v in o.items()}
@@ -72,8 +72,8 @@ def site(M):
             phrase = e(T["phrase"][i]).replace("{d}", sd).replace("{m}", '<select name="m" aria-label="' + ["Mois", "الشهر", "Month"][i] + '"></select>').replace("{p}", sp)
             phrase = re.sub(r"(<select.*?</select>)([,،.]?)", r'<span class="trou">\1\2</span>', phrase, flags=re.S)
             corps = f'''<section class="hero"><h1>{t("h1")}</h1><form id="phrase">{phrase}</form><p>{t("hp")}</p><div id="propos" aria-live="polite"></div></section>{liste}
-<section class="omra"><div><h2>{t("om_t")}</h2><p>{e(om["d"][i])}</p><p class="oprix">{t("des")} <b>{prix(om["prix"], i)}</b> {t("parpers")}</p><a class="bt" href="{url(i, "voyages/omra")}">{t("om_b")}</a></div><ol>{"".join(f"<li><b>{e(a[i])}</b><span>{e(b[i])}</span></li>" for a, b in om["prog"])}</ol></section>
-<section class="bloc etapes"><h2>{t("s_t")}</h2><ol>{"".join(f"<li><h3>{e(a[i])}</h3><p>{e(b[i])}</p></li>" for a, b in T["s"])}</ol></section>{part(im("lisbonne"))}{faq}{contact}'''
+<section class="omra"><div><h2>{t("om_t")}</h2><p>{e(om["d"][i])}</p><p class="oprix">{t("des")} <b>{prix(om["prix"], i)}</b> {t("parpers")}</p><a class="bt" href="{url(i, "voyages/omra")}">{t("om_b")}</a>{im("omra")}</div><ol>{"".join(f"<li><b>{e(a[i])}</b><span>{e(b[i])}</span></li>" for a, b in om["prog"])}</ol></section>
+<section class="bloc etapes"><h2>{t("s_t")}</h2><ol>{"".join(f"<li><h3>{e(a[i])}</h3><p>{e(b[i])}</p></li>" for a, b in T["s"])}</ol></section>{part(img(*M.AVION, i))}{faq}{contact}'''
         page(i, "", T["seo_h"][i], T["seo_d"][i], corps, ld={"@context": "https://schema.org", "@type": "TravelAgency", "name": M.MARQUE, "url": M.SITE + url(i), "description": T["seo_d"][i]})
         for o in M.O:
             n = len(o["ph"]); gal = f'<div class="galerie g{n}">' + "".join(f'<button type="button" data-photo="{k}" aria-label="{e(a[i])}">{img(p, a, i, eager=k == 0, sizes="(max-width:700px) 100vw, 60vw")}</button>' for k, (p, a) in enumerate(o["ph"])) + "</div>" if n else ""
