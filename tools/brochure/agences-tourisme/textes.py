@@ -76,3 +76,13 @@ for l, t in T.items():
     t["compta"]["f"] = [*c["compta"]["f"][:-1], {"fr": ("Reliée à Gestion Voyages", "Vos ventes du mois, sans les commissions, partent dans vos comptes d'un bouton."), "ar": ("مربوطة مع Gestion Voyages", "المبيعات ديال الشهر، بلا العمولات، كيمشيو للحسابات ديالك ببوطونة وحدة."), "en": ("Linked to Gestion Voyages", "Your sales for the month, minus commissions, go to your accounts with one button.")}[l]]
     o = dict(c["o"]); b = o["b"]
     o["b"] = [b[0], (b[1][0], t["o"]["pay"]), (b[2][0], t["o"]["b1"]), b[3]]; t["o"] = o; t["e"] = {**c["e"], **t["e"]}
+
+# 22 déc. 2026 (demandé par Sandra) : offre Nouveau-Mexique (Launch 549 €, Premium 799 €), jusqu'au 31/12/2026. Les textes communs viennent de NM dans ../agences-conciergeries/textes.py.
+PH = {"fr": ("Avec 50 000 DH de ventes par mois et la moitié en direct, votre investissement est couvert en moins de 2 mois."), "ar": ("ب 50 000 درهم مبيعات فالشهر ونصها مباشر، كترجع ليك فلوسك فأقل من شهرين."), "en": ("With 50,000 DH of sales per month and half of it direct, your investment is covered in under 2 months.")}
+def nm(l):
+    import copy
+    t = copy.deepcopy(T[l]); n = _m.NM[l]; t["nm"] = n
+    t["g"]["phrase"] = {"ultimate_launch": PH[l], "premium": PH[l]}
+    t["mc"]["f"][2] = (n["rien"], n["rienp"]); t["mc"]["v"] = n["v"]; t["o"]["h"] = n["h"]; t["o"]["up"] = n["up"]
+    b = t["o"]["b"][0][1]; b[0] = n["llc"]; b.insert(1, n["rien"]); t["o"]["pb"][1].pop(2); t["e"]["kn"].insert(0, n["kn"])
+    return t
