@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Flyer « On est là pour vous » (toute l'équipe) : JPG 1080×1350 et PDF A4, en 3 langues -> admin/documents/."""
 import os
+from PIL import Image
 from playwright.sync_api import sync_playwright
 H = os.path.dirname(os.path.abspath(__file__)); O = os.path.join(H, "../../../admin/documents/")
 with sync_playwright() as p:
@@ -8,8 +9,8 @@ with sync_playwright() as p:
     for l, n in (("fr", "Francais"), ("ar", "Darija"), ("en", "Anglais")):
         g = b.new_page(viewport={"width": 1080, "height": 1350}); g.goto(f"file://{H}/page.html?l={l}"); g.wait_for_timeout(700)
         g.screenshot(path=f"{O}Flyer-Equipe-{n}.jpg", type="jpeg", quality=92)
-        g = b.new_page(viewport={"width": 1080, "height": 1527}); g.goto(f"file://{H}/page.html?l={l}&f=a4"); g.wait_for_timeout(700)
-        g.screenshot(path=f"/tmp/flyer-a4-{l}.jpg", type="jpeg", quality=80)
-        g.add_style_tag(content="@page{margin:0}html{-webkit-print-color-adjust:exact}")
-        g.pdf(path=f"{O}Flyer-Equipe-{n}-A4.pdf", width="210mm", height="297mm", scale=.7345, print_background=True, page_ranges="1")
+        # A4 : image 300 dpi dans un PDF (l'impression directe de la page se cadrait mal)
+        c = b.new_context(viewport={"width": 1080, "height": 1527}, device_scale_factor=2.3); g = c.new_page()
+        g.goto(f"file://{H}/page.html?l={l}&f=a4"); g.wait_for_timeout(700); t = f"/tmp/flyer-a4-{l}.png"; g.screenshot(path=t)
+        Image.open(t).convert("RGB").resize((2480, 3508), Image.LANCZOS).save(f"{O}Flyer-Equipe-{n}-A4.pdf", resolution=300, quality=92)
     b.close()
