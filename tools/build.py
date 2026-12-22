@@ -160,7 +160,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
     og_locale = {"fr": "fr_FR", "ar": "ar_MA", "en": "en_US"}[lang]
     # image d'aperçu des liens (WhatsApp, Facebook) : og/<lang>-<page>.jpg (tools/og/make_og.py), sinon hero.jpg
     _og = f"og/{lang}-{key}.jpg"
-    og_img = (f'<meta property="og:image" content="{SITE}/{_og}?v=1">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">'
+    og_img = (f'<meta property="og:image" content="{SITE}/{_og}?v=2">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">'
               if os.path.exists(os.path.join(ROOT, _og)) else f'<meta property="og:image" content="{SITE}/hero.jpg">')
     legal = "".join(f'<a href="/{p}">{e(n)}</a>' for p, n in t["legal_links"])
     legal += f'<a href="/compta/">{e(t["compta_app"]["app_title"])}</a>'
