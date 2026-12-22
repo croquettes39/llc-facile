@@ -13,7 +13,7 @@ body{font:15px/1.5 Inter,"IBM Plex Sans Arabic",sans-serif;color:#0E1B2C}h1,h2,h
 .page{width:794px;height:1123px;overflow:hidden;position:relative;background:#F4F2EE;break-after:page;display:flex;flex-direction:column}.page:last-child{break-after:auto}
 .nav{background:#0B1A33;color:#fff}h2{font-size:36px;line-height:1.14}h3{font-size:16.5px;line-height:1.3}
 .logo{font:italic 700 21px "Inter Display",Inter;direction:ltr}.logo b{color:#E8A33D}.logo i{color:#A9B4C6;font-weight:500;font-size:14px}
-.tel{border:6px solid #1D2E4E;border-radius:26px;display:block;background:#fff;box-shadow:0 16px 34px rgba(5,14,32,.32)}
+.tel{border:6px solid #1D2E4E;border-radius:26px;display:block;background:#fff}
 .pied{position:absolute;bottom:22px;inset-inline:52px;display:flex;justify-content:space-between;font-size:11.5px;color:#4A5568}.nav .pied{color:#C9D2E0}
 .haut{padding:46px 52px 0;height:496px;display:grid;grid-template-columns:1fr 416px;gap:26px}.haut p{margin-top:16px;font-size:17px;color:#D5DCE8}
 .fs{padding:60px 52px 0;display:grid;grid-template-columns:1fr 1fr;column-gap:40px;row-gap:24px}.gr h3{font-size:18.5px}.gr p{font-size:16px!important;margin-top:4px}.fs p{color:#3B4656;font-size:14.5px;margin-top:3px}.fs>div{border-top:2px solid #D9B25A;padding-top:11px}
