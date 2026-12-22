@@ -1953,6 +1953,8 @@ MANAGERS = [
      "Il vous aide à choisir la bonne formule, répond à toutes vos questions et suit votre dossier jusqu'à la création de votre LLC. Il s'occupe des clients en France, en Belgique et au Maroc.", "français et anglais"),
     ("Mehdi", "Manager · Agadir", "/assets/img/equipe-mehdi.webp", [("", "212719050831", "+212 7 19 05 08 31")],
      "Basé à Agadir, il vous conseille et vous explique chaque étape, du choix de la formule jusqu'à l'ouverture de vos comptes bancaires. Il vous aide à lancer votre LLC et votre activité en toute confiance. Il s'occupe des clients au Maroc.", "français et darija"),
+    ("Johan", "Manager · Marrakech", "/assets/img/equipe-johan.webp", [("", "212664991352", "+212 6 64 99 13 52")],
+     "Basé à Marrakech, il prend le temps de comprendre votre projet, vous aide à choisir la bonne formule et vous explique chaque étape jusqu'à la création de votre LLC.", ""),  # langues : à demander à Sandra
 ]
 
 
@@ -1961,7 +1963,7 @@ def p_team(lang):
     wa_ic = '<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>'
     cards = "".join(
         f'<article class="tm-card"><div class="tm-ph"><img src="{img}" alt="{e(n)}, {e(r)} LLC Facile" width="280" height="280" loading="lazy"></div>'
-        f'<h2>{e(n)}</h2><span class="tm-role">{e(r)}</span><p class="tm-lang">Parle {e(lg)}</p><p>{e(d)}</p><div class="tm-nums">'
+        f'<h2>{e(n)}</h2><span class="tm-role">{e(r)}</span><p class="tm-lang">{"Parle " + e(lg) if lg else ""}</p><p>{e(d)}</p><div class="tm-nums">'
         + "".join(f'<a class="tm-wa" href="{wa_link(num, f"Bonjour {n}, je viens du site LLC Facile et j\'aimerais des informations pour créer ma LLC.")}" target="_blank" rel="noopener">{wa_ic}<span><small>{"WhatsApp " + e(pays) if pays else "Écrire sur WhatsApp"}</small>{e(tel)}</span></a>' for pays, num, tel in nums)
         + '</div></article>'
         for n, r, img, nums, d, lg in MANAGERS)
@@ -1972,7 +1974,7 @@ def p_team(lang):
     tcards = "".join(f'<div class="tm-s"><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a, b in team)
     head = """<style>
 .tm-hero{text-align:center}.tm-hero .head{margin-left:auto;margin-right:auto;text-align:center;max-width:760px}.tm-hero .lead{margin-left:auto;margin-right:auto}
-.tm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;max-width:900px;margin:0 auto}
+.tm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;max-width:1120px;margin:0 auto}
 .tm-card{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;align-content:start;background:#fff;border-radius:22px;padding:34px 26px 28px;text-align:center;box-shadow:0 14px 40px rgba(11,26,51,.10);border-top:4px solid var(--gold,#D4A63A)}
 .tm-ph{width:190px;height:190px;margin:0 auto;border-radius:50%;padding:6px;background:linear-gradient(135deg,#E9C46A,#B8862A)}
 .tm-ph img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:5px solid #fff;display:block}
