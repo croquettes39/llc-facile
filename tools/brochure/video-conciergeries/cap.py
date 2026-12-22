@@ -1,0 +1,9 @@
+from playwright.sync_api import sync_playwright
+B="http://127.0.0.1:8123/modele-conciergerie/"
+with sync_playwright() as p:
+    b=p.chromium.launch(); c=b.new_context(viewport={"width":390,"height":844},device_scale_factor=1.8); pg=c.new_page()
+    pg.goto(B); pg.add_style_tag(content=".demo,.flot{display:none!important}header{position:static!important}"); pg.evaluate("document.querySelectorAll('img').forEach(i=>i.loading='eager')"); pg.wait_for_timeout(600); pg.evaluate("Promise.all([...document.images].map(i=>i.decode().catch(()=>0)))")
+    pg.screenshot(path="img/home.jpg",type="jpeg",quality=92,full_page=True,clip={"x":0,"y":0,"width":390,"height":3000})
+    pg.click("#ch-dates"); pg.click("dialog .fl-m.s"); ks=pg.eval_on_selector_all("dialog [data-k]:not(:disabled)","x=>x.map(b=>b.dataset.k)"); pg.click(f"dialog [data-k='{ks[10]}']"); pg.click(f"dialog [data-k='{ks[14]}']"); pg.wait_for_timeout(400); pg.screenshot(path="img/cal.jpg",type="jpeg",quality=92); pg.click("dialog .va"); pg.wait_for_timeout(700)
+    pg.click(".carte:not([hidden])"); pg.wait_for_selector("#resa .go"); pg.add_style_tag(content=".demo,.flot,.barre{display:none!important}header{position:static!important}"); pg.wait_for_timeout(500); pg.evaluate("document.querySelector('#resa').scrollIntoView()"); pg.wait_for_timeout(700); pg.screenshot(path="img/resa.jpg",type="jpeg",quality=92)
+    pg.click(".go"); pg.fill("[name=nom]","Claire Martin"); pg.fill("[name=tel]","0600000000"); pg.fill("[name=mail]","a@b.fr"); pg.click("dialog form .bt"); pg.check("dialog .option input"); pg.click("dialog .v"); pg.wait_for_timeout(200); pg.click("dialog .v"); pg.wait_for_timeout(1500); pg.add_style_tag(content="dialog a.bt{display:none!important}"); pg.wait_for_timeout(200); pg.screenshot(path="img/ok.jpg",type="jpeg",quality=92)
