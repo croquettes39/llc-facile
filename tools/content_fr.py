@@ -937,8 +937,8 @@ T["paybox"] = {"k": "Paiement", "title": "Payez comme vous voulez : -10 % en un
 
 # Page « Notre équipe » (FR uniquement, 14 déc. 2026)
 T["nav"]["team"] = "Notre équipe"
-T["seo"]["team"] = ("Notre équipe : vos managers LLC Facile sur WhatsApp – LLC Facile",
-                     "Les managers LLC Facile, Ludovic, Mehdi et Johan, vous répondent en français sur WhatsApp et suivent votre dossier de création de LLC aux États-Unis. Une équipe complète : juriste, comptable, direction suisse.")
+T["seo"]["team"] = ("Notre équipe : à votre écoute sur WhatsApp – LLC Facile",
+                     "Sandra, responsable, Sarah à la communication, et vos managers Ludovic, Mehdi et Johan vous répondent en français sur WhatsApp et suivent votre dossier de création de LLC aux États-Unis. Une équipe complète : juriste, comptable, direction suisse.")
 
 # Application « Gestion Conciergerie » (22 déc. 2026)
 T["nav"]["gc"] = "Application Gestion Conciergerie"
