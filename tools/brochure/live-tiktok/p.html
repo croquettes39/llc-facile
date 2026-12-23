@@ -6,6 +6,6 @@
 h1{position:absolute;left:60px;right:60px;top:410px;font-weight:800;letter-spacing:-3px;line-height:1.06}
 h1 b{color:#F0CB6B;display:block}
 .c{position:absolute;left:50%;transform:translateX(-50%);top:1040px;background:#F0CB6B;color:#0B1A33;border-radius:60px;padding:22px 46px;font-size:42px;font-weight:800;white-space:nowrap}
-</style><div class="b"></div><div class="v"></div><img class="logo" src="logo.png"><h1></h1><div class="c"></div><script>
-const q=location.search.slice(1),T={a:['a.jpg',96,'Quels sont vos <b>projets professionnels</b> si vous venez vivre<br>au Maroc ?','Répondez en commentaire'],b:['b.jpg',104,'Peut-on créer une entreprise avec <b style="font-size:164px;letter-spacing:-7px;line-height:1.2;white-space:nowrap">99 centimes</b> au Maroc ?','Oui ou non ? Dites-le en commentaire']}[q];
+.f{height:.86em;vertical-align:-.1em;border-radius:10px;margin-left:.12em;outline:3px solid rgba(255,255,255,.85)}</style><div class="b"></div><div class="v"></div><img class="logo" src="logo.png"><h1></h1><div class="c"></div><script>
+const q=location.search.slice(1),T={a:['a.jpg',96,'Quels sont vos <b>projets professionnels</b> si vous venez vivre<br><span style="white-space:nowrap">au Maroc ? <img class="f" src="maroc.svg"></span>','Répondez en commentaire'],b:['b.jpg',104,'Peut-on créer une entreprise avec <b style="font-size:164px;letter-spacing:-7px;line-height:1.2;white-space:nowrap">99 centimes</b> <span style="white-space:nowrap">au Maroc ? <img class="f" src="maroc.svg"></span>','Oui ou non ? Dites-le en commentaire']}[q];
 document.querySelector('.b').style.backgroundImage=`url(${T[0]})`;const h=document.querySelector('h1');h.style.fontSize=T[1]+'px';h.innerHTML=T[2];document.querySelector('.c').textContent=T[3];</script>
