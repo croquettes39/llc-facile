@@ -399,7 +399,7 @@ def compta_band(lang, compact=False, v=None):
 
 # Application « Gestion Conciergerie » (22 déc. 2026, demandée par Sandra). Textes des fonctions : tools/brochure/gestion-conciergerie/textes.py (les mêmes que la brochure), textes du site : T["gc"].
 CONC_UNTIL = "2027-03-31"
-GC_PDF = {"fr": "/documents/gestion-conciergerie-francais.pdf", "ar": "/documents/gestion-conciergerie-darija.pdf", "en": "/documents/gestion-conciergerie-anglais.pdf"}
+GC_PDF = {"fr": "/documents/gestion-conciergerie-francais.pdf?v=2", "ar": "/documents/gestion-conciergerie-darija.pdf?v=2", "en": "/documents/gestion-conciergerie-anglais.pdf?v=2"}
 sys.path.insert(0, os.path.join(ROOT, "tools", "brochure", "gestion-conciergerie"))
 from textes import T as GC  # noqa: E402
 # Offre -30 % agences immobilières et conciergeries (24 déc. 2026, demandée par Sandra) : prix et textes dans tools/brochure/agences-conciergeries/offre30.py (les mêmes que la brochure). Demande sur WhatsApp : liens Stripe à -30 % pas encore créés.
@@ -1862,7 +1862,7 @@ def p_gc(lang):
 {secs}
 <section class="band dark" id="offre"><div class="wrap"><div class="head"><h2>{e(O30[lang]["t"])}</h2><p class="lead">{e(O30[lang]["p"])}</p>{cur_toggle(lang)}</div>
 {gc_prix30(lang)}<p class="g30-n">{e(O30[lang]["n"])}</p>
-<h3 class="g30-t">{e(x30["inclus"])}</h3><ul class="feat gc-incl">{"".join(f'<li>{CHECK.format(c="#D4A63A")}<span>{e(x)}</span></li>' for x in g["inclus"])}</ul><div class="row" style="margin-top:22px">{wa}{wa_fr}{demo.replace("btn-gold", "btn-line")}</div></div></section>
+<h3 class="g30-t">{e(x30["inclus"])}</h3><ul class="feat gc-incl">{"".join(f'<li>{CHECK.format(c="#D4A63A")}<span>{e(x)}</span></li>' for x in g["inclus"])}</ul><div class="row" style="margin-top:22px">{wa}{wa_fr}{dl}{demo.replace("btn-gold", "btn-line")}</div></div></section>
 <section class="band white"><div class="wrap"><div class="grid grid-2" style="align-items:start"><div><h2 style="font-size:26px;margin-bottom:16px">{e(w["faq_t"])}</h2>{faq_list(lang, w["faq"])}</div><article class="card soft"><h2 style="font-size:24px">{e(g["savoir_t"])}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in g["savoir"])}</ul></article></div></div></section>'''
     ld = [{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Gestion Conciergerie", "applicationCategory": "BusinessApplication", "operatingSystem": "Web, Android, iOS", "inLanguage": ["fr", "ar-MA", "en"], "description": g["lead"], "url": SITE + href(lang, "gc"), "provider": {"@type": "Organization", "name": "LLC Facile", "url": SITE}},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in w["faq"]]}]

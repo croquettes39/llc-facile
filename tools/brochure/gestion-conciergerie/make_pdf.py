@@ -1,9 +1,12 @@
-"""Brochure complète de Gestion Conciergerie (10 pages A4, 3 langues). python3 make_pdf.py -> documents/gestion-conciergerie-{fr,darija,en}.pdf"""
+"""Brochure complète de Gestion Conciergerie (11 pages A4, 3 langues). python3 make_pdf.py -> documents/gestion-conciergerie-{fr,darija,en}.pdf"""
 import os
 import re
 from html import escape as _e
 from playwright.sync_api import sync_playwright
 from textes import T, WA
+import sys
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "agences-conciergeries"))
+from offre30 import PRIX30, NOMS, O  # prix à -30 % (24 déc. 2026) : page « tous les tarifs »
 def e(x):
     x = re.sub(r"(?<=\d) (?=\d{3})", "\u00a0", x); x = re.sub(r" ([:?!»%€])", "\u00a0\\1", x).replace("« ", "«\u00a0"); return _e(x)
 ICI = os.path.dirname(os.path.abspath(__file__)); RAC = os.path.abspath(ICI + "/../../..")
@@ -40,6 +43,18 @@ def html(l):
         P.append(f'''<div class="page"><div class="nav haut"><div>{logo}<h2 style="margin-top:46px">{e(p["h"])}</h2><p>{e(p["p"])}</p></div><div style="position:relative">{im(l,p["im"][0],216,"position:absolute;top:8px;inset-inline-start:0;")}{im(l,p["im"][1],216,"position:absolute;top:44px;inset-inline-end:-10px;")}</div></div>
 <div class="fs gr">{"".join(f"<div><h3>{e(a)}</h3><p>{e(d)}</p></div>" for a,d in p["f"])}</div>{pied()}</div>''')
     P.append(f'''<div class="page"><div style="padding:46px 52px 26px">{logo.replace("<b>LLC</b>Facile",'<b>LLC</b><span>Facile</span>')}<h2 style="margin-top:26px">{e(t["tout"])}</h2><p style="font-size:17px;margin-top:10px;color:#3B4656">{e(t["tout_p"])}</p></div><div class="listes">{"".join(f"<div><h3>{e(a)}</h3><ul>{''.join(f'<li>{e(x)}</li>' for x in li)}</ul></div>" for a,li in t["listes"])}</div>{pied(" ")}</div>''')
+    o = O[l]; sep = "," if l == "en" else "\u00a0"; cur = "درهم" if l == "ar" else "DH"
+    eu = lambda x: '<bdi dir="ltr" style="white-space:nowrap">' + (f"€{x}" if l == "en" else f"{x}\u00a0€") + "</bdi>"
+    def bloc(et, fond, coul):
+        r = ""
+        for k, v in PRIX30[et].items():
+            hi = k == "ultimate_launch"; dh = f"{v[4]:,}".replace(",", sep)
+            r += f'''<div style="background:{"#E8A33D" if hi else fond};color:{"#0B1A33" if hi else coul};border-radius:16px;padding:14px 16px 17px"><div style="min-height:21px;font-size:12.5px;font-weight:700">{e(o["rec"]) if hi else ""}</div><b style="font-size:18px"><bdi>{NOMS[k]}</bdi></b><div style="font:700 44px/1.1 'Inter Display',Inter;margin-top:4px">{eu(v[3])}</div><b style="font-size:16px"><bdi>{dh} {cur}</bdi></b><div style="font-size:14px;margin-top:4px">{e(o["au"])} <s>{eu(v[0])}</s></div></div>'''
+        return f'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px">{r}</div>'
+    P.append(f'''<div class="page" style="padding:46px 52px 0"><h2>{e(o["t"])}</h2><p style="font-size:17px;margin-top:10px;color:#3B4656">{e(o["tag"])}. {e(o["p"])}</p>
+<h3 style="font-size:24px;margin-top:22px">{e(o["wy"])}</h3><p style="color:#3B4656">{e(o["wyp"])}</p>{bloc("wy", "#0B1A33", "#fff")}
+<h3 style="font-size:24px;margin-top:22px">{e(o["nm"])}</h3><p style="color:#3B4656">{e(o["nmp"])}</p>{bloc("nm", "#fff", "#0E1B2C")}
+<div style="margin-top:24px">{"".join(f'<div style="display:grid;grid-template-columns:150px 1fr;gap:16px;border-top:1px solid #D8D2C6;padding:11px 0"><b><bdi>{NOMS[k]}</bdi></b><p>{e(v)}</p></div>' for k, v in o["d"].items())}</div><p style="font-size:12.5px;color:#4A5568;margin-top:8px">{e(o["n"])}</p>{pied(o["big"])}</div>''')
     pr = t["prix"]
     P.append(f'''<div class="page nav" style="padding:44px 52px 0">{logo}<h2 style="margin-top:28px;font-size:40px">{e(t["fin"])}</h2><p style="font-size:16.5px;margin-top:12px;color:#D5DCE8;max-width:640px">{e(t["fin_p"])}</p>
 <div style="background:#E8A33D;color:#0B1A33;border-radius:20px;padding:24px 28px;margin-top:24px"><h3 style="font-size:20px">{e(t["offre"])}</h3><div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-top:4px"><b style="font:700 48px/1.1 'Inter Display',Inter"><bdi dir="ltr">{pr[0]}</bdi></b><b style="font-size:21px"><bdi dir="ltr">{pr[1]}</bdi></b><span style="font-weight:600">{e(pr[2])}</span></div><p style="font-weight:700;margin-top:10px;font-size:15.5px">{e(t["cadeau"])}</p></div>
