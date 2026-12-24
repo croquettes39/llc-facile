@@ -805,3 +805,9 @@ input[type=file]{font:inherit;font-size:15px;padding:12px;border:1px dashed #B9B
 @media(max-width:900px){.gc-hero,.gc-sec{grid-template-columns:1fr;gap:30px}.gc-sec>.gc-duo{order:2}.gc-steps{grid-template-columns:1fr 1fr;gap:26px 14px}.gc-duo{max-width:380px}.gc-band .gc-duo{order:-1;max-width:300px}}
 @media(max-width:560px){.gc-fs,.gc-incl{grid-template-columns:1fr}}
 .gc-sec h2{margin-bottom:8px}
+/* Offre -30 % agences immobilières et conciergeries (24 déc. 2026) */
+.g30-b{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:14px 0}.g30-b a{background:#E8A33D;color:#0B1A33;font-weight:700;font-size:19px;border-radius:12px;padding:11px 18px;text-decoration:none}.g30-b span{font-weight:600}
+.g30-t{font-size:24px;margin:30px 0 2px}.g30-s{color:#D5DCE8}.g30-g{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
+.g30{background:#16274A;color:#fff;border-radius:18px;padding:18px 20px 20px;display:flex;flex-direction:column}.g30.hi{background:#E8A33D;color:#0B1A33}.g30 h4{font-size:20px;margin:0}.g30-r{min-height:22px;font-size:14px;font-weight:700}.g30-p{font:700 42px/1.15 "Inter Display",Inter,sans-serif}.g30 p{font-size:15.5px;line-height:1.5;margin:12px 0 18px}.g30 .btn{margin-top:auto;text-align:center;justify-content:center}.g30-n{color:#D5DCE8;font-size:14.5px;margin-top:16px;max-width:820px}
+@media(max-width:900px){.g30-g{grid-template-columns:1fr}.g30-r:empty{display:none}}
+.g30.hi .btn{background:#0B1A33;color:#fff}#offre .cur{width:max-content}

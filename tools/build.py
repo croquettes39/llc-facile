@@ -188,7 +188,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=55">
+<link rel="stylesheet" href="/assets/site.css?v=56">
 {breadcrumb_ld(lang, key, title)}{extra_head}
 </head>
 <body>
@@ -225,7 +225,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 </div>
 </footer>
 {chat_widget(lang)}
-<script src="/assets/lea.js?v=25" defer></script>
+<script src="/assets/lea.js?v=26" defer></script>
 <script src="/assets/site.js?v=17" defer></script>
 </body>
 </html>
@@ -402,6 +402,9 @@ CONC_UNTIL = "2027-03-31"
 GC_PDF = {"fr": "/documents/gestion-conciergerie-francais.pdf", "ar": "/documents/gestion-conciergerie-darija.pdf", "en": "/documents/gestion-conciergerie-anglais.pdf"}
 sys.path.insert(0, os.path.join(ROOT, "tools", "brochure", "gestion-conciergerie"))
 from textes import T as GC  # noqa: E402
+# Offre -30 % agences immobilières et conciergeries (24 déc. 2026, demandée par Sandra) : prix et textes dans tools/brochure/agences-conciergeries/offre30.py (les mêmes que la brochure). Demande sur WhatsApp : liens Stripe à -30 % pas encore créés.
+sys.path.insert(0, os.path.join(ROOT, "tools", "brochure", "agences-conciergeries"))
+from offre30 import PRIX30, NOMS as NOMS30, O as O30, SITE30  # noqa: E402
 
 
 def gc_img(lang, name, alt="", lazy=True):
@@ -412,13 +415,28 @@ def gc_demo(lang):
     return f"/conciergerie/?demo&amp;l={lang}"
 
 
+def gc_prix30(lang):
+    """Les 6 prix à -30 % (Wyoming, Nouveau-Mexique jusqu'au 31/12/2026) et ce que contient chaque formule."""
+    o, x = O30[lang], SITE30[lang]
+    out = ""
+    for et in ("wy", "nm"):
+        cartes = ""
+        for k, v in PRIX30[et].items():
+            hi = k == "ultimate_launch"
+            nom = f"{NOMS30[k]} {o[et]}"
+            cartes += f'''<article class="g30{" hi" if hi else ""}"><span class="g30-r">{e(o["rec"]) if hi else ""}</span><h4><bdi>{NOMS30[k]}</bdi></h4><b class="g30-p">{money(v[3], v[4], v[5], lang)}</b><span>{e(o["au"])} <del>{money(v[0], v[1], v[2], lang)}</del></span><p>{e(o["d"][k])}</p><a class="btn{"" if hi else " btn-gold"}" href="{wa_link(WA_MA, x["wa"].format(nom))}" target="_blank" rel="noopener">{e(x["cta"])}</a></article>'''
+        fin = f' data-until="{PROMO_UNTIL}"' if et == "nm" else ""
+        out += f'''<div{fin}><h3 class="g30-t">{e(o[et])}</h3><p class="g30-s">{e(o[et + "p"])}</p><div class="g30-g">{cartes}</div></div>'''
+    return out
+
+
 def gc_band(lang, compact=False):
     """Bandeau « Gestion Conciergerie » (accueil et tarifs) : démo sans compte + page de détail."""
     w = LANGS[lang]["gc"]
     pts = "".join(f'<li>{CHECK.format(c="#D4A63A")}<span>{e(x)}</span></li>' for x in w["points"])
     return f'''<section class="ca-band gc-band{" ca-compact" if compact else ""}"><div class="wrap"><div class="ca-box">
-<div class="ca-txt"><span class="ca-tag">{e(w["tag"])}</span><h2>{e(w["title"])}</h2><p>{e(w["lead"])}</p><ul class="feat">{pts}</ul>
-<div class="ca-btns"><a class="btn" href="{gc_demo(lang)}">{e(w["demo"])} {ARROW}</a><a class="btn ca-dl" href="{href(lang, "gc")}">{e(w["more"])}</a></div><p class="ca-until" data-until="{CONC_UNTIL}">{e(GC[lang]["cadeau"])}</p></div>
+<div class="ca-txt"><span class="ca-tag">{e(SITE30[lang]["tag"])}</span><h2>{e(w["title"])}</h2><p>{e(w["lead"])}</p><ul class="feat">{pts}</ul>
+<p class="g30-b"><a href="{href(lang, "gc")}#offre">{e(O30[lang]["big"])}</a></p><div class="ca-btns"><a class="btn" href="{gc_demo(lang)}">{e(w["demo"])} {ARROW}</a><a class="btn ca-dl" href="{href(lang, "gc")}">{e(w["more"])}</a></div><p class="ca-until" data-until="{CONC_UNTIL}">{e(GC[lang]["cadeau"])}</p></div>
 <div class="gc-duo">{gc_img(lang, "jour", w["alt"])}{gc_img(lang, "photos", w["alt2"])}</div>
 </div></div></section>
 '''
@@ -1826,7 +1844,7 @@ def p_uk(lang):
 
 def p_gc(lang):
     """Page « Gestion Conciergerie » : toutes les fonctions, démo sans compte, brochure, commande sur WhatsApp."""
-    w, g = LANGS[lang]["gc"], GC[lang]
+    w, g, x30 = LANGS[lang]["gc"], GC[lang], SITE30[lang]
     b = g["pb"]
     demo = f'<a class="btn btn-gold" href="{gc_demo(lang)}">{e(w["demo"])} {ARROW}</a>'
     wa = f'<a class="btn btn-gold" href="{wa_link(WA_MA, w["wa"])}" target="_blank" rel="noopener">{CHAT} {e(w["order"])}</a>'
@@ -1835,15 +1853,16 @@ def p_gc(lang):
     feats = lambda f: '<div class="gc-fs">' + "".join(f"<div><h3>{e(a)}</h3><p>{e(d)}</p></div>" for a, d in f) + "</div>"
     steps = "".join(f'<li>{gc_img(lang, i, a)}<h3><span>{k}.</span> {e(a)}</h3><p>{e(d)}</p></li>' for k, (i, (a, d)) in enumerate(zip(["signaler", "jour", "souci-photo", "reparateur"], b["et"]), 1))
     secs = "".join(f'''<section class="band{" white" if k % 2 else ""}"><div class="wrap gc-sec"><div class="gc-duo">{gc_img(lang, p["im"][0].strip("@"), p["h"])}{gc_img("ar" if p["im"][1][0] == "@" else lang, p["im"][1].strip("@"), p["h"])}</div><div><h2>{e(p["h"])}</h2><p class="lead">{e(p["p"])}</p>{feats(p["f"])}</div></div></section>''' for k, p in enumerate(g["pages"]))
-    body = f'''<section class="band dark of-hero"><div class="wrap gc-hero"><div class="head" style="margin:0"><span class="kicker" style="color:var(--gold)">{e(w["name"])}</span><h1>{e(g["h1"])}</h1><p class="lead">{e(g["lead"])}</p>
+    body = f'''<section class="band dark of-hero"><div class="wrap gc-hero"><div class="head" style="margin:0"><span class="kicker" style="color:var(--gold)">{e(w["name"])}</span><h1>{e(g["h1"])}</h1><p class="lead">{e(x30["lead"])}</p><p class="g30-b"><a href="#offre">{e(O30[lang]["big"])}</a></p>
 <ul class="feat gc-pts">{"".join(f'<li>{CHECK.format(c="#D4A63A")}<span>{e(x)}</span></li>' for x in g["couv"])}</ul><div class="row">{demo}{dl}</div><p class="gc-n">{e(w["demo_n"])}</p></div>
 <div class="gc-duo">{gc_img(lang, "jour", w["alt"], False)}{gc_img(lang, "photos", w["alt2"], False)}</div></div></section>
 <section class="band gc-pb" id="problemes"><div class="wrap"><div class="head"><h2>{e(b["h"])}</h2><p class="lead">{e(b["p"])}</p></div><ol class="gc-steps">{steps}</ol>
 <h3 class="gc-t">{e(b["t"])}</h3><div class="gc-chips">{"".join(f"<span>{e(x)}</span>" for x in b["l"])}</div>{feats(b["f"])}</div></section>
+<section class="band white" id="agences-immobilieres"><div class="wrap"><div class="head"><h2>{e(x30["a"]["h"])}</h2><p class="lead">{e(x30["a"]["p"])}</p></div>{feats(x30["a"]["c"])}</div></section>
 {secs}
-<section class="band dark"><div class="wrap"><div class="head"><h2>{e(g["fin"])}</h2><p class="lead">{e(g["fin_p"])}</p></div>
-<div class="gc-offre"><div><h3>{e(g["offre"])}</h3><p class="gc-prix"><b><bdi dir="ltr">{e(g["prix"][0])}</bdi></b> <strong><bdi dir="ltr">{e(g["prix"][1])}</bdi></strong> <span>{e(g["prix"][2])}</span></p><p data-until="{CONC_UNTIL}"><strong>{e(g["cadeau"])}</strong></p></div></div>
-<ul class="feat gc-incl">{"".join(f'<li>{CHECK.format(c="#D4A63A")}<span>{e(x)}</span></li>' for x in g["inclus"])}</ul><div class="row" style="margin-top:22px">{wa}{wa_fr}{demo.replace("btn-gold", "btn-line")}</div></div></section>
+<section class="band dark" id="offre"><div class="wrap"><div class="head"><h2>{e(O30[lang]["t"])}</h2><p class="lead">{e(O30[lang]["p"])}</p>{cur_toggle(lang)}</div>
+{gc_prix30(lang)}<p class="g30-n">{e(O30[lang]["n"])}</p>
+<h3 class="g30-t">{e(x30["inclus"])}</h3><ul class="feat gc-incl">{"".join(f'<li>{CHECK.format(c="#D4A63A")}<span>{e(x)}</span></li>' for x in g["inclus"])}</ul><div class="row" style="margin-top:22px">{wa}{wa_fr}{demo.replace("btn-gold", "btn-line")}</div></div></section>
 <section class="band white"><div class="wrap"><div class="grid grid-2" style="align-items:start"><div><h2 style="font-size:26px;margin-bottom:16px">{e(w["faq_t"])}</h2>{faq_list(lang, w["faq"])}</div><article class="card soft"><h2 style="font-size:24px">{e(g["savoir_t"])}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in g["savoir"])}</ul></article></div></div></section>'''
     ld = [{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Gestion Conciergerie", "applicationCategory": "BusinessApplication", "operatingSystem": "Web, Android, iOS", "inLanguage": ["fr", "ar-MA", "en"], "description": g["lead"], "url": SITE + href(lang, "gc"), "provider": {"@type": "Organization", "name": "LLC Facile", "url": SITE}},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in w["faq"]]}]

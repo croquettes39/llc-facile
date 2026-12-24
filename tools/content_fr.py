@@ -942,7 +942,7 @@ T["seo"]["team"] = ("Notre équipe : à votre écoute sur WhatsApp – LLC Facil
 
 # Application « Gestion Conciergerie » (22 déc. 2026)
 T["nav"]["gc"] = "Application Gestion Conciergerie"
-T["seo"]["gc"] = ("Application de gestion de conciergerie Airbnb au Maroc : ménages, équipe, contrats – LLC Facile",
+T["seo"]["gc"] = ("Application pour agences immobilières et conciergeries au Maroc : ménages, équipe, contrats – LLC Facile",
                    "Gérez vos locations de courte durée : ménages avec photos, problèmes signalés, planning Airbnb et Booking, contrats en ligne, argent des propriétaires. Démo gratuite, sans compte.")
 T["gc"] = {"name": "Application Gestion Conciergerie", "tag": "Pour les conciergeries", "title": "Gestion Conciergerie\u00a0: vos logements, votre équipe et vos contrats", "lead": "Une douche cassée, un ménage fini, un voyageur qui arrive : tout est sur votre téléphone, en français, darija et anglais.",
   "points": ["Ménages prouvés en photo", "Problèmes signalés tout de suite", "Airbnb, Booking et direct réunis", "Contrats signés en ligne"], "demo": "Essayer la démo", "demo_n": "Sans compte et sans code. Rien n'est enregistré.", "more": "Voir toutes les fonctions", "pdf": "Télécharger la brochure", "order": "Je veux cette application",
