@@ -44,9 +44,12 @@
 
   // Formulaire de commande
   const form = $('#order');
+  // Codes courts, faciles à dire en live, remplacés par le vrai code apporteur (l'ancien code marche toujours)
+  const CODES_COURTS = { KATIA: 'KATIA-JWJY' };
+  const vraiCode = (c) => { const k = String(c || '').trim().toUpperCase(); return CODES_COURTS[k] || k; };
   // Code conseiller transmis dans le lien (?code=…) par un apporteur d'affaires
   try {
-    const code = new URLSearchParams(location.search).get('code');
+    const code = new URLSearchParams(location.search).get('code') && vraiCode(new URLSearchParams(location.search).get('code'));
     const inp = form && $('[name=code_apporteur]', form);
     if (code && inp) { inp.value = code.toUpperCase().slice(0, 40); localStorage.setItem('llcf-code-ap', inp.value); }
     else if (inp) { const sv = localStorage.getItem('llcf-code-ap'); if (sv) inp.value = sv; }
@@ -145,7 +148,8 @@
       const btn = $('#submit'), label = btn.innerHTML;
       btn.disabled = true; btn.textContent = i18n.sending;
       try {
-        const res = await fetch(form.dataset.endpoint, { method: 'POST', body: new FormData(form) });
+        const fd = new FormData(form); fd.set('code_apporteur', vraiCode(fd.get('code_apporteur')));
+        const res = await fetch(form.dataset.endpoint, { method: 'POST', body: fd });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) {
           if (data.error === 'champs' && data.champs) {

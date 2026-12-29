@@ -226,7 +226,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 </footer>
 {chat_widget(lang)}
 <script src="/assets/lea.js?v=26" defer></script>
-<script src="/assets/site.js?v=17" defer></script>
+<script src="/assets/site.js?v=18" defer></script>
 </body>
 </html>
 '''

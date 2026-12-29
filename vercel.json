@@ -93,6 +93,11 @@
   ],
   "redirects": [
     {
+      "source": "/katia",
+      "destination": "/commander?code=KATIA",
+      "permanent": false
+    },
+    {
       "source": "/apporteurs",
       "destination": "/",
       "permanent": false
