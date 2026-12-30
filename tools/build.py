@@ -430,6 +430,22 @@ def gc_prix30(lang):
     return out
 
 
+# WebOrion (30 déc. 2026, demandé par Sandra) : le site et les applications, sans la LLC
+WEBORION = "https://weborion.online"
+WO = {
+    "fr": ("Vous voulez seulement le site et les applications, sans LLC ?", "WebOrion crée votre site internet, votre application de gestion et votre application comptable, sans société américaine. Avec nos offres Ultimate Launch et Premium, vous avez le site et la LLC.", "Voir WebOrion"),
+    "ar": ("باغي غير الموقع والتطبيقات، بلا LLC؟", "WebOrion كيصاوب ليك الموقع ديالك، تطبيق التسيير وتطبيق الحسابات، بلا شركة أمريكية. ومع العروض ديالنا Ultimate Launch و Premium، كيكون عندك الموقع والـ LLC.", "شوف WebOrion"),
+    "en": ("Only want the website and the apps, without an LLC?", "WebOrion builds your website, your management app and your bookkeeping app, without a US company. With our Ultimate Launch and Premium offers, you get the website and the LLC.", "Visit WebOrion"),
+}
+
+
+def wo_band(lang):
+    """Encart WebOrion : pour ceux qui ne veulent pas de LLC (accueil, tarifs, page Gestion Conciergerie)."""
+    h, p, c = WO[lang]
+    return f'''<section class="band" style="padding-top:28px;padding-bottom:28px"><div class="wrap"><article class="card soft"><h2 style="font-size:24px">{e(h)}</h2><p>{e(p)}</p><div class="row" style="margin-top:18px"><a class="btn btn-gold" href="{WEBORION}" target="_blank" rel="noopener">{e(c)} {ARROW}</a></div></article></div></section>
+'''
+
+
 def gc_band(lang, compact=False):
     """Bandeau « Gestion Conciergerie » (accueil et tarifs) : démo sans compte + page de détail."""
     w = LANGS[lang]["gc"]
@@ -567,7 +583,7 @@ def p_home(lang):
 </div>
 <div class="pic"><img src="/hero.jpg?v=2" width="1200" height="800" fetchpriority="high" alt="{e(h["img_alt"])}"></div>
 </div></section>
-{promo_band(lang)}{pay_band(lang)}{swiss_band(lang)}{included_band(lang)}{uk_band(lang)}{compta_band(lang)}{gc_band(lang)}{privacy_band(lang)}
+{promo_band(lang)}{pay_band(lang)}{swiss_band(lang)}{included_band(lang)}{uk_band(lang)}{compta_band(lang)}{gc_band(lang)}{wo_band(lang)}{privacy_band(lang)}
 {home_countries() if lang == "fr" else f"""<section class="band white" style="border-top:0"><div class="wrap">
 <div class="head"><span class="kicker">{e(h["who_k"])}</span><h2>{e(h["who_t"])}</h2></div>
 <div class="grid grid-2">{who}</div>
@@ -840,7 +856,7 @@ def p_pricing(lang):
 <div class="toolbar"><div class="head" style="margin:0"><span class="kicker">{e(p["k"])}</span><h1>{e(p["title"])}</h1><p class="lead">{e(p["lead"])}</p></div>{cur_toggle(lang)}</div>
 {plans(lang)}
 </div></section>
-{promo_band(lang, compact=True)}{pay_band(lang, compact=True)}{uk_band(lang, compact=True)}{compta_band(lang, compact=True)}{gc_band(lang, compact=True)}{roles_section(lang)}{cmp_section(lang)}{privacy_band(lang)}
+{promo_band(lang, compact=True)}{pay_band(lang, compact=True)}{uk_band(lang, compact=True)}{compta_band(lang, compact=True)}{gc_band(lang, compact=True)}{wo_band(lang)}{roles_section(lang)}{cmp_section(lang)}{privacy_band(lang)}
 <section class="band" style="padding-top:36px;padding-bottom:0"><div class="wrap"><div class="card soft"><h2 style="font-size:24px">{e(p["excluded_t"])}</h2><ul>{excl}</ul></div></div></section>
 {cta_band(lang).replace('<section class="band">', '<section class="band" style="padding-top:28px">', 1)}'''
     ld = {"@context": "https://schema.org", "@type": "Service", "name": p["title"], "serviceType": "Création de LLC au Wyoming",
@@ -1863,7 +1879,7 @@ def p_gc(lang):
 <section class="band dark" id="offre"><div class="wrap"><div class="head"><h2>{e(O30[lang]["t"])}</h2><p class="lead">{e(O30[lang]["p"])}</p>{cur_toggle(lang)}</div>
 {gc_prix30(lang)}<p class="g30-n">{e(O30[lang]["n"])}</p>
 <h3 class="g30-t">{e(x30["inclus"])}</h3><ul class="feat gc-incl">{"".join(f'<li>{CHECK.format(c="#D4A63A")}<span>{e(x)}</span></li>' for x in g["inclus"])}</ul><div class="row" style="margin-top:22px">{wa}{wa_fr}{dl}{demo.replace("btn-gold", "btn-line")}</div></div></section>
-<section class="band white"><div class="wrap"><div class="grid grid-2" style="align-items:start"><div><h2 style="font-size:26px;margin-bottom:16px">{e(w["faq_t"])}</h2>{faq_list(lang, w["faq"])}</div><article class="card soft"><h2 style="font-size:24px">{e(g["savoir_t"])}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in g["savoir"])}</ul></article></div></div></section>'''
+{wo_band(lang)}<section class="band white"><div class="wrap"><div class="grid grid-2" style="align-items:start"><div><h2 style="font-size:26px;margin-bottom:16px">{e(w["faq_t"])}</h2>{faq_list(lang, w["faq"])}</div><article class="card soft"><h2 style="font-size:24px">{e(g["savoir_t"])}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in g["savoir"])}</ul></article></div></div></section>'''
     ld = [{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Gestion Conciergerie", "applicationCategory": "BusinessApplication", "operatingSystem": "Web, Android, iOS", "inLanguage": ["fr", "ar-MA", "en"], "description": g["lead"], "url": SITE + href(lang, "gc"), "provider": {"@type": "Organization", "name": "LLC Facile", "url": SITE}},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in w["faq"]]}]
     return body, "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)

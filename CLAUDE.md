@@ -310,3 +310,8 @@ Déployé par Vercel à chaque push sur `main`. Pour toute modification, suivre 
 - **Vidéo agences touristiques** (22 déc. 2026, demandée par Sandra) : même principe, 76 s, sources `tools/brochure/video-tourisme/` (`page.html` finale, `gen.py` = comment elle est tirée de `video-voyages/page.html`, photos Unsplash du Maroc dans `sources.txt` ; images 0 à 2061 communes, 2062 à 2279 par personne ; chemins `/home/claude/video3`). « 20 à 30 % en général » = commission des plateformes. Version voix seule dans l'admin ; versions avec musique jamais dans le dépôt. **À refaire le 9 mars et le 1er avril 2027.**
 - **À toujours dire** : licence obligatoire au Maroc (loi 11-16), la LLC ne la remplace pas ; Stripe classe les services de réservation de voyages en activité à examiner (une autre de ses pages les dit refusés) : demander l'accord AVANT de vendre, ne jamais promettre le paiement par carte.
 - À faire : Ma compta en darija et en anglais, page du site et Léa, vraies photos d'excursions, relecture du darija, prix après la 1re année.
+
+## Lien avec WebOrion (30 déc. 2026, demandé par Sandra)
+- WebOrion (https://weborion.online, WhatsApp +33 7 80 80 31 30) = site internet, référencement et applications **sans LLC** ; LLC Facile = la LLC, avec le site compris dans Ultimate Launch et Premium. Encart `wo_band()` (textes 3 langues dans `WO`, `tools/build.py`) sur l'accueil, les tarifs et la page Gestion Conciergerie.
+- Les 3 sites modèles (conciergerie, excursions, voyage) disent « Site modèle créé par WebOrion et LLC Facile » (`tools/modele-site/textes.py`, `tools/modele-voyages/commun.py`).
+- À faire : le lien inverse sur weborion.online (site absent de GitHub et de Vercel).

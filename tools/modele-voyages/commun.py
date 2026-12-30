@@ -1,7 +1,7 @@
 # Textes communs aux deux sites modèles (fr, darija, en). Chaque site ajoute ou remplace les siens.
 WA_VENTE = "212663285119"; EUR = 10.8; SITE = "https://llcfacile.com"; DEMO = True
 C = {
-"demo": ("Site modèle créé par LLC Facile. Nom, prix et places inventés.", "موقع نموذجي صاوباتو LLC Facile. السمية والأثمنة والبلايص غير مثال.", "Sample site made by LLC Facile. Name, prices and seats are invented."),
+"demo": ("Site modèle créé par WebOrion et LLC Facile. Nom, prix et places inventés.", "موقع نموذجي صاوبوه WebOrion و LLC Facile. السمية والأثمنة والبلايص غير مثال.", "Sample site made by WebOrion and LLC Facile. Name, prices and seats are invented."),
 "demo_cta": ("Je veux ce site", "بغيت بحال هاد الموقع", "I want this site"),
 "menu": ("Menu", "القائمة", "Menu"), "fermer": ("Fermer", "سد", "Close"),
 "pers": ("{} personnes", "{} د الناس", "{} people"), "pers1": ("1 personne", "شخص واحد", "1 person"),
@@ -22,7 +22,7 @@ C = {
 "autres": ("À voir aussi", "شوف حتى هادو", "You may also like"), "fq_t": ("Questions fréquentes", "أسئلة كتعاود", "Common questions"),
 "c_b": ("Ouvrir le chat", "حل الشات", "Open the chat"),
 "y_s": ("Répond tout de suite, jour et nuit", "كتجاوب دابا، ليل ونهار", "Replies right away, day and night"), "y_ph": ("Écrivez votre question", "كتب السؤال ديالك", "Type your question"), "y_env": ("Envoyer", "صيفط", "Send"), "y_btn": ("Une question ?", "عندك سؤال؟", "Any question?"),
-"pied2": ("Modèle de site par LLC Facile", "نموذج ديال موقع من LLC Facile", "Website template by LLC Facile"),
+"pied2": ("Modèle de site par WebOrion et LLC Facile", "نموذج ديال موقع من WebOrion و LLC Facile", "Website template by WebOrion and LLC Facile"),
 "photos": ("Voir les photos", "شوف التصاور", "See the photos"),
 "ok_env": ("Sur le vrai site, vous recevez cette demande par e-mail et sur WhatsApp.", "فالموقع الحقيقي، هاد الطلب كيوصلك فالإيميل وفواتساب.", "On the real site, you get this request by email and on WhatsApp."),
 "reserver": ("Réserver", "حجز", "Book"),
