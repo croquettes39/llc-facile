@@ -315,3 +315,7 @@ Déployé par Vercel à chaque push sur `main`. Pour toute modification, suivre 
 - WebOrion (https://weborion.online, WhatsApp +33 7 80 80 31 30) = site internet, référencement et applications **sans LLC** ; LLC Facile = la LLC, avec le site compris dans Ultimate Launch et Premium. Encart `wo_band()` (textes 3 langues dans `WO`, `tools/build.py`) sur l'accueil, les tarifs et la page Gestion Conciergerie.
 - Les 3 sites modèles (conciergerie, excursions, voyage) disent « Site modèle créé par WebOrion et LLC Facile » (`tools/modele-site/textes.py`, `tools/modele-voyages/commun.py`).
 - À faire : le lien inverse sur weborion.online (site absent de GitHub et de Vercel).
+
+## Avis (31 déc. 2026, demandé par Sandra)
+- Section `avis_band(lang)` (textes `AVIS`, 3 langues, dans `tools/build.py`) sur l'accueil et les tarifs, juste après les offres. Seulement de vrais avis, avec l'accord de la personne ; on ne corrige que la ponctuation.
+- Katia est partenaire rémunérée : la mention sous son nom doit rester.

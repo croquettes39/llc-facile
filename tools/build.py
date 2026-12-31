@@ -446,6 +446,29 @@ def wo_band(lang):
 '''
 
 
+# Avis (31 déc. 2026, envoyés par Sandra) : mots des clients, seule la ponctuation est corrigée.
+# Katia est partenaire rémunérée (code KATIA) : la mention sous son nom doit rester.
+AVIS = {
+    "fr": ("Avis", "Ils nous ont fait confiance", "5 étoiles sur 5", "", [
+        ("Merci à votre équipe pour votre travail. Maintenant, j'ai de vrais outils pour attirer mes clients.", "Mohamed", ""),
+        ("Merci Sandra et son équipe. Ma boutique est fantastique et j'ai hâte de mettre en avant ma LLC.", "Katia", "Partenaire rémunérée de LLC Facile")]),
+    "ar": ("آراء", "ناس دارو فينا الثقة", "5 نجوم على 5", "مترجم من الفرنسية", [
+        ("شكرا للفريق ديالكم على الخدمة. دابا عندي أدوات ديال بصح باش نجيب الكليان ديالي.", "Mohamed", ""),
+        ("شكرا Sandra والفريق ديالها. المتجر ديالي رائع ومتشوقة نبيّن الـ LLC ديالي.", "Katia", "شريكة كتاخد عمولة مع LLC Facile")]),
+    "en": ("Reviews", "They trusted us", "5 out of 5 stars", "Translated from French", [
+        ("Thank you to your team for your work. Now I have real tools to attract my clients.", "Mohamed", ""),
+        ("Thank you Sandra and her team. My store is fantastic and I can't wait to showcase my LLC.", "Katia", "Paid partner of LLC Facile")]),
+}
+
+
+def avis_band(lang):
+    k, h, alt, note, items = AVIS[lang]
+    cards = "".join(f'''<article class="card"><span role="img" aria-label="{e(alt)}" style="color:#B7791F;font-size:22px;letter-spacing:3px">★★★★★</span><p style="font-size:17px;color:var(--ink)">{e(q)}</p><div><b><bdi>{e(n)}</bdi></b>{f'<br><span style="font-size:14px;color:var(--muted)">{e(r)}</span>' if r else ""}</div></article>''' for q, n, r in items)
+    fin = f'<p style="margin-top:14px;font-size:14px;color:var(--muted)">{e(note)}</p>' if note else ""
+    return f'''<section class="band" id="avis"><div class="wrap"><div class="head"><span class="kicker">{e(k)}</span><h2>{e(h)}</h2></div><div class="grid grid-2">{cards}</div>{fin}</div></section>
+'''
+
+
 def gc_band(lang, compact=False):
     """Bandeau « Gestion Conciergerie » (accueil et tarifs) : démo sans compte + page de détail."""
     w = LANGS[lang]["gc"]
@@ -583,7 +606,7 @@ def p_home(lang):
 </div>
 <div class="pic"><img src="/hero.jpg?v=2" width="1200" height="800" fetchpriority="high" alt="{e(h["img_alt"])}"></div>
 </div></section>
-{promo_band(lang)}{pay_band(lang)}{swiss_band(lang)}{included_band(lang)}{uk_band(lang)}{compta_band(lang)}{gc_band(lang)}{wo_band(lang)}{privacy_band(lang)}
+{promo_band(lang)}{avis_band(lang)}{pay_band(lang)}{swiss_band(lang)}{included_band(lang)}{uk_band(lang)}{compta_band(lang)}{gc_band(lang)}{wo_band(lang)}{privacy_band(lang)}
 {home_countries() if lang == "fr" else f"""<section class="band white" style="border-top:0"><div class="wrap">
 <div class="head"><span class="kicker">{e(h["who_k"])}</span><h2>{e(h["who_t"])}</h2></div>
 <div class="grid grid-2">{who}</div>
@@ -856,7 +879,7 @@ def p_pricing(lang):
 <div class="toolbar"><div class="head" style="margin:0"><span class="kicker">{e(p["k"])}</span><h1>{e(p["title"])}</h1><p class="lead">{e(p["lead"])}</p></div>{cur_toggle(lang)}</div>
 {plans(lang)}
 </div></section>
-{promo_band(lang, compact=True)}{pay_band(lang, compact=True)}{uk_band(lang, compact=True)}{compta_band(lang, compact=True)}{gc_band(lang, compact=True)}{wo_band(lang)}{roles_section(lang)}{cmp_section(lang)}{privacy_band(lang)}
+{promo_band(lang, compact=True)}{avis_band(lang)}{pay_band(lang, compact=True)}{uk_band(lang, compact=True)}{compta_band(lang, compact=True)}{gc_band(lang, compact=True)}{wo_band(lang)}{roles_section(lang)}{cmp_section(lang)}{privacy_band(lang)}
 <section class="band" style="padding-top:36px;padding-bottom:0"><div class="wrap"><div class="card soft"><h2 style="font-size:24px">{e(p["excluded_t"])}</h2><ul>{excl}</ul></div></div></section>
 {cta_band(lang).replace('<section class="band">', '<section class="band" style="padding-top:28px">', 1)}'''
     ld = {"@context": "https://schema.org", "@type": "Service", "name": p["title"], "serviceType": "Création de LLC au Wyoming",
