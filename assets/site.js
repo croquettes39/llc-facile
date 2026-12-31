@@ -213,6 +213,26 @@
       } catch (e) { err.hidden = false; } finally { btn.disabled = false; }
     });
 
+    // Formulaire « Laisser un avis » : arrive dans les messages de l'admin (sujet « avis »)
+    const af = $('#avis-form'), ao = $('#avis-open');
+    if (af && ao) {
+      ao.addEventListener('click', () => { af.hidden = false; ao.hidden = true; ao.setAttribute('aria-expanded', 'true'); $('#a-nom').focus(); });
+      af.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const err = $('#avis-err'); err.hidden = true;
+        const d = Object.fromEntries(new FormData(af));
+        if (!d.nom.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim()) || !d.note || !d.avis.trim() || !d.accord) { err.hidden = false; err.focus(); return; }
+        const btn = $('button[type=submit]', af); btn.disabled = true;
+        const message = `Note : ${d.note}/5\nVille : ${d.ville.trim() || '-'}\nAccord de publication : oui\n\n${d.avis.trim()}`;
+        try {
+          const r = await fetch(af.dataset.endpoint, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ type: 'message', lang: af.dataset.lang, sujet: 'avis', nom: d.nom, email: d.email, site_url: d.site_url, message }) });
+          const x = await r.json().catch(() => ({}));
+          if (!r.ok || !x.ok) throw new Error();
+          af.hidden = true; const ok = $('#avis-ok'); ok.hidden = false; ok.focus();
+        } catch (e) { err.hidden = false; } finally { btn.disabled = false; }
+      });
+    }
+
     // Assistante
     const chat = $('#chat'), log = $('#chat-log'), form = $('#chat-form'), input = $('#chat-input');
     const botBtn = $('.fab-bot'), voiceBtn = $('#chat-voice'), mic = $('#chat-mic'), chips = $('#chat-chips');

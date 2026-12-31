@@ -226,7 +226,7 @@ def layout(lang, key, title, desc, body, extra_head=""):
 </footer>
 {chat_widget(lang)}
 <script src="/assets/lea.js?v=26" defer></script>
-<script src="/assets/site.js?v=18" defer></script>
+<script src="/assets/site.js?v=19" defer></script>
 </body>
 </html>
 '''
@@ -461,11 +461,39 @@ AVIS = {
 }
 
 
+AVIS_F = {
+    "fr": {"open": "Laisser un avis", "lead": "Vous êtes client ? Dites-nous ce que vous en pensez, en bien ou en moins bien. Votre avis est relu avant d'être publié.", "nom": "Prénom (affiché avec l'avis)", "ville": "Ville ou pays (facultatif)", "email": "E-mail (jamais publié)", "note": "Votre note", "pick": "Choisir", "notes": ["5 étoiles", "4 étoiles", "3 étoiles", "2 étoiles", "1 étoile"], "msg": "Votre avis", "ok_pub": "J'accepte que mon prénom, ma ville et mon avis soient publiés sur llcfacile.com et traduits.", "send": "Envoyer mon avis", "ok": "Merci ! Votre avis est bien envoyé.", "err": "L'envoi n'a pas abouti. Vérifiez les champs et la case à cocher, ou écrivez-nous sur WhatsApp."},
+    "ar": {"open": "خلّي رأيك", "lead": "واش نتا كليان ديالنا؟ قول لينا رأيك، مزيان ولا ناقص. كنقراو الرأي قبل ما يتنشر.", "nom": "السمية (كتبان مع الرأي)", "ville": "المدينة ولا البلاد (اختياري)", "email": "الإيميل (عمرو ما كيتنشر)", "note": "النقطة ديالك", "pick": "اختار", "notes": ["5 نجوم", "4 نجوم", "3 نجوم", "جوج نجوم", "نجمة وحدة"], "msg": "الرأي ديالك", "ok_pub": "كنقبل السمية والمدينة والرأي ديالي يتنشرو فـ llcfacile.com ويتترجمو.", "send": "صيفط الرأي ديالي", "ok": "شكرا! الرأي ديالك توصلنا بيه.", "err": "ما تصيفطش. شوف الخانات وعلامة الموافقة، ولا كتب لينا فـ WhatsApp."},
+    "en": {"open": "Leave a review", "lead": "Are you a client? Tell us what you think, good or bad. We read every review before publishing it.", "nom": "First name (shown with the review)", "ville": "City or country (optional)", "email": "Email (never published)", "note": "Your rating", "pick": "Choose", "notes": ["5 stars", "4 stars", "3 stars", "2 stars", "1 star"], "msg": "Your review", "ok_pub": "I agree to my first name, city and review being published on llcfacile.com and translated.", "send": "Send my review", "ok": "Thank you! Your review has been sent.", "err": "Your review was not sent. Check the fields and the checkbox, or message us on WhatsApp."},
+}
+
+
+def avis_form(lang):
+    """Avis envoyés dans llcfacile.messages (sujet « avis ») : visibles dans l'admin, jamais publiés tout seuls."""
+    w = AVIS_F[lang]
+    req = ' <span class="req" aria-hidden="true">*</span>'
+    ops = f'<option value="">{e(w["pick"])}</option>' + "".join(f'<option value="{5 - i}">{e(x)}</option>' for i, x in enumerate(w["notes"]))
+    return f'''<div class="light" style="max-width:820px;margin-top:24px"><button type="button" class="btn btn-navy" id="avis-open" aria-expanded="false" aria-controls="avis-form">{e(w["open"])}</button>
+<form class="form" id="avis-form" novalidate hidden style="margin-top:20px" data-endpoint="{CONTACT_URL}" data-lang="{lang}"><fieldset><legend>{e(w["open"])}</legend><p class="hint">{e(w["lead"])}</p>
+<div class="hp" aria-hidden="true"><label>Site <input type="text" name="site_url" tabindex="-1" autocomplete="off"></label></div>
+<div class="fields">
+<div class="f"><label for="a-nom">{e(w["nom"])}{req}</label><input id="a-nom" name="nom" type="text" maxlength="60" required autocomplete="given-name"></div>
+<div class="f"><label for="a-ville">{e(w["ville"])}</label><input id="a-ville" name="ville" type="text" maxlength="80"></div>
+<div class="f"><label for="a-email">{e(w["email"])}{req}</label><input id="a-email" name="email" type="email" required autocomplete="email"></div>
+<div class="f"><label for="a-note">{e(w["note"])}{req}</label><select id="a-note" name="note" required>{ops}</select></div>
+<div class="f" style="grid-column:1/-1"><label for="a-msg">{e(w["msg"])}{req}</label><textarea id="a-msg" name="avis" maxlength="1500" required></textarea></div>
+</div>
+<label style="display:flex;gap:10px;align-items:flex-start;font-size:15px;min-height:44px"><input type="checkbox" name="accord" value="oui" required style="width:22px;height:22px;flex:none;margin:0"><span>{e(w["ok_pub"])}</span></label>
+<div class="alert err" id="avis-err" role="alert" tabindex="-1" hidden>{e(w["err"])}</div>
+<button class="btn btn-gold" type="submit" style="align-self:flex-start">{e(w["send"])}</button></fieldset></form>
+<div class="done" id="avis-ok" hidden tabindex="-1"><b style="font-size:20px">{e(w["ok"])}</b></div></div>'''
+
+
 def avis_band(lang):
     k, h, alt, note, items = AVIS[lang]
     cards = "".join(f'''<article class="card"><span role="img" aria-label="{e(alt)}" style="color:#B7791F;font-size:22px;letter-spacing:3px">★★★★★</span><p style="font-size:17px;color:var(--ink)">{e(q)}</p><div><b><bdi>{e(n)}</bdi></b>{f'<br><span style="font-size:14px;color:var(--muted)">{e(r)}</span>' if r else ""}</div></article>''' for q, n, r in items)
     fin = f'<p style="margin-top:14px;font-size:14px;color:var(--muted)">{e(note)}</p>' if note else ""
-    return f'''<section class="band" id="avis"><div class="wrap"><div class="head"><span class="kicker">{e(k)}</span><h2>{e(h)}</h2></div><div class="grid grid-2">{cards}</div>{fin}</div></section>
+    return f'''<section class="band" id="avis"><div class="wrap"><div class="head"><span class="kicker">{e(k)}</span><h2>{e(h)}</h2></div><div class="grid grid-2">{cards}</div>{fin}{avis_form(lang)}</div></section>
 '''
 
 

@@ -319,3 +319,4 @@ Déployé par Vercel à chaque push sur `main`. Pour toute modification, suivre 
 ## Avis (31 déc. 2026, demandé par Sandra)
 - Section `avis_band(lang)` (textes `AVIS`, 3 langues, dans `tools/build.py`) sur l'accueil et les tarifs, juste après les offres. Seulement de vrais avis, avec l'accord de la personne ; on ne corrige que la ponctuation.
 - Katia est partenaire rémunérée : la mention sous son nom doit rester.
+- Formulaire « Laisser un avis » (`avis_form`, `AVIS_F`, logique dans `assets/site.js`) : envoie à `llcfacile-contact` avec `sujet: "avis"` -> messages de l'admin. Rien n'est publié tout seul : ajouter l'avis validé dans `AVIS`. Ne pas trier seulement les bons avis.
