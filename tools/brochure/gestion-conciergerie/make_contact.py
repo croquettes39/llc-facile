@@ -1,6 +1,6 @@
 """Brochure Gestion Conciergerie au nom d'un contact, avec la page Sundarly (1er janv. 2027, demandée par Sandra). Français.
 python3 make_contact.py ludovic -> documents/gestion-conciergerie-ludovic-francais.pdf (12 pages)
-Reprend make_pdf.py (fonctions, captures) ; change la couverture, ajoute Sundarly, refait les tarifs (sans le Nouveau-Mexique, fini le 31/12/2026) et la dernière page.
+Reprend make_pdf.py (fonctions, captures) ; change la couverture, ajoute Sundarly, refait les tarifs (Nouveau-Mexique gardé en 2027 sans date de fin, demandé par Sandra) et la dernière page.
 Sundarly : aucune commission, gratuit jusqu'au 31 mars 2027 puis abonnement, 12 mois offerts aux clients LLC Facile (voir CLAUDE.md de sundarly-site)."""
 import os, re, sys
 from playwright.sync_api import sync_playwright
@@ -26,16 +26,21 @@ def sundarly():
 <div class="fs" style="padding-top:20px;row-gap:14px">{"".join(f"<div><h3>{e(a)}</h3><p>{e(b)}</p></div>" for a, b in f)}</div>
 <div style="padding:22px 52px 0"><h3 style="font-size:20px">{e("Après vos 12 mois offerts : un petit abonnement, jamais de commission")}</h3><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px">{"".join(f'<div style="background:#fff;border-radius:14px;padding:12px 16px"><div style="font-size:14.5px;font-weight:600">{e(a)}</div><div style="font:700 27px/1.25 Inter Display,Inter;color:{ROSE}">{e(b)}</div><div style="font-size:13.5px;color:#3B4656">{e("par mois en Europe")}<br>{e(c + " au Maroc")}</div></div>' for a, b, c in tarifs)}</div><p style="font-size:13.5px;color:#3B4656;margin-top:9px">{e("Rien n'est prélevé sans votre accord.")} <a href="https://www.sundarly.com" style="color:{ROSE};font-weight:700">www.sundarly.com</a></p></div>{pied("Sundarly, partenaire de LLC Facile")}</div>'''
 def tarifs():
-    o = O["fr"]; r = ""
-    for k, v in PRIX30["wy"].items():
-        hi = k == "ultimate_launch"
-        r += f'''<div style="background:{"#E8A33D" if hi else "#0B1A33"};color:{"#0B1A33" if hi else "#fff"};border-radius:18px;padding:18px 18px 22px"><div style="min-height:22px;font-size:13px;font-weight:700">{o["rec"] if hi else ""}</div><b style="font-size:20px">{NOMS[k]}</b><div style="font:700 52px/1.1 'Inter Display',Inter;margin-top:6px">{eu(v[3])}</div><b style="font-size:17px">{e(f"{v[4]:,}".replace(",", " "))} DH</b><div style="font-size:15px;margin-top:6px">au lieu de <s>{eu(v[0])}</s></div></div>'''
+    o = O["fr"]
+    def bloc(et, fond, coul):
+        r = ""
+        for k, v in PRIX30[et].items():
+            hi = k == "ultimate_launch"
+            r += f'''<div style="background:{"#E8A33D" if hi else fond};color:{"#0B1A33" if hi else coul};border-radius:16px;padding:12px 18px 16px"><div style="min-height:20px;font-size:12.5px;font-weight:700">{o["rec"] if hi else ""}</div><b style="font-size:19px">{NOMS[k]}</b><div style="font:700 46px/1.1 'Inter Display',Inter;margin-top:3px">{eu(v[3])}</div><b style="font-size:16px">{e(f"{v[4]:,}".replace(",", " "))} DH</b><div style="font-size:14.5px;margin-top:3px">au lieu de <s>{eu(v[0])}</s></div></div>'''
+        return f'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px">{r}</div>'
     d = [("Ultimate", "Votre société américaine, son adresse et son numéro pendant 12 mois, l'ouverture de vos comptes pro."), ("Ultimate Launch", "Tout Ultimate, plus l'application Gestion Conciergerie pendant 1 an et votre site de réservation."), ("Premium", "Tout Ultimate Launch, plus la comptabilité et la déclaration fédérale de la 1re année, faites pour vous.")]
-    return f'''<div class="page" style="padding:50px 52px 0"><h2>{e("Vos prix : 30 % de moins")}</h2><p style="font-size:18px;margin-top:12px;color:#3B4656">{e(o["tag"])}. {e("Votre société est créée au Wyoming, aux États-Unis. Les frais d'État sont compris.")}</p>
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px">{r}</div><div style="margin-top:32px">{"".join(f'<div style="display:grid;grid-template-columns:160px 1fr;gap:18px;border-top:2px solid #D9B25A;padding:16px 0"><b style="font-size:17.5px">{a}</b><p style="font-size:16.5px">{e(b)}</p></div>' for a, b in d)}</div>
-<div style="background:{ROSE};color:#fff;border-radius:18px;padding:20px 24px;margin-top:14px"><h3 style="font-size:21px">{e("Avec les trois formules : Sundarly offert 12 mois")}</h3><p style="font-size:16.5px;margin-top:4px">{e("Et aucune commission sur vos séjours, ni pendant, ni après.")}</p></div>
-<div style="background:#fff;border-radius:18px;padding:20px 24px;margin-top:16px"><h3 style="font-size:21px;color:#8A6514">{e("Votre contact vous répond")}</h3><p style="font-size:16.5px;margin-top:4px">{e("Écrivez à Ludovic sur WhatsApp avec le nombre de logements que vous gérez. Il vous envoie votre lien de paiement au prix réduit.")}</p></div>
-<p style="font-size:13px;color:#4A5568;margin-top:18px">{e(o["n"])}</p>{pied("-30 % sur toutes nos offres")}</div>'''
+    return f'''<div class="page" style="padding:42px 52px 0"><h2>{e("Vos prix : 30 % de moins")}</h2><p style="font-size:17px;margin-top:8px;color:#3B4656">{e(o["tag"])}. {e("Choisissez l'État de votre société. Les frais d'État sont compris.")}</p>
+<h3 style="font-size:23px;margin-top:18px">{e("Nouveau-Mexique")}</h3><p style="color:#3B4656">{e("Le moins cher. Aucune déclaration annuelle auprès de l'État.")}</p>{bloc("nm", "#fff", "#0E1B2C")}
+<h3 style="font-size:23px;margin-top:20px">Wyoming</h3><p style="color:#3B4656">{e("Une déclaration annuelle auprès de l'État.")}</p>{bloc("wy", "#0B1A33", "#fff")}
+<div style="margin-top:20px">{"".join(f'<div style="display:grid;grid-template-columns:150px 1fr;gap:16px;border-top:1px solid #D9B25A;padding:9px 0"><b>{a}</b><p>{e(b)}</p></div>' for a, b in d)}</div>
+<div style="background:{ROSE};color:#fff;border-radius:16px;padding:14px 22px;margin-top:8px"><h3 style="font-size:19px">{e("Avec toutes les formules : Sundarly offert 12 mois")}</h3><p style="font-size:15.5px">{e("Et aucune commission sur vos séjours, ni pendant, ni après.")}</p></div>
+<p style="font-weight:600;font-size:15.5px;margin-top:14px">{e("Écrivez à Ludovic sur WhatsApp : il vous envoie votre lien de paiement au prix réduit.")}</p>
+<p style="font-size:12.5px;color:#4A5568;margin-top:8px">{e(o["n"])}</p>{pied("-30 % sur toutes nos offres")}</div>'''
 def html(c):
     d = M.html("fr"); tete, corps = d.split("<body>", 1); corps = corps.rsplit("</body>", 1)[0]
     P = ['<div class="page' + x for x in corps.split('<div class="page')[1:]]; assert len(P) == 11
@@ -44,6 +49,11 @@ def html(c):
     P[0] = rem(P[0], '<div style="position:absolute;bottom:0;inset-inline:52px 0;height:470px">', carte + f'<div style="display:inline-block;background:{ROSE};color:#fff;border-radius:14px;padding:11px 20px;margin-top:14px;font-weight:700;font-size:18.5px">{e("Avec Sundarly : 0 % de commission, 12 mois offerts")}</div><div style="position:absolute;bottom:0;inset-inline:52px 0;height:470px">')
     f = P[10]
     f = rem(f, e(t["cadeau"]) + "</p>", e(t["cadeau"]) + f'</p><p style="font-weight:700;margin-top:6px;font-size:15.5px">{e("Sundarly : 0 % de commission, 12 mois offerts.")}</p>')
+    px = "".join(f'<div><b style="font-size:15.5px">{n}</b><div style="white-space:nowrap"><span style="font:700 42px/1.1 Inter Display,Inter">{eu(v[3])}</span> <b style="font-size:17px">{e(f"{v[4]:,}".replace(",", " "))} DH</b></div><span style="font-size:14px;font-weight:600">au lieu de <s>{eu(v[0])}</s></span></div>' for n, v in (("Nouveau-Mexique", PRIX30["nm"]["ultimate_launch"]), ("Wyoming", PRIX30["wy"]["ultimate_launch"])))
+    f, n = re.subn(r'<div style="display:flex;align-items:baseline;gap:16px.*?</span></div>', lambda m: f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:6px">{px}</div>', f, count=1); assert n == 1
+    f = rem(f, e(t["offre"]), e("Ultimate Launch : LLC + site de réservation + application, à -30 %"))
+    f = rem(f, e("Votre LLC au Wyoming, frais d'État compris"), e("Votre LLC, frais d'État compris"))
+    f = rem(f, e("Votre site de réservation, à la place de la boutique en ligne"), e("Votre site de réservation"))
     f = re.sub(r'<img src="[^"]*tenue\.png"[^>]*>', f'<div style="align-self:center;text-align:center"><img src="{A}/{c["ph"]}" style="width:216px;height:216px;border-radius:50%;border:5px solid #E8A33D;object-fit:cover;display:block;margin:0 auto"><div style="font-size:16px;color:#C9D2E0;margin-top:14px">Votre contact</div><div style="font:700 36px/1.15 Inter Display,Inter">{c["n"]}</div></div>', f, count=1)
     for (_, _, _, v0, n0), (z, v, n) in zip(M.WA, c["wa"]):
         f = re.sub(rf'<a href="https://wa\.me/{n0}"(.*?)WhatsApp, [^<]*(.*?){re.escape(v0)}', lambda m: f'<a href="https://wa.me/{n}"{m[1]}WhatsApp, {z}{m[2]}{v}', f, count=1)
