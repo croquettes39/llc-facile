@@ -322,6 +322,8 @@ Déployé par Vercel à chaque push sur `main`. Pour toute modification, suivre 
 - Katia est partenaire rémunérée : la mention sous son nom doit rester.
 - Formulaire « Laisser un avis » (`avis_form`, `AVIS_F`, logique dans `assets/site.js`) : envoie à `llcfacile-contact` avec `sujet: "avis"` -> messages de l'admin. Rien n'est publié tout seul : ajouter l'avis validé dans `AVIS`. Ne pas trier seulement les bons avis.
 
-## Brochure « LLC Holding » (2 janv. 2027, demandée par Sandra)
-- Offre à **999 €** : LLC mère au Wyoming + 1re année gérée (même contenu administratif que Premium, sans boutique) + schéma du groupe et liste des documents. Transfert des parts, impôts liés et comptabilité des autres sociétés **non compris**. Contenu proposé par Claude, à confirmer par Sandra. Pas sur le site, ni dans le formulaire, ni de lien Stripe dédié, ni de commission fixée.
-- 4 pages, français, contact Ludovic (2 WhatsApp) : `python3 tools/brochure/holding/make_pdf.py` -> `admin/documents/Brochure-Holding-LLC-Facile-Ludovic.pdf` (admin → Documents). À refaire si le prix, la maintenance (290 €) ou un numéro change.
+## Brochures « LLC Holding » (2 janv. 2027, demandées par Sandra)
+- Offre à **999 €** : LLC mère + site internet du groupe (une page par société) + Ma compta (un accès par société, offerte 1 an jusqu'au 9 mars 2027) + comptabilité et déclarations de la 1re année pour la holding + schéma du groupe. Transfert des parts, impôts liés et comptabilité des autres sociétés **non compris**. Détail proposé par Claude, à confirmer par Sandra. Pas sur le site, ni dans le formulaire, ni de lien Stripe dédié, ni de commission fixée.
+- Ma compta n'a **pas de vue d'ensemble du groupe** : créer un accès par société dans l'admin (« accès hors site »). Ne pas promettre de vue groupe tant qu'elle n'existe pas.
+- 6 pages, français, contact Ludovic : `python3 tools/brochure/holding/make_pdf.py` -> `admin/documents/Brochure-Holding-LLC-Facile-Ludovic.pdf` (Wyoming) et `…-Nouveau-Mexique.pdf` (999 € aussi, prix à confirmer par Sandra). À refaire le 9 mars 2027 ou si un prix change.
+- **L'amende de 25 000 $ est fédérale (IRS)** : elle concerne aussi le Nouveau-Mexique. Ce que le Nouveau-Mexique n'a pas, c'est la déclaration annuelle à l'État.
