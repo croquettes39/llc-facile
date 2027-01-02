@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Brochure « LLC Holding » (999 €), 6 pages A4, au nom de Ludovic.
 Usage (racine du dépôt) : python3 tools/brochure/holding/make_pdf.py
--> admin/documents/Brochure-Holding-LLC-Facile-Ludovic.pdf (Wyoming) et …-Nouveau-Mexique.pdf
+-> admin/documents/Brochure-Holding-LLC-Facile-Ludovic.pdf (un seul fichier pour les deux États)
 """
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -31,7 +31,7 @@ p1 = f'''<section class="page" style="background:#0B1A33;color:#fff">
 <div style="display:flex;justify-content:space-between;align-items:center;padding:40px 56px 0"><div class="logo" style="font-size:24px"><i>LLC</i> Facile<span>.com</span></div>
 <div style="font-size:13px;font-weight:700;color:#E8A33D;border:1px solid #E8A33D;border-radius:999px;padding:7px 16px">LLC Holding</div></div>
 <div class="p" style="padding-top:36px"><h1 class="d" style="font-size:44px;line-height:1.1;font-weight:800;letter-spacing:-1px">Une société américaine pour réunir vos sociétés</h1>
-<p style="margin-top:16px;font-size:18px;line-height:1.5;color:#D5DCE6">Votre LLC holding au Wyoming, avec le site internet de votre groupe, l'application et la comptabilité.</p></div>
+<p style="margin-top:16px;font-size:18px;line-height:1.5;color:#D5DCE6">Votre LLC holding au Wyoming ou au Nouveau-Mexique, au même prix, avec le site internet de votre groupe, l'application et la comptabilité.</p></div>
 <div style="margin:24px 56px 0;position:relative;height:470px;border-bottom:2px solid #E8A33D;display:flex;justify-content:flex-end;align-items:flex-end">
 <img src="../offres/portrait.png" style="height:468px;margin-right:0">
 <div style="position:absolute;left:0;bottom:24px;background:#0B1A33;border:1px solid #2A3B57;border-radius:16px;padding:20px 24px"><div class="d" style="font-size:58px;font-weight:800;color:#E8A33D;line-height:1">999 €</div><div style="font-size:14.5px;line-height:1.5;color:#D5DCE6;margin-top:8px">soit environ 10 850 DH<br><b style="color:#fff">1re année de la holding gérée</b><br>6 mois d'accompagnement</div></div></div>
@@ -44,7 +44,7 @@ line = '<div style="width:2px;height:22px;background:#8A6514;margin:0 auto"></di
 p2 = f'''<section class="page">{head}
 <div class="p" style="padding-top:26px"><h2 class="t">Une holding, c'est quoi ?</h2><p class="lead" style="font-size:16.5px">C'est une société « mère » : elle détient les parts de vos autres sociétés. Vous possédez la holding, et la holding possède vos sociétés.</p></div>
 <div class="p" style="padding-top:24px"><div class="box" style="width:180px;margin:auto"><b>Vous</b></div>{line}
-<div class="navy" style="width:330px;margin:auto;text-align:center;padding:16px"><h3 style="font-size:20px">Votre LLC holding</h3><p class="small">Wyoming, États-Unis</p></div>{line}
+<div class="navy" style="width:330px;margin:auto;text-align:center;padding:16px"><h3 style="font-size:20px">Votre LLC holding</h3><p class="small">Wyoming ou Nouveau-Mexique</p></div>{line}
 <div style="height:2px;background:#8A6514;margin:0 calc((100% - 28px)/6)"></div>
 <div class="g3">{"".join(f'<div>{line}<div class="box"><b>{a}</b><span>{b}</span></div></div>' for a,b in (("Société 1","par exemple une boutique"),("Société 2","par exemple du conseil"),("Société 3","un futur projet")))}</div></div>
 <div class="p" style="padding-top:32px"><h3 style="font-size:21px">À quoi ça sert ?</h3></div>
@@ -54,10 +54,10 @@ p2 = f'''<section class="page">{head}
 
 p3 = f'''<section class="page">{head}
 <div class="p" style="padding-top:26px"><h2 class="t">Ce que vous recevez pour 999 €</h2></div>
-<div class="p g2" style="padding-top:20px"><div class="card"><h3>1. Votre holding créée</h3>{ck("LLC au Wyoming, frais de création compris","Statuts de la LLC rédigés pour une holding","EIN, le numéro fiscal américain","Domiciliation au Wyoming, 12 mois","Ligne téléphonique américaine","Ouverture de 2 ou 3 comptes bancaires pro US, au choix (Mercury, Wise, Airwallex)")}</div>
+<div class="p g2" style="padding-top:20px"><div class="card"><h3>1. Votre holding créée</h3>{ck("LLC au Wyoming ou au Nouveau-Mexique, frais de création compris","Statuts de la LLC rédigés pour une holding","EIN, le numéro fiscal américain","Domiciliation dans l'État choisi, 12 mois","Ligne téléphonique américaine","Ouverture de 2 ou 3 comptes bancaires pro US, au choix (Mercury, Wise, Airwallex)")}</div>
 <div class="card"><h3>2. Le site internet du groupe</h3>{ck("Un site principal au nom de votre holding","Une page pour chacune de vos sociétés","Un lien vers leurs propres sites","Contact et bouton WhatsApp","Adapté au téléphone, avec les pages légales","Préparé pour Google et les assistants IA")}</div>
 <div class="card"><h3>3. L'application Ma compta</h3>{ck("Un espace pour la holding","Un espace séparé pour chaque société","Recettes, dépenses et factures en photo","Un accès en lecture pour votre comptable","Offerte 1 an pour toute commande jusqu'au 9 mars 2027")}</div>
-<div class="card"><h3>4. La comptabilité, 1re année</h3>{ck("Comptes de la holding tenus par notre comptable","Bilan simple de la holding","Déclaration fédérale, déposée pour vous","1re déclaration annuelle au Wyoming","Domiciliation de la 2e année","Rappel de toutes les échéances")}</div></div>
+<div class="card"><h3>4. La comptabilité, 1re année</h3>{ck("Comptes de la holding tenus par notre comptable","Bilan simple de la holding","Déclaration fédérale, déposée pour vous","1re déclaration annuelle à l'État, si vous choisissez le Wyoming","Domiciliation de la 2e année","Rappel de toutes les échéances")}</div></div>
 <div class="p" style="padding-top:16px"><div class="navy"><h3>Et 6 mois d'accompagnement</h3><p class="small" style="margin-top:6px">Un interlocuteur sur WhatsApp répond à vos questions sur la société, la banque, les documents et les échéances.</p></div></div>
 {foot("Ouverture des comptes soumise à l'acceptation de chaque banque.",3)}</section>'''
 
@@ -76,10 +76,11 @@ psite = f'''<section class="page">{head}
 psteps = f'''<section class="page">{head}
 <div class="p" style="padding-top:26px"><h2 class="t">Comment ça se passe ?</h2></div>
 <div class="p" style="padding-top:22px;display:flex;flex-direction:column;gap:19px">
-{"".join(f'<div class="step"><div class="num{" g" if i==6 else ""}">{i}</div><div><h3>{a}</h3><p class="small">{b}</p></div></div>' for i,(a,b) in enumerate((("On fait le point","Vos sociétés, leurs pays, vos associés et votre objectif."),("Vous faites valider le projet","Votre expert-comptable vérifie les impôts et les autorisations."),("On crée la holding","La LLC, son numéro fiscal, puis les comptes bancaires."),("Vos parts sont transférées","Dans chaque pays, avec votre expert-comptable ou votre avocat."),("On installe le site et l'application","Le site du groupe, puis un espace Ma compta par société."),("On vous suit","6 mois de réponses à vos questions et la 1re année de la holding gérée.")),1))}</div>
+{"".join(f'<div class="step"><div class="num{" g" if i==6 else ""}">{i}</div><div><h3>{a}</h3><p class="small">{b}</p></div></div>' for i,(a,b) in enumerate((("On fait le point","Vos sociétés, leurs pays, votre objectif et le choix de l'État."),("Vous faites valider le projet","Votre expert-comptable vérifie les impôts et les autorisations."),("On crée la holding","La LLC, son numéro fiscal, puis les comptes bancaires."),("Vos parts sont transférées","Dans chaque pays, avec votre expert-comptable ou votre avocat."),("On installe le site et l'application","Le site du groupe, puis un espace Ma compta par société."),("On vous suit","6 mois de réponses à vos questions et la 1re année de la holding gérée.")),1))}</div>
 <div class="p" style="padding-top:28px"><div class="navy"><h3>Pour réunir vos sociétés</h3><p class="small" style="margin-top:6px">Nous dessinons avec vous le schéma de votre groupe et la liste des documents à préparer. Votre expert-comptable a ainsi tout en main pour le transfert des parts.</p></div></div>
 <div class="p g2" style="padding-top:16px"><div class="card"><h3>Non compris dans les 999 €</h3><ul class="dots small" style="margin-top:10px"><li>Le transfert des parts et les impôts liés</li><li>La comptabilité de vos autres sociétés</li><li>La création d'autres sociétés</li><li>L'expert-comptable ou l'avocat de votre pays</li></ul></div>
 <div class="card"><h3>Chaque année ensuite</h3><p class="small" style="margin-top:10px">Maintenance de la holding dès la 2e année : 290 € par an. Elle garde la société en règle aux États-Unis.</p><p class="small" style="margin-top:10px">La tenue des comptes et l'application sont alors en option.</p></div></div>
+<div class="p" style="padding-top:16px"><div class="card" style="border:1.5px solid #8A6514"><h3>Wyoming ou Nouveau-Mexique : 999 € dans les deux cas</h3><div class="g2" style="margin-top:8px;gap:24px"><p class="small"><b style="color:#0B1A33">Wyoming</b><br>Une déclaration annuelle à l'État. Nous faisons la première.</p><p class="small"><b style="color:#0B1A33">Nouveau-Mexique</b><br>Pas de déclaration annuelle à l'État.</p></div><p class="small" style="margin-top:8px">La déclaration fédérale (IRS) est obligatoire dans les deux États.</p></div></div>
 {foot("Chaque étape est expliquée avant de commencer.",5)}</section>'''
 
 p4 = f'''<section class="page">{head}
@@ -88,30 +89,16 @@ p4 = f'''<section class="page">{head}
 {card("Vos sociétés sont aux États-Unis","C'est le cas le plus simple : un acte de cession et une mise à jour des statuts de chaque LLC.")}
 {card("Vos sociétés sont en France ou ailleurs en Europe","Le transfert des parts peut être imposé, et les dividendes aussi. Une holding dans votre pays est parfois un meilleur choix.")}
 {card("Vous vivez au Maroc","Créer une société à l'étranger demande l'autorisation de l'Office des Changes. Vos revenus du monde entier sont à déclarer au Maroc.")}</div>
-<div class="p" style="padding-top:16px"><div class="card" style="border:1.5px solid #8A6514"><h3>25 000 $ d'amende si la déclaration est oubliée</h3><p class="small" style="margin-top:6px">C'est l'amende du fisc américain (IRS), la même dans tous les États, si la déclaration fédérale annuelle n'est pas déposée. La 1re année, nous la déposons pour vous. Ensuite, elle est comprise dans la maintenance.</p></div></div>
+<div class="p" style="padding-top:16px"><div class="card" style="border:1.5px solid #8A6514"><h3>25 000 $ d'amende si la déclaration est oubliée</h3><p class="small" style="margin-top:6px">C'est l'amende du fisc américain (IRS), la même au Wyoming et au Nouveau-Mexique, si la déclaration fédérale annuelle n'est pas déposée. La 1re année, nous la déposons pour vous. Ensuite, elle est comprise dans la maintenance.</p></div></div>
 <div class="p" style="padding-top:28px"><div class="navy" style="display:flex;gap:22px;align-items:center;padding:24px 26px"><img src="{LUDO}" style="width:120px;height:120px;border-radius:50%;border:2px solid #E8A33D"><div><h3 class="d" style="font-size:24px;color:#fff">Parlez-en avec Ludovic</h3><p class="small" style="margin-top:4px">Dites-lui où sont vos sociétés et où vous vivez.</p>
 <div style="margin-top:12px;font-size:15px;line-height:1.75"><a href="https://wa.me/33604185009">WhatsApp France : <b style="color:#E8A33D;font-size:19px">{FR}</b></a><br><a href="https://wa.me/212638457988">WhatsApp Maroc : <b style="color:#E8A33D;font-size:19px">{MA}</b></a><br>contact@llcfacile.com</div></div></div></div>
 {foot("LLC Facile est une marque de Sovereignlife immo SARL (Casablanca). Pour votre fiscalité personnelle,<br>nous vous orientons vers un expert-comptable. Prix en dirhams indicatif.",6)}</section>'''
 
 from playwright.sync_api import sync_playwright
-# Version Nouveau-Mexique : mêmes pages, seuls ces textes changent. L'amende de 25 000 $ est FÉDÉRALE : elle reste dans les deux versions.
-NM = [("1re déclaration annuelle au Wyoming", "Pas de déclaration annuelle à l'État du Nouveau-Mexique"),
-      ("au Wyoming", "au Nouveau-Mexique"), ("Wyoming, États-Unis", "Nouveau-Mexique, États-Unis"),
-      (">LLC Holding</div></div>", ">LLC Holding · Nouveau-Mexique</div></div>"), ("LLC Holding · <b>", "LLC Holding Nouveau-Mexique · <b>")]
-def html(nm):
-    b = p1 + p2 + p3 + psite + psteps + p4
-    if nm:
-        for a, c in NM:
-            assert a in b, a
-            b = b.replace(a, c)
-        assert "Wyoming" not in b
-    return f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>LLC Holding – LLC Facile</title><style>{CSS}</style></head><body>{b}</body></html>'
+src = os.path.join(HERE, "holding.html")
+with open(src, "w", encoding="utf-8") as fh:
+    fh.write(f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>LLC Holding – LLC Facile</title><style>{CSS}</style></head><body>{p1}{p2}{p3}{psite}{psteps}{p4}</body></html>')
 with sync_playwright() as p:
-    b = p.chromium.launch(); pg = b.new_page(viewport={"width": 794, "height": 1123})
-    for nm in (False, True):
-        src = os.path.join(HERE, "holding-nouveau-mexique.html" if nm else "holding.html")
-        open(src, "w", encoding="utf-8").write(html(nm))
-        pg.goto("file://" + src); pg.wait_for_timeout(400)
-        print("débordement:", pg.evaluate("[...document.querySelectorAll('.page')].map(e=>e.scrollHeight-e.clientHeight)"))
-        pg.pdf(path=OUT.replace(".pdf", "-Nouveau-Mexique.pdf") if nm else OUT, width="210mm", height="297mm", print_background=True)
-    b.close()
+    b = p.chromium.launch(); pg = b.new_page(viewport={"width": 794, "height": 1123}); pg.goto("file://" + src); pg.wait_for_timeout(400)
+    print("débordement:", pg.evaluate("[...document.querySelectorAll('.page')].map(e=>e.scrollHeight-e.clientHeight)"))
+    pg.pdf(path=OUT, width="210mm", height="297mm", print_background=True); b.close()
