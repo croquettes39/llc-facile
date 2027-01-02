@@ -321,3 +321,7 @@ Déployé par Vercel à chaque push sur `main`. Pour toute modification, suivre 
 - Section `avis_band(lang)` (textes `AVIS`, 3 langues, dans `tools/build.py`) sur l'accueil et les tarifs, juste après les offres. Seulement de vrais avis, avec l'accord de la personne ; on ne corrige que la ponctuation.
 - Katia est partenaire rémunérée : la mention sous son nom doit rester.
 - Formulaire « Laisser un avis » (`avis_form`, `AVIS_F`, logique dans `assets/site.js`) : envoie à `llcfacile-contact` avec `sujet: "avis"` -> messages de l'admin. Rien n'est publié tout seul : ajouter l'avis validé dans `AVIS`. Ne pas trier seulement les bons avis.
+
+## Brochure « LLC Holding » (2 janv. 2027, demandée par Sandra)
+- Offre à **999 €** : LLC mère au Wyoming + 1re année gérée (même contenu administratif que Premium, sans boutique) + schéma du groupe et liste des documents. Transfert des parts, impôts liés et comptabilité des autres sociétés **non compris**. Contenu proposé par Claude, à confirmer par Sandra. Pas sur le site, ni dans le formulaire, ni de lien Stripe dédié, ni de commission fixée.
+- 4 pages, français, contact Ludovic (2 WhatsApp) : `python3 tools/brochure/holding/make_pdf.py` -> `admin/documents/Brochure-Holding-LLC-Facile-Ludovic.pdf` (admin → Documents). À refaire si le prix, la maintenance (290 €) ou un numéro change.
